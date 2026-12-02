@@ -7,7 +7,7 @@ Elements, erzeugt aus den Quellen. Wie man die Tabellen liest (Attribut oder Pro
 bei Nutzereingaben, Katalogtexte), steht in [`docs/api/README.md`](README.md). Die Beschreibungen stammen aus den
 Quelltext-Kommentaren und sind deshalb englisch.
 
-91 Komponenten, 90 Custom Elements, 42 Datentypen der Svelte-Komponenten und 32 der
+91 Komponenten, 90 Custom Elements, 43 Datentypen der Svelte-Komponenten und 32 der
 Elemente.
 
 [Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SeasonDecor](#seasondecor) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
@@ -2244,13 +2244,14 @@ Svelte: `import { Navbar } from '@mozra-the-great/kern'` · Element: `<k-navbar>
 
 Quelle: [`Navbar.svelte`](../../src/lib/components/Navbar.svelte), [`KNavbar.svelte`](../../src/elements/KNavbar.svelte)
 
-items: JSON list of { label, href, current? }, optional: without items (missing or []) only the brand and actions render, no menu button and no nav. Slots: brand, actions.
+items: JSON list of { label, href, current? }, optional: without items (missing or []) only the brand and actions render, no menu button and no nav (unless actions-in-menu puts the actions in the menu). Slots: brand, actions.
 
 ### Svelte: Props
 
 | Prop | Typ | Vorgabe | Beschreibung |
 | --- | --- | --- | --- |
-| `items` | `readonly NavbarItem[]` | `[]` | Links of the bar. Without any (omitted or empty) the bar shows only `brand` and `actions`: no menu button, no `<nav>`. |
+| `items` | `readonly NavbarItem[]` | `[]` | Links of the bar. Without any (omitted or empty) the bar shows only `brand` and `actions`: no menu button, no `<nav>` (unless `actionsInMenu` puts the actions in the menu). |
+| `actionsInMenu` | `boolean` | `false` | Below the 720 px breakpoint, the actions move into the menu panel, under the links (rendered once, in the bar on wide widths). The menu button then shows even without `items`. |
 | `label` | `string` | Katalog `navbar.label` | Accessible name of the navigation landmark. |
 | `menuLabel` | `string` | Katalog `navbar.menuLabel` | Accessible name of the menu button shown on narrow widths. |
 | `class` | `string` | `''` |  |
@@ -2260,15 +2261,22 @@ items: JSON list of { label, href, current? }, optional: without items (missing 
 | Snippet | Typ | Beschreibung |
 | --- | --- | --- |
 | `brand` | `Snippet` | Logo or product name, on the left. |
-| `actions` | `Snippet` | Controls on the right, e.g. a theme switch or a sign-in button. Stays in the bar on narrow widths. |
+| `actions` | `Snippet<[NavbarActionsContext]>` | Controls on the right, e.g. a theme switch or a sign-in button. Stays in the bar on narrow widths unless `actionsInMenu` is set. Its argument has `close()`, which closes the menu panel. |
 
 ### Element: Attribute und Properties
 
 | Attribut | Property | Typ | Vorgabe | Beschreibung |
 | --- | --- | --- | --- | --- |
-| `items` (JSON) | `items` | `readonly NavbarItem[]` | `[]` | Links of the bar. Without any (omitted or empty) the bar shows only `brand` and `actions`: no menu button, no `<nav>`. |
+| `items` (JSON) | `items` | `readonly NavbarItem[]` | `[]` | Links of the bar. Without any (omitted or empty) the bar shows only `brand` and `actions`: no menu button, no `<nav>` (unless `actionsInMenu` puts the actions in the menu). |
+| `actions-in-menu` | `actionsInMenu` | `boolean` | `false` | Below the 720 px breakpoint, the `actions` slot moves into the menu panel, under the links; the menu button then shows even without `items`. |
 | `label` | `label` | `string` | Katalog `navbar.label` (wie Navbar) | Accessible name of the navigation landmark. |
 | `menu-label` | `menuLabel` | `string` | Katalog `navbar.menuLabel` (wie Navbar) | Accessible name of the menu button shown on narrow widths. |
+
+Nur als Property oder Methode:
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| `close()` | `void` | Closes the menu panel of narrow widths (e.g. from the click handler of an action in it); does nothing while it is closed. Fires no event. |
 
 ### Element: Ereignisse
 
@@ -4869,6 +4877,14 @@ type MenuEntry =
 		| { type: 'separator' }
 		| { type: 'label'; label: string };
 ```
+
+### NavbarActionsContext
+
+Aus [`Navbar.svelte`](../../src/lib/components/Navbar.svelte): The argument of the `actions` snippet.
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `close` (Pflicht) | `() => void` | Closes the menu panel of narrow widths (does nothing while it is closed). Call it from an action that should not leave the panel open, e.g. a search button that opens a dialog. When the focus was inside the panel, it goes back to the menu button. |
 
 ### NavbarItem
 

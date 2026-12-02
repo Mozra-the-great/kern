@@ -7716,7 +7716,7 @@
 					"customElement": true,
 					"tagName": "k-navbar",
 					"name": "KNavbarElement",
-					"description": "items: JSON list of { label, href, current? }, optional: without items (missing or []) only the brand and actions render, no menu button and no nav. Slots: brand, actions.",
+					"description": "items: JSON list of { label, href, current? }, optional: without items (missing or []) only the brand and actions render, no menu button and no nav (unless actions-in-menu puts the actions in the menu). Slots: brand, actions.",
 					"superclass": {
 						"name": "HTMLElement"
 					},
@@ -7729,6 +7729,16 @@
 							},
 							"default": "[]",
 							"attribute": "items"
+						},
+						{
+							"kind": "field",
+							"name": "actionsInMenu",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "actions-in-menu",
+							"description": "Below the 720 px breakpoint, the `actions` slot moves into the menu panel, under the links; the menu button then shows even without `items`."
 						},
 						{
 							"kind": "field",
@@ -7745,6 +7755,16 @@
 								"text": "string | undefined"
 							},
 							"attribute": "menu-label"
+						},
+						{
+							"kind": "method",
+							"name": "close",
+							"description": "Closes the menu panel of narrow widths (e.g. from the click handler of an action in it); does nothing while it is closed. Fires no event.",
+							"return": {
+								"type": {
+									"text": "void"
+								}
+							}
 						}
 					],
 					"attributes": [
@@ -7755,6 +7775,14 @@
 							},
 							"default": "[]",
 							"fieldName": "items"
+						},
+						{
+							"name": "actions-in-menu",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "actionsInMenu"
 						},
 						{
 							"name": "label",
