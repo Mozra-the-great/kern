@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Mascot from '../../src/lib/components/Mascot.svelte';
 import SeasonDecor from '../../src/lib/components/SeasonDecor.svelte';
 import ThemeToggle from '../../src/lib/components/ThemeToggle.svelte';
-import { getSeason, resetSeason, setSeason, setSeasonDecorations } from '../../src/lib/components/season.js';
+import { getSeason, resetSeason, setSeason, setSeasonDecorations, sharedSeasonStore } from '../../src/lib/components/season.js';
 import { resetStrings, setStrings } from '../../src/lib/components/strings.js';
 import { de } from '../../src/lib/components/strings-de.js';
 import { resetThemeTexts, setThemeTexts } from '../../src/lib/components/theme-texts.js';
@@ -149,5 +149,32 @@ describe('ThemeToggle with a season set', () => {
 		await user.click(screen.getByRole('button', { name: 'Dark mode' }));
 		expect(onchange).toHaveBeenCalledWith('code-light');
 		expect(screen.getByRole('button', { name: 'Halloween' })).toBeTruthy();
+	});
+});
+
+describe('a bad art source or a foreign state', () => {
+	it('never breaks rendering: a throwing base leaves the art out, the button still shows', async () => {
+		setSeason('christmas', {
+			base: () => {
+				throw new Error('boom');
+			}
+		});
+		const decorView = render(SeasonDecor, {});
+		const mascotView = render(Mascot, { name: 'stuffy', src: '/axo.svg' });
+		render(ThemeToggle, {});
+		await flush();
+		expect(decor(decorView.container)).toBeNull();
+		expect(mascotView.container.querySelector('img.accessory')).toBeNull();
+		const trigger = screen.getByRole('button', { name: 'Christmas' });
+		expect(trigger.querySelector('img')).toBeNull();
+	});
+
+	it('treats a prototype key written into the shared store as no set', async () => {
+		render(ThemeToggle, {});
+		const { container } = render(Mascot, { name: 'stuffy', base: BASE });
+		sharedSeasonStore().update({ day: { set: '__proto__' as never, candles: 0 }, base: BASE });
+		await flush();
+		expect(screen.queryAllByRole('button')).toHaveLength(1);
+		expect(container.querySelector('img.accessory')).toBeNull();
 	});
 });

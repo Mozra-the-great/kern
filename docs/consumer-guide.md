@@ -249,6 +249,9 @@ brauchen dieselben Regeln. Muster und Prüfung: README
   `data:`-URI. Unter `img-src 'self'` (ohne `data:`) SVGs nie inlinen (`build.assetsInlineLimit` als Funktion, die für
   `.svg` `false` liefert) oder den Ordner nach `public/` kopieren. Beispiel und Hintergrund: README
   [Mascot](../README.md#mascot-pixel-art).
+- **Saison-Art** (`setSeason(…, { base })`, `base` von `Mascot`/`Sticker`): `base` ist Konfiguration der Entwickler, nie
+  Eingabe von außen (URL-Parameter, Formulare, Daten aus der Datenbank); ohne eine CSP mit `img-src 'self'` könnte eine
+  fremde URL Bilder von beliebigen Servern laden.
 - **Overlays** (Popover, Menüs, Combobox, DatePicker) liegen mit `position: fixed` über der Seite, ohne Portal. Ein
   Vorfahr mit `transform`, `filter` oder `contain` verschiebt sie; solche Container nicht um sie legen.
 

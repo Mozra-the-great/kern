@@ -1,5 +1,5 @@
 import { artUrl } from './mascots.js';
-import { isSeasonChoice, resolveSeason, type CalendarDate, type SeasonChoice, type SeasonDay } from './seasons.js';
+import { isSeasonChoice, isSeasonSet, resolveSeason, type CalendarDate, type SeasonChoice, type SeasonDay } from './seasons.js';
 import type { CodeArt } from './code-art.js';
 
 /*
@@ -133,14 +133,16 @@ function writeStored(key: string, visible: boolean): void {
  */
 export function setSeason(
 	choice: SeasonChoice,
-	options: SeasonOptions = {},
+	options: SeasonOptions | null = {},
 	store: SeasonStore = sharedSeasonStore()
 ): SeasonDay | undefined {
+	// Plain-JS callers may pass null (or nothing that is an object) as options.
+	const opts: SeasonOptions = typeof options === 'object' && options !== null ? options : {};
 	const valid: SeasonChoice = isSeasonChoice(choice) ? choice : 'off';
-	const day = valid === 'off' ? undefined : resolveSeason(valid, options.date ?? new Date(), options.timeZone);
-	const persist = options.persist === undefined || options.persist === '' ? undefined : options.persist;
+	const day = valid === 'off' ? undefined : resolveSeason(valid, opts.date ?? new Date(), opts.timeZone);
+	const persist = typeof opts.persist === 'string' && opts.persist !== '' ? opts.persist : undefined;
 	const stored = persist === undefined ? undefined : readStored(persist);
-	const base = options.base === undefined || options.base === '' ? undefined : options.base;
+	const base = artSource(opts.base);
 	store.update({ choice: valid, day, base, persist, decorations: stored ?? store.state.decorations });
 	return day;
 }
@@ -152,7 +154,36 @@ export function resetSeason(store: SeasonStore = sharedSeasonStore()): void {
 
 /** The season state of the page (not reactive; Svelte components read `season()` from season.svelte.ts). */
 export function getSeason(store: SeasonStore = sharedSeasonStore()): SeasonState {
-	return store.state;
+	return normaliseSeasonState(store.state);
+}
+
+/** Only a URL string or a function is an art source; anything else (from untyped code) is ignored. */
+function artSource(value: unknown): SeasonArtSource | undefined {
+	if (typeof value === 'function') return value as SeasonArtSource;
+	return typeof value === 'string' && value !== '' ? value : undefined;
+}
+
+/**
+ * The state as this copy can use it, whatever wrote it (another kern copy shares the store): a `day` whose set is
+ * not one of the 17 sets (`__proto__`, a renamed set) counts as none, only `decorations === false` hides, and a base
+ * or a persist key of the wrong type is dropped.
+ */
+export function normaliseSeasonState(state: unknown): SeasonState {
+	const s = typeof state === 'object' && state !== null ? (state as Record<string, unknown>) : {};
+	const rawDay = s['day'];
+	const day =
+		typeof rawDay === 'object' && rawDay !== null && isSeasonSet((rawDay as Record<string, unknown>)['set'])
+			? (rawDay as SeasonDay)
+			: undefined;
+	const candles = day !== undefined && Number.isFinite(day.candles) ? day.candles : 0;
+	const persist = s['persist'];
+	return {
+		choice: isSeasonChoice(s['choice']) ? s['choice'] : 'off',
+		day: day === undefined ? undefined : { set: day.set, candles },
+		base: artSource(s['base']),
+		decorations: s['decorations'] !== false,
+		persist: typeof persist === 'string' && persist !== '' ? persist : undefined
+	};
 }
 
 /**
@@ -163,7 +194,7 @@ export function getSeason(store: SeasonStore = sharedSeasonStore()): SeasonState
 export function setSeasonDecorations(visible: boolean, store: SeasonStore = sharedSeasonStore()): void {
 	// eslint-disable-next-line @typescript-eslint/no-unnecessary-boolean-literal-compare -- plain-JS callers may pass null or a string: only `false` hides
 	const on = visible !== false;
-	const key = store.state.persist;
+	const key = normaliseSeasonState(store.state).persist;
 	if (key !== undefined) writeStored(key, on);
 	if (store.state.decorations !== on) store.update({ decorations: on });
 }
@@ -172,10 +203,16 @@ export function setSeasonDecorations(visible: boolean, store: SeasonStore = shar
 export function seasonArtUrl(source: SeasonArtSource | undefined, path: CodeArt): string | undefined {
 	if (source === undefined) return undefined;
 	if (typeof source === 'function') {
-		const url = source(path);
+		// A throwing source must never break the rendering that asks for the URL: that piece is left out.
+		let url: unknown;
+		try {
+			url = source(path);
+		} catch {
+			return undefined;
+		}
 		return typeof url === 'string' && url !== '' ? url : undefined;
 	}
-	return source === '' ? undefined : artUrl(source, path);
+	return typeof source === 'string' && source !== '' ? artUrl(source, path) : undefined;
 }
 
 /**

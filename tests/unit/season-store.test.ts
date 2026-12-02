@@ -7,6 +7,7 @@ import {
 	createSeasonStore,
 	cssUrl,
 	getSeason,
+	normaliseSeasonState,
 	resetSeason,
 	seasonArtUrl,
 	setSeason,
@@ -211,5 +212,56 @@ describe('art URLs', () => {
 		expect(cssUrl('/a/b.svg')).toBe('url("/a/b.svg")');
 		expect(cssUrl('/a") ; background:red; ("')).toBe('url("/a\\22 ) ; background:red; (\\22 ")');
 		expect(cssUrl('a\\b\nc')).toBe('url("a\\5c b\\a c")');
+	});
+});
+
+describe('hardening against untyped input and foreign stores', () => {
+	it('ignores a base that is neither a string nor a function', () => {
+		const store = createSeasonStore();
+		for (const base of [42, {}, [], true, null]) {
+			setSeason('christmas', { base: base as never }, store);
+			expect(store.state.base, String(base)).toBeUndefined();
+		}
+		const fn = (path: string): string => `/x/${path}.svg`;
+		setSeason('christmas', { base: fn }, store);
+		expect(store.state.base).toBe(fn);
+	});
+
+	it('takes null or a non-object as options', () => {
+		const store = createSeasonStore();
+		expect(() => setSeason('christmas', null, store)).not.toThrow();
+		expect(store.state).toMatchObject({ choice: 'christmas', base: undefined, persist: undefined });
+		expect(() => setSeason('pride', 'nope' as never, store)).not.toThrow();
+		expect(store.state.choice).toBe('pride');
+		setSeason('pride', { persist: 5 as never }, store);
+		expect(store.state.persist).toBeUndefined();
+	});
+
+	it('leaves out a piece whose art source throws instead of failing', () => {
+		const boom = (): string => {
+			throw new Error('boom');
+		};
+		expect(seasonArtUrl(boom, 'seasonal/deco-snow')).toBeUndefined();
+		expect(seasonArtUrl(42 as never, 'seasonal/deco-snow')).toBeUndefined();
+	});
+
+	it('normalises a state written by another copy: unknown sets, prototype keys, odd decorations', () => {
+		for (const set of ['__proto__', 'constructor', 'toString', 'summer', 7]) {
+			expect(normaliseSeasonState({ choice: 'auto', day: { set, candles: 0 } }).day, String(set)).toBeUndefined();
+		}
+		expect(normaliseSeasonState({ day: { set: 'advent', candles: 'x' } }).day).toEqual({ set: 'advent', candles: 0 });
+		expect(normaliseSeasonState({ decorations: 0 }).decorations).toBe(true);
+		expect(normaliseSeasonState({ decorations: false }).decorations).toBe(false);
+		expect(normaliseSeasonState({ choice: 'nope', base: 3, persist: {} })).toEqual({
+			choice: 'off',
+			day: undefined,
+			base: undefined,
+			decorations: true,
+			persist: undefined
+		});
+		expect(normaliseSeasonState(null).choice).toBe('off');
+		const store = createSeasonStore();
+		store.update({ day: { set: '__proto__' as never, candles: 0 }, decorations: 'no' as never });
+		expect(getSeason(store)).toMatchObject({ day: undefined, decorations: true });
 	});
 });
