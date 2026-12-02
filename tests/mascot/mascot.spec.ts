@@ -6,6 +6,7 @@
  * reduced motion, no layout shift, a strict CSP without data: URIs.
  */
 import { expect, test, type Page } from '@playwright/test';
+import { stagePixels, VIOLET, WHITE } from './stage-pixels.js';
 
 interface Snapshot {
 	motion: string | null;
@@ -384,6 +385,123 @@ test('reserves its box: the image arriving moves nothing', async ({ page }) => {
 	});
 	expect(after.after).toBe(before.after);
 	expect(after.shifts).toBe(0);
+});
+
+test.describe('on the stage (#194)', () => {
+	const loaded = (page: Page, id: string): Promise<void> =>
+		expect
+			.poll(() =>
+				page.evaluate(
+					(elementId) =>
+						[...(document.getElementById(elementId)?.shadowRoot?.querySelectorAll('img') ?? [])].every(
+							(img) => img.complete && img.naturalWidth > 0
+						),
+					id
+				)
+			)
+			.toBe(true);
+
+	test('Code: the violet panel around the art box, with room for the outline and the bob, and the outline on the art box', async ({
+		page
+	}) => {
+		await open(page);
+		const id = await add(page, { name: 'stuffy', base: '/assets/code', scale: '4', stage: '' });
+		await loaded(page, id);
+		const l = await page.evaluate((elementId) => {
+			const box = document.getElementById(elementId)?.shadowRoot?.querySelector<HTMLElement>('.k-mascot');
+			const art = box?.querySelector<HTMLElement>('.art');
+			const img = art?.querySelector('img');
+			if (!box || !art || !img) throw new Error('no staged mascot');
+			const outer = box.getBoundingClientRect();
+			const inner = art.getBoundingClientRect();
+			return {
+				box: [outer.width, outer.height],
+				art: [inner.width, inner.height],
+				offset: [inner.left - outer.left, inner.top - outer.top],
+				background: getComputedStyle(box).backgroundColor,
+				filter: getComputedStyle(art).filter,
+				motion: box.dataset['motion'] ?? null,
+				animations: img.getAnimations().length
+			};
+		}, id);
+		// stuffy is 16 x 11 art pixels → 64 x 44 at scale 4; 12 px room + 2 px outline around, 4 px more above for the bob.
+		expect(l.art).toEqual([64, 44]);
+		expect(l.box).toEqual([64 + 28, 44 + 28 + 4]);
+		expect(l.offset).toEqual([14, 18]);
+		expect(l.background).toBe('rgb(139, 92, 246)');
+		// A 2px outline in two steps per direction (width-1 and 1): eight white shadows of 1px.
+		expect(l.filter.match(/drop-shadow/g)).toHaveLength(8);
+		for (const offset of ['1px 0px', '-1px 0px', '0px 1px', '0px -1px']) expect(l.filter).toContain(`rgb(255, 255, 255) ${offset} 0px`);
+		// The bob keeps running on the stage.
+		expect([l.motion, l.animations]).toEqual(['running', 1]);
+	});
+
+	test('Code: crisp at integer scales, and no art pixel of the nine mascots touches the stage', async ({ page }) => {
+		await open(page);
+		const cases: [string, string][] = [
+			...['stuffy', 'mochi', 'hop', 'bun', 'bloop', 'waddle', 'ember', 'boo', 'cumulo'].map((name): [string, string] => [name, '4']),
+			['stuffy', '1'],
+			['hop', '5'],
+			['cumulo', '3'],
+			['boo', '6']
+		];
+		for (const [name, scale] of cases) {
+			const id = await add(page, { name, base: '/assets/code', scale, stage: '', animated: 'false' });
+			await loaded(page, id);
+			const pixels = await stagePixels(page, page.locator(`#${id}`).locator('.k-mascot'), VIOLET, WHITE);
+			expect(pixels.outline, name).toBeGreaterThan(0);
+			expect(pixels.art, name).toBeGreaterThan(0);
+			expect(pixels.touching, `${name} at ${scale}: art pixels on the stage ${pixels.samples.join(' | ')}`).toBe(0);
+		}
+	});
+
+	test('the bobbing art stays on the stage: its raised pose is inside the panel', async ({ page }) => {
+		await open(page);
+		const id = await add(page, { name: 'stuffy', base: '/assets/code', scale: '4', stage: '' });
+		await loaded(page, id);
+		const inside = await page.evaluate((elementId) => {
+			const box = document.getElementById(elementId)?.shadowRoot?.querySelector<HTMLElement>('.k-mascot');
+			const artBox = box?.querySelector('.art');
+			const img = artBox?.querySelector('img');
+			if (!box || !artBox || !img) throw new Error('no staged mascot');
+			const [animation] = img.getAnimations();
+			if (animation === undefined) throw new Error('no bob');
+			animation.pause();
+			// The raised pose: the second step of the bob, 4 px up.
+			animation.currentTime = 900;
+			const outer = box.getBoundingClientRect();
+			const art = img.getBoundingClientRect();
+			// The outline (2 px) of the raised art must still lie on the panel.
+			return [art.top - 2 >= outer.top, art.top < artBox.getBoundingClientRect().top];
+		}, id);
+		expect(inside).toEqual([true, true]);
+	});
+
+	test('the same box without stage: no panel, no art box, no filter', async ({ page }) => {
+		await open(page);
+		const s = await snap(page, 'main');
+		const plain = await page.evaluate(() => {
+			const box = document.getElementById('main')?.shadowRoot?.querySelector<HTMLElement>('.k-mascot');
+			if (!box) throw new Error('no mascot');
+			return [box.querySelector('.art') === null, getComputedStyle(box).backgroundColor, getComputedStyle(box).filter];
+		});
+		expect(plain).toEqual([true, 'rgba(0, 0, 0, 0)', 'none']);
+		expect([s.width, s.height]).toEqual([256, 176]);
+	});
+
+	test('uses the compact scale on phones for the art box inside the stage', async ({ page }) => {
+		await page.setViewportSize({ width: 375, height: 812 });
+		await open(page);
+		const id = await add(page, { name: 'stuffy', base: '/assets/code', scale: '8', 'compact-scale': '3', stage: '' });
+		await loaded(page, id);
+		const size = await page.evaluate((elementId) => {
+			const box = document.getElementById(elementId)?.shadowRoot?.querySelector<HTMLElement>('.k-mascot');
+			const rect = box?.querySelector('.art')?.getBoundingClientRect();
+			const outer = box?.getBoundingClientRect();
+			return [rect?.width, rect?.height, outer?.width];
+		}, id);
+		expect(size).toEqual([48, 33, 48 + 28]);
+	});
 });
 
 test('works under a strict CSP: same-origin files, no data: URIs, no violations', async ({ page }) => {

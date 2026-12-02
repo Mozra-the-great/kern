@@ -7384,6 +7384,16 @@
 							},
 							"attribute": "seasonal",
 							"description": "seasonal=\"false\" keeps the plain art; otherwise one of the nine mascots wears the accessory of the active season set (window.kern.season.set)."
+						},
+						{
+							"kind": "field",
+							"name": "stage",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "stage",
+							"description": "The art stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette, the season accessory included."
 						}
 					],
 					"attributes": [
@@ -7456,6 +7466,14 @@
 								"text": "string"
 							},
 							"fieldName": "seasonal"
+						},
+						{
+							"name": "stage",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "stage"
 						}
 					],
 					"events": [],
@@ -13043,6 +13061,16 @@
 							},
 							"attribute": "label",
 							"description": "Text alternative; without it the sticker is decorative (alt=\"\", aria-hidden)."
+						},
+						{
+							"kind": "field",
+							"name": "stage",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "stage",
+							"description": "The sticker stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette."
 						}
 					],
 					"attributes": [
@@ -13087,6 +13115,14 @@
 								"text": "string"
 							},
 							"fieldName": "label"
+						},
+						{
+							"name": "stage",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "stage"
 						}
 					],
 					"events": [],

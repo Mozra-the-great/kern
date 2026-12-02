@@ -67,9 +67,10 @@ other consumers, with the values of the design-system artifact (also a reference
 ## Stage: the panel behind a mascot (#188)
 
 `--k-bg-stage` is the flat panel a mascot or sticker scene stands on: stuffcloud's violet panel on the home page and
-in the gallery. A consumer paints it itself (`background: var(--k-bg-stage)` on the box that holds `Mascot` or
-`Sticker`); no component draws it. It is decoration only: **no text and no control sits on it** (the design systems
-say so too), so it has no text pair in the contrast contract.
+in the gallery. A consumer paints it itself (`background: var(--k-bg-stage)` on the box that holds a scene), or gives a
+single `Mascot` or `Sticker` the prop `stage` (#194, section "Stage outline" below), which paints it behind that piece
+of art together with the theme's outline. It is decoration only: **no text and no control sits on it** (the design
+systems say so too), so it has no text pair in the contrast contract.
 
 **Name.** `--k-bg-*` is the family of grounds (`--k-bg`, `--k-bg-raised`, `--k-bg-sunken`, `--k-bg-code`), and a ground
 meant for one purpose already has this shape (`--k-bg-code` for code). `--k-surface-*` is reserved for the ground of a
@@ -104,7 +105,46 @@ stage itself, that the colours on the art's silhouette (the pixels that touch th
   The colour was not changed for this. The design reference solves it on the consumer side: stickers on the panel
   get a 2px white outline (`pixel-art-and-mascots.md`; white on `#8b5cf6` is 4.23:1), which the art files do not
   contain. The test records the 43 pieces and fails in both directions: a new piece that fails, or one that starts
-  to pass, changes the list on purpose.
+  to pass, changes the list on purpose. The list is about the bare stage; with `stage` on (below) all 51 pass.
+
+### Stage outline (#194)
+
+`stage` on `Mascot` and `Sticker` (attribute `stage` on `<k-mascot>` and `<k-sticker>`, default off) makes the component
+its own stage: it paints `--k-bg-stage` behind the art with `--k-stage-pad` of room (default `--k-space-3`; a mascot also
+keeps the bob height free above it, `--k-mascot-bob-offset`), corners from `--k-radius-card`, and draws the theme's
+outline around the art's silhouette. On a mascot the outline goes around the art and its season accessory together
+(one art box), so it never runs between hat and head.
+
+| Token | Default (`base.css`) | Code (every variant, `stuffcloud*`) | Pop, Flower, Line |
+| --- | --- | --- | --- |
+| `--k-stage-outline` | `transparent` | `#ffffff` | default |
+| `--k-stage-outline-w` | `0px` (off) | `2px` | default |
+
+**Values.** Code takes the reference: stickers on the violet panel get a 2px white border (stuff.css `.st`: four
+`drop-shadow(±2px … #fff)`, the design system's `pixel-art-and-mascots.md`), the same in the light, paper and contrast
+variants because the stage is the same violet there. kern's snapshot of the reference holds only its tokens, not the
+`.st` rule, so both values are `kern:#194` entries with a note in `code.tokens.json`. Pop, Flower and Line define no
+border around art on their stage (Pop's mascots carry their own ink outline, Flower's motifs are drawn for the cream,
+Line has no stage), so they keep the outline off; a theme that sets one later must keep it at 3:1 against its stage.
+
+**Technique.** CSS only, no inline style (the component sets only a `data-stage` attribute): hard `drop-shadow`s without
+blur, each shadowing the result of the one before, grow the art's painted pixels to every side and into the corners, a
+square border that follows the silhouette and moves with the bob. The reference's four shadows of the full width copy
+the art only at 0 and ±width, which leaves gaps where an art pixel is narrower than the outline (a 2px outline at scale 1);
+kern uses two steps per direction, width-1 and 1 (eight shadows), which reach every whole pixel from 0 to the width.
+That is exact for whole-pixel widths from 0 to 4, so the width token must be one of those (`stage-art.test.ts`). Whole
+pixels in, whole pixels out: the outline stays crisp at every integer scale (tests/mascot checks the pixels: no art
+pixel touches the stage, at scale 1 too). A CSS `outline` or `border` would draw a rectangle, not the silhouette, and
+an SVG filter would need markup or a `url()` per component.
+
+**Forced colours and print.** Under forced colours the panel is `Canvas` and the outline `CanvasText` (the art keeps its
+colours, so a system-colour outline always separates it from the panel). In print the panel and the outline go; the art
+prints as it is.
+
+**Readability.** With `stage` on, what touches the stage is the outline wherever a theme draws one, and the art's
+silhouette where it does not. `stage-art.test.ts` checks that every one of the 51 Code files then reaches 3:1 in every
+Code variant (the outline: white on violet, 4.23:1), that every theme with an outline keeps it opaque and at 3:1
+against its stage, and that only Code draws one.
 
 ## Code theme source (#37)
 
@@ -332,7 +372,8 @@ each one as a kern issue first, and it gets a row here when it does. (The refere
 of `code.tokens.json`: no kern component draws it.)
 
 **Met:** the panel behind the mascot (stuffcloud's `--sc-stage`, [#188](https://github.com/Mozra-the-great/kern/issues/188)) is
-`--k-bg-stage`, see "Stage" above. stuffcloud can delete `--sc-stage` after a kern bump.
+`--k-bg-stage`, see "Stage" above. stuffcloud can delete `--sc-stage` after a kern bump. The 2px white border of its
+stickers on that panel (`.st`) is `stage` on `Mascot`/`Sticker` with `--k-stage-outline` ([#194](https://github.com/Mozra-the-great/kern/issues/194)).
 
 ### Visual regression
 
@@ -383,7 +424,7 @@ shape with a *background* (a fill, a stripe, a dot) must have a forced-colors co
 - Pop sizes: `tap-s` 44px for every pointer (`--k-tap-target`), `tap-m` 48px for icon buttons.
   Pop's `drop-line` (about 1.4:1) is not used; the drop zone keeps the 3:1 `mut` border.
 - `--k-bg-stage` (#188): Pop `#10a916` (`green`, its Stage), Flower `#f6f0e0` (`cream`, the ground its motifs are drawn for);
-  Line has none and keeps the default (section "Stage").
+  Line has none and keeps the default (section "Stage"). None of the three draws a `--k-stage-outline` (#194).
 - Every other derived token keeps its base default in both brands (their designs have no
   separate value), so their look does not change.
 
@@ -482,6 +523,8 @@ The design sets its own where it wants one (titles 1.05 to 1.1, textarea 1.6, th
   warn, info on bg, raised and their `-soft` and `surface-*`; fg and fg-muted on every `surface-*`.
 - stage (#188): `--k-bg-stage` resolves to an opaque colour in every variant; where a theme sets it, the silhouette
   colours of the mascot and sticker art reach 3:1 against it, except the recorded pieces of Code (section "Stage").
+  With `stage` on (#194) all of them do: the outline is whole pixels from 0 to 4, only Code draws one, and it is opaque
+  and at 3:1 against the stage.
 - non-text 3:1: border on bg / raised / sunken, line-dashed on bg / sunken, focus on bg / raised /
   sunken, accent-mark on bg / raised / sunken, primary on bg / raised, danger on raised.
 

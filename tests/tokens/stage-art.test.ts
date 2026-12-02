@@ -1,13 +1,17 @@
 /**
- * `--k-bg-stage` (#188): the flat panel a mascot or sticker scene stands on.
+ * `--k-bg-stage` (#188): the flat panel a mascot or sticker scene stands on, and the outline the art gets on
+ * it with `stage` on `Mascot` and `Sticker` (#194: `--k-stage-outline`, `--k-stage-outline-w`).
  *
- * Two things are guarded here:
- * - which themes set the token themselves and which keep the neutral default (`--k-bg-sunken`), so a
- *   theme cannot lose or gain a stage unnoticed;
- * - whether the art stays readable on it: WCAG 1.4.11 (non-text contrast, 3:1) between the colours on
- *   the silhouette of the art, the pixels that touch the stage, and the stage itself. The art has
- *   fixed colours (assets/README.md, "Fixed colours"), so this is measured on the shipped SVG files
- *   per theme that defines the stage, never assumed.
+ * Three things are guarded here:
+ * - which themes set the tokens themselves and which keep the neutral defaults (`--k-bg-sunken`, no outline),
+ *   so a theme cannot lose or gain a stage or an outline unnoticed;
+ * - whether the art stays readable on the bare stage (a consumer painting `--k-bg-stage` itself): WCAG 1.4.11
+ *   (non-text contrast, 3:1) between the colours on the silhouette of the art, the pixels that touch the stage,
+ *   and the stage itself. The art has fixed colours (assets/README.md, "Fixed colours"), so this is measured on
+ *   the shipped SVG files per theme that defines the stage, never assumed;
+ * - whether it is readable with `stage` on: then what touches the stage is the outline where the theme draws
+ *   one (it encloses the whole silhouette), and the silhouette itself where it does not. Every file must reach
+ *   3:1 that way, in every theme, with no recorded exception.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -40,7 +44,8 @@ const withoutStage = variants.filter((v) => !setsOwnValue(STAGE, v));
  * Code art whose silhouette touches the stage in a colour below 3:1 on Code's violet `#8b5cf6`. This is
  * a recorded finding, not an allowance: the art is drawn for the dark Code panel, it keeps its own
  * bright colours, and the design reference (design system, `pixel-art-and-mascots.md`) gives stickers on the
- * panel a 2px white outline (white on violet is 4.23:1) that the art files do not contain. The list is
+ * panel a 2px white outline (white on violet is 4.23:1) that the art files do not contain; `stage` on
+ * `Mascot` and `Sticker` draws it (#194), so the list holds for the bare stage only. The list is
  * what the test compares against, in both directions: a new piece of art that fails must be added here on
  * purpose, and a piece that starts to pass (or a stage that changes) must come off it.
  */
@@ -105,6 +110,28 @@ const worstEdge = (art: string, stage: string): number => {
 	return Math.min(...[...edge.keys()].map((colour) => contrast(colour, stage)));
 };
 
+const OUTLINE = '--k-stage-outline';
+const OUTLINE_W = '--k-stage-outline-w';
+
+/** The outline width of a theme in CSS pixels (`0px` = off). Only whole pixels keep the pixel art crisp. */
+const outlineWidth = (theme: string): number => {
+	const value = resolveTokens(rules, theme).get(OUTLINE_W) ?? '';
+	const m = /^(\d+)px$/.exec(value);
+	if (m === null) throw new Error(`${OUTLINE_W} must be whole CSS pixels in data-theme="${theme}", got ${JSON.stringify(value)}`);
+	return Number(m[1]);
+};
+const withOutline = variants.filter((v) => outlineWidth(v) > 0);
+
+/**
+ * Worst contrast of what touches the stage when `stage` is on: the outline where the theme draws one (it is
+ * drawn around the whole silhouette, so no art pixel touches the stage), the silhouette itself where it does not.
+ */
+const worstEdgeOnStage = (art: string, theme: string): number => {
+	const tokens = resolveTokens(rules, theme);
+	const stage = tokens.get(STAGE) ?? '';
+	return outlineWidth(theme) > 0 ? contrast(tokens.get(OUTLINE) ?? '', stage) : worstEdge(art, stage);
+};
+
 describe('the stage token', () => {
 	it('is defined by base.css with a neutral default that exists in every theme', () => {
 		const base = readFileSync(resolve(import.meta.dirname, '../../src/lib/themes/base.css'), 'utf8');
@@ -136,6 +163,44 @@ describe('the stage token', () => {
 	});
 });
 
+describe('the stage outline tokens (#194)', () => {
+	it('are defined by base.css and off by default: no width, no colour', () => {
+		const base = readFileSync(resolve(import.meta.dirname, '../../src/lib/themes/base.css'), 'utf8');
+		expect(base).toMatch(/--k-stage-outline:\s*transparent;/);
+		expect(base).toMatch(/--k-stage-outline-w:\s*0px;/);
+		expect(base).toMatch(/--k-stage-pad:\s*var\(--k-space-3\);/);
+	});
+
+	it.each(variants)('resolve to a whole-pixel width from 0 to 4 in data-theme="%s"', (theme) => {
+		// The components draw the outline in two steps per direction (width-1 and 1), exact for 0 to 4px.
+		expect(Number.isInteger(outlineWidth(theme)), theme).toBe(true);
+		expect(outlineWidth(theme), theme).toBeLessThanOrEqual(4);
+		expect(resolveTokens(rules, theme).get(OUTLINE), theme).toBeDefined();
+	});
+
+	it('are drawn by every variant of Code (and its old names) only: Pop, Flower and Line have no outline in their designs', () => {
+		expect([...new Set(withOutline.map(brandOf))]).toEqual(['code']);
+		for (const theme of variants.filter((v) => brandOf(v) === 'code')) expect(withOutline, theme).toContain(theme);
+		for (const theme of variants.filter((v) => brandOf(v) !== 'code')) {
+			expect(setsOwnValue(OUTLINE, theme) || setsOwnValue(OUTLINE_W, theme), theme).toBe(false);
+		}
+	});
+
+	it('are the reference values in Code: 2px white, the border of the stickers on the violet panel', () => {
+		for (const theme of withOutline) {
+			const tokens = resolveTokens(rules, theme);
+			expect([tokens.get(OUTLINE), tokens.get(OUTLINE_W)], theme).toEqual(['#ffffff', '2px']);
+		}
+	});
+
+	it.each(withOutline)('is opaque and reaches 3:1 against the stage in data-theme="%s"', (theme) => {
+		const tokens = resolveTokens(rules, theme);
+		const outline = tokens.get(OUTLINE) ?? '';
+		expect(parseColor(outline).a).toBe(1);
+		expect(contrast(outline, tokens.get(STAGE) ?? '')).toBeGreaterThanOrEqual(3);
+	});
+});
+
 describe('art readability on the stage (WCAG 1.4.11, 3:1)', () => {
 	it('knows the nine mascots and 42 stickers', () => {
 		expect(CODE_ART).toHaveLength(51);
@@ -151,9 +216,15 @@ describe('art readability on the stage (WCAG 1.4.11, 3:1)', () => {
 	describe.each(withStage.filter((v) => brandOf(v) === 'code'))('Code art on data-theme="%s"', (theme) => {
 		const stage = resolveTokens(rules, theme).get(STAGE) ?? '';
 
-		it('has exactly the recorded pieces below 3:1 (a new failure or a fixed piece changes this list)', () => {
+		it('on the bare stage: has exactly the recorded pieces below 3:1 (a new failure or a fixed piece changes this list)', () => {
 			const below = CODE_ART.filter((art) => worstEdge(art, stage) < 3).sort();
 			expect(below).toEqual([...(RECORDED_BELOW_3[stage] ?? [])].sort());
+		});
+
+		it('with `stage` on: every one of the 51 files reaches 3:1, the recorded pieces included', () => {
+			const below = CODE_ART.filter((art) => worstEdgeOnStage(art, theme) < 3);
+			expect(below).toEqual([]);
+			for (const art of BELOW_3_ON_VIOLET) expect(worstEdgeOnStage(art, theme), art).toBeGreaterThanOrEqual(3);
 		});
 	});
 
