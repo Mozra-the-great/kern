@@ -472,7 +472,10 @@ const CASES: Record<string, Case> = {
 	'k-link': { edge: ['#link a'], focus: ['#link a'], uses: [['#link a', 'color', 'LinkText']] },
 	'k-live-announcer': { exempt: 'visually hidden live region' },
 	'k-marquee': { exempt: 'moving text; the pause button is a bordered button shown on demand' },
-	'k-mascot': { exempt: 'a raster or vector image, which forced colors leave alone' },
+	'k-mascot': {
+		exempt: 'a raster or vector image, which forced colors leave alone; on the stage (#194) the panel is Canvas',
+		uses: [['#mascot-stage .k-mascot', 'background-color', 'Canvas']]
+	},
 	'k-modal': { exempt: 'overlay: see the overlay tests' },
 	'k-navbar': {
 		edge: ['#navbar .k-navbar'],
@@ -587,7 +590,10 @@ const CASES: Record<string, Case> = {
 		]
 	},
 	'k-season-decor': { exempt: 'decoration only, hidden under forced colours (season.spec.ts checks it)' },
-	'k-sticker': { exempt: 'a raster or vector image, which forced colors leave alone' },
+	'k-sticker': {
+		exempt: 'a raster or vector image, which forced colors leave alone; on the stage (#194) the panel is Canvas',
+		uses: [['#sticker-stage .k-sticker', 'background-color', 'Canvas']]
+	},
 	'k-switch': {
 		edge: ['#switch-off input'],
 		focus: ['#switch-off input'],

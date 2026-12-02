@@ -208,6 +208,12 @@
 				<k-sticker id="s-qr" name="qr" scale="5" label="QR-Code"></k-sticker>
 				<k-sticker id="s-pdf" name="pdf-merge" scale="5"></k-sticker>
 			</div>
+			<p>Mit <code>stage</code> stehen sie auf der Bühne des Themes (<code>--k-bg-stage</code>), mit dessen Umriss um die Silhouette (Code: 2 px weiß).</p>
+			<div class="row">
+				<k-mascot id="m-stage" name="stuffy" scale="6" compact-scale="4" stage></k-mascot>
+				<k-sticker id="s-stage-qr" name="qr" scale="5" stage></k-sticker>
+				<k-sticker id="s-stage-pdf" name="pdf-merge" scale="5" stage></k-sticker>
+			</div>
 			<h2>Saison- und Sondertag-Sets</h2>
 			<p>
 				Optional: <code>kern.season.set('auto')</code> wählt das Set des Tages, ein Set-Name ein festes, <code>'off'</code> keins. Ohne den
@@ -308,6 +314,9 @@
 			$('#m-qr').src = qrUrl;
 			$('#s-qr').src = qrUrl;
 			$('#s-pdf').src = pdfMergeUrl;
+			$('#m-stage').src = axoUrl;
+			$('#s-stage-qr').src = qrUrl;
+			$('#s-stage-pdf').src = pdfMergeUrl;
 			// Season sets (#184): the art as bundled file URLs, so `base` is a function from the art path to its URL.
 			const seasonArt = import.meta.glob('./assets/code/*/*.svg', { eager: true, query: '?url', import: 'default' });
 			const artOf = (path) => seasonArt[`./assets/code/${path}.svg`];

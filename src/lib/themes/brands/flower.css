@@ -10,6 +10,7 @@
  * Fills with text on them (accent Button, solid Badge) keep coral-600.
  * bg-stage = `cream` in both themes (#188): the design keeps the field a motif stands on
  * light in wald too (Card, Sheet and Hero keep their ground), because the motifs are drawn for it.
+ * stage-outline (#194) is not set: the design draws no border around a motif, so the base keeps it off.
  * The derived tokens (line-strong, surface-*, fg-hint, …) keep the base
  * defaults: the design has no separate tones for them. Sizes keep the base
  * (44px targets on touch); the design defines no target sizes. */
