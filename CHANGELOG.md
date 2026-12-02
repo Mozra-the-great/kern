@@ -61,6 +61,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   scale, no inline style; under forced colours the panel is `Canvas` and the outline `CanvasText`, in print both go. With
   `stage` on, every one of the 51 Code mascots and stickers reaches 3:1 against the stage (`tests/tokens/stage-art.test.ts`);
   `docs/themes.md`, "Stage".
+- `Table` / `DataTable` and `<k-table>` / `<k-data-table>`: three new optional column fields (`Column`, `DataColumn`,
+  `TableColumn`), asked for by stuffcloud's result tables (stuffcloud#202):
+  - `rowHeader` (#198): the cells of the column are row headers (`<th scope="row">`, role `rowheader`), so a screen reader
+    names each row by them. They look like cells with the heading weight in `--k-fg`; in the stacked cards (<= 760 px) the
+    row header is the card's title line without a column label, and it stays a row header in the accessibility tree.
+  - `labelHidden` (#199): the column header text is for assistive technology only (a column of copy buttons or icons); the
+    header cell keeps the text visually hidden, and the stacked cards print no label for its cells. No effect on a `sortable`
+    column, whose sort button needs its visible text.
+  - `span` (#200): `(row) => number`, how many columns the column's cell covers in that row (`colspan`); the covered cells
+    are not rendered. `Infinity` covers the rest of the row (a "this line could not be read" cell), below 1 counts as 1. In
+    the stacked cards a spanning cell is one line without a label. The `cell` snippet renders it as usual; `DataTable`'s
+    filter still searches every column. For the elements it is set through the `columns` property (a function).
+  - The caption of a stacked table now takes the width of the cards instead of wrapping at its longest word.
 
 ## [0.15.0] - 2026-11-26
 

@@ -4694,7 +4694,10 @@ Generisch über `R`.
 | `label` (Pflicht) | `string` |  |
 | `align` | `'start' \| 'end' \| 'center'` |  |
 | `mono` | `boolean` | Set in the mono family: numbers, ids. |
-| `sortable` | `boolean` |  |
+| `sortable` | `boolean` | A button sorts the rows by this column. Its label stays visible, also with `labelHidden`. |
+| `rowHeader` | `boolean` | Cells of this column are the row headers (`<th scope="row">`): a screen reader names each row by them. Give it to the first column, at most one; on a phone (`stack`) the row header is the title line of the card. |
+| `labelHidden` | `boolean` | The header text is for assistive technology only (a column of buttons or icons); the cells of a stacked card print no label either. Has no effect on a `sortable` column: a sort button needs its visible text. |
+| `span` | `((row: R) => number)` | How many columns the cell of this column covers in a row (`colspan`); the cells it covers are not rendered. Below 1 counts as 1, `Infinity` covers the rest of the row. On a phone (`stack`) a spanning cell is one line without a label. |
 
 ### ComboboxOption
 
@@ -4739,7 +4742,10 @@ Generisch über `R`.
 | `label` (Pflicht) | `string` |  |
 | `align` | `'start' \| 'end' \| 'center'` |  |
 | `mono` | `boolean` | Set in the mono family: numbers, ids. |
-| `sortable` | `boolean` |  |
+| `sortable` | `boolean` | A button sorts the rows by this column. Its label stays visible, also with `labelHidden`. |
+| `rowHeader` | `boolean` | Cells of this column are the row headers (`<th scope="row">`): a screen reader names each row by them. Give it to the first column, at most one; on a phone (`stack`) the row header is the title line of the card. |
+| `labelHidden` | `boolean` | The header text is for assistive technology only (a column of buttons or icons); the cells of a stacked card print no label either. Has no effect on a `sortable` column: a sort button needs its visible text. |
+| `span` | `((row: R) => number)` | How many columns the cell of this column covers in a row (`colspan`); the cells it covers are not rendered (the filter still searches them). Below 1 counts as 1, `Infinity` covers the rest of the row. On a phone (`stack`) a spanning cell is one line without a label. |
 | `format` | `((value: unknown, row: R) => string)` | Text of a cell. Also what the filter searches. Default: the raw value. |
 
 ### DataRowKey
@@ -5326,7 +5332,10 @@ Aus [`types.ts`](../../src/elements/types.ts).
 | `label` (Pflicht) | `string` |  |
 | `align` | `'start' \| 'end' \| 'center'` |  |
 | `mono` | `boolean` | Set in the mono family: numbers, ids. |
-| `sortable` | `boolean` |  |
+| `sortable` | `boolean` | A button sorts the rows by this column. Its label stays visible, also with `labelHidden`. |
+| `rowHeader` | `boolean` | Cells of this column are the row headers (`<th scope="row">`). Give it to the first column, at most one. |
+| `labelHidden` | `boolean` | The header text is for assistive technology only (a column of buttons or icons). No effect on a `sortable` column. |
+| `span` | `((row: TableRow) => number)` | How many columns the cell of this column covers in a row (`colspan`); the cells it covers are not rendered. `Infinity` covers the rest of the row. A function, so it is set through the `columns` property, not the attribute. |
 
 ### TableRow (Element)
 

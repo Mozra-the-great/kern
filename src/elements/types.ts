@@ -136,7 +136,17 @@ export interface TableColumn {
 	align?: 'start' | 'end' | 'center' | undefined;
 	/** Set in the mono family: numbers, ids. */
 	mono?: boolean | undefined;
+	/** A button sorts the rows by this column. Its label stays visible, also with `labelHidden`. */
 	sortable?: boolean | undefined;
+	/** Cells of this column are the row headers (`<th scope="row">`). Give it to the first column, at most one. */
+	rowHeader?: boolean | undefined;
+	/** The header text is for assistive technology only (a column of buttons or icons). No effect on a `sortable` column. */
+	labelHidden?: boolean | undefined;
+	/**
+	 * How many columns the cell of this column covers in a row (`colspan`); the cells it covers are not rendered.
+	 * `Infinity` covers the rest of the row. A function, so it is set through the `columns` property, not the attribute.
+	 */
+	span?: ((row: TableRow) => number) | undefined;
 }
 export type TableRow = Record<string, unknown>;
 export type DataRowKey = string | number;

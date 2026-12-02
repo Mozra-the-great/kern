@@ -137,8 +137,20 @@
 		name: string;
 	}
 	const rows: Row[] = [{ id: 1, name: 'One' }];
-	const columns: Column<Row>[] = $derived([{ key: 'name', label: 'Name', align: undefined, mono: maybeBoolean }]);
-	const dataColumns: DataColumn<Row>[] = $derived([{ key: 'name', label: 'Name', sortable: maybeBoolean, format: undefined }]);
+	const columns: Column<Row>[] = $derived([
+		{ key: 'name', label: 'Name', align: undefined, mono: maybeBoolean, rowHeader: maybeBoolean, labelHidden: undefined },
+		{ key: 'id', label: 'Id', labelHidden: maybeBoolean, rowHeader: undefined, span: (row: Row) => (row.id > 1 ? Infinity : 1) }
+	]);
+	const dataColumns: DataColumn<Row>[] = $derived([
+		{ key: 'name', label: 'Name', sortable: maybeBoolean, format: undefined, rowHeader: maybeBoolean },
+		{
+			key: 'id',
+			label: 'Id',
+			labelHidden: maybeBoolean,
+			rowHeader: undefined,
+			span: maybeBoolean ? undefined : (row: Row) => (row.name === '' ? 2 : 1)
+		}
+	]);
 	const accordion: AccordionEntry[] = [{ id: 'a', title: 'A' }];
 	const crumbs: BreadcrumbItem[] = $derived([{ label: 'Home', href: maybeString }]);
 	const comboOptions: ComboboxOption[] = $derived([{ value: 'a', label: 'A', disabled: maybeBoolean }]);
