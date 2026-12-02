@@ -23,6 +23,7 @@ export const PAGES = [
 	'season',
 	'strings',
 	'table-headers',
+	'table-scroll',
 	'visual',
 	'visually-hidden'
 ] as const;
