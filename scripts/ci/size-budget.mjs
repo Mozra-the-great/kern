@@ -10,7 +10,7 @@
 // A size is the sum of the files a browser loads for that import, chunks shared once.
 // Usage: node scripts/ci/size-budget.mjs [--update [name ...]]
 //   --update           rewrites the whole baseline
-//   --update <name>    rewrites only the named entries (e.g. "Sticker"), the others keep their budget
+//   --update <name>    rewrites only the named entries (e.g. "Sticker (bundled)"), the others keep their budget
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
