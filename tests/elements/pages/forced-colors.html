@@ -43,6 +43,15 @@
 				gap: 12px;
 				align-items: center;
 			}
+			.color-row {
+				display: flex;
+				align-items: flex-end;
+				gap: 8px;
+			}
+			.color-row > k-input {
+				flex: 1;
+				min-width: 0;
+			}
 			.narrow {
 				max-width: 300px;
 			}
@@ -107,6 +116,7 @@
 					<k-segmented-control id="segmented" name="view" label="View" value="list" options='[{"value":"grid","label":"Grid"},{"value":"list","label":"List"},{"value":"map","label":"Map"}]'></k-segmented-control>
 					<k-tag-input id="taginput" name="tags" label="Tags" value='["Gel","Matt"]' suggestions='["Gel","Matt","Holo"]'></k-tag-input>
 					<k-color-picker id="color" name="color" label="Colour" value="#d77b6f" swatches='["#2c4f38","#d77b6f","#f5c518"]'></k-color-picker>
+					<div class="color-row"><k-input id="color-own" label="Own colour field" value="rgb(215, 123, 111)"></k-input><k-color-picker id="color-button" no-field alpha picker-label="Choose colour" value="#d77b6f" swatches='["#2c4f38","#d77b6f","#f5c518"]'></k-color-picker></div>
 					<k-combobox id="combobox" name="fruit" label="Fruit" options='[{"value":"apple","label":"Apple"},{"value":"banana","label":"Banana"},{"value":"cherry","label":"Cherry"}]'></k-combobox>
 					<k-date-picker id="date" name="date" label="Date" value="2026-11-19" locale="en-GB"></k-date-picker>
 					<div><k-label id="label" for="plain" required>Plain label</k-label> <input id="plain" name="plain" /></div>

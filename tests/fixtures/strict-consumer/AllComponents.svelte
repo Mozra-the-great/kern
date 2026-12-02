@@ -138,8 +138,20 @@
 		name: string;
 	}
 	const rows: Row[] = [{ id: 1, name: 'One' }];
-	const columns: Column<Row>[] = $derived([{ key: 'name', label: 'Name', align: undefined, mono: maybeBoolean }]);
-	const dataColumns: DataColumn<Row>[] = $derived([{ key: 'name', label: 'Name', sortable: maybeBoolean, format: undefined }]);
+	const columns: Column<Row>[] = $derived([
+		{ key: 'name', label: 'Name', align: undefined, mono: maybeBoolean, rowHeader: maybeBoolean, labelHidden: undefined },
+		{ key: 'id', label: 'Id', labelHidden: maybeBoolean, rowHeader: undefined, span: (row: Row) => (row.id > 1 ? Infinity : 1) }
+	]);
+	const dataColumns: DataColumn<Row>[] = $derived([
+		{ key: 'name', label: 'Name', sortable: maybeBoolean, format: undefined, rowHeader: maybeBoolean },
+		{
+			key: 'id',
+			label: 'Id',
+			labelHidden: maybeBoolean,
+			rowHeader: undefined,
+			span: maybeBoolean ? undefined : (row: Row) => (row.name === '' ? 2 : 1)
+		}
+	]);
 	const accordion: AccordionEntry[] = [{ id: 'a', title: 'A' }];
 	const crumbs: BreadcrumbItem[] = $derived([{ label: 'Home', href: maybeString }]);
 	const comboOptions: ComboboxOption[] = $derived([{ value: 'a', label: 'A', disabled: maybeBoolean }]);
@@ -191,7 +203,15 @@
 <Checkbox bind:checked bind:indeterminate={open} label={maybeString} hint={maybeString} />
 <Code code={maybeString} language={maybeString} block={maybeBoolean} startLine={maybeNumber} />
 <Collapsible bind:open label={maybeString} look={undefined} ontoggle={undefined}>Content</Collapsible>
-<ColorPicker bind:value={text} label={maybeString} alpha={maybeBoolean} name={maybeString} announce={maybeBoolean} />
+<ColorPicker bind:value={text} label={maybeString} alpha={maybeBoolean} name={maybeString} announce={maybeBoolean} field={maybeBoolean} />
+<ColorPicker
+	bind:value={text}
+	field={false}
+	pickerLabel={maybeString}
+	alpha={maybeBoolean}
+	swatches={['#f00', { value: '#0f0', label: 'Green' }]}
+	onchange={(v) => (text = v)}
+/>
 <Combobox options={comboOptions} bind:value={text} label={maybeString} placeholder={maybeString} announce={maybeBoolean} />
 <CommandPalette {commands} bind:open hotkey={maybeString} onselect={undefined} />
 <ContextMenu items={menu} label={maybeString} longPress={maybeNumber}>Area</ContextMenu>

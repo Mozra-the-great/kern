@@ -22,6 +22,7 @@ type Props = {
 	onchange?: ((value: string) => void) | undefined;
 	disabled?: boolean | undefined;
 	describe?: ((hsv: Hsv) => string) | undefined;
+	field?: boolean | undefined;
 	alphaLabel?: string | undefined;
 	hueLabel?: string | undefined;
 	swatchesLabel?: string | undefined;
@@ -449,5 +450,150 @@ describe('ColorPicker panel', () => {
 		} finally {
 			document.removeEventListener('keydown', outer);
 		}
+	});
+});
+
+describe('ColorPicker without the text field (field={false})', () => {
+	function noField(extra: Record<string, unknown> = {}) {
+		return { field: false, ...extra };
+	}
+
+	it('renders only the swatch button: no text field, Field wrapper, label, hint or error', () => {
+		render(
+			ColorPicker,
+			noField({ label: 'Colour', hint: 'A hint', error: 'An error', invalidText: 'Bad', required: true, placeholder: 'x' })
+		);
+		expect(screen.queryByRole('textbox')).toBeNull();
+		expect(document.querySelector('.k-color')).toBeNull();
+		expect(document.querySelector('label')).toBeNull();
+		expect(screen.queryByText('Colour')).toBeNull();
+		expect(screen.queryByText('A hint')).toBeNull();
+		expect(screen.queryByRole('alert')).toBeNull();
+		expect(document.querySelector('[aria-describedby], [aria-required], [aria-invalid]')).toBeNull();
+		const btn = screen.getByRole('button', { name: 'Choose color' });
+		expect(btn.getAttribute('aria-expanded')).toBe('false');
+		expect(btn.getAttribute('aria-haspopup')).toBe('dialog');
+		expect(btn.classList.contains('solo')).toBe(true);
+		expect(document.querySelector('.chip.empty svg')).not.toBeNull();
+		expect(panel()).toBeNull();
+	});
+
+	it('names the button by pickerLabel and the current value; carries id and class; follows the value', async () => {
+		const props = reactive<Props & { field: boolean; pickerLabel: string; id: string; class: string }>({
+			label: 'ignored',
+			field: false,
+			pickerLabel: 'Pick',
+			id: 'tint-button',
+			class: 'mine',
+			value: '#ABC'
+		});
+		render(ColorPicker, { props });
+		const btn = screen.getByRole('button', { name: 'Pick, #aabbcc' });
+		expect(btn.id).toBe('tint-button');
+		expect(btn.classList.contains('mine')).toBe(true);
+		expect(document.querySelector('.chip')?.getAttribute('style')).toContain('#aabbcc');
+		props.value = '#112233';
+		await vi.waitFor(() => expect(screen.getByRole('button', { name: 'Pick, #112233' })).toBeTruthy());
+		// Text that is not a colour (the host's own field may hold anything) shows no colour.
+		props.value = 'teal';
+		await vi.waitFor(() => expect(screen.getByRole('button', { name: 'Pick' })).toBeTruthy());
+		expect(document.querySelector('.chip.empty')).not.toBeNull();
+		props.value = undefined;
+		await flush();
+		expect(screen.getByRole('button', { name: 'Pick' })).toBeTruthy();
+	});
+
+	it('Enter and Space open the panel on the area; Escape closes it and returns the focus to the button', async () => {
+		const user = userEvent.setup();
+		const onchange = vi.fn();
+		render(ColorPicker, noField({ value: '#0000ff', onchange }));
+		trigger().focus();
+		await user.keyboard('{Enter}');
+		await vi.waitFor(() => expect(document.activeElement).toBe(area()));
+		expect(screen.getByRole('dialog', { name: 'Choose color' })).toBeTruthy();
+		expect(trigger().getAttribute('aria-expanded')).toBe('true');
+		await user.keyboard('{Escape}');
+		expect(panel()).toBeNull();
+		expect(document.activeElement).toBe(trigger());
+		await user.keyboard(' ');
+		await vi.waitFor(() => expect(document.activeElement).toBe(area()));
+		await user.keyboard('{Escape}');
+		expect(document.activeElement).toBe(trigger());
+		expect(onchange).not.toHaveBeenCalled();
+	});
+
+	it('the panel works as before: area keys, hue, presets, alpha; value and onchange carry the hex', async () => {
+		const user = userEvent.setup();
+		const onchange = vi.fn();
+		const props = reactive<Props & { field: boolean }>({
+			label: '',
+			field: false,
+			value: '#ff0000',
+			alpha: true,
+			onchange,
+			swatches: ['#00f', { value: '#ffff00', label: 'Sun' }]
+		});
+		render(ColorPicker, { props });
+		await open(user);
+		await user.keyboard('{ArrowLeft}');
+		expect(props.value).toBe('#ff0303');
+		expect(onchange).toHaveBeenLastCalledWith('#ff0303');
+		setRange(hue(), '120');
+		await fireEvent.change(hue());
+		expect(onchange).toHaveBeenLastCalledWith('#03ff03');
+		const opacity = screen.getByRole('slider', { name: 'Opacity' }) as HTMLInputElement;
+		setRange(opacity, '50');
+		await fireEvent.change(opacity);
+		expect(props.value).toBe('#03ff0380');
+		expect(onchange).toHaveBeenLastCalledWith('#03ff0380');
+		await user.click(screen.getByRole('button', { name: 'Sun' }));
+		expect(props.value).toBe('#ffff00');
+		expect(screen.getByRole('button', { name: 'Choose color, #ffff00' })).toBeTruthy();
+	});
+
+	it('without alpha the value is #rrggbb; a click on the button toggles, a pointer outside closes', async () => {
+		const user = userEvent.setup();
+		render(ColorPicker, noField({ value: '#11223380' }));
+		expect(screen.getByRole('button', { name: 'Choose color, #112233' })).toBeTruthy();
+		await open(user);
+		await user.click(trigger());
+		expect(panel()).toBeNull();
+		await open(user);
+		await fireEvent.pointerDown(document.body);
+		expect(panel()).toBeNull();
+	});
+
+	it("closes quietly when the focus leaves, e.g. to the host's own text field", async () => {
+		const user = userEvent.setup();
+		const host = document.createElement('input');
+		document.body.append(host);
+		try {
+			render(ColorPicker, noField({ value: '#ff0000' }));
+			await open(user);
+			host.focus();
+			await vi.waitFor(() => expect(panel()).toBeNull());
+			expect(document.activeElement).toBe(host);
+		} finally {
+			host.remove();
+		}
+	});
+
+	it('disabled disables the button; name keeps the hidden input', async () => {
+		const { unmount } = render(ColorPicker, noField({ disabled: true }));
+		expect(trigger().disabled).toBe(true);
+		trigger().dispatchEvent(new MouseEvent('click', { bubbles: true }));
+		await flush();
+		expect(panel()).toBeNull();
+		unmount();
+		render(ColorPicker, noField({ name: 'tint', value: '#123456' }));
+		const hidden = document.querySelector<HTMLInputElement>('input[type="hidden"]');
+		expect(hidden?.name).toBe('tint');
+		expect(hidden?.value).toBe('#123456');
+	});
+
+	it('field: undefined behaves like a missing prop (the text field is there)', () => {
+		render(ColorPicker, { label: 'Colour', field: undefined });
+		expect(screen.getByRole('textbox', { name: 'Colour' })).toBeTruthy();
+		expect(trigger().classList.contains('solo')).toBe(false);
 	});
 });

@@ -22,6 +22,7 @@ export const PAGES = [
 	'reorder',
 	'season',
 	'strings',
+	'table-headers',
 	'visual',
 	'visually-hidden'
 ] as const;
@@ -327,6 +328,13 @@ export const STATES: Record<string, State> = {
 		prepare: async (page) => {
 			await page.locator('#color .swatch-btn').click();
 			await expect(page.locator('#color .panel')).toBeVisible();
+		}
+	},
+	'color-picker-button': {
+		tags: ['k-color-picker'],
+		prepare: async (page) => {
+			await page.locator('#color-button .swatch-btn').click();
+			await expect(page.locator('#color-button .panel')).toBeVisible();
 		}
 	},
 	toaster: {

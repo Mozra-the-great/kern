@@ -736,6 +736,7 @@ Colour field with a picker popup. `swatches`: JSON list of hex strings or {"valu
 | `hint` | `string` |  |  |
 | `error` | `string` |  |  |
 | `announce` | `boolean` |  | Announce the error as `role="alert"` (the default); turn off when the page announces it itself. |
+| `field` | `boolean` | `true` | `false`: no text field, only the swatch button and its panel (the host has its own text field, with its own notations, label, hint and error). Then `label`, `hint`, `error`, `announce`, `placeholder`, `required` and `invalidText` have no effect; the button is named by `pickerLabel` and the value (give it a text that names the colour, e.g. "Pick the text colour"), is as high as `--k-control-h` and carries `id` and `class`. `value`, `onchange`, `alpha`, `swatches` and `name` work as before. |
 | `value` (`bind:`) | `string` |  | Hex colour, `#rrggbb` (or `#rrggbbaa` with `alpha`); '' = none. |
 | `alpha` | `boolean` | `false` | Offer an opacity slider; the value then carries alpha when not opaque. |
 | `swatches` | `readonly (string \| ColorSwatch)[]` | `[]` | Preset colours in the panel. |
@@ -768,6 +769,7 @@ Colour field with a picker popup. `swatches`: JSON list of hex strings or {"valu
 | `hint` | `hint` | `string` |  |  |
 | `error` | `error` | `string` |  |  |
 | `no-announce` | `noAnnounce` | `boolean` | `false` | The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control. |
+| `no-field` | `noField` | `boolean` | `false` | Only the swatch button and its panel, no text field, label, hint or error: for a host that has its own text field (any notation). The button is named by `picker-label` (give it a text that names the colour); `label`, `hint`, `error`, `required`, `placeholder` and `invalid-text` have no effect. The `change` event still carries `#rrggbb` (`#rrggbbaa` with `alpha`). |
 | `value` | `value` (gespiegelt) | `string` | `''` | Hex colour, `#rrggbb` (or `#rrggbbaa` with `alpha`); '' = none. |
 | `alpha` | `alpha` | `boolean` | `false` | Offer an opacity slider; the value then carries alpha when not opaque. |
 | `swatches` (JSON) | `swatches` | `readonly (string \| ColorSwatch)[]` | `[]` | Preset colours in the panel. |
@@ -4700,7 +4702,10 @@ Generisch über `R`.
 | `label` (Pflicht) | `string` |  |
 | `align` | `'start' \| 'end' \| 'center'` |  |
 | `mono` | `boolean` | Set in the mono family: numbers, ids. |
-| `sortable` | `boolean` |  |
+| `sortable` | `boolean` | A button sorts the rows by this column. Its label stays visible, also with `labelHidden`. |
+| `rowHeader` | `boolean` | Cells of this column are the row headers (`<th scope="row">`): a screen reader names each row by them. Give it to the first column, at most one; on a phone (`stack`) the row header is the title line of the card. |
+| `labelHidden` | `boolean` | The header text is for assistive technology only (a column of buttons or icons); the cells of a stacked card print no label either. Has no effect on a `sortable` column: a sort button needs its visible text. |
+| `span` | `((row: R) => number)` | How many columns the cell of this column covers in a row (`colspan`); the cells it covers are not rendered. Below 1 counts as 1, `Infinity` covers the rest of the row. On a phone (`stack`) a spanning cell is one line without a label. |
 
 ### ComboboxOption
 
@@ -4745,7 +4750,10 @@ Generisch über `R`.
 | `label` (Pflicht) | `string` |  |
 | `align` | `'start' \| 'end' \| 'center'` |  |
 | `mono` | `boolean` | Set in the mono family: numbers, ids. |
-| `sortable` | `boolean` |  |
+| `sortable` | `boolean` | A button sorts the rows by this column. Its label stays visible, also with `labelHidden`. |
+| `rowHeader` | `boolean` | Cells of this column are the row headers (`<th scope="row">`): a screen reader names each row by them. Give it to the first column, at most one; on a phone (`stack`) the row header is the title line of the card. |
+| `labelHidden` | `boolean` | The header text is for assistive technology only (a column of buttons or icons); the cells of a stacked card print no label either. Has no effect on a `sortable` column: a sort button needs its visible text. |
+| `span` | `((row: R) => number)` | How many columns the cell of this column covers in a row (`colspan`); the cells it covers are not rendered (the filter still searches them). Below 1 counts as 1, `Infinity` covers the rest of the row. On a phone (`stack`) a spanning cell is one line without a label. |
 | `format` | `((value: unknown, row: R) => string)` | Text of a cell. Also what the filter searches. Default: the raw value. |
 
 ### DataRowKey
@@ -5340,7 +5348,10 @@ Aus [`types.ts`](../../src/elements/types.ts).
 | `label` (Pflicht) | `string` |  |
 | `align` | `'start' \| 'end' \| 'center'` |  |
 | `mono` | `boolean` | Set in the mono family: numbers, ids. |
-| `sortable` | `boolean` |  |
+| `sortable` | `boolean` | A button sorts the rows by this column. Its label stays visible, also with `labelHidden`. |
+| `rowHeader` | `boolean` | Cells of this column are the row headers (`<th scope="row">`). Give it to the first column, at most one. |
+| `labelHidden` | `boolean` | The header text is for assistive technology only (a column of buttons or icons). No effect on a `sortable` column. |
+| `span` | `((row: TableRow) => number)` | How many columns the cell of this column covers in a row (`colspan`); the cells it covers are not rendered. `Infinity` covers the rest of the row. A function, so it is set through the `columns` property, not the attribute. |
 
 ### TableRow (Element)
 

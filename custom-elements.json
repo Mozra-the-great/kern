@@ -2165,6 +2165,16 @@
 						},
 						{
 							"kind": "field",
+							"name": "noField",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "no-field",
+							"description": "Only the swatch button and its panel, no text field, label, hint or error: for a host that has its own text field (any notation). The button is named by `picker-label` (give it a text that names the colour); `label`, `hint`, `error`, `required`, `placeholder` and `invalid-text` have no effect. The `change` event still carries `#rrggbb` (`#rrggbbaa` with `alpha`)."
+						},
+						{
+							"kind": "field",
 							"name": "value",
 							"type": {
 								"text": "string"
@@ -2387,6 +2397,14 @@
 							},
 							"default": "false",
 							"fieldName": "noAnnounce"
+						},
+						{
+							"name": "no-field",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "noField"
 						},
 						{
 							"name": "value",

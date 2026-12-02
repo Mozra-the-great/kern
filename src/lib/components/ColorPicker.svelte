@@ -17,6 +17,13 @@
 		error?: string | undefined;
 		/** Announce the error as `role="alert"` (the default); turn off when the page announces it itself. */
 		announce?: boolean | undefined;
+		/**
+		 * `false`: no text field, only the swatch button and its panel (the host has its own text field, with its own
+		 * notations, label, hint and error). Then `label`, `hint`, `error`, `announce`, `placeholder`, `required` and
+		 * `invalidText` have no effect; the button is named by `pickerLabel` and the value (give it a text that names the colour, e.g. "Pick the text colour"), is as high as
+		 * `--k-control-h` and carries `id` and `class`. `value`, `onchange`, `alpha`, `swatches` and `name` work as before.
+		 */
+		field?: boolean | undefined;
 		/** Hex colour, `#rrggbb` (or `#rrggbbaa` with `alpha`); '' = none. */
 		value?: string | undefined;
 		/** Offer an opacity slider; the value then carries alpha when not opaque. */
@@ -51,6 +58,7 @@
 		hint,
 		error,
 		announce,
+		field = true,
 		value = $bindable(),
 		alpha = false,
 		swatches = [],
@@ -174,8 +182,9 @@
 
 	/* ---------- panel ---------- */
 	$effect(() => {
-		if (!expanded || !box || !panel) return;
-		return anchorTo(box, panel, { placement: 'bottom-start' });
+		const anchor = field ? box : btn;
+		if (!expanded || !anchor || !panel) return;
+		return anchorTo(anchor, panel, { placement: 'bottom-start' });
 	});
 	async function openPanel() {
 		if (disabled) return;
@@ -292,130 +301,146 @@
 
 <svelte:window onpointerdown={onWindowPointer} />
 
-<Field {label} {hint} error={error ?? (invalidInput ? invalidText : undefined)} {announce} {required} for={inputId} class={cls}>
-	{#snippet children({ describedby, invalid })}
-		<div class="k-color" class:invalid class:disabled bind:this={box}>
-			<button
-				bind:this={btn}
-				type="button"
-				class="swatch-btn"
-				aria-label={current ? `${pickerLabel}, ${current}` : pickerLabel}
-				aria-haspopup="dialog"
-				aria-expanded={expanded}
-				aria-controls="{uid}-panel"
-				{disabled}
-				onclick={() => (expanded ? closePanel(true) : openPanel())}
-			>
-				<span class="chip" class:empty={!current} style:--chip={current ?? 'transparent'}>
-					{#if !current}<svg viewBox="0 0 20 20" aria-hidden="true">
-							<path d="M4 16L16 4" stroke="currentColor" stroke-width="1.6" />
-						</svg>{/if}
-				</span>
-			</button>
-			<input
-				id={inputId}
-				type="text"
-				bind:value={text}
-				{placeholder}
-				aria-invalid={invalid || undefined}
-				aria-describedby={describedby}
-				autocomplete="off"
-				autocapitalize="off"
-				spellcheck="false"
-				maxlength={9}
-				{required}
-				{disabled}
-				onchange={commitText}
-				onkeydown={(e) => {
-					if (e.key === 'Enter') commitText();
-				}}
-			/>
-			{#if name}<input type="hidden" {name} value={current ?? ''} />{/if}
-		</div>
-		{#if expanded}
+{#snippet trigger()}
+	<button
+		bind:this={btn}
+		type="button"
+		class="swatch-btn {field ? '' : cls}"
+		class:solo={!field}
+		id={field ? undefined : id}
+		aria-label={current ? `${pickerLabel}, ${current}` : pickerLabel}
+		aria-haspopup="dialog"
+		aria-expanded={expanded}
+		aria-controls="{uid}-panel"
+		{disabled}
+		onclick={() => (expanded ? closePanel(true) : openPanel())}
+	>
+		<span class="chip" class:empty={!current} style:--chip={current ?? 'transparent'}>
+			{#if !current}<svg viewBox="0 0 20 20" aria-hidden="true">
+					<path d="M4 16L16 4" stroke="currentColor" stroke-width="1.6" />
+				</svg>{/if}
+		</span>
+	</button>
+{/snippet}
+
+{#snippet popup()}
+	{#if expanded}
+		<div
+			class="panel"
+			role="dialog"
+			id="{uid}-panel"
+			aria-label={pickerLabel}
+			tabindex="-1"
+			bind:this={panel}
+			onkeydown={onPanelKey}
+			onfocusout={onFocusOut}
+		>
 			<div
-				class="panel"
-				role="dialog"
-				id="{uid}-panel"
-				aria-label={pickerLabel}
-				tabindex="-1"
-				bind:this={panel}
-				onkeydown={onPanelKey}
-				onfocusout={onFocusOut}
+				class="area"
+				bind:this={area}
+				role="slider"
+				tabindex="0"
+				aria-label={areaLabel}
+				aria-valuemin={0}
+				aria-valuemax={100}
+				aria-valuenow={pct(hsv.s)}
+				aria-valuetext={areaValue}
+				style:--hue={hueColor}
+				onpointerdown={onAreaDown}
+				onpointermove={onAreaMove}
+				onpointerup={onAreaUp}
+				onpointercancel={onAreaUp}
+				onkeydown={onAreaKey}
 			>
-				<div
-					class="area"
-					bind:this={area}
-					role="slider"
-					tabindex="0"
-					aria-label={areaLabel}
-					aria-valuemin={0}
-					aria-valuemax={100}
-					aria-valuenow={pct(hsv.s)}
-					aria-valuetext={areaValue}
-					style:--hue={hueColor}
-					onpointerdown={onAreaDown}
-					onpointermove={onAreaMove}
-					onpointerup={onAreaUp}
-					onpointercancel={onAreaUp}
-					onkeydown={onAreaKey}
-				>
-					<span class="thumb" style:left="{hsv.s * 100}%" style:top="{(1 - hsv.v) * 100}%" style:--c={opaque}></span>
-				</div>
+				<span class="thumb" style:left="{hsv.s * 100}%" style:top="{(1 - hsv.v) * 100}%" style:--c={opaque}></span>
+			</div>
+			<label class="row">
+				<span class="lbl">{hueLabel}</span>
+				<input
+					class="range hue"
+					type="range"
+					min="0"
+					max="359"
+					step="1"
+					value={Math.round(hsv.h) % 360}
+					aria-valuetext="{Math.round(hsv.h) % 360}°"
+					oninput={onHue}
+					onchange={commit}
+				/>
+			</label>
+			{#if alpha}
 				<label class="row">
-					<span class="lbl">{hueLabel}</span>
+					<span class="lbl">{alphaLabel}</span>
 					<input
-						class="range hue"
+						class="range alpha"
 						type="range"
 						min="0"
-						max="359"
+						max="100"
 						step="1"
-						value={Math.round(hsv.h) % 360}
-						aria-valuetext="{Math.round(hsv.h) % 360}°"
-						oninput={onHue}
+						value={Math.round(a * 100)}
+						aria-valuetext="{Math.round(a * 100)}%"
+						style:--c={opaque}
+						oninput={onAlpha}
 						onchange={commit}
 					/>
 				</label>
-				{#if alpha}
-					<label class="row">
-						<span class="lbl">{alphaLabel}</span>
-						<input
-							class="range alpha"
-							type="range"
-							min="0"
-							max="100"
-							step="1"
-							value={Math.round(a * 100)}
-							aria-valuetext="{Math.round(a * 100)}%"
-							style:--c={opaque}
-							oninput={onAlpha}
-							onchange={commit}
-						/>
-					</label>
-				{/if}
-				{#if items.length}
-					<div class="swatches" role="group" aria-label={swatchesLabel}>
-						{#each items as s, i (i)}
-							<button
-								type="button"
-								class="swatch"
-								aria-label={s.label ?? s.hex}
-								aria-pressed={s.hex === current}
-								style:--chip={s.hex}
-								style:--ink={ink(s.hex)}
-								onclick={() => pickSwatch(s.hex)}
-							>
-								{#if s.hex === current}<svg viewBox="0 0 16 16" aria-hidden="true">
-										<path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" />
-									</svg>{/if}
-							</button>
-						{/each}
-					</div>
-				{/if}
+			{/if}
+			{#if items.length}
+				<div class="swatches" role="group" aria-label={swatchesLabel}>
+					{#each items as s, i (i)}
+						<button
+							type="button"
+							class="swatch"
+							aria-label={s.label ?? s.hex}
+							aria-pressed={s.hex === current}
+							style:--chip={s.hex}
+							style:--ink={ink(s.hex)}
+							onclick={() => pickSwatch(s.hex)}
+						>
+							{#if s.hex === current}<svg viewBox="0 0 16 16" aria-hidden="true">
+									<path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" />
+								</svg>{/if}
+						</button>
+					{/each}
+				</div>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
+
+{#if field}
+	<Field {label} {hint} error={error ?? (invalidInput ? invalidText : undefined)} {announce} {required} for={inputId} class={cls}>
+		{#snippet children({ describedby, invalid })}
+			<div class="k-color" class:invalid class:disabled bind:this={box}>
+				{@render trigger()}
+				<input
+					id={inputId}
+					type="text"
+					bind:value={text}
+					{placeholder}
+					aria-invalid={invalid || undefined}
+					aria-describedby={describedby}
+					autocomplete="off"
+					autocapitalize="off"
+					spellcheck="false"
+					maxlength={9}
+					{required}
+					{disabled}
+					onchange={commitText}
+					onkeydown={(e) => {
+						if (e.key === 'Enter') commitText();
+					}}
+				/>
+				{#if name}<input type="hidden" {name} value={current ?? ''} />{/if}
 			</div>
-		{/if}
-	{/snippet}
-</Field>
+			{@render popup()}
+		{/snippet}
+	</Field>
+{:else}
+	{@render trigger()}
+	{#if name}<input type="hidden" {name} value={current ?? ''} />{/if}
+	{@render popup()}
+{/if}
 
 <style>
 	.k-color {
@@ -489,6 +514,30 @@
 	}
 	.swatch-btn:disabled {
 		cursor: not-allowed;
+	}
+	/* Without the text field (field={false}): the button is the control, as high as the host's other controls. */
+	.swatch-btn.solo {
+		--checker: conic-gradient(var(--k-bg-sunken) 25%, var(--k-bg-raised) 0 50%, var(--k-bg-sunken) 0 75%, var(--k-bg-raised) 0) 0 0 / 10px
+			10px;
+		box-sizing: border-box;
+		width: max(var(--k-control-h), var(--k-tap-target));
+		height: max(var(--k-control-h), var(--k-tap-target));
+		border: var(--k-border-w) solid var(--k-border);
+		border-radius: var(--k-radius-field);
+		background: var(--k-field-bg);
+		transition: border-color var(--k-dur) var(--k-ease);
+	}
+	.swatch-btn.solo:hover:not(:disabled) {
+		border-color: var(--k-field-hover-border);
+		background: var(--k-field-bg);
+	}
+	.swatch-btn.solo:focus-visible {
+		outline: var(--k-focus-w) solid var(--k-focus);
+		outline-offset: var(--k-focus-offset);
+		border-color: var(--k-field-focus-border, var(--k-accent-mark));
+	}
+	.swatch-btn.solo:disabled {
+		opacity: var(--k-field-disabled-opacity);
 	}
 	.chip {
 		display: grid;
@@ -719,6 +768,17 @@
 		}
 		.swatch-btn {
 			border: 1px solid ButtonText;
+		}
+		.swatch-btn.solo:focus-visible {
+			outline-color: Highlight;
+			border-color: Highlight;
+		}
+		.swatch-btn.solo:disabled {
+			opacity: 1;
+			border-color: GrayText;
+		}
+		.swatch-btn.solo:disabled .chip {
+			border-color: GrayText;
 		}
 		input[type='text']::placeholder {
 			color: GrayText;

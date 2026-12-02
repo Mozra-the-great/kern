@@ -1,7 +1,8 @@
 /**
  * Table: caption as accessible name (visible or visually hidden), column alignment and mono cells, sortable
  * headers (button, `aria-sort` none / ascending / descending, numeric and string order, missing values), the
- * custom `cell` snippet, the empty row (default and own text) and the stacked layout switch.
+ * custom `cell` snippet, the empty row (default and own text), the stacked layout switch, and the column flags `rowHeader`
+ * (`th scope=row`, #198), `labelHidden` (#199) and `span` (`colspan`, #200).
  */
 import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
@@ -259,5 +260,131 @@ describe('Table: a wrapper that scrolls without tabbable content (#137)', () => 
 		expect(wrapper().hasAttribute('role')).toBe(false);
 		wrapper().blur();
 		await vi.waitFor(() => expect(wrapper().hasAttribute('tabindex')).toBe(false));
+	});
+});
+
+describe('Table: row headers, hidden header labels and spanning cells (#198, #199, #200)', () => {
+	interface Prop extends Record<string, unknown> {
+		name: string;
+		value: string;
+		copy: string;
+	}
+	const props: Prop[] = [
+		{ name: 'Host', value: 'example.org', copy: '' },
+		{ name: 'Port', value: '443', copy: '' },
+		{ name: 'Path', value: '/a', copy: '' }
+	];
+	const propColumns: Column<Prop>[] = [
+		{ key: 'name', label: 'Property', rowHeader: true, sortable: true },
+		{ key: 'value', label: 'Value', mono: true },
+		{ key: 'copy', label: 'Copy', labelHidden: true }
+	];
+
+	it('renders the cells of a rowHeader column as th scope=row, found by the role rowheader', () => {
+		render(Table<Prop>, { columns: propColumns, rows: props, caption: 'URL' });
+		const headers = screen.getAllByRole('rowheader');
+		expect(headers.map((h) => h.textContent.trim())).toEqual(['Host', 'Port', 'Path']);
+		for (const h of headers) {
+			expect(h.tagName).toBe('TH');
+			expect(h.getAttribute('scope')).toBe('row');
+			expect(h.dataset['label']).toBe('Property');
+			expect(h.closest('tbody')).not.toBeNull();
+		}
+		// the other cells stay data cells, and every body row has its header first
+		expect(screen.getAllByRole('cell')).toHaveLength(6);
+		for (const row of screen.getAllByRole('row').slice(1)) expect(row.firstElementChild?.getAttribute('scope')).toBe('row');
+		expect(screen.getAllByRole('columnheader')).toHaveLength(3);
+	});
+
+	it('sorts the row headers with their rows and renders them through the cell snippet', async () => {
+		const user = userEvent.setup();
+		const { unmount } = render(Table<Prop>, { columns: propColumns, rows: props });
+		await user.click(screen.getByRole('button', { name: 'Property' }));
+		expect(screen.getAllByRole('rowheader').map((h) => h.textContent.trim())).toEqual(['Host', 'Path', 'Port']);
+		expect(screen.getAllByRole('row').map((r) => r.querySelector('td')?.textContent.trim())).toEqual([
+			undefined,
+			'example.org',
+			'/a',
+			'443'
+		]);
+		unmount();
+		render(Table<Prop>, {
+			columns: propColumns,
+			rows: props,
+			cell: mapSnippet<{ row: Prop; column: Column<Prop>; value: unknown }>(({ column: c, value }) => `${c.key}:${String(value)}`)
+		});
+		expect(screen.getAllByRole('rowheader').map((h) => h.textContent.trim())).toEqual(['name:Host', 'name:Port', 'name:Path']);
+	});
+
+	it('keeps the label of a labelHidden column for assistive technology only, and prints none in the stacked cells', () => {
+		render(Table<Prop>, { columns: propColumns, rows: props, caption: 'URL' });
+		const header = screen.getByRole('columnheader', { name: 'Copy' });
+		expect(find(header, 'span.sr').textContent).toBe('Copy');
+		expect(header.textContent.trim()).toBe('Copy');
+		const copyCells = screen
+			.getAllByRole('row')
+			.slice(1)
+			.map((r) => r.lastElementChild as HTMLElement);
+		expect(copyCells.every((c) => c.classList.contains('nolabel'))).toBe(true);
+		// the other columns keep their visible label and their stacked label
+		expect(screen.getByRole('columnheader', { name: 'Value' }).querySelector('.sr')).toBeNull();
+		expect(screen.getAllByRole('cell').filter((c) => c.classList.contains('nolabel'))).toHaveLength(3);
+	});
+
+	it('ignores labelHidden on a sortable column: the sort button keeps its visible text', () => {
+		render(Table<Prop>, { columns: [{ key: 'name', label: 'Property', sortable: true, labelHidden: true }], rows: props });
+		const button = screen.getByRole('button', { name: 'Property' });
+		expect(button.querySelector('.sr')).toBeNull();
+		expect(document.querySelector('tbody .nolabel')).toBeNull();
+	});
+
+	interface Mac extends Record<string, unknown> {
+		input: string;
+		normal?: string | undefined;
+		type?: string | undefined;
+		oui?: string | undefined;
+		error?: string | undefined;
+	}
+	const macs: Mac[] = [
+		{ input: 'aa:bb:cc:dd:ee:ff', normal: 'AA:BB:CC:DD:EE:FF', type: 'unicast', oui: 'AABBCC' },
+		{ input: 'zz', error: 'Not a MAC address' }
+	];
+	const macColumns: Column<Mac>[] = [
+		{ key: 'input', label: 'Input', rowHeader: true },
+		{ key: 'normal', label: 'Normalised', span: (r) => (r.error ? Infinity : 1) },
+		{ key: 'type', label: 'Type' },
+		{ key: 'oui', label: 'OUI' }
+	];
+	// what a consumer writes: the spanning cell shows the reason, every other cell its value
+	const errorCell = mapSnippet<{ row: Mac; column: Column<Mac>; value: unknown }>(({ row, column: c, value }) =>
+		c.key === 'normal' && row.error !== undefined ? row.error : typeof value === 'string' ? value : ''
+	);
+
+	it('lets a cell span the remaining columns of its row and leaves the covered cells out', () => {
+		render(Table<Mac>, { columns: macColumns, rows: macs, caption: 'MACs', cell: errorCell });
+		const [, ok, bad] = screen.getAllByRole('row') as [HTMLElement, HTMLElement, HTMLElement];
+		expect(within(ok).getAllByRole('cell')).toHaveLength(3);
+		expect(ok.querySelector('[colspan]')).toBeNull();
+		expect(ok.querySelector('.spans')).toBeNull();
+		const cells = within(bad).getAllByRole('cell');
+		expect(cells).toHaveLength(1);
+		const spanning = cells[0] as HTMLElement;
+		expect(spanning.getAttribute('colspan')).toBe('3');
+		expect(spanning.classList.contains('spans')).toBe(true);
+		expect(spanning.textContent.trim()).toBe('Not a MAC address');
+		expect(within(bad).getByRole('rowheader').textContent.trim()).toBe('zz');
+	});
+
+	it('cuts a span at the end of the row and treats a span of one as a plain cell', () => {
+		render(Table<Mac>, {
+			columns: [
+				{ key: 'input', label: 'Input', span: () => 1 },
+				{ key: 'type', label: 'Type', span: () => 5 }
+			],
+			rows: macs
+		});
+		const cells = screen.getAllByRole('cell');
+		expect(cells).toHaveLength(4);
+		expect(cells.some((c) => c.hasAttribute('colspan') || c.classList.contains('spans'))).toBe(false);
 	});
 });

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Input from '../../lib/components/Input.svelte';
 	import Label from '../../lib/components/Label.svelte';
 	import NumberInput from '../../lib/components/NumberInput.svelte';
 	import PinInput from '../../lib/components/PinInput.svelte';
@@ -25,6 +26,7 @@
 	let colors = $state<string[]>([]);
 	let color = $state('#2c4f38');
 	let tint = $state('#ff79b0cc');
+	let own = $state('rgb(44, 79, 56)');
 	let formOut = $state('');
 
 	const views: SegmentOption[] = [
@@ -46,6 +48,21 @@
 	];
 	const swatches = ['#2c4f38', '#d77b6f', '#f5c518', '#3f2a8c', '#10a916', '#ff79b0', '#101012', '#ffffff'];
 	const suggestions = ['Gel', 'Matt', 'Pastell', 'Glitzer', 'Holo', 'Neon', 'Nude', 'Crème', 'Chrom', 'Magnet'];
+
+	/** The host's own notation: `#rgb`, `#rrggbb` or `rgb(r, g, b)`; anything else is no colour. */
+	function toHex(text: string): string {
+		const t = text.trim().toLowerCase();
+		const short = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/.exec(t);
+		if (short) return `#${short[1]}${short[1]}${short[2]}${short[2]}${short[3]}${short[3]}`;
+		if (/^#[0-9a-f]{6}$/.test(t)) return t;
+		const rgb = /^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/.exec(t);
+		if (!rgb || rgb.slice(1).some((n) => Number(n) > 255)) return '';
+		return `#${rgb
+			.slice(1)
+			.map((n) => Number(n).toString(16).padStart(2, '0'))
+			.join('')}`;
+	}
+	const ownHex = $derived(toHex(own));
 
 	function submit(e: SubmitEvent) {
 		e.preventDefault();
@@ -238,6 +255,22 @@
 			<output class="muted">{formOut}</output>
 		</div>
 	</form>
+	<div class="own">
+		<Input label="Eigenes Farbfeld (#rgb, #rrggbb oder rgb(r, g, b))" bind:value={own} autocomplete="off" spellcheck={false} />
+		<ColorPicker
+			field={false}
+			bind:value={() => ownHex, (v) => (own = v)}
+			{swatches}
+			pickerLabel="Farbe wählen"
+			areaLabel="Sättigung und Helligkeit"
+			areaText="Sättigung {'{saturation}'} %, Helligkeit {'{brightness}'} %"
+			hueLabel="Farbton"
+			swatchesLabel="Vorlagen"
+		/>
+	</div>
+	<p class="muted">
+		Ohne Textfeld: der Knopf und das Feld stehen neben dem eigenen Eingabefeld, das seine eigene Schreibweise prüft. Wert: {ownHex || '–'}
+	</p>
 </section>
 
 <style>
@@ -255,6 +288,15 @@
 		text-transform: var(--k-label-transform);
 		letter-spacing: var(--k-label-tracking);
 		color: var(--k-fg-muted);
+	}
+	.own {
+		display: flex;
+		align-items: flex-end;
+		gap: var(--k-space-2);
+	}
+	.own > :global(:first-child) {
+		flex: 1;
+		min-width: 0;
 	}
 	.row {
 		display: flex;

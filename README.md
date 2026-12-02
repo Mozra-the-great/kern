@@ -377,6 +377,13 @@ Eintrag pro Schlagwort (wiederholter `name`). Marquee, Reveal, Highlight und Gri
 Standard-Slot. Alle Effekte zeigen bei „Bewegung reduzieren“ sofort ihren Endzustand. Texte wie `prev-label`, `menu-label` oder `no-results` lassen sich
 per Attribut übersetzen; die Vorgaben sind englisch.
 
+`<k-color-picker>` bringt ein eigenes Hexfeld mit. Hat die Seite schon ein Textfeld, das mehr Schreibweisen versteht
+(`rgb()`, `hsl()` …), lässt `no-field` (Svelte: `field={false}`) nur den Farbknopf und sein Feld übrig: kein eigenes Textfeld,
+kein Label, Hinweis oder Fehler (die hat die Seite). Der Knopf heißt wie `picker-label` plus aktueller Wert, ist so hoch wie
+`--k-control-h` (also neben einem `<k-input>` in einer Zeile) und mindestens `--k-tap-target` groß; `value` und das
+`change`-Ereignis tragen `#rrggbb` (mit `alpha` auch `#rrggbbaa`), die Seite setzt `value` aus ihrem eigenen Parser.
+`label`, `hint`, `error`, `placeholder` und `invalid-text` entfallen dann.
+
 ### Einzelne Elemente laden
 
 `kern-elements.js` registriert alle Tags in einer Datei. Wer nur einige braucht, lädt sie einzeln;
@@ -1068,6 +1075,39 @@ bzw. `role="listitem"` auf sich); weitere Attribute gehen an das Wurzelelement.
 	<Tile as="li" href="/pdf"><PdfIcon /><span>PDF</span></Tile>
 	<Tile as="li"><span>Bald mehr</span></Tile>
 </TileGrid>
+```
+
+**Table und DataTable: Zeilenköpfe, Knopfspalten, Zellen über mehrere Spalten** (#198, #199, #200). Drei
+optionale Felder einer Spalte (`Column`, `DataColumn`, beim Element `TableColumn`):
+
+- `rowHeader: true`: die Zellen der Spalte sind Zeilenköpfe (`<th scope="row">`, Rolle `rowheader`); ein Screenreader
+  nennt jede Zeile beim Namen („Host, example.org“). Für die erste Spalte, höchstens eine. Sie sehen aus wie Zellen, in
+  `--k-fg` mit dem Gewicht der Überschriften; als Karte (bis 760 px) ist der Zeilenkopf die Titelzeile der Karte.
+- `labelHidden: true`: der Spaltenkopf ist nur für Hilfsmittel da (eine Spalte mit Kopieren-Knöpfen oder Symbolen); der
+  Text steht unsichtbar in der Kopfzelle, die Karten drucken für die Zellen kein Label. Eine `sortable` Spalte behält
+  ihren sichtbaren Text (der Sortierknopf braucht ihn); dort wirkt `labelHidden` nicht.
+- `span: (row) => number`: über wie viele Spalten die Zelle dieser Spalte in einer Zeile reicht (`colspan`); die
+  verdeckten Zellen fallen weg. `Infinity` reicht bis zum Ende der Zeile, unter 1 zählt als 1. Als Karte ist eine solche
+  Zelle eine Zeile ohne Label. Die Spalte braucht wie jede einen `key` aus der Zeile; den Inhalt zeichnet wie sonst
+  `cell` (oder bei `DataTable` `format`). Beim Element ist `span` eine Funktion und geht nur über die Eigenschaft `columns`.
+
+```svelte
+<Table
+	caption="MAC-Adressen"
+	columns={[
+		{ key: 'input', label: 'Eingabe', rowHeader: true, mono: true },
+		{ key: 'normal', label: 'Normalisiert', span: (r) => (r.error ? Infinity : 1) },
+		{ key: 'type', label: 'Typ' },
+		{ key: 'copy', label: 'Kopieren', labelHidden: true }
+	]}
+	{rows}
+>
+	{#snippet cell({ row, column, value })}
+		{#if column.key === 'normal' && row.error}{row.error}
+		{:else if column.key === 'copy'}<CopyButton text={row.normal} label="{row.input} kopieren" />
+		{:else}{value}{/if}
+	{/snippet}
+</Table>
 ```
 
 ## Sortieren und Auswählen: Abgleich mit stuffcloud

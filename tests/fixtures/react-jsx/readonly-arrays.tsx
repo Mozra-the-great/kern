@@ -44,6 +44,16 @@ export function ReadonlyArrays() {
 				nodes={[{ id: 'root', label: 'Root', children: [{ id: 'a', label: 'A', children: [{ id: 'a1', label: 'A1' }] }] }] as const}
 			/>
 			<k-table columns={[{ key: 'name', label: 'Name' }] as const} rows={[{ name: 'One' }] as const} />
+			<k-table
+				columns={
+					[
+						{ key: 'name', label: 'Name', rowHeader: true },
+						{ key: 'value', label: 'Value', span: (row: Record<string, unknown>) => (row['error'] ? Infinity : 1) },
+						{ key: 'copy', label: 'Copy', labelHidden: true }
+					] as const
+				}
+				rows={[{ name: 'One', value: '1', copy: '' }] as const}
+			/>
 			<k-data-table columns={[{ key: 'name', label: 'Name' }] as const} rows={[{ name: 'One' }] as const} />
 			<k-heatmap data={[{ date: '2026-01-01', value: 1 }] as const} />
 			<k-history-bar items={[{ label: 'Mon', status: 'ok' }] as const} />

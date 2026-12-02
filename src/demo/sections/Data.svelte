@@ -10,6 +10,9 @@
 	import type { TimelineItem } from '../../lib/components/Timeline.svelte';
 	import Badge from '../../lib/components/Badge.svelte';
 	import Switch from '../../lib/components/Switch.svelte';
+	import Table from '../../lib/components/Table.svelte';
+	import type { Column } from '../../lib/components/Table.svelte';
+	import CopyButton from '../../lib/components/CopyButton.svelte';
 
 	/** Small seeded generator, so the demo looks the same on every load. */
 	function rng(seed: number): () => number {
@@ -23,6 +26,32 @@
 	}
 	const DAY = 86_400_000;
 	const iso = (ms: number): string => new Date(ms).toISOString().slice(0, 10);
+
+	/* Table: row headers, a copy column without a visible header, a cell over the remaining columns (#198, #199, #200) */
+	/** `copy`: the text the button of the row copies (the column needs a field of the row as its key). */
+	type Detail = { name: string; value: string; copy: string };
+	const details: Detail[] = [
+		{ name: 'Host', value: 'beispiel.de', copy: 'beispiel.de' },
+		{ name: 'Port', value: '443', copy: '443' },
+		{ name: 'Pfad', value: '/lacke/mint?finish=glitzer', copy: '/lacke/mint?finish=glitzer' }
+	];
+	const detailColumns: Column<Detail>[] = [
+		{ key: 'name', label: 'Eigenschaft', rowHeader: true },
+		{ key: 'value', label: 'Wert', mono: true },
+		{ key: 'copy', label: 'Kopieren', labelHidden: true, align: 'end' }
+	];
+	type Mac = { input: string; normal?: string; type?: string; oui?: string; error?: string };
+	const macs: Mac[] = [
+		{ input: '00:1a:2b:3c:4d:5e', normal: '00:1A:2B:3C:4D:5E', type: 'Unicast', oui: '001A2B' },
+		{ input: 'zz:zz', error: 'Keine MAC-Adresse: zu kurz und keine Hex-Ziffern.' },
+		{ input: '01-00-5e-00-00-fb', normal: '01:00:5E:00:00:FB', type: 'Multicast', oui: '01005E' }
+	];
+	const macColumns: Column<Mac>[] = [
+		{ key: 'input', label: 'Eingabe', rowHeader: true, mono: true },
+		{ key: 'normal', label: 'Normalisiert', mono: true, span: (r) => (r.error ? Infinity : 1) },
+		{ key: 'type', label: 'Typ' },
+		{ key: 'oui', label: 'OUI', mono: true }
+	];
 
 	/* DataTable */
 	type Polish = { name: string; brand: string; finish: string; price: number; stock: number; added: string };
@@ -197,6 +226,20 @@
 </section>
 
 <section>
+	<h2>Table: Zeilenköpfe, Knopfspalte, Zelle über mehrere Spalten</h2>
+	<Table caption="URL-Bestandteile" columns={detailColumns} rows={details}>
+		{#snippet cell({ row, column, value })}
+			{#if column.key === 'copy'}<CopyButton text={row.copy} label="{row.name} kopieren" />{:else}{value}{/if}
+		{/snippet}
+	</Table>
+	<Table caption="MAC-Adressen" columns={macColumns} rows={macs}>
+		{#snippet cell({ row, column, value })}
+			{#if column.key === 'normal' && row.error}<span class="problem">{row.error}</span>{:else}{value ?? ''}{/if}
+		{/snippet}
+	</Table>
+</section>
+
+<section>
 	<h2>Stat</h2>
 	<div class="grid4">
 		<Stat label="Besuche" value={12480} delta={12.4} deltaLabel="zur Vorwoche" locale="de-DE">
@@ -342,6 +385,9 @@
 		margin: 0;
 		font-size: var(--k-text-md);
 		font-weight: var(--k-weight-heading);
+	}
+	.problem {
+		color: var(--k-danger);
 	}
 	.row {
 		display: flex;

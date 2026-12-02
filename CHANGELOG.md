@@ -24,6 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `ColorPicker` without its own text field (#201, from stuffcloud#202): `field={false}` (`<k-color-picker no-field>`) renders
+  only the swatch button and the same panel (area, hue, opacity, swatches). The button is named by `pickerLabel` plus the current
+  value, is `--k-control-h` high (and at least `--k-tap-target` wide and high) so it sits next to an `Input`, and carries `id` and
+  `class`; there is no `Field` wrapper, label, hint, error or invalid text (the host has them). `value` / `onchange` / `change`
+  work as before and carry `#rrggbb` (`#rrggbbaa` with `alpha`); the host sets `value` from its own parser (any notation).
+  The chip keeps its border under forced colours. Default stays `true`.
 - Season and special-day sets, optional (#184, part of #181): the 17 sets from winter to Christmas with the Code pixel art
   they bring. Nothing shows until `setSeason('auto' | 'off' | <set>, { base, date, timeZone, persist })` is called
   (`window.kern.season.set` for the custom elements, from the all-in-one bundle or the new tagless entry `elements/season`).
@@ -67,6 +73,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   shadow root). Escape, a link click and a click outside close the panel as before. A stuffcloud-like header (brand,
   "Search tools Ctrl K", "Deutsch", "English", one link) measured at 320 px, Code theme: three rows, 161 px, labels broken
   ("Deuts / ch") without the prop; one row, 80 px, with it.
+- `Table` / `DataTable` and `<k-table>` / `<k-data-table>`: three new optional column fields (`Column`, `DataColumn`,
+  `TableColumn`), asked for by stuffcloud's result tables (stuffcloud#202):
+  - `rowHeader` (#198): the cells of the column are row headers (`<th scope="row">`, role `rowheader`), so a screen reader
+    names each row by them. They look like cells with the heading weight in `--k-fg`; in the stacked cards (<= 760 px) the
+    row header is the card's title line without a column label, and it stays a row header in the accessibility tree.
+  - `labelHidden` (#199): the column header text is for assistive technology only (a column of copy buttons or icons); the
+    header cell keeps the text visually hidden, and the stacked cards print no label for its cells. No effect on a `sortable`
+    column, whose sort button needs its visible text.
+  - `span` (#200): `(row) => number`, how many columns the column's cell covers in that row (`colspan`); the covered cells
+    are not rendered. `Infinity` covers the rest of the row (a "this line could not be read" cell), below 1 counts as 1. In
+    the stacked cards a spanning cell is one line without a label. The `cell` snippet renders it as usual; `DataTable`'s
+    filter still searches every column. For the elements it is set through the `columns` property (a function).
+  - The caption of a stacked table now takes the width of the cards instead of wrapping at its longest word.
 
 ## [0.15.0] - 2026-11-26
 

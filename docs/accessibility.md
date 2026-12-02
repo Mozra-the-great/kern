@@ -30,6 +30,7 @@ lässt den Build scheitern (#25).
 | Kontrastmodus | unter `forced-colors: active` Kanten, Fokusring, Zustände ohne Hintergrundfarbe, `GrayText` für gesperrt, keine durchschlagenden Theme-Farben; axe ohne Kontrastregel | `forced-colors.spec.ts` |
 | Kontrast der Tokens | jede `data-theme`-Variante: Text 4,5:1, Ränder, Fokus und Markierungen 3:1; Akzentfarben mit derselben Messung | `tests/tokens/contrast.test.ts`, `tests/unit/accent.test.ts` |
 | Touch-Ziele | jedes bedienbare Teil der Demo mindestens `--k-tap-target` groß (44 px bei grobem Zeiger) | `tests/targets/` |
+| Tabellen-Kopfzellen | Zeilenköpfe (`rowHeader`, `th scope="row"`), Spalten mit nur zugänglichem Kopftext (`labelHidden`) und Zellen über mehrere Spalten (`span`) von `<k-table>` und `<k-data-table>`: axe in allen acht Theme-Varianten, breit und als Karten bei 320 px, unsortiert und sortiert, mit den Tabellenregeln von axe in jeder Stufe (`empty-table-header` ist nur *minor*); Zeilenköpfe und Tabellennamen im Zugänglichkeitsbaum des Browsers auch als Karten (`display: block`); Sortieren per Tastatur; Kontrastmodus (#198, #199, #200) | `table-headers.spec.ts` |
 | Rollen und Namen | Verhalten der Komponenten in jsdom (noch nicht jeder, siehe Stufe 2 in `docs/testing.md`): Rollen, zugängliche Namen, `aria-*`, Fokus; jede exportierte Komponente im Smoke-Test (Rolle und Name, wo sie benannt sein muss) | `tests/dom/` |
 
 Jede Browser-Prüfung hat einen Canary, der sie an einem absichtlichen Verstoß scheitern lässt (fehlende
@@ -85,7 +86,7 @@ ansieht. Details und wie man eine Spec lokal startet: [`docs/testing.md`](testin
 - **Overlays ohne Portal:** ein Vorfahr mit `transform`, `filter` oder `contain` verschiebt Popover, Menüs und
   Kalender; die Bedienung bleibt, die Lage kann falsch sein.
 - **ColorPicker** behält im Kontrastmodus die Farben seiner Muster (sie sind der Inhalt); nur die Ränder werden
-  Systemfarben.
+  Systemfarben, auch der Rand des Farbmusters im Knopf ohne Textfeld (`field={false}`).
 
 ## Was die App beiträgt
 

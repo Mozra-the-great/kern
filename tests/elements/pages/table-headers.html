@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="code">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>kern elements: table row headers, hidden header labels, spanning cells</title>
+		<link rel="stylesheet" href="/dist/themes/index.css" />
+		<script>
+			window.errors = [];
+			window.addEventListener('error', (e) => window.errors.push(String(e.message)));
+		</script>
+		<script type="module" src="/dist-elements/kern-elements.js"></script>
+		<style>
+			body {
+				margin: 0;
+				padding: 16px;
+				background: var(--k-bg);
+				color: var(--k-fg);
+				font-family: var(--k-font-sans);
+			}
+			main {
+				display: grid;
+				gap: 24px;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1>Table row headers, hidden header labels and spanning cells</h1>
+			<!-- #198 row headers, #199 a column whose header is for assistive technology only -->
+			<k-table
+				id="props"
+				caption="URL parts"
+				columns='[{"key":"name","label":"Property","rowHeader":true,"sortable":true},{"key":"value","label":"Value","mono":true},{"key":"copy","label":"Copy","labelHidden":true,"align":"end"}]'
+				rows='[{"name":"Host","value":"example.org","copy":"⧉"},{"name":"Port","value":"443","copy":"⧉"},{"name":"Path","value":"/a/b?c=d","copy":"⧉"}]'
+			></k-table>
+			<!-- #200: a cell over the remaining columns; `span` is a function, so the columns are set by the script below -->
+			<k-table id="macs" caption="MAC addresses"></k-table>
+			<k-data-table id="dt" caption="Lines" selectable row-key="id" page-size="5" search-label="Filter lines"></k-data-table>
+		</main>
+		<script type="module">
+			const rest = (row) => (row.error ? Infinity : 1);
+			const macs = document.querySelector('#macs');
+			macs.columns = [
+				{ key: 'input', label: 'Input', rowHeader: true, mono: true },
+				{ key: 'normal', label: 'Normalised', mono: true, span: rest },
+				{ key: 'type', label: 'Type' },
+				{ key: 'oui', label: 'OUI', mono: true }
+			];
+			macs.rows = [
+				{ input: '00:1a:2b:3c:4d:5e', normal: '00:1A:2B:3C:4D:5E', type: 'Unicast', oui: '001A2B' },
+				{ input: 'zz:zz', normal: 'Not a MAC address: too short and no hex digits.', error: true },
+				{ input: '01-00-5e-00-00-fb', normal: '01:00:5E:00:00:FB', type: 'Multicast', oui: '01005E' }
+			];
+			const dt = document.querySelector('#dt');
+			dt.columns = [
+				{ key: 'input', label: 'Input', rowHeader: true, sortable: true, mono: true },
+				{ key: 'normal', label: 'Normalised', mono: true, sortable: true, span: (row) => (row.error ? 2 : 1) },
+				{ key: 'type', label: 'Type' },
+				{ key: 'mark', label: 'Mark', labelHidden: true, align: 'center' }
+			];
+			dt.rows = [
+				{ id: 'a', input: 'b-line', normal: 'B', type: 'Unicast', mark: '★' },
+				{ id: 'b', input: 'a-line', normal: 'Not valid', error: true, mark: '·' },
+				{ id: 'c', input: 'c-line', normal: 'C', type: 'Multicast', mark: '★' }
+			];
+		</script>
+	</body>
+</html>
