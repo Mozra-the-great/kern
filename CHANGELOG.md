@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-02
+
 ### Changed
 - `Sticker` no longer depends on the sticker catalogue as a whole (#208): the module is split into `sticker-art.ts` (names, path,
   grid and URL, which read only `CODE_ART` and `STICKER_NAMES`; all `Sticker` imports) and `sticker-categories.ts` (the category
@@ -39,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   not clip it and a 1 px span at the far end of the table made the page scroll sideways (WCAG 1.4.10 reflow). The scrolling
   box (`.k-table`) is now `position: relative`, so it is the containing block and clips the hidden text; the table still
   scrolls inside its box.
+- Development only: `cross-spawn` (via `eslint`) 7.0.6 → 7.1.2 for GHSA-ghv9-86vm-4v8m (#212); not part of the package.
 
 ## [0.16.0] - 2026-12-02
 
