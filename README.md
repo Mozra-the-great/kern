@@ -414,7 +414,7 @@ idempotent), dann lädt die Seite aber zwei Kopien der Laufzeit; besser einen We
 | 1 Element (button) | 85 kB | 26 kB |
 
 CI misst die Größen (`npm run size`) und schlägt fehl, wenn eine um mehr als 10 % über
-`scripts/ci/size-baseline.json` wächst.
+`scripts/ci/size-baseline.json` wächst. Dazu gehört ein gebündelter `Sticker` allein (Vite, aus `dist/`, minifiziert: 33,6 kB roh, 12,3 kB gzip bei der Einführung, #208); er darf zudem keine Kategorie-Tabellen der Sticker enthalten.
 
 **Tag-Präfix und Kollisionen:** Das Präfix `k-` ist für kern reserviert und fest (Svelte kompiliert
 jede Element-Klasse einmal, und eine Klasse lässt sich nur unter einem Namen registrieren). Die
@@ -1599,7 +1599,7 @@ npm run test:types                # Element-Typen gegen eine strikte React-19-Fi
 npm run test:consumer             # Svelte-App mit strengen TS-Flags gegen dist/ (nach dem Build)
 npm run check:dts                 # kein `any` und keine veränderlichen Listen-Props in den veröffentlichten .d.ts (nach dem Build)
 npm run check:html                # kein {@html}/innerHTML in src/lib und src/elements
-npm run size                      # Größenbudget der Custom Elements
+npm run size                      # Größenbudget der Custom Elements und eines gebündelten Sticker (nach dem Build)
 npm run test:mascot               # Playwright: <k-mascot> unter strenger CSP (nach npm run build)
 npm run assets:check              # Marken-Grafiken gegen assets/*/manifest.json (Drift- und SVG-Check)
 npm run docs:api                  # API-Referenz docs/api/reference.md neu erzeugen (nach Änderungen an Props, Ereignissen, Kommentaren)

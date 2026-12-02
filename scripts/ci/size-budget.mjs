@@ -2,15 +2,24 @@
 // - the all-in-one bundle (kern-elements.js and every chunk it imports),
 // - a sample app that imports five element entries (button, input, select, modal, tabs),
 // - one element (button),
+// - the Svelte component `Sticker` alone (#208), bundled by Vite from the package output `dist/` the way a
+//   consumer imports it: `import { Sticker } from '@mozra-the-great/kern'`, minified, JS and CSS together.
+//   It guards the import graph of `Sticker` (it must not pull the sticker category tables or anything else
+//   it does not draw with); it needs `npm run package` (part of `npm run build`) first,
 // and fails when one of them grows more than 10 % over scripts/ci/size-baseline.json.
 // A size is the sum of the files a browser loads for that import, chunks shared once.
-// Usage: node scripts/ci/size-budget.mjs [--update]   (--update rewrites the baseline)
-import { readFileSync, writeFileSync } from 'node:fs';
+// Usage: node scripts/ci/size-budget.mjs [--update [name ...]]
+//   --update           rewrites the whole baseline
+//   --update <name>    rewrites only the named entries (e.g. "Sticker (bundled)"), the others keep their budget
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 const root = resolve(import.meta.dirname, '../..');
 const dist = join(root, 'dist-elements');
+const pkgDist = join(root, 'dist');
 const baselineFile = join(import.meta.dirname, 'size-baseline.json');
 const TOLERANCE = 1.1;
 
@@ -45,8 +54,59 @@ for (const [name, entries] of Object.entries(groups)) {
 	result[name] = { files: files.size, raw, gzip };
 }
 
+/**
+ * Bundles `source` (a module that imports from the package output) the way an app build does and returns
+ * the size of every emitted .js and .css file. Vite is a dev dependency, loaded only here.
+ */
+async function bundled(source, absent = []) {
+	const entryFile = join(pkgDist, 'index.js');
+	try {
+		readFileSync(entryFile);
+	} catch {
+		console.error(`dist/index.js is missing: run \`npm run package\` (or \`npm run build\`) first.`);
+		process.exit(1);
+	}
+	const { build } = await import('vite');
+	const { svelte } = await import('@sveltejs/vite-plugin-svelte');
+	const dir = mkdtempSync(join(tmpdir(), 'kern-size-'));
+	try {
+		const input = join(dir, 'entry.js');
+		writeFileSync(input, source(pathToFileURL(entryFile).href));
+		const out = join(dir, 'out');
+		await build({
+			root: dir,
+			configFile: false,
+			logLevel: 'silent',
+			plugins: [svelte({ configFile: false })],
+			build: { outDir: out, emptyOutDir: true, minify: true, rollupOptions: { input } }
+		});
+		const files = readdirSync(out, { recursive: true, encoding: 'utf8' }).filter((f) => /\.(js|css)$/.test(f));
+		let raw = 0;
+		let gzip = 0;
+		const leaked = [];
+		for (const f of files) {
+			const buf = readFileSync(join(out, f));
+			raw += buf.length;
+			gzip += gzipSync(buf, { level: 9 }).length;
+			for (const needle of absent) {
+				if (buf.includes(needle)) leaked.push(needle);
+			}
+		}
+		return { files: files.length, raw, gzip, leaked };
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+}
+
+// The 10 % tolerance is wider than the category tables (about 2 kB raw), so the bundle is also checked for a
+// string only they contain (the category id "hosting"): it must not appear in a bundle that only draws a sticker.
+const sticker = await bundled((pkg) => `import { Sticker } from ${JSON.stringify(pkg)};\nconsole.log(Sticker);\n`, ['hosting']);
+result['Sticker (bundled)'] = sticker;
+const leakedIntoSticker = sticker.leaked.length > 0;
+if (leakedIntoSticker) console.error(`The bundled Sticker contains the sticker category tables (found: ${sticker.leaked.join(', ')}).`);
+
 const kb = (n) => `${(n / 1024).toFixed(1)} kB`;
-const baseline = (() => {
+let baseline = (() => {
 	try {
 		return JSON.parse(readFileSync(baselineFile, 'utf8'));
 	} catch {
@@ -54,13 +114,22 @@ const baseline = (() => {
 	}
 })();
 
-if (process.argv.includes('--update')) {
-	const out = Object.fromEntries(Object.entries(result).map(([k, v]) => [k, { raw: v.raw, gzip: v.gzip }]));
+const updateAt = process.argv.indexOf('--update');
+if (updateAt !== -1) {
+	const only = process.argv.slice(updateAt + 1).filter((a) => !a.startsWith('--'));
+	const unknown = only.filter((n) => !(n in result));
+	if (unknown.length > 0) {
+		console.error(`Unknown baseline entry: ${unknown.join(', ')} (known: ${Object.keys(result).join(', ')})`);
+		process.exit(1);
+	}
+	const entries = Object.entries(result).filter(([k]) => only.length === 0 || only.includes(k));
+	const out = { ...baseline, ...Object.fromEntries(entries.map(([k, v]) => [k, { raw: v.raw, gzip: v.gzip }])) };
 	writeFileSync(baselineFile, JSON.stringify(out, null, '\t') + '\n');
-	console.log(`Baseline written: ${baselineFile}`);
+	baseline = out;
+	console.log(`Baseline written (${entries.map(([k]) => k).join(', ')}): ${baselineFile}`);
 }
 
-let failed = false;
+let failed = leakedIntoSticker;
 console.log('| bundle | files | raw | gzip | budget gzip (+10 %) |');
 console.log('|---|---:|---:|---:|---:|');
 for (const [name, v] of Object.entries(result)) {

@@ -108,3 +108,25 @@ describe('sticker URLs', () => {
 		expect(stickerUrl('/art/code/', 'pdf-merge')).toBe('/art/code/tool-stickers/sticker-pdf-merge.svg');
 	});
 });
+
+describe('sticker import graph (#208)', () => {
+	const components = resolve(import.meta.dirname, '../../src/lib/components');
+	/** The module specifiers a source file imports or re-exports from, type-only ones included. */
+	const specifiers = (file: string): string[] =>
+		[...readFileSync(resolve(components, file), 'utf8').matchAll(/(?:import|export)\s[^;]*?from\s*['"]([^'"]+)['"]/g)].map(
+			(m) => m[1] ?? ''
+		);
+
+	it('draws a sticker from the small module only, without the category tables', () => {
+		expect(specifiers('Sticker.svelte').filter((s) => s.includes('sticker'))).toEqual(['./sticker-art.js']);
+	});
+
+	it('keeps the small module on the art table: it reads nothing but code-art', () => {
+		expect(specifiers('sticker-art.ts')).toEqual(['./code-art.js']);
+	});
+
+	it('puts the category tables in their own module, and the barrel re-exports both', () => {
+		expect(specifiers('sticker-categories.ts')).toEqual(['./sticker-art.js']);
+		expect(new Set(specifiers('stickers.ts'))).toEqual(new Set(['./sticker-art.js', './sticker-categories.js']));
+	});
+});

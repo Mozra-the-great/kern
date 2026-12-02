@@ -10,5 +10,9 @@
 	"1 element": {
 		"raw": 105065,
 		"gzip": 33389
+	},
+	"Sticker (bundled)": {
+		"raw": 34380,
+		"gzip": 12645
 	}
 }

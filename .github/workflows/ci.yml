@@ -102,7 +102,7 @@ jobs:
         run: npm run docs:check
       - name: Element typings (strict TS + React 19 fixture)
         run: npm run test:types
-      - name: Size budget (custom elements)
+      - name: Size budget (custom elements and a bundled Sticker)
         run: npm run size
       - name: Install Chromium and Firefox for Playwright
         # Firefox only for tests/elements/a11y-tab-strip.spec.ts (#153: Firefox adds a scrolling strip as a Tab stop) and the

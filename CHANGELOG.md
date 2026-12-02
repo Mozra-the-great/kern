@@ -23,6 +23,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- `Sticker` no longer depends on the sticker catalogue as a whole (#208): the module is split into `sticker-art.ts` (names, path,
+  grid and URL, which read only `CODE_ART` and `STICKER_NAMES`; all `Sticker` imports) and `sticker-categories.ts` (the category
+  tables); `stickers.ts` stays the barrel, so every export, type and import path is unchanged. A bundle that only draws a sticker
+  never carries the category tables, independent of how well a bundler tree-shakes them. With Vite 8 they were already dropped,
+  so the measured size is the same (a bundled `Sticker` alone: 12.3 kB gzip, less than `Mascot`); `npm run size` now guards it
+  (new baseline entry `Sticker (bundled)`, +10 % over 12.3 kB gzip, and the bundle must not contain the category tables), and
+  `size-budget.mjs --update <name>` rewrites only the named baseline entries.
+
 ### Fixed
 - `Table` / `DataTable` (and `<k-table>` / `<k-data-table>`): a visually hidden column header (`labelHidden`) or caption
   (`captionHidden`) in a table that scrolls sideways (`stack={false}`, or wider than its container) no longer widens the page

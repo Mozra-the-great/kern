@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { normaliseScale } from './mascots.js';
-	import { isStickerName, stickerGrid, stickerUrl, type StickerName } from './stickers.js';
+	import { isStickerName, stickerGrid, stickerUrl, type StickerName } from './sticker-art.js';
 
 	interface Props {
 		/** The sticker: one of `STICKER_NAMES` (`qr`, `pdf-merge`). Anything else draws nothing. */
