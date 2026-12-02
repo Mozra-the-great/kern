@@ -1,7 +1,9 @@
 /*
  * The tool stickers (#182), the part `Sticker` needs (#208): the 42 names, the art path, the pixel grid and
- * the file URL. It reads only `CODE_ART` and `STICKER_NAMES`, so a bundle that draws a sticker does not carry
- * the category tables (`sticker-categories.ts`). Theme-independent and framework-free (SSR-safe).
+ * the file URL. `Sticker` reads only `CODE_ART` (the one grid table `Mascot` uses too, never a copy) through
+ * `isStickerName`, `stickerGrid` and `stickerUrl`, so a bundle that draws a sticker carries neither the category
+ * tables (`sticker-categories.ts`) nor the name list (`STICKER_NAMES`, tree-shaken unless used). Theme-independent
+ * and framework-free (SSR-safe).
  * A test keeps `STICKER_NAMES` and the shipped files in sync in both directions.
  * Outside the component, import from `stickers.ts` (the public barrel).
  */
@@ -55,8 +57,13 @@ export const STICKER_NAMES = [
 
 export type StickerName = (typeof STICKER_NAMES)[number];
 
+/**
+ * Whether `value` is one of `STICKER_NAMES`. It asks `CODE_ART`, the table `Mascot` already shares, for the
+ * sticker's file instead of searching the name list (#208): a page that draws a sticker then carries no copy
+ * of the 42 names. The two are the same set (`tests/unit/stickers.test.ts` and `npm run assets:check`).
+ */
 export function isStickerName(value: unknown): value is StickerName {
-	return typeof value === 'string' && (STICKER_NAMES as readonly string[]).includes(value);
+	return typeof value === 'string' && Object.hasOwn(CODE_ART, `tool-stickers/sticker-${value}`);
 }
 
 /** Asset path of a sticker (`tool-stickers/sticker-qr`): the key in `CODE_ART`, without `.svg`. Typed, so a missing file does not compile. */

@@ -414,7 +414,7 @@ idempotent), dann lädt die Seite aber zwei Kopien der Laufzeit; besser einen We
 | 1 Element (button) | 85 kB | 26 kB |
 
 CI misst die Größen (`npm run size`) und schlägt fehl, wenn eine um mehr als 10 % über
-`scripts/ci/size-baseline.json` wächst. Dazu gehört ein gebündelter `Sticker` allein (Vite, aus `dist/`, minifiziert: 33,6 kB roh, 12,3 kB gzip bei der Einführung, #208); er darf zudem keine Kategorie-Tabellen der Sticker enthalten.
+`scripts/ci/size-baseline.json` wächst. Dazu gehören ein gebündelter `Sticker` allein (Vite, aus `dist/`, minifiziert: 12,2 kB gzip) und eine lazy geladene Seite mit `Sticker` in einer App, deren Shell schon `Mascot` und `CODE_ART` hat (1,2 kB gzip, #208); beide dürfen weder Kategorie-Tabellen noch eine eigene Kopie der Raster oder Namen enthalten.
 
 **Tag-Präfix und Kollisionen:** Das Präfix `k-` ist für kern reserviert und fest (Svelte kompiliert
 jede Element-Klasse einmal, und eine Klasse lässt sich nur unter einem Namen registrieren). Die
