@@ -460,6 +460,9 @@
 	}
 
 	.k-table {
+		/* The containing block of the visually hidden header label and caption (absolutely positioned): without it they resolve
+		 * against the initial containing block, the scroller does not clip them and a table wider than its box widens the page (#209). */
+		position: relative;
 		overflow-x: auto;
 		border: var(--k-border-w) solid var(--k-line);
 		border-radius: var(--k-radius-card);
