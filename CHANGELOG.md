@@ -32,7 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   gzip bytes): the page's script 1705 / 952 to 1406 / 758 (-194 B gzip), its CSS 1581 / 484 unchanged, so `Sticker` costs
   1.4 kB gzip per page before and 1.2 kB after, which is the component itself. `npm run size` guards this with the new baseline
   entry `Sticker on top of Mascot` (the files of a lazy page with `Sticker`, +10 %, and it fails when the page carries a grid
-  key or a sticker name); `Sticker (bundled)` is 12.2 kB gzip (was 12.3).
+  key or a sticker name); `Sticker (bundled)` is 12.2 kB gzip (was 12.3). What stays per page is the component (script ~0.7 kB
+  gzip) and its stage CSS (~0.5 kB gzip); that is not reduced further here: `Sticker` as a wrapper over `Mascot` would change
+  its DOM and look and cost Sticker-only apps +4.2 kB gzip, and a sticker mode inside `Mascot` would add ~0.5 kB gzip for every
+  `Mascot` user (open in #208).
 
 ## [0.16.1] - 2026-12-02
 
