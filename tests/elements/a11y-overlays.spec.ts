@@ -424,6 +424,75 @@ test.describe('non-modal overlays: Escape closes them and the focus goes back, T
 		await expect(open).toBeFocused();
 	});
 
+	test('k-color-picker without the text field: Enter and Space open the panel, Escape closes it and returns the focus (#201)', async ({
+		page
+	}) => {
+		const open = page.locator('#color-button .swatch-btn');
+		await expect(page.locator('#color-button input[type=text]')).toHaveCount(0);
+		await open.focus();
+		await expect(open).toHaveAccessibleName('Choose colour, #d77b6f');
+		await page.keyboard.press('Enter');
+		await expect(page.locator('#color-button .panel')).toBeVisible();
+		expect(await inside(page, '#color-button')).toBe(true);
+		await page.keyboard.press('Escape');
+		await expect(page.locator('#color-button .panel')).toBeHidden();
+		await expect(open).toBeFocused();
+		await page.keyboard.press('Space');
+		await expect(page.locator('#color-button .panel')).toBeVisible();
+		await page.keyboard.press('Tab');
+		expect(await inside(page, '#color-button')).toBe(true);
+		await page.keyboard.press('Escape');
+		await expect(page.locator('#color-button .panel')).toBeHidden();
+		await expect(open).toBeFocused();
+	});
+
+	test('k-color-picker without the text field: a choice reaches `change` and `value`; the button is as high as a text field (#201)', async ({
+		page
+	}) => {
+		const events = await page.evaluate(() => {
+			(window as unknown as { colorEvents: string[] }).colorEvents = [];
+			document.querySelector('#color-button')?.addEventListener('change', (e) => {
+				(window as unknown as { colorEvents: string[] }).colorEvents.push((e as CustomEvent<string>).detail);
+			});
+			return true;
+		});
+		expect(events).toBe(true);
+		await page.locator('#color-button .swatch-btn').click();
+		await page.locator('#color-button .swatch[aria-label="#f5c518"]').click();
+		await page.keyboard.press('Escape');
+		expect(await page.evaluate(() => (window as unknown as { colorEvents: string[] }).colorEvents)).toEqual(['#f5c518']);
+		expect(await page.evaluate(() => (document.querySelector('#color-button') as HTMLElement & { value: string }).value)).toBe('#f5c518');
+		// as high as --k-control-h, and a tap target wide and high next to an input
+		const sizes = await page.evaluate(() => {
+			const probe = document.createElement('div');
+			probe.style.cssText = 'position:absolute;visibility:hidden;height:var(--k-control-h);width:var(--k-tap-target)';
+			document.body.append(probe);
+			const control = probe.getBoundingClientRect().height;
+			const tap = probe.getBoundingClientRect().width;
+			probe.remove();
+			const btn = document.querySelector('#color-button')?.shadowRoot?.querySelector('.swatch-btn')?.getBoundingClientRect();
+			const field = document.querySelector('#color-own')?.shadowRoot?.querySelector('input')?.getBoundingClientRect();
+			return { control, tap, w: btn?.width ?? 0, h: btn?.height ?? 0, fieldBottom: field?.bottom ?? 0, btnBottom: btn?.bottom ?? 0 };
+		});
+		expect(sizes.h).toBeGreaterThanOrEqual(sizes.control);
+		expect(sizes.h).toBeGreaterThanOrEqual(sizes.tap);
+		expect(sizes.w).toBeGreaterThanOrEqual(sizes.tap);
+		expect(sizes.btnBottom).toBeCloseTo(sizes.fieldBottom, 0);
+	});
+
+	test('k-color-picker: the validation anchor is the text field, or the button without one (#201)', async ({ page }) => {
+		await page.evaluate(() => {
+			for (const id of ['#color', '#color-button']) {
+				const el = document.querySelector(id) as HTMLElement & { value: string };
+				el.value = '';
+				el.setAttribute('required', '');
+			}
+		});
+		expect(await page.evaluate(() => (document.querySelector('#color') as HTMLInputElement).reportValidity())).toBe(false);
+		await expect(page.locator('#color input[type=text]')).toBeFocused();
+		expect(await page.evaluate(() => (document.querySelector('#color-button') as HTMLInputElement).reportValidity())).toBe(true);
+	});
+
 	test('k-tag-input: Escape closes the suggestions and keeps the focus in the field', async ({ page }) => {
 		const input = page.locator('#taginput input[role=combobox]');
 		await input.focus();

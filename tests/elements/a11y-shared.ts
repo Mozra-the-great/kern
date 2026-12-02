@@ -329,6 +329,13 @@ export const STATES: Record<string, State> = {
 			await expect(page.locator('#color .panel')).toBeVisible();
 		}
 	},
+	'color-picker-button': {
+		tags: ['k-color-picker'],
+		prepare: async (page) => {
+			await page.locator('#color-button .swatch-btn').click();
+			await expect(page.locator('#color-button .panel')).toBeVisible();
+		}
+	},
 	toaster: {
 		tags: ['k-toaster'],
 		prepare: async (page) => {

@@ -369,6 +369,13 @@ Eintrag pro Schlagwort (wiederholter `name`). Marquee, Reveal, Highlight und Gri
 Standard-Slot. Alle Effekte zeigen bei „Bewegung reduzieren“ sofort ihren Endzustand. Texte wie `prev-label`, `menu-label` oder `no-results` lassen sich
 per Attribut übersetzen; die Vorgaben sind englisch.
 
+`<k-color-picker>` bringt ein eigenes Hexfeld mit. Hat die Seite schon ein Textfeld, das mehr Schreibweisen versteht
+(`rgb()`, `hsl()` …), lässt `no-field` (Svelte: `field={false}`) nur den Farbknopf und sein Feld übrig: kein eigenes Textfeld,
+kein Label, Hinweis oder Fehler (die hat die Seite). Der Knopf heißt wie `picker-label` plus aktueller Wert, ist so hoch wie
+`--k-control-h` (also neben einem `<k-input>` in einer Zeile) und mindestens `--k-tap-target` groß; `value` und das
+`change`-Ereignis tragen `#rrggbb` (mit `alpha` auch `#rrggbbaa`), die Seite setzt `value` aus ihrem eigenen Parser.
+`label`, `hint`, `error`, `placeholder` und `invalid-text` entfallen dann.
+
 ### Einzelne Elemente laden
 
 `kern-elements.js` registriert alle Tags in einer Datei. Wer nur einige braucht, lädt sie einzeln;
