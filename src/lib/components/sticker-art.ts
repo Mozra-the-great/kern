@@ -1,0 +1,78 @@
+/*
+ * The tool stickers (#182), the part `Sticker` needs (#208): the 42 names, the art path, the pixel grid and
+ * the file URL. It reads only `CODE_ART` and `STICKER_NAMES`, so a bundle that draws a sticker does not carry
+ * the category tables (`sticker-categories.ts`). Theme-independent and framework-free (SSR-safe).
+ * A test keeps `STICKER_NAMES` and the shipped files in sync in both directions.
+ * Outside the component, import from `stickers.ts` (the public barrel).
+ */
+import { CODE_ART, type CodeArt, type PixelGrid } from './code-art.js';
+
+/** The sticker names, alphabetical: `sticker-<name>.svg` under `assets/code/tool-stickers/`. */
+export const STICKER_NAMES = [
+	'base64',
+	'burn',
+	'colour',
+	'cron',
+	'diff',
+	'download',
+	'expiry',
+	'hash',
+	'img-background',
+	'img-convert',
+	'img-crop',
+	'img-exif',
+	'img-pixel',
+	'img-resize',
+	'json',
+	'jwt',
+	'lorem',
+	'mac',
+	'markdown',
+	'password',
+	'paste',
+	'pdf-compress',
+	'pdf-merge',
+	'pdf-protect',
+	'pdf-rotate',
+	'pdf-split',
+	'qr',
+	'regex',
+	'report',
+	'shield',
+	'site',
+	'sql',
+	'subnet',
+	'textops',
+	'timestamp',
+	'trash',
+	'units',
+	'url',
+	'useragent',
+	'uuid',
+	'xml',
+	'yaml'
+] as const;
+
+export type StickerName = (typeof STICKER_NAMES)[number];
+
+export function isStickerName(value: unknown): value is StickerName {
+	return typeof value === 'string' && (STICKER_NAMES as readonly string[]).includes(value);
+}
+
+/** Asset path of a sticker (`tool-stickers/sticker-qr`): the key in `CODE_ART`, without `.svg`. Typed, so a missing file does not compile. */
+export function stickerPath(name: StickerName): CodeArt {
+	return `tool-stickers/sticker-${name}`;
+}
+
+/** Pixel grid of a sticker. */
+export function stickerGrid(name: StickerName): PixelGrid {
+	return CODE_ART[stickerPath(name)];
+}
+
+/**
+ * URL of a sticker inside `base`, the URL where the consumer serves the `assets/code/` folder:
+ * `stickerUrl('/art/code', 'qr')` → `/art/code/tool-stickers/sticker-qr.svg`.
+ */
+export function stickerUrl(base: string, name: StickerName): string {
+	return `${base.endsWith('/') ? base : `${base}/`}${stickerPath(name)}.svg`;
+}

@@ -57,7 +57,7 @@ npm run test:types    # tsc on the React 19 typing fixture
 npm run test:consumer # svelte-check --fail-on-warnings on tests/fixtures/strict-consumer (after build)
 npm run check:dts     # published .d.ts: no `any`, no mutable input array (readonly-arrays-dts.mjs; after build)
 npm run check:html    # no {@html}/innerHTML & co. in src/lib and src/elements (also a CI step)
-npm run size          # size budget of the elements bundles (+10 % over baseline fails)
+npm run size          # size budget of the elements bundles and of a bundled Sticker (needs dist/; +10 % over baseline fails)
 ```
 
 Release: bump `version`, move `[Unreleased]` in CHANGELOG.md to a dated section, merge, then
