@@ -77,8 +77,9 @@ product names:
 
 The grouping is the one of the design reference's sticker table. A consumer's own tool list may use other
 categories (an app can have fewer or different areas): `STICKER_CATEGORY` says where the art belongs, not how an
-app groups its tools. `src/lib/components/stickers.ts` holds the data; `tests/unit/stickers.test.ts` keeps the
-names, the files in `tool-stickers/` and the catalogue in step, in both directions.
+app groups its tools. The data lives in `src/lib/components/sticker-art.ts` (names, paths, grids, URLs) and
+`src/lib/components/sticker-categories.ts` (the category tables), with `stickers.ts` as the public barrel over both;
+`tests/unit/stickers.test.ts` keeps the names, the files in `tool-stickers/` and the catalogue in step, in both directions.
 
 ## pop
 
