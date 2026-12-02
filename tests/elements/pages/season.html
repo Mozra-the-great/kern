@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="code">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>kern elements: season sets</title>
+		<script>
+			// ?theme=flower picks the theme before the CSS applies; ?set=halloween and ?date=2026-10-31 pick the set and the
+			// day (default: Advent on 2026-12-14, three candles); ?persist=key remembers the decorations switch.
+			const params = new URLSearchParams(location.search);
+			document.documentElement.dataset.theme = params.get('theme') || 'code';
+			window.errors = [];
+			window.decorationEvents = [];
+			window.addEventListener('error', (e) => window.errors.push(String(e.message)));
+		</script>
+		<link rel="stylesheet" href="/dist/themes/index.css" />
+		<script type="module" src="/dist-elements/kern-elements.js"></script>
+		<script type="module">
+			// Runs after the bundle above (module scripts run in order): window.kern.season is there.
+			const params = new URLSearchParams(location.search);
+			const persist = params.get('persist') ?? undefined;
+			window.kern.season.set(params.get('set') || 'advent', { base: '/assets/code', date: params.get('date') || '2026-12-14', persist });
+			document.querySelector('#toggle').addEventListener('decorations', (e) => window.decorationEvents.push(e.detail));
+		</script>
+		<style>
+			body {
+				margin: 0;
+				background: var(--k-bg);
+				color: var(--k-fg);
+				font-family: var(--k-font-sans);
+			}
+			header,
+			main,
+			footer {
+				padding: 16px;
+			}
+			header {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+				border-bottom: 1px solid var(--k-line);
+			}
+			footer {
+				border-top: 1px solid var(--k-line);
+			}
+			main {
+				display: grid;
+				gap: 16px;
+				max-width: 760px;
+			}
+			a {
+				color: inherit;
+			}
+			.cast {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: flex-end;
+				gap: 16px;
+				padding: 16px;
+				background: var(--k-bg-stage);
+			}
+		</style>
+	</head>
+	<body>
+		<k-season-decor id="backdrop"></k-season-decor>
+		<header id="page-header">
+			<strong>Files</strong>
+			<k-theme-toggle id="toggle" target="html"></k-theme-toggle>
+		</header>
+		<k-season-decor id="top" edge="top"></k-season-decor>
+		<main id="main">
+			<h1 id="title">Shared folder</h1>
+			<p id="text">214 files in this folder. <a href="#main">Open the newest file</a>.</p>
+			<k-button id="action">Upload</k-button>
+			<div class="cast">
+				<k-mascot id="stuffy" name="stuffy" base="/assets/code" scale="6" compact-scale="4"></k-mascot>
+				<k-mascot id="mochi" name="mochi" base="/assets/code" scale="5"></k-mascot>
+				<k-mascot id="bun" name="bun" base="/assets/code" scale="5"></k-mascot>
+				<k-mascot id="plain" name="hop" base="/assets/code" scale="5" seasonal="false"></k-mascot>
+			</div>
+		</main>
+		<k-season-decor id="bottom" edge="bottom"></k-season-decor>
+		<footer id="page-footer"><p>kern test page</p></footer>
+	</body>
+</html>

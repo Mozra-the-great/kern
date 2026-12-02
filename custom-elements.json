@@ -7375,6 +7375,15 @@
 							},
 							"attribute": "label",
 							"description": "Text alternative; without it the art is decorative (alt=\"\", aria-hidden)."
+						},
+						{
+							"kind": "field",
+							"name": "seasonal",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "seasonal",
+							"description": "seasonal=\"false\" keeps the plain art; otherwise one of the nine mascots wears the accessory of the active season set (window.kern.season.set)."
 						}
 					],
 					"attributes": [
@@ -7440,6 +7449,13 @@
 								"text": "string"
 							},
 							"fieldName": "label"
+						},
+						{
+							"name": "seasonal",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "seasonal"
 						}
 					],
 					"events": [],
@@ -10489,6 +10505,72 @@
 					"declaration": {
 						"name": "KScrollAreaElement",
 						"module": "dist-elements/elements/scroll-area.js"
+					}
+				}
+			]
+		},
+		{
+			"kind": "javascript-module",
+			"path": "dist-elements/elements/season-decor.js",
+			"declarations": [
+				{
+					"kind": "class",
+					"customElement": true,
+					"tagName": "k-season-decor",
+					"name": "KSeasonDecorElement",
+					"description": "The decoration of the active season set (#184): particles and a corner sprite fixed behind the content (without edge), or the set's strip in the flow of the page (edge=\"top\" under the header, edge=\"bottom\" above the footer). Draws nothing until window.kern.season.set(...) (or setSeason) turns a set on; decorative only (aria-hidden), still under reduced motion, gone under forced colours.",
+					"superclass": {
+						"name": "HTMLElement"
+					},
+					"members": [
+						{
+							"kind": "field",
+							"name": "edge",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "edge",
+							"description": "top or bottom: the set's strip for that edge; without it the backdrop."
+						},
+						{
+							"kind": "field",
+							"name": "contained",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "contained",
+							"description": "The backdrop fills the nearest positioned ancestor instead of the viewport."
+						}
+					],
+					"attributes": [
+						{
+							"name": "edge",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "edge"
+						},
+						{
+							"name": "contained",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "contained"
+						}
+					],
+					"events": [],
+					"slots": []
+				}
+			],
+			"exports": [
+				{
+					"kind": "custom-element-definition",
+					"name": "k-season-decor",
+					"declaration": {
+						"name": "KSeasonDecorElement",
+						"module": "dist-elements/elements/season-decor.js"
 					}
 				}
 			]
@@ -14838,6 +14920,15 @@
 								"text": "string | undefined"
 							},
 							"attribute": "label"
+						},
+						{
+							"kind": "field",
+							"name": "seasonal",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "seasonal",
+							"description": "seasonal=\"false\" leaves out the season button (shown while window.kern.season.set made a set active)."
 						}
 					],
 					"attributes": [
@@ -14883,6 +14974,13 @@
 								"text": "string"
 							},
 							"fieldName": "label"
+						},
+						{
+							"name": "seasonal",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "seasonal"
 						}
 					],
 					"events": [
@@ -14892,6 +14990,13 @@
 								"text": "CustomEvent<string>"
 							},
 							"description": "Id of the theme the user picked."
+						},
+						{
+							"name": "decorations",
+							"type": {
+								"text": "CustomEvent<boolean>"
+							},
+							"description": "The user flipped the decorations switch of the season card (true = show)."
 						}
 					],
 					"slots": []
@@ -16312,6 +16417,14 @@
 					"declaration": {
 						"name": "KScrollAreaElement",
 						"module": "dist-elements/elements/scroll-area.js"
+					}
+				},
+				{
+					"kind": "custom-element-definition",
+					"name": "k-season-decor",
+					"declaration": {
+						"name": "KSeasonDecorElement",
+						"module": "dist-elements/elements/season-decor.js"
 					}
 				},
 				{

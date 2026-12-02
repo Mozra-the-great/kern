@@ -208,6 +208,41 @@
 				<k-sticker id="s-qr" name="qr" scale="5" label="QR-Code"></k-sticker>
 				<k-sticker id="s-pdf" name="pdf-merge" scale="5"></k-sticker>
 			</div>
+			<h2>Saison- und Sondertag-Sets</h2>
+			<p>
+				Optional: <code>kern.season.set('auto')</code> wählt das Set des Tages, ein Set-Name ein festes, <code>'off'</code> keins. Ohne den
+				Aufruf passiert nichts. Die Deko liegt hinter dem Inhalt, nimmt keinen Fokus, steht bei reduzierter Bewegung still und
+				verschwindet bei erzwungenen Farben.
+			</p>
+			<div class="row">
+				<label class="row">Set
+					<select id="season-set">
+						<option value="off">Aus</option>
+						<option value="auto">Automatisch nach Datum</option>
+					</select>
+				</label>
+				<label class="row">Tag <input id="season-date" type="date" /></label>
+			</div>
+			<div class="row">
+				<span id="season-active">Aktiv: nichts</span>
+				<k-theme-toggle id="season-tt" target="#season-stage"></k-theme-toggle>
+			</div>
+			<div style="border:1px solid var(--k-line);overflow:hidden">
+				<k-season-decor edge="top"></k-season-decor>
+				<div id="season-stage" style="position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;min-height:240px;padding:20px;box-sizing:border-box;background:var(--k-bg-stage)">
+					<k-season-decor contained></k-season-decor>
+					<k-mascot class="season-cast" name="stuffy" scale="6" compact-scale="4"></k-mascot>
+					<k-mascot class="season-cast" name="mochi" scale="4" compact-scale="3"></k-mascot>
+					<k-mascot class="season-cast" name="hop" scale="4" compact-scale="3"></k-mascot>
+					<k-mascot class="season-cast" name="bun" scale="4" compact-scale="3"></k-mascot>
+					<k-mascot class="season-cast" name="bloop" scale="4" compact-scale="3"></k-mascot>
+					<k-mascot class="season-cast" name="waddle" scale="4" compact-scale="3"></k-mascot>
+					<k-mascot class="season-cast" name="ember" scale="4" compact-scale="3"></k-mascot>
+					<k-mascot class="season-cast" name="boo" scale="4" compact-scale="3"></k-mascot>
+					<k-mascot class="season-cast" name="cumulo" scale="4" compact-scale="3"></k-mascot>
+				</div>
+				<k-season-decor edge="bottom"></k-season-decor>
+			</div>
 			<h2>Layout</h2>
 			<div id="tbox" data-theme="flower" style="display:grid;gap:12px;padding:16px;border:1px solid var(--k-line)">
 				<div class="row">
@@ -273,7 +308,34 @@
 			$('#m-qr').src = qrUrl;
 			$('#s-qr').src = qrUrl;
 			$('#s-pdf').src = pdfMergeUrl;
-			$('#lang').addEventListener('change', (e) => (e.detail === 'de' ? window.kern.strings.set(window.kern.strings.de) : window.kern.strings.reset()));
+			// Season sets (#184): the art as bundled file URLs, so `base` is a function from the art path to its URL.
+			const seasonArt = import.meta.glob('./assets/code/*/*.svg', { eager: true, query: '?url', import: 'default' });
+			const artOf = (path) => seasonArt[`./assets/code/${path}.svg`];
+			const castFiles = { stuffy: 'axo', mochi: 'mascot-cat', hop: 'mascot-frog', bun: 'mascot-bunny', bloop: 'mascot-jelly', waddle: 'mascot-penguin', ember: 'mascot-fox', boo: 'mascot-ghost', cumulo: 'mascot-cloudy' };
+			for (const m of document.querySelectorAll('.season-cast')) m.src = artOf(`mascots/${castFiles[m.getAttribute('name')]}`);
+			const seasonSet = $('#season-set');
+			const seasonDate = $('#season-date');
+			const pad = (n) => String(n).padStart(2, '0');
+			const now = new Date();
+			seasonDate.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+			const seasonNames = () => window.kern.strings.get().themeToggle.seasons;
+			for (const set of window.kern.season.sets) seasonSet.add(new Option(seasonNames()[set], set));
+			const applySeason = () => {
+				const day = window.kern.season.set(seasonSet.value, { base: artOf, date: seasonDate.value, persist: 'kern-els-season' });
+				$('#season-active').textContent = `Aktiv: ${day ? seasonNames()[day.set] : 'nichts'}`;
+			};
+			seasonSet.addEventListener('change', applySeason);
+			seasonDate.addEventListener('change', applySeason);
+			applySeason();
+			$('#lang').addEventListener('change', (e) => {
+				if (e.detail === 'de') {
+					window.kern.strings.set(window.kern.strings.de);
+					window.kern.themeTexts.set(window.kern.themeTexts.de);
+				} else {
+					window.kern.strings.reset();
+					window.kern.themeTexts.reset();
+				}
+			});
 			const say = (m, p) => { $('#said').textContent = 'Letzte Ansage: ' + m; window.kern.announce(m, p); };
 			$('#say-polite').addEventListener('click', () => say('Änderungen gespeichert', 'polite'));
 			$('#say-assertive').addEventListener('click', () => say('Verbindung zum Server verloren', 'assertive'));

@@ -7,10 +7,10 @@ Elements, erzeugt aus den Quellen. Wie man die Tabellen liest (Attribut oder Pro
 bei Nutzereingaben, Katalogtexte), steht in [`docs/api/README.md`](README.md). Die Beschreibungen stammen aus den
 Quelltext-Kommentaren und sind deshalb englisch.
 
-90 Komponenten, 89 Custom Elements, 42 Datentypen der Svelte-Komponenten und 32 der
+91 Komponenten, 90 Custom Elements, 42 Datentypen der Svelte-Komponenten und 32 der
 Elemente.
 
-[Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
+[Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SeasonDecor](#seasondecor) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
 
 ## Accordion
 
@@ -2138,6 +2138,7 @@ Code pixel art (a mascot or any shipped SVG) through &lt;img>, at whole-number s
 | `compactScale` | `number` |  | Scale on phones (max-width 760px); defaults to `scale`. |
 | `animated` | `boolean` | `true` | `false` shows the still pose only. Reduced-motion users always get the still pose. |
 | `label` | `string` |  | Text alternative; leave unset for the usual decorative art (hidden from assistive tech). |
+| `seasonal` | `boolean` | `true` | Wear the accessory of the active season set (#184) when one of the nine mascots is drawn and `setSeason` made a set active (Santa hat, bunny ears …). Default `true`; nothing changes before `setSeason` is called or after the visitor switched the decorations off. `false` keeps the plain art. |
 | `class` | `string` | `''` |  |
 
 ### Element: Attribute und Properties
@@ -2153,6 +2154,7 @@ Code pixel art (a mascot or any shipped SVG) through &lt;img>, at whole-number s
 | `compact-scale` | `compactScale` | `number` |  | Scale at max-width 760px; defaults to scale. |
 | `animated` | `animated` | `string` | `true` (wie Mascot) | animated="false" shows the still pose only. |
 | `label` | `label` | `string` |  | Text alternative; without it the art is decorative (alt="", aria-hidden). |
+| `seasonal` | `seasonal` | `string` | `true` (wie Mascot) | seasonal="false" keeps the plain art; otherwise one of the nine mascots wears the accessory of the active season set (window.kern.season.set). |
 
 ### Element: Ereignisse
 
@@ -3078,6 +3080,37 @@ Keine eigenen Ereignisse.
 | Slot | Beschreibung |
 | --- | --- |
 | (Standard) |  |
+
+## SeasonDecor
+
+Svelte: `import { SeasonDecor } from '@mozra-the-great/kern'` · Element: `<k-season-decor>` aus `@mozra-the-great/kern/elements/season-decor`
+
+Quelle: [`SeasonDecor.svelte`](../../src/lib/components/SeasonDecor.svelte), [`KSeasonDecor.svelte`](../../src/elements/KSeasonDecor.svelte)
+
+The decoration of the active season set (#184): particles and a corner sprite fixed behind the content (without edge), or the set's strip in the flow of the page (edge="top" under the header, edge="bottom" above the footer). Draws nothing until window.kern.season.set(...) (or setSeason) turns a set on; decorative only (aria-hidden), still under reduced motion, gone under forced colours.
+
+### Svelte: Props
+
+| Prop | Typ | Vorgabe | Beschreibung |
+| --- | --- | --- | --- |
+| `edge` | `'top' \| 'bottom'` |  | Without `edge` (the backdrop): particles and the corner sprite of the active set, fixed behind the content. `top` or `bottom`: the set's strip, in the flow of the page; put one under the header (`top`) and one above the footer (`bottom`): each draws only when the set's strip belongs to that edge. |
+| `contained` | `boolean` | `false` | The backdrop fills its nearest positioned ancestor instead of the viewport (a preview box). |
+| `class` | `string` | `''` |  |
+
+### Element: Attribute und Properties
+
+| Attribut | Property | Typ | Vorgabe | Beschreibung |
+| --- | --- | --- | --- | --- |
+| `edge` | `edge` | `string` |  | top or bottom: the set's strip for that edge; without it the backdrop. |
+| `contained` | `contained` | `boolean` | `false` | The backdrop fills the nearest positioned ancestor instead of the viewport. |
+
+### Element: Ereignisse
+
+Keine eigenen Ereignisse.
+
+### Element: Slots
+
+Keine Slots.
 
 ## SegmentedControl
 
@@ -4216,6 +4249,7 @@ themes: JSON list of {id,label}; default = light/dark pair of the current brand.
 | `persist` | `string` |  | localStorage key that remembers the user's choice. Pair it with `themeScript`. |
 | `followSystem` | `boolean` | `false` | Until the user chooses, follow the system light/dark setting. |
 | `label` | `string` |  | Accessible name. Default: "Dark mode" (toggle) or "Theme" (menu). |
+| `seasonal` | `boolean` | `true` | Offer the active season set (#184): while `setSeason` made a set active, a button with the set's icon and name sits next to the toggle and opens a card with two facts and a switch for the decorations. Default `true`; nothing shows before `setSeason` is called. `false` leaves the button out. |
 | `class` | `string` | `''` |  |
 
 ### Svelte: Callbacks
@@ -4223,6 +4257,7 @@ themes: JSON list of {id,label}; default = light/dark pair of the current brand.
 | Prop | Typ | Beschreibung |
 | --- | --- | --- |
 | `onchange` | `(id: string) => void` | Called when the user picks a theme (not when the system or the page changes it). |
+| `ondecorations` | `(visible: boolean) => void` | Called when the user flips the decorations switch of the season card (`true` = show). |
 
 ### Element: Attribute und Properties
 
@@ -4234,12 +4269,14 @@ themes: JSON list of {id,label}; default = light/dark pair of the current brand.
 | `persist` | `persist` | `string` |  | localStorage key that remembers the user's choice. Pair it with `themeScript`. |
 | `follow-system` | `followSystem` | `boolean` | `false` | Until the user chooses, follow the system light/dark setting. |
 | `label` | `label` | `string` |  | Accessible name. Default: "Dark mode" (toggle) or "Theme" (menu). |
+| `seasonal` | `seasonal` | `string` | `true` (wie ThemeToggle) | seasonal="false" leaves out the season button (shown while window.kern.season.set made a set active). |
 
 ### Element: Ereignisse
 
 | Ereignis | `detail` | Beschreibung |
 | --- | --- | --- |
 | `change` | `string` | Id of the theme the user picked. |
+| `decorations` | `boolean` | The user flipped the decorations switch of the season card (true = show). |
 
 ### Element: Slots
 

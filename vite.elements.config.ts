@@ -28,18 +28,27 @@ const nameOf = (file: string) =>
 
 /** Tags an entry registers besides its own: items are useless without their container. */
 const companions: Record<string, string[]> = { accordion: ['accordion-item'] };
+/** The season API (#184): `elements/season` and `elements/season-decor` bring window.kern.season and window.kern.themeTexts and export it. */
+const seasonNames =
+	'setSeason, resetSeason, getSeason, setSeasonDecorations, seasonOn, SEASON_SETS, setThemeTexts, resetThemeTexts, getThemeTexts, getThemeTextsLang, registerThemeTexts, setThemeTextsLocale, themeTextsEn, deThemeTexts';
+const seasonModule = `import { installSeasonGlobal } from ${JSON.stringify(dir + 'season-global.ts')};
+installSeasonGlobal();
+export { ${seasonNames} } from ${JSON.stringify(dir + 'season-global.ts')};
+`;
 /** Extra modules an entry loads: the toaster also brings window.kern and exports the toast API, the live announcer `announce`. */
 const extras: Record<string, string> = {
 	toaster: `import { installGlobal } from ${JSON.stringify(dir + 'global.ts')};\ninstallGlobal();\nexport { toast, dismissToast } from ${JSON.stringify(dir + 'global.ts')};\n`,
-	'live-announcer': `import { installGlobal } from ${JSON.stringify(dir + 'global.ts')};\ninstallGlobal();\nexport { announce } from ${JSON.stringify(dir + 'global.ts')};\n`
+	'live-announcer': `import { installGlobal } from ${JSON.stringify(dir + 'global.ts')};\ninstallGlobal();\nexport { announce } from ${JSON.stringify(dir + 'global.ts')};\n`,
+	'season-decor': seasonModule
 };
-/** Entries without a tag: `elements/strings` sets the default texts (window.kern.strings) and registers the built-in bundles, `elements/accent` brings window.kern.accent. */
+/** Entries without a tag: `elements/strings` sets the default texts (window.kern.strings) and registers the built-in bundles, `elements/accent` brings window.kern.accent, `elements/season` window.kern.season and window.kern.themeTexts. */
 const accentNames = 'accentTokens, accentCss, installAccent, removeAccent, applyAccent, clearAccent, createAccentScript';
 const plain: Record<string, string> = {
 	accent: `import { installGlobal } from ${JSON.stringify(dir + 'global.ts')};
 installGlobal();
 export { ${accentNames} } from ${JSON.stringify(dir + 'global.ts')};
 `,
+	season: seasonModule,
 	strings: `import { installGlobal, registerLocales } from ${JSON.stringify(dir + 'global.ts')};\ninstallGlobal();\nregisterLocales();\nexport { setStrings, resetStrings, getStrings, getLang, registerStrings, setLocale, followLang, en, de } from ${JSON.stringify(dir + 'global.ts')};\n`
 };
 

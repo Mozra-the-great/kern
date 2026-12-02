@@ -162,7 +162,30 @@ export const de: KernBundle = {
 		maxText: 'Höchstens {max} Tags'
 	},
 	terminal: { label: 'Terminal', copyLabel: 'Kopieren', copiedLabel: 'Kopiert' },
-	themeToggle: { toggleLabel: 'Dunkelmodus', menuLabel: 'Design' },
+	themeToggle: {
+		toggleLabel: 'Dunkelmodus',
+		menuLabel: 'Design',
+		decorationsLabel: 'Dekoration zeigen',
+		seasons: {
+			winter: 'Winter',
+			newYear: 'Neujahr',
+			valentine: 'Valentinstag',
+			carnival: 'Karneval',
+			womensDay: 'Frauentag',
+			earthDay: 'Tag der Erde',
+			easter: 'Ostern',
+			europeDay: 'Europatag',
+			pride: 'Pride',
+			autumn: 'Herbst',
+			unityDay: 'Tag der Deutschen Einheit',
+			harvest: 'Erntedank',
+			halloween: 'Halloween',
+			stNicholas: 'Nikolaustag',
+			humanRightsDay: 'Tag der Menschenrechte',
+			advent: 'Advent',
+			christmas: 'Weihnachten'
+		}
+	},
 	timeline: { statuses: { done: 'Erledigt', current: 'Aktuell', upcoming: 'Anstehend', error: 'Fehlgeschlagen' } },
 	toaster: { dismissLabel: 'Schließen', undoLabel: 'Rückgängig', label: 'Benachrichtigungen' }
 };

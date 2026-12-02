@@ -279,7 +279,7 @@ is in the mapping tables of the [consumer guide](consumer-guide.md) and of [test
 
 | Need | Issue |
 | --- | --- |
-| Season and special-day sets (the 17 sets with decorations and the theme button behaviour), an optional feature | [#184](https://github.com/Mozra-the-great/kern/issues/184) |
+| ~~Season and special-day sets (the 17 sets with decorations and the theme button behaviour), an optional feature~~ **met**: `setSeason`, `SeasonDecor`, the season button of `ThemeToggle`, the accessory of `Mascot` (see the paragraph below) | [#184](https://github.com/Mozra-the-great/kern/issues/184) |
 | ~~Theme texts as a DE/EN catalogue that consumers can override~~ **met**: `setThemeTexts`, `themeTexts()`, `deThemeTexts` (see the paragraph below) | [#185](https://github.com/Mozra-the-great/kern/issues/185) |
 
 **Theme texts (#185, met).** The two short facts the theme button shows for each of the 17 season and special-day sets
@@ -293,9 +293,38 @@ no product, operator, domain or handle, and no claim about the product that show
 Christmas, the "runs in your browser" line of Earth Day, the "clear out old files and sites" of New Year and the product name in
 Pride became neutral sentences (an app that wants such a claim sets it with `setThemeTexts`); the Advent line "3 of 4 candles"
 became the template `Today: {lit} of {total} candles.`. No text lets a mascot speak (mascots never speak, no filler copy).
-The theme button that reads them, and the set names, come with the season sets ([#184](https://github.com/Mozra-the-great/kern/issues/184)).
+The theme button that reads them and the set names came with the season sets (#184, below).
 The two catalogue files are in the scope of `neutrality:check`, and a unit test scans the texts for the product name and the
 same patterns.
+
+**Season and special-day sets (#184, met).** The reference (`stuff.css`, `s-*` classes on `<html>`, the `deco-*.svg`
+sprites, pages `BQ` and `BW`) is ported as an optional feature that does nothing until the consumer calls
+`setSeason('auto' | 'off' | <set>, { base, date, timeZone, persist })`. No art had to be added or drawn: the 52 files of
+`assets/code/seasonal/` are byte for byte the reference's `deco-*.svg`, and the pop and line outfits and badges were
+already there for all 17 sets. What kern does differently, and why:
+
+- **Pure date rules on calendar dates.** `seasonOn`, `easterSunday`, `carnival`, `adventSunday`, `harvestSunday`,
+  `seasonWindows` take a `{ year, month, day }` (or `YYYY-MM-DD`), never an instant, so a rule cannot shift by a time
+  zone; a `Date` is read in a given IANA zone first. The windows are the reference's; three gaps it left open are closed:
+  winter runs to the end of February (February 29 too), harvest festival is the week Monday to Sunday that ends on the
+  first Sunday in October, and among overlapping special days the shorter one wins (Women's Day over a Carnival that
+  reaches into March, Valentine's Day over Carnival). Advent starts with its first Sunday (as early as November 27) and
+  wins over Christmas, which is left with December 24 to 26.
+- **One state per page** (`globalThis[Symbol.for('kern.season')]`, like the strings), not classes: the Svelte package and
+  the elements bundle share it, and a component cannot read a class on `<html>` through a shadow root.
+- **Strips in the flow.** The reference draws the strip as a pseudo-element under the header (`top: 100%`), on top of
+  whatever comes next. `SeasonDecor edge="top"` / `edge="bottom"` takes its own height in the flow, so it never covers
+  text or controls.
+- **Backdrop behind the content:** `position: fixed; z-index: -1; pointer-events: none`, the particles moved with
+  `transform` (the reference animates `background-position`, which repaints the page every frame); the larger particle
+  layer is 480 px (6 CSS px per art pixel) instead of 530 px, a whole-number scale like all pixel art in kern.
+- **Gone under forced colours and in print**, still under reduced motion. The accessory of the mascots goes with it.
+- **The theme button** is a button next to the light/dark toggle of `ThemeToggle` that opens a non-modal popover (the
+  reference uses `<details>` in a fixed corner of the page): a page decides where the toggle sits. The switch is "Show
+  decorations" (on by default) instead of a "Hide decorations" checkbox, so the switch is on while the art shows.
+- **The accessory** sits on the mascot inside `Mascot`, with the reference's placement (`accessoryBox`), and the space
+  above the head that a hat needs is reserved, so it covers nothing above the mascot.
+- The art keeps its fixed colours in every theme (it is drawn for the violet stage of `code`); flower has no season art.
 
 Both are parts of [#181](https://github.com/Mozra-the-great/kern/issues/181), the issue that made kern the
 design source. A token that stuffcloud still defines locally and kern lacks is not on the list: stuffcloud#199 files

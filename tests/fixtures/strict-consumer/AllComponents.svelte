@@ -67,6 +67,7 @@
 		StatusDot,
 		Stepper,
 		Sticker,
+		SeasonDecor,
 		Switch,
 		Table,
 		Tabs,
@@ -239,6 +240,7 @@
 	compactScale={maybeNumber}
 	animated={maybeBoolean}
 	label={maybeString}
+	seasonal={maybeBoolean}
 	class={maybeString}
 />
 <Modal
@@ -316,6 +318,8 @@
 	label={maybeString}
 	class={maybeString}
 />
+<SeasonDecor edge={undefined} contained={maybeBoolean} class={maybeString} />
+<SeasonDecor edge="top" />
 <Switch bind:checked label="Switch" hint={maybeString} labelFirst={maybeBoolean} />
 <Table {rows} {columns} caption={maybeString} stack={maybeBoolean} empty={maybeString} />
 <Tabs {tabs} bind:value={text} label={maybeString} look={undefined}>
@@ -326,6 +330,7 @@
 <Terminal {lines} title={maybeString} prompt={maybeString} typewriter={maybeBoolean} speed={maybeNumber} />
 <Textarea bind:value={text} label={maybeString} autosize={maybeBoolean} announce={maybeBoolean} />
 <ThemeToggle {themes} bind:value={text} target={undefined} persist={maybeString} followSystem={maybeBoolean} />
+<ThemeToggle seasonal={maybeBoolean} ondecorations={(visible: boolean) => (checked = visible)} />
 <Timeline items={timeline} label={maybeString} statusLabels={{ done: maybeString }} locale={maybeString} />
 <Toaster
 	position={undefined}

@@ -10,6 +10,9 @@
 <script lang="ts">
 	import { artPath, artUrl, mascotSize, normaliseScale, resolveMascotName, CODE_ART } from './mascots.js';
 	import { observeInView } from './motion.svelte.js';
+	import { seasonArtUrl } from './season.js';
+	import { season } from './season.svelte.js';
+	import { accessoryBox } from './seasons.js';
 
 	interface Props {
 		/** Shipped art: a mascot name (`stuffy`), an alias (`axo`) or a path under `assets/code/` (`mascots/axo`). Gives the pixel grid, and the URL together with `base`. */
@@ -30,10 +33,16 @@
 		animated?: boolean | undefined;
 		/** Text alternative; leave unset for the usual decorative art (hidden from assistive tech). */
 		label?: string | undefined;
+		/**
+		 * Wear the accessory of the active season set (#184) when one of the nine mascots is drawn and `setSeason`
+		 * made a set active (Santa hat, bunny ears …). Default `true`; nothing changes before `setSeason` is called
+		 * or after the visitor switched the decorations off. `false` keeps the plain art.
+		 */
+		seasonal?: boolean | undefined;
 		class?: string | undefined;
 	}
 
-	let { name, src, base, cols, rows, scale = 8, compactScale, animated = true, label, class: cls = '' }: Props = $props();
+	let { name, src, base, cols, rows, scale = 8, compactScale, animated = true, label, seasonal = true, class: cls = '' }: Props = $props();
 
 	const path = $derived(name === undefined ? undefined : artPath(name));
 	/** `data-mascot`: the canonical name for a mascot or an alias, the given path otherwise. */
@@ -48,6 +57,20 @@
 	const size = $derived(mascotSize({ cols: width, rows: height }, factor));
 	// eslint-disable-next-line @typescript-eslint/no-unnecessary-boolean-literal-compare -- plain-JS callers may pass null, which keeps the motion
 	const moving = $derived(animated !== false);
+
+	// The season accessory: one of the nine mascots, a set active, decorations on and a URL for the art (own `base`
+	// first, else the one given to setSeason). Placed in art pixels; space above the art is reserved for the part of
+	// it that rises over the head, so it never covers what stands above the mascot.
+	const page = $derived(season());
+	const cast = $derived(name === undefined ? undefined : resolveMascotName(name));
+	const accessory = $derived(
+		// eslint-disable-next-line @typescript-eslint/no-unnecessary-boolean-literal-compare -- plain-JS callers may pass null, which keeps the default
+		seasonal !== false && cast !== undefined && page.day !== undefined && page.decorations ? accessoryBox(cast, page.day.set) : undefined
+	);
+	const accessoryUrl = $derived(accessory === undefined ? undefined : seasonArtUrl(base ?? page.base, accessory.art));
+	const lift = $derived(
+		accessory === undefined || accessoryUrl === undefined ? 0 : Math.max(0, Math.ceil(accessory.bottom + accessory.height - height))
+	);
 
 	/** `bind:this` sets this to `null` on unmount: guard with `== null`. */
 	let host: HTMLSpanElement | null | undefined = $state();
@@ -89,28 +112,61 @@
 	style:--rows={height}
 	style:--scale={factor}
 	style:--scale-compact={compactFactor}
+	style:--lift={lift === 0 ? undefined : lift}
+	data-accessory={accessory === undefined || accessoryUrl === undefined ? undefined : accessory.art}
 >
-	{#if url !== undefined}
-		<img
-			src={url}
-			alt={label ?? ''}
-			aria-hidden={label === undefined ? 'true' : undefined}
-			width={size.width}
-			height={size.height}
-			decoding="async"
-			draggable="false"
-		/>
-	{/if}
+	<!-- Keyed by the accessory, so art and accessory start their bob together and stay in step. -->
+	{#key accessoryUrl}
+		{#if url !== undefined}
+			<img
+				src={url}
+				alt={label ?? ''}
+				aria-hidden={label === undefined ? 'true' : undefined}
+				width={size.width}
+				height={size.height}
+				decoding="async"
+				draggable="false"
+			/>
+		{/if}
+		{#if accessory !== undefined && accessoryUrl !== undefined}
+			<img
+				class="accessory"
+				src={accessoryUrl}
+				alt=""
+				aria-hidden="true"
+				style:--x={accessory.x}
+				style:--y={accessory.bottom}
+				style:--w={accessory.width}
+				style:--h={accessory.height}
+				decoding="async"
+				draggable="false"
+			/>
+		{/if}
+	{/key}
 </span>
 
 <style>
 	.k-mascot {
+		position: relative;
+		/* content-box: the reserved space above the art adds to the art's own size, whatever the page sets. */
+		box-sizing: content-box;
 		display: inline-block;
 		flex: none;
 		vertical-align: bottom;
 		width: calc(var(--cols) * var(--scale) * 1px);
 		height: calc(var(--rows) * var(--scale) * 1px);
+		padding-block-start: calc(var(--lift, 0) * var(--scale) * 1px);
 		line-height: 0;
+	}
+
+	/* The season accessory (#184), in art pixels of the mascot: on the head, bobbing with it. */
+	.accessory {
+		position: absolute;
+		left: calc(var(--x) * var(--scale) * 1px);
+		bottom: calc(var(--y) * var(--scale) * 1px);
+		width: calc(var(--w) * var(--scale) * 1px);
+		height: calc(var(--h) * var(--scale) * 1px);
+		pointer-events: none;
 	}
 
 	img {
@@ -148,6 +204,20 @@
 		.k-mascot {
 			width: calc(var(--cols) * var(--scale-compact) * 1px);
 			height: calc(var(--rows) * var(--scale-compact) * 1px);
+			padding-block-start: calc(var(--lift, 0) * var(--scale-compact) * 1px);
+		}
+		.accessory {
+			left: calc(var(--x) * var(--scale-compact) * 1px);
+			bottom: calc(var(--y) * var(--scale-compact) * 1px);
+			width: calc(var(--w) * var(--scale-compact) * 1px);
+			height: calc(var(--h) * var(--scale-compact) * 1px);
+		}
+	}
+
+	/* Forced colours: the accessory is season decoration and goes, like the rest of it (SeasonDecor). */
+	@media (forced-colors: active) {
+		.accessory {
+			display: none;
 		}
 	}
 
