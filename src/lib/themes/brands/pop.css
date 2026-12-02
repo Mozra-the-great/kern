@@ -19,6 +19,8 @@
  * - bg-sunken = `line` (hover and track fill); info-soft = `sky` in light.
  * - bg-stage = `green`, Pop's Stage (#188): the field a mascot stands on, the same in both
  *   themes. Nothing but art sits on it (the design puts 19px bold text on it, kern does not).
+ *   stage-outline (#194) is not set: the design draws no border around art on the Stage, the
+ *   mascots carry their own ink outline (5.8:1 on the green), so the base keeps it off.
  * - Sizes: `tap-s` 44px is the smallest target for every pointer, `tap-m` 48px
  *   for icon buttons, `tap-l` 56px for buttons and inputs.
  * - `drop-line` is not used for the drop zone edge: it reaches only ~1.4:1, so the

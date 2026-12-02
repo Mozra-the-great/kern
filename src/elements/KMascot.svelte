@@ -10,7 +10,8 @@
 			compactScale: { type: 'Number', attribute: 'compact-scale' },
 			animated: { type: 'String' },
 			label: { type: 'String' },
-			seasonal: { type: 'String' }
+			seasonal: { type: 'String' },
+			stage: { type: 'Boolean' }
 		}
 	}}
 />
@@ -29,9 +30,10 @@
 	 * @prop animated animated="false" shows the still pose only.
 	 * @prop label Text alternative; without it the art is decorative (alt="", aria-hidden).
 	 * @prop seasonal seasonal="false" keeps the plain art; otherwise one of the nine mascots wears the accessory of the active season set (window.kern.season.set).
+	 * @prop stage The art stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette, the season accessory included.
 	 */
 	import Mascot, { type MascotArt } from '../lib/components/Mascot.svelte';
-	let { name, src, base, cols, rows, scale, compactScale, animated, label, seasonal } = $props();
+	let { name, src, base, cols, rows, scale, compactScale, animated, label, seasonal, stage = false } = $props();
 	const art = $derived((name || undefined) as MascotArt | undefined);
 	const moving = $derived(animated === undefined || animated === null || (animated !== false && animated !== 'false'));
 	const dressed = $derived(seasonal !== false && seasonal !== 'false');
@@ -48,6 +50,7 @@
 	animated={moving}
 	label={label ?? undefined}
 	seasonal={dressed}
+	stage={stage === true}
 />
 
 <style>

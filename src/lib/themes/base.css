@@ -150,6 +150,13 @@
 	 * no control sits on it. Themes whose design has such a panel set it (Code: violet, Pop:
 	 * green, Flower: cream, the colour its art is drawn for); the others keep the sunken ground. */
 	--k-bg-stage: var(--k-bg-sunken);
+	/* the outline the art gets on the stage (#194: `stage` on Mascot and Sticker), drawn around its
+	 * silhouette. Off (0px) unless a theme's design has one: Code gives the art a 2px white border on
+	 * its violet panel. The colour needs 3:1 against --k-bg-stage (tests/tokens/stage-art.test.ts). */
+	--k-stage-outline: transparent;
+	--k-stage-outline-w: 0px;
+	/* the room between the art (with its outline) and the edge of the stage */
+	--k-stage-pad: var(--k-space-3);
 	/* hints under fields and in drop zones; long running copy; disabled items */
 	--k-fg-hint: var(--k-fg-muted);
 	--k-fg-soft: var(--k-fg);
