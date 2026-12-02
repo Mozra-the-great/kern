@@ -9,7 +9,7 @@
  */
 import { render, screen } from '@testing-library/svelte';
 import type { Component } from 'svelte';
-import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi, type MockInstance } from 'vitest';
 import * as kern from '../../src/lib/index.js';
 import { mapSnippet, mapSnippet2, textSnippet } from './helpers.js';
 
@@ -20,6 +20,8 @@ interface Smoke {
 	root: string;
 	/** An element the component must expose to assistive technology: ARIA role and accessible name. */
 	role?: { role: string; name: string | RegExp };
+	/** Page state the component needs before it renders anything (undone after the test). */
+	setup?: () => () => void;
 }
 
 const items = [
@@ -165,6 +167,14 @@ const SMOKE: Record<string, Smoke> = {
 	StatusDot: { props: { status: 'ok' }, root: '.k-status-dot' },
 	StatusMessage: { props: { children: textSnippet('Saved') }, root: '.k-status-message' },
 	Stepper: { props: { steps: items, current: 0 }, root: '.k-stepper', role: { role: 'navigation', name: /.+/ } },
+	SeasonDecor: {
+		props: { edge: 'top' },
+		root: '.k-season-decor',
+		setup: () => {
+			kern.setSeason('christmas', { base: '/assets/code' });
+			return () => kern.resetSeason();
+		}
+	},
 	Sticker: { props: { name: 'qr', base: '/assets/code', label: 'QR code' }, root: '.k-sticker', role: { role: 'img', name: 'QR code' } },
 	Switch: { props: { label: 'Notifications' }, root: '.k-switch', role: { role: 'switch', name: 'Notifications' } },
 	TabLinks: {
@@ -238,6 +248,8 @@ describe('smoke: every exported component', () => {
 		const entry = SMOKE[name];
 		if (!entry) continue;
 		it(`${name} renders, exposes its root and unmounts without errors`, () => {
+			const undo = entry.setup?.();
+			onTestFinished(() => undo?.());
 			const { container, unmount } = render(component, { props: entry.props ?? {} });
 			expect(document.body.querySelector(entry.root), `root ${entry.root}`).not.toBeNull();
 			expect(container.firstElementChild ?? document.body.querySelector(entry.root)).not.toBeNull();

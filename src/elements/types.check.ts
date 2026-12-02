@@ -28,6 +28,9 @@ import type { KernBundle, KernStringsInput } from '../lib/components/strings.js'
 import type { Politeness } from '../lib/components/announcer.js';
 import type { DownloadError, DownloadErrorCode, DownloadOk } from '../lib/components/download.js';
 import type * as A from '../lib/components/accent.js';
+import type * as S from '../lib/components/seasons.js';
+import type * as SS from '../lib/components/season.js';
+import type * as TT from '../lib/components/theme-texts.js';
 
 type Mutual<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 /** Mutually assignable and the same keys (catches a missing or extra optional field). */
@@ -95,5 +98,15 @@ export type Checks = [
 	Assert<Same<E.KernAccentApi['remove'], typeof A.removeAccent>>,
 	Assert<Same<E.KernAccentApi['apply'], typeof A.applyAccent>>,
 	Assert<Same<E.KernAccentApi['clear'], typeof A.clearAccent>>,
-	Assert<Same<E.KernAccentApi['script'], typeof A.createAccentScript>>
+	Assert<Same<E.KernAccentApi['script'], typeof A.createAccentScript>>,
+	Assert<Same<E.SeasonSet, S.SeasonSet>>,
+	Assert<Same<E.SeasonChoice, S.SeasonChoice>>,
+	Assert<Same<E.CalendarDate, S.CalendarDate>>,
+	Assert<Same<E.SeasonDay, S.SeasonDay>>,
+	Assert<Same<E.SeasonArtSource, SS.SeasonArtSource>>,
+	Assert<Same<E.SeasonOptions, SS.SeasonOptions>>,
+	Assert<Same<E.SeasonState, SS.SeasonState>>,
+	Assert<Same<E.ThemeTexts, TT.ThemeTexts>>,
+	Assert<Same<E.ThemeTextsBundle, TT.ThemeTextsBundle>>,
+	Assert<Same<E.ThemeTextsInput, TT.ThemeTextsInput>>
 ];

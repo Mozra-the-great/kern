@@ -339,6 +339,22 @@ const CASES: Record<string, Case> = {
 	StatusDot: 'static',
 	StatusMessage: 'static',
 	Stepper: 'static',
+	SeasonDecor: async (_page, s) => {
+		await s.getByRole('button', { name: 'Start season' }).click();
+		// The art comes in through style:background-image (CSSOM) and <img>: both allowed, nothing inline.
+		await expect(s.locator('.k-season-decor[data-edge="top"]')).toHaveCSS('background-image', /url\(/);
+		await expect(s.locator('.k-season-decor.backdrop .layer').first()).toHaveCSS('background-image', /url\(/);
+		await expect
+			.poll(() => s.locator('img.accessory').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+			.toBe(true);
+		await s.getByRole('button', { name: 'Christmas' }).click();
+		await s.getByRole('switch', { name: 'Show decorations' }).click();
+		await expect(s.locator('.k-season-decor')).toHaveCount(0);
+		await s.getByRole('switch', { name: 'Show decorations' }).click();
+		await _page.keyboard.press('Escape');
+		await s.getByRole('button', { name: 'Stop season' }).click();
+		await expect(s.locator('.k-season-decor')).toHaveCount(0);
+	},
 	Sticker: async (_page, s) => {
 		await expect.poll(() => s.locator('img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
 	},

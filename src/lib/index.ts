@@ -239,3 +239,57 @@ export {
 	stickerUrl
 } from './components/stickers.js';
 export type { StickerCategory, StickerName } from './components/stickers.js';
+export { default as SeasonDecor } from './components/SeasonDecor.svelte';
+export {
+	SEASON_SETS,
+	SEASON_KINDS,
+	SEASON_PRIORITY,
+	SEASON_ART,
+	MASCOT_HEADS,
+	addDays,
+	weekday,
+	compareDates,
+	isCalendarDate,
+	calendarDate,
+	toCalendarDate,
+	easterSunday,
+	carnival,
+	adventSunday,
+	adventCandles,
+	harvestSunday,
+	seasonWindows,
+	seasonSetsOn,
+	seasonOn,
+	isSeasonSet,
+	isSeasonChoice,
+	resolveSeason,
+	seasonArtOf,
+	accessoryBox,
+	seasonFileStem,
+	seasonVectorArt
+} from './components/seasons.js';
+export type {
+	AccessoryBox,
+	CalendarDate,
+	SeasonAccessory,
+	SeasonArt,
+	SeasonChoice,
+	SeasonCorner,
+	SeasonDay,
+	SeasonKind,
+	SeasonParticles,
+	SeasonSet,
+	SeasonStrip,
+	SeasonWindow
+} from './components/seasons.js';
+export {
+	setSeason,
+	resetSeason,
+	getSeason,
+	setSeasonDecorations,
+	seasonArtUrl,
+	createSeasonStore,
+	sharedSeasonStore
+} from './components/season.js';
+export type { SeasonArtSource, SeasonOptions, SeasonState, SeasonStore } from './components/season.js';
+export { season } from './components/season.svelte.js';

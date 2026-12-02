@@ -77,6 +77,8 @@
 		StatusMessage,
 		Stepper,
 		Sticker,
+		SeasonDecor,
+		setSeason,
 		Switch,
 		TabLinks,
 		Table,
@@ -101,6 +103,9 @@
 	import type { Command, DataColumn, MenuEntry, TreeNode } from '@mozra-the-great/kern';
 	import axolotl from '@mozra-the-great/kern/assets/code/mascots/axo.svg?url';
 	import qrSticker from '@mozra-the-great/kern/assets/code/tool-stickers/sticker-qr.svg?url';
+	import snow from '@mozra-the-great/kern/assets/code/seasonal/deco-snow.svg?url';
+	import garland from '@mozra-the-great/kern/assets/code/seasonal/deco-garland.svg?url';
+	import santa from '@mozra-the-great/kern/assets/code/seasonal/deco-santa.svg?url';
 	import { THEME_KEY } from '../../../csp/policy.mjs';
 
 	interface Person extends Record<string, unknown> {
@@ -112,6 +117,9 @@
 		id: string;
 		label: string;
 	}
+
+	// The Christmas set's art as bundled file URLs (#184): the function form of the season art source.
+	const seasonArt: Record<string, string> = { 'seasonal/deco-snow': snow, 'seasonal/deco-garland': garland, 'seasonal/deco-santa': santa };
 
 	let modalOpen = $state(false);
 	let drawerOpen = $state(false);
@@ -375,6 +383,14 @@
 			current={1}
 		/>
 	</section>
+	<section data-csp-case="SeasonDecor">
+		<button type="button" onclick={() => setSeason('christmas', { base: (path) => seasonArt[path] })}>Start season</button>
+		<button type="button" onclick={() => setSeason('off')}>Stop season</button>
+		<div class="season-box"><SeasonDecor contained /></div>
+		<SeasonDecor edge="top" />
+		<Mascot name="stuffy" src={axolotl} scale={4} />
+		<ThemeToggle target={null} />
+	</section>
 	<section data-csp-case="Sticker"><Sticker name="qr" src={qrSticker} scale={4} label="QR code" /></section>
 	<section data-csp-case="Switch"><Switch label="Notifications" bind:checked={switchOn} /></section>
 	<section data-csp-case="TabLinks">
@@ -438,6 +454,10 @@
 </main>
 
 <style>
+	.season-box {
+		position: relative;
+		height: 120px;
+	}
 	:global(body) {
 		margin: 0;
 		background: var(--k-bg);

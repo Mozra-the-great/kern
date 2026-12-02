@@ -1,0 +1,17 @@
+import { sharedSeasonStore, type SeasonState } from './season.js';
+
+/*
+ * Reactive view of the shared season store (see season.ts). Every copy of this module mirrors the store into
+ * its own state, so `setSeason()` and `setSeasonDecorations()` from either build update what is rendered.
+ * Read it inside `$derived`.
+ */
+const store = sharedSeasonStore();
+let current: SeasonState = $state.raw(store.state);
+store.subscribe(() => {
+	current = store.state;
+});
+
+/** The season state of the page: the active set, the art's base URL and the visitor's switch. Reactive. */
+export function season(): SeasonState {
+	return current;
+}

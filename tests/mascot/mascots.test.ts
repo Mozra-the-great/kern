@@ -264,7 +264,9 @@ describe('Mascot stylesheet', () => {
 
 	it('pauses with animation-play-state and never lets the box move', () => {
 		expect(style).toMatch(/\[data-motion='paused'\] img \{\s*animation-play-state: paused;/);
-		expect(style).not.toMatch(/will-change|position:\s*(absolute|fixed)/);
+		// The season accessory (#184) is the one absolutely placed piece, inside the box; the box and the art never are.
+		expect(style.replace(/\.accessory \{[^}]*\}/g, '')).not.toMatch(/will-change|position:\s*(absolute|fixed)/);
+		expect(style).toMatch(/\.accessory \{\s*position: absolute;/);
 	});
 
 	it('does no layout reads and no timers in the script (nothing per frame)', () => {
