@@ -96,6 +96,7 @@
 		HistoryItem,
 		MenuEntry,
 		NavbarItem,
+		NavbarActionsContext,
 		RadioOption,
 		ResizablePanel,
 		SegmentOption,
@@ -145,6 +146,7 @@
 	const commands: Command[] = $derived([{ id: 'c', label: 'C', group: maybeString, keywords: undefined, shortcut: maybeString }]);
 	const menu: MenuEntry[] = $derived([{ id: 'm', label: 'M', href: maybeString, danger: maybeBoolean }, { type: 'separator' }]);
 	const nav: NavbarItem[] = $derived([{ label: 'Home', href: '/', current: maybeBoolean }]);
+	let navbarRef: ReturnType<typeof Navbar> | undefined = $state();
 	const radios: RadioOption[] = $derived([{ value: 'a', label: 'A', hint: maybeString }]);
 	const panels: ResizablePanel[] = $derived([
 		{ id: 'l', label: maybeString, min: maybeNumber },
@@ -267,6 +269,14 @@
 	{#snippet brand()}kern{/snippet}
 	{#snippet actions()}<button type="button">Sign in</button>{/snippet}
 </Navbar>
+<!-- #202: the actions move into the menu panel on narrow widths; the snippet argument closes the panel -->
+<Navbar items={nav} actionsInMenu={maybeBoolean} bind:this={navbarRef}>
+	{#snippet actions({ close }: NavbarActionsContext)}<button type="button" onclick={close}>Search</button>{/snippet}
+</Navbar>
+<Navbar actionsInMenu={undefined}>
+	{#snippet actions(ctx)}<button type="button" onclick={() => ctx.close()}>Search</button>{/snippet}
+</Navbar>
+<button type="button" onclick={() => navbarRef?.close()}>Close the menu</button>
 <NumberInput bind:value={nullableNum} min={maybeNumber} max={maybeNumber} step={maybeNumber} format={undefined} announce={maybeBoolean} />
 <Odometer value={1} duration={maybeNumber} locale={maybeString} />
 <Pagination bind:page={num} pageCount={5} siblings={maybeNumber} onchange={undefined} />

@@ -358,6 +358,14 @@ Streifen (Code: `steps(4)`, nur `transform`), bei „Bewegung reduzieren“ steh
 Themes stellen `--k-progress-period`, `--k-progress-loop` und `--k-progress-ease` ein. Im
 Kontrastmodus (`forced-colors`) bleibt der Balken in `Highlight` sichtbar.
 
+Navbar: Unter 720 px Breite (Container, nicht Fenster) klappen die Links in ein Menü hinter dem
+Menü-Knopf; ohne `items` gibt es weder Knopf noch `<nav>`. `actionsInMenu` (`actions-in-menu`) legt
+dort auch die Aktionen ins Menü, unter die Links: einmal gerendert, breit wieder rechts in der
+Leiste, und der Menü-Knopf erscheint dann auch ohne Links. Eine Aktion schließt das Menü mit
+`close()` aus dem Snippet-Argument (`{#snippet actions({ close })}`), beim Element mit `el.close()`;
+Escape, ein Link und ein Klick daneben schließen es wie bisher. Per Tastatur geöffnet steht der
+Fokus auf dem ersten Link, ohne Links auf der ersten Aktion.
+
 Slots: Tab-Inhalte sind Kinder mit `data-tab="<id>"` (ohne Kinder ist `<k-tabs>` nur die Tab-Leiste), Folien von `<k-carousel>` sind seine
 Kinder. Benannte Slots: `footer` (Modal, Drawer, Card), `media` und `badges` (Card), `actions` (Alert,
 EmptyState, Navbar), `icon` (EmptyState), `brand` (Navbar), `trigger` (Popover, nur Inhalt

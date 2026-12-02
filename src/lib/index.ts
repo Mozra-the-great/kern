@@ -133,7 +133,7 @@ export type { AccordionEntry } from './components/Accordion.svelte';
 export type { MenuEntry } from './components/DropdownMenu.svelte';
 export type { Column } from './components/Table.svelte';
 export type { BreadcrumbItem } from './components/Breadcrumb.svelte';
-export type { NavbarItem } from './components/Navbar.svelte';
+export type { NavbarItem, NavbarActionsContext } from './components/Navbar.svelte';
 export type { PaginationSlot } from './components/Pagination.svelte';
 export type { PopoverPlacement } from './components/Popover.svelte';
 export type { ComboboxOption } from './components/Combobox.svelte';

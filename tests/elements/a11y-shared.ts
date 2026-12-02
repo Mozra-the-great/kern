@@ -397,6 +397,14 @@ export const STATES: Record<string, State> = {
 			await page.locator('#navbar button[aria-expanded]').first().click();
 			await expect(page.locator('#navbar button[aria-expanded=true]').first()).toBeVisible();
 		}
+	},
+	'navbar-menu-actions': {
+		tags: ['k-navbar'],
+		narrow: true,
+		prepare: async (page) => {
+			await page.locator('#navbar-menu button[aria-expanded]').first().click();
+			await expect(page.locator('#navbar-menu [slot=actions]').first()).toBeVisible();
+		}
 	}
 };
 

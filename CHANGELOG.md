@@ -55,6 +55,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   scale, no inline style; under forced colours the panel is `Canvas` and the outline `CanvasText`, in print both go. With
   `stage` on, every one of the 51 Code mascots and stickers reaches 3:1 against the stage (`tests/tokens/stage-art.test.ts`);
   `docs/themes.md`, "Stage".
+- `Navbar`: actions can live in the menu on narrow widths (#202, stuffcloud#202). The new prop `actionsInMenu` (attribute
+  `actions-in-menu` on `<k-navbar>`, default off) moves the `actions` snippet (slot) into the menu panel below the 720 px
+  container breakpoint, under the links, rendered once (on wide widths it stays on the right of the bar as before); the
+  menu button then shows even without `items` (still no `<nav>` without links). The `actions` snippet gets an argument
+  `{ close }` (type `NavbarActionsContext`) so an action can close the panel; the component instance has `close()` too
+  and `<k-navbar>` the method `el.close()`. Below the breakpoint, closing with the focus inside the panel (`close()`, a
+  link) moves the focus to the menu button first, so a dialog the action opens returns it there. Escape that an overlay
+  inside an action handled (`preventDefault`) does not close the panel as well. Opened by
+  keyboard, the focus goes to the first link or, without links, to the first action (also inside a slotted element's
+  shadow root). Escape, a link click and a click outside close the panel as before. A stuffcloud-like header (brand,
+  "Search tools Ctrl K", "Deutsch", "English", one link) measured at 320 px, Code theme: three rows, 161 px, labels broken
+  ("Deuts / ch") without the prop; one row, 80 px, with it.
 
 ## [0.15.0] - 2026-11-26
 

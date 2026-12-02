@@ -5,49 +5,81 @@
 		/** Marks the link of the current page (`aria-current="page"`). */
 		current?: boolean | undefined;
 	}
+
+	/** The argument of the `actions` snippet. */
+	export interface NavbarActionsContext {
+		/**
+		 * Closes the menu panel of narrow widths (does nothing while it is closed). Call it from an action that should
+		 * not leave the panel open, e.g. a search button that opens a dialog. When the focus was inside the panel, it
+		 * goes back to the menu button.
+		 */
+		close: () => void;
+	}
 </script>
 
 <script lang="ts">
 	import { strings } from './strings.svelte.js';
+	import { composedContains, deepActiveElement, focusFirstIn } from './anchor.js';
 	import { tick, type Snippet } from 'svelte';
 
 	interface Props {
-		/** Links of the bar. Without any (omitted or empty) the bar shows only `brand` and `actions`: no menu button, no `<nav>`. */
+		/** Links of the bar. Without any (omitted or empty) the bar shows only `brand` and `actions`: no menu button, no `<nav>` (unless `actionsInMenu` puts the actions in the menu). */
 		items?: readonly NavbarItem[] | undefined;
 		/** Logo or product name, on the left. */
 		brand?: Snippet | undefined;
-		/** Controls on the right, e.g. a theme switch or a sign-in button. Stays in the bar on narrow widths. */
-		actions?: Snippet | undefined;
+		/** Controls on the right, e.g. a theme switch or a sign-in button. Stays in the bar on narrow widths unless `actionsInMenu` is set. Its argument has `close()`, which closes the menu panel. */
+		actions?: Snippet<[NavbarActionsContext]> | undefined;
+		/** Below the 720 px breakpoint, the actions move into the menu panel, under the links (rendered once, in the bar on wide widths). The menu button then shows even without `items`. */
+		actionsInMenu?: boolean | undefined;
 		/** Accessible name of the navigation landmark. */
 		label?: string | undefined;
 		/** Accessible name of the menu button shown on narrow widths. */
 		menuLabel?: string | undefined;
 		class?: string | undefined;
 	}
-	let { items = [], brand, actions, label: labelProp, menuLabel: menuLabelProp, class: cls = '' }: Props = $props();
+	let { items = [], brand, actions, actionsInMenu = false, label: labelProp, menuLabel: menuLabelProp, class: cls = '' }: Props = $props();
 	const label = $derived(labelProp ?? strings().navbar.label);
 	const menuLabel = $derived(menuLabelProp ?? strings().navbar.menuLabel);
 	const uid = $props.id();
 	/* No links, no navigation: the landmark, the panel and the menu button would all be empty. */
 	const hasItems = $derived(items.length > 0);
+	/* The actions live in the panel (below the breakpoint): the panel is a wrapper around the links and the actions. */
+	const menuActions = $derived(actionsInMenu && actions !== undefined);
+	/* Something to show in the panel, so the menu button is there (narrow widths only). */
+	const hasPanel = $derived(hasItems || menuActions);
 
 	let open = $state(false);
 	let header: HTMLElement | undefined = $state();
 	let toggle: HTMLButtonElement | undefined = $state();
 	let panel: HTMLElement | undefined = $state();
 
+	/**
+	 * Closes the menu panel of narrow widths; does nothing while it is closed. When the focus is inside the panel and
+	 * the menu button is shown (narrow widths, where the panel hides), the focus goes to the menu button first, so it is
+	 * not lost, and a dialog the same handler opens afterwards returns the focus there. Also handed to the `actions`
+	 * snippet as `close`.
+	 */
+	export function close(): void {
+		if (!open) return;
+		const active = deepActiveElement();
+		if (panel && active && composedContains(panel, active) && toggle && toggle.getClientRects().length > 0) toggle.focus();
+		open = false;
+	}
+	const context: NavbarActionsContext = { close };
+
 	/* The panel comes before the button in the DOM (it is placed below the bar, and in the bar on wide screens), so
-	 * after a keyboard press the next Tab would leave it behind: move the focus to its first link instead. */
+	 * after a keyboard press the next Tab would leave it behind: move the focus to its first link (or, without links,
+	 * its first action) instead. */
 	async function onToggle(e: MouseEvent) {
 		open = !open;
 		if (!open || e.detail !== 0) return;
 		await tick();
-		panel?.querySelector<HTMLElement>('a')?.focus();
+		if (panel) focusFirstIn(panel);
 	}
 
-	/* Losing the last link closes the panel, so it does not reopen when links come back. */
+	/* Losing the last link (and the actions in the menu) closes the panel, so it does not reopen when they come back. */
 	$effect(() => {
-		if (!hasItems) open = false;
+		if (!hasPanel) open = false;
 	});
 
 	/* Escape closes the panel and gives the focus back to the menu button. */
@@ -55,7 +87,8 @@
 		const el = header;
 		if (!el) return;
 		const onkey = (e: KeyboardEvent) => {
-			if (e.key !== 'Escape' || !open) return;
+			/* An overlay inside an action (a dropdown, a popover) that handled Escape itself keeps the panel open. */
+			if (e.defaultPrevented || e.key !== 'Escape' || !open) return;
 			e.preventDefault();
 			open = false;
 			toggle?.focus();
@@ -71,22 +104,33 @@
 
 <svelte:window onclick={onWindowClick} />
 
+{#snippet links()}
+	<ul>
+		{#each items as item (item.href + item.label)}
+			<li>
+				<a href={item.href} aria-current={item.current ? 'page' : undefined} onclick={close}>{item.label}</a>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
 <header class="k-navbar {cls}" class:open bind:this={header}>
 	<div class="bar">
 		{#if brand}<div class="brand">{@render brand()}</div>{/if}
-		{#if hasItems}
-			<nav class="panel" id="{uid}-panel" bind:this={panel} aria-label={label} data-open={open}>
-				<ul>
-					{#each items as item (item.href + item.label)}
-						<li>
-							<a href={item.href} aria-current={item.current ? 'page' : undefined} onclick={() => (open = false)}>{item.label}</a>
-						</li>
-					{/each}
-				</ul>
-			</nav>
+		{#if menuActions && actions}
+			<div class="panel menu" id="{uid}-panel" bind:this={panel} data-open={open}>
+				{#if hasItems}<nav aria-label={label}>{@render links()}</nav>{/if}
+				<div class="actions">{@render actions(context)}</div>
+			</div>
+		{:else}
+			{#if hasItems}
+				<nav class="panel" id="{uid}-panel" bind:this={panel} aria-label={label} data-open={open}>
+					{@render links()}
+				</nav>
+			{/if}
+			{#if actions}<div class="actions">{@render actions(context)}</div>{/if}
 		{/if}
-		{#if actions}<div class="actions">{@render actions()}</div>{/if}
-		{#if hasItems}
+		{#if hasPanel}
 			<button
 				type="button"
 				bind:this={toggle}
@@ -190,6 +234,19 @@
 	.panel[data-open='true'] {
 		display: block;
 	}
+	/* actionsInMenu: the links, then the actions, which wrap instead of breaking their labels */
+	.panel.menu[data-open='true'] {
+		display: flex;
+		flex-direction: column;
+		gap: var(--k-space-3);
+	}
+	.menu .actions {
+		flex-wrap: wrap;
+	}
+	.menu nav + .actions {
+		padding-top: var(--k-space-3);
+		border-top: var(--k-border-w) solid var(--k-line);
+	}
 	ul {
 		display: grid;
 		gap: var(--k-space-1);
@@ -247,6 +304,21 @@
 		}
 		.actions {
 			margin-left: auto;
+		}
+		/* actionsInMenu on wide widths: the panel is part of the bar, links left, actions right (as without it) */
+		.panel.menu[data-open] {
+			display: flex;
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--k-space-2) var(--k-space-4);
+		}
+		.menu nav {
+			flex: 1;
+		}
+		.menu nav + .actions {
+			padding-top: 0;
+			border-top: 0;
 		}
 	}
 	@media (forced-colors: active) {
