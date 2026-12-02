@@ -111,8 +111,14 @@ CI builds on Node 22 + 24 and on the lowest/newest Svelte inside the `build` job
   (complete `deThemeTexts`, a missing text does not compile), `theme-texts.svelte.ts` (reactive `themeTexts()`), `setThemeTexts`
   & co., state on `globalThis[Symbol.for('kern.themeTexts')]`; the store is `createStringsStore<ThemeTextsInput>()`. The texts carry
   no product, operator or domain and no claim about the app that shows them (an app sets those with `setThemeTexts`), and no
-  mascot speaks them. Both files are in the scope of `neutrality:check`; `tests/unit/theme-texts.test.ts` guards the rest. The
-  custom elements do not load them yet (no element reads them); the season sets (#184) decide how the elements get them.
+  mascot speaks them. Both files are in the scope of `neutrality:check`; `tests/unit/theme-texts.test.ts` guards the rest.
+  `<k-theme-toggle>` reads them; `window.kern.themeTexts` (all-in-one bundle, `elements/season`) sets them.
+- Season sets (#184, optional): `seasons.ts` (pure date rules on calendar dates, never instants; the art of each set),
+  `season.ts` (the page state on `globalThis[Symbol.for('kern.season')]`: off until `setSeason`, art source, the visitor's
+  decorations switch), `season.svelte.ts` (reactive `season()`). `SeasonDecor` (backdrop or `edge` strip), the season button of
+  `ThemeToggle` (set names in `strings.ts` under `themeToggle.seasons`) and the accessory of `Mascot` read it; nothing shows
+  before `setSeason`. Decoration is `aria-hidden`, never takes focus or pointer input, never covers content (strips are in
+  the flow), stands still under reduced motion and is hidden under forced colours. kern draws no new art (`assets/README.md`).
 - Input-only list props and the array fields of exported item types are `readonly X[]` (like SortableList/SelectGrid),
   so a consumer's `readonly` or `as const` data is accepted (#142); copy before `sort`/`splice`/`reverse`. Only bindable
   outputs (`FileDrop.files`, `TagInput.value`, `DataTable.selected`, `TreeView.expanded`, `Resizable.sizes`) and callback

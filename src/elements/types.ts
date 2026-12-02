@@ -425,6 +425,94 @@ export interface KernAccentApi {
 	/** The tokens an accent can set. */
 	readonly tokenNames: readonly string[];
 }
+/** The id of a season or special-day set. */
+export type SeasonSet =
+	| 'winter'
+	| 'newYear'
+	| 'valentine'
+	| 'carnival'
+	| 'womensDay'
+	| 'earthDay'
+	| 'easter'
+	| 'europeDay'
+	| 'pride'
+	| 'autumn'
+	| 'unityDay'
+	| 'harvest'
+	| 'halloween'
+	| 'stNicholas'
+	| 'humanRightsDay'
+	| 'advent'
+	| 'christmas';
+/** `auto` (the set of the day), `off` (nothing) or one set, fixed. */
+export type SeasonChoice = 'auto' | 'off' | SeasonSet;
+/** A calendar date: `month` 1 to 12, `day` 1 to 31. No time, no zone. */
+export interface CalendarDate {
+	readonly year: number;
+	readonly month: number;
+	readonly day: number;
+}
+/** The active set of a day; `candles` is the number of Advent candles lit (1 to 4 for `advent`, else 0). */
+export interface SeasonDay {
+	readonly set: SeasonSet;
+	readonly candles: number;
+}
+/** The URL of the `assets/code/` folder, or a function from a path under it (`seasonal/deco-snow`) to a file URL. */
+export type SeasonArtSource = string | ((path: string) => string | undefined);
+export interface SeasonOptions {
+	/** Where the art is served; without it nothing is drawn (the theme button still shows). */
+	base?: SeasonArtSource | undefined;
+	/** The day to show (default: today): a `Date`, a `YYYY-MM-DD` string or a `CalendarDate`. */
+	date?: Date | string | CalendarDate | undefined;
+	/** IANA time zone in which "today" is read; default the device's zone. */
+	timeZone?: string | undefined;
+	/** `localStorage` key that remembers the visitor's decorations switch. */
+	persist?: string | undefined;
+}
+export interface SeasonState {
+	readonly choice: SeasonChoice;
+	readonly day: SeasonDay | undefined;
+	readonly base: SeasonArtSource | undefined;
+	readonly decorations: boolean;
+	readonly persist: string | undefined;
+}
+/** `window.kern.season`: the season and special-day sets of the page (off until `set` is called). */
+export interface KernSeasonApi {
+	/** Turns the sets on (`auto` or one set) or off; returns the active set. */
+	set(choice: SeasonChoice, options?: SeasonOptions): SeasonDay | undefined;
+	/** Back to off. */
+	reset(): void;
+	/** The season state of the page. */
+	get(): SeasonState;
+	/** The visitor's switch: `false` hides every decoration. */
+	setDecorations(visible: boolean): void;
+	/** The set of a day by the date rules (pure). */
+	on(value: Date | string | CalendarDate, timeZone?: string): SeasonDay | undefined;
+	/** Every set id, in calendar order. */
+	readonly sets: readonly SeasonSet[];
+}
+/** The two facts of every set. */
+export type ThemeTexts = Record<SeasonSet, { first: string; second: string }>;
+/** Any part of the theme texts, and the `lang` (BCP 47) of a bundle. */
+export type ThemeTextsInput = { [K in SeasonSet]?: { first?: string | undefined; second?: string | undefined } | undefined } & {
+	lang?: string | undefined;
+};
+export interface ThemeTextsBundle extends ThemeTexts {
+	lang: string;
+}
+/** `window.kern.themeTexts`: the facts of the theme button's season card. */
+export interface KernThemeTextsApi {
+	/** Sets the texts: a bundle (`kern.themeTexts.de`), a part of the catalogue, or several. Replaces the earlier choice. */
+	set(...inputs: readonly ThemeTextsInput[]): void;
+	reset(): void;
+	get(): ThemeTexts;
+	register(lang: string, bundle: ThemeTextsInput): void;
+	/** Selects the bundle of a language tag (`de-AT` finds `de`); `false` when there is none. */
+	setLocale(lang: string | undefined): boolean;
+	readonly lang: string | undefined;
+	readonly en: ThemeTextsBundle;
+	readonly de: ThemeTextsBundle;
+}
 export interface KernGlobal {
 	toast: ToastFunction;
 	dismissToast(id: number): void;
@@ -432,4 +520,8 @@ export interface KernGlobal {
 	announce: (message: string, politeness?: AnnouncePoliteness) => void;
 	strings: KernStringsApi;
 	accent: KernAccentApi;
+	/** Present when the all-in-one bundle or the `elements/season` entry is loaded. */
+	season?: KernSeasonApi | undefined;
+	/** Present when the all-in-one bundle or the `elements/season` entry is loaded. */
+	themeTexts?: KernThemeTextsApi | undefined;
 }

@@ -1,6 +1,13 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
+	import Popover from './Popover.svelte';
+	import { seasonArtUrl, setSeasonDecorations } from './season.js';
+	import { season } from './season.svelte.js';
+	import { seasonArtOf } from './seasons.js';
 	import { strings } from './strings.svelte.js';
+	import Switch from './Switch.svelte';
+	import { fillThemeText } from './theme-texts.js';
+	import { themeTexts } from './theme-texts.svelte.js';
 	import { pickBySystem, readStoredTheme, themePair, toggleRoles, writeStoredTheme, isDarkTheme, type ThemeOption } from './theme.js';
 
 	interface Props {
@@ -24,9 +31,45 @@
 		label?: string | undefined;
 		/** Called when the user picks a theme (not when the system or the page changes it). */
 		onchange?: ((id: string) => void) | undefined;
+		/**
+		 * Offer the active season set (#184): while `setSeason` made a set active, a button with the set's icon
+		 * and name sits next to the toggle and opens a card with two facts and a switch for the decorations.
+		 * Default `true`; nothing shows before `setSeason` is called. `false` leaves the button out.
+		 */
+		seasonal?: boolean | undefined;
+		/** Called when the user flips the decorations switch of the season card (`true` = show). */
+		ondecorations?: ((visible: boolean) => void) | undefined;
 		class?: string | undefined;
 	}
-	let { themes, value = $bindable(), target, persist, followSystem = false, label, onchange, class: cls = '' }: Props = $props();
+	let {
+		themes,
+		value = $bindable(),
+		target,
+		persist,
+		followSystem = false,
+		label,
+		onchange,
+		seasonal = true,
+		ondecorations,
+		class: cls = ''
+	}: Props = $props();
+
+	// The season button: only while a set is active and the consumer did not opt this toggle out.
+	const page = $derived(season());
+	// eslint-disable-next-line @typescript-eslint/no-unnecessary-boolean-literal-compare -- plain-JS callers may pass null, which keeps the default
+	const seasonDay = $derived(seasonal !== false ? page.day : undefined);
+	const seasonName = $derived(seasonDay === undefined ? '' : strings().themeToggle.seasons[seasonDay.set]);
+	const seasonFacts = $derived.by(() => {
+		if (seasonDay === undefined) return [];
+		const texts = themeTexts()[seasonDay.set];
+		return [texts.first, fillThemeText(texts.second, { lit: seasonDay.candles, total: 4 })];
+	});
+	const seasonIcon = $derived(seasonDay === undefined ? undefined : seasonArtUrl(page.base, seasonArtOf(seasonDay).icon));
+
+	function showDecorations(visible: boolean): void {
+		setSeasonDecorations(visible);
+		ondecorations?.(visible);
+	}
 
 	const list = $derived<readonly ThemeOption[]>(themes ?? themePair(value));
 	const roles = $derived(toggleRoles(list));
@@ -159,6 +202,24 @@
 		</span>
 	</button>
 {/if}
+{#if seasonDay !== undefined}
+	<Popover label={seasonName} placement="bottom-end" class="k-theme-season" triggerVariant="secondary">
+		{#snippet trigger()}
+			{#if seasonIcon !== undefined}<img class="season-icon" src={seasonIcon} alt="" width="24" height="24" draggable="false" />{/if}<span
+				class="season-name"
+			>
+				{seasonName}
+			</span>
+		{/snippet}
+		<div class="season-card" data-season={seasonDay.set}>
+			<p class="season-title">{seasonName}</p>
+			<ul class="season-facts">
+				{#each seasonFacts as fact, i (i)}<li>{fact}</li>{/each}
+			</ul>
+			<Switch label={strings().themeToggle.decorationsLabel} bind:checked={() => page.decorations, (v: boolean) => showDecorations(v)} />
+		</div>
+	</Popover>
+{/if}
 
 <style>
 	/* Two-state: a track with a sun and a moon, the active one raised and filled. */
@@ -252,6 +313,44 @@
 		inset-inline-end: var(--k-space-4);
 		width: 16px;
 		height: 16px;
+	}
+
+	/* The season button (#184): the set's pixel icon and name; the card holds the facts and the switch. */
+	:global(.k-popover.k-theme-season) {
+		margin-inline-start: var(--k-space-2);
+		vertical-align: middle;
+	}
+	.season-icon {
+		flex: none;
+		width: 24px;
+		height: 24px;
+		object-fit: contain;
+		image-rendering: pixelated;
+	}
+	.season-name {
+		white-space: nowrap;
+	}
+	.season-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--k-space-3);
+		max-width: 320px;
+	}
+	.season-title {
+		margin: 0;
+		font-family: var(--k-font-sans);
+		font-size: var(--k-text-md);
+		font-weight: var(--k-weight-heading);
+		color: var(--k-fg);
+	}
+	.season-facts {
+		display: flex;
+		flex-direction: column;
+		gap: var(--k-space-2);
+		margin: 0;
+		padding-inline-start: var(--k-space-5);
+		color: var(--k-fg);
+		line-height: 1.5;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

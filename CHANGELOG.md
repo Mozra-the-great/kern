@@ -23,6 +23,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Season and special-day sets, optional (#184, part of #181): the 17 sets from winter to Christmas with the Code pixel art
+  they bring. Nothing shows until `setSeason('auto' | 'off' | <set>, { base, date, timeZone, persist })` is called
+  (`window.kern.season.set` for the custom elements, from the all-in-one bundle or the new tagless entry `elements/season`).
+  - `SeasonDecor` / `<k-season-decor>`: the backdrop (a few particles and a corner sprite, fixed behind the content,
+    `z-index: -1`, no pointer input) or, with `edge="top"`/`"bottom"`, the set's strip in the flow under the header or above
+    the footer, so it never covers text or controls. Decorative (`aria-hidden`), still under `prefers-reduced-motion`,
+    hidden under `forced-colors` and in print.
+  - `ThemeToggle` / `<k-theme-toggle>`: while a set is active, a season button with the set's icon and name opens a card with
+    its two theme texts and a "Show decorations" switch (`setSeasonDecorations`, remembered with `persist`); new props
+    `seasonal` (default `true`) and `ondecorations` (event `decorations`). New default texts `themeToggle.decorationsLabel` and
+    `themeToggle.seasons.*` (the set names) in English and German.
+  - `Mascot` / `<k-mascot>`: the nine mascots wear the active set's accessory (Santa hat, bunny ears …) on the head, bobbing
+    with them; the space above the head is reserved. New prop `seasonal` (default `true`).
+  - Pure, time-zone-safe date rules on calendar dates: `seasonOn`, `resolveSeason`, `easterSunday`, `carnival`,
+    `adventSunday`, `adventCandles`, `harvestSunday`, `seasonWindows`, `seasonSetsOn`, `calendarDate`, `toCalendarDate`, with
+    the priority special day > holiday > season (`SEASON_PRIORITY`); the art data `SEASON_ART`, `seasonArtOf`, `accessoryBox`,
+    `seasonVectorArt` (the pop and line outfits and badges of a set); `getSeason`, `resetSeason`, `season()` (reactive),
+    `seasonArtUrl`. `base` takes the URL of `assets/code/` or a function from an art path to a bundled file URL.
+  - `window.kern.themeTexts` (all-in-one bundle and `elements/season`): the theme texts for pages without a bundler.
+  - No new art: the 52 seasonal Code sprites are byte-identical to the design reference, the pop and line outfits already
+    cover all 17 sets; the art stays GPL-3.0-or-later like the code.
+
 ### Changed
 - `--k-ok` in Pop light (`#0b7a12` to `#04770d`) and Line light (`#2b7a1c` to `#287718`) is a little darker (#193), so
   `--k-ok` text (`StatusMessage tone="ok"`) passes 4.5:1 on `--k-bg-sunken` as well (4.52:1 and 4.51:1;

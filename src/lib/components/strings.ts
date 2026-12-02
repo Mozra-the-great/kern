@@ -216,7 +216,29 @@ const catalogue = {
 		/** Accessible name of the two-theme toggle button. */
 		toggleLabel: 'Dark mode',
 		/** Accessible name of the menu of three or more themes. */
-		menuLabel: 'Theme'
+		menuLabel: 'Theme',
+		/** The switch in the season card that shows or hides the season decorations (#184). */
+		decorationsLabel: 'Show decorations',
+		/** Name of each season and special-day set, on the theme button and as the title of its card (#184). */
+		seasons: {
+			winter: 'Winter',
+			newYear: 'New Year',
+			valentine: "Valentine's Day",
+			carnival: 'Carnival',
+			womensDay: "Women's Day",
+			earthDay: 'Earth Day',
+			easter: 'Easter',
+			europeDay: 'Europe Day',
+			pride: 'Pride',
+			autumn: 'Autumn',
+			unityDay: 'Unity Day',
+			harvest: 'Harvest festival',
+			halloween: 'Halloween',
+			stNicholas: 'Nicholas Day',
+			humanRightsDay: 'Human Rights Day',
+			advent: 'Advent',
+			christmas: 'Christmas'
+		}
 	},
 	timeline: { statuses: { done: 'Done', current: 'Current', upcoming: 'Upcoming', error: 'Failed' } },
 	toaster: { dismissLabel: 'Dismiss', undoLabel: 'Undo', label: 'Notifications' }

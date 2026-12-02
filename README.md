@@ -386,7 +386,9 @@ Der Name ist der Tag ohne `k-` (`k-segmented-control` → `elements/segmented-co
 `elements/accordion` registriert auch `<k-accordion-item>`; `elements/toaster` exportiert `toast`
 und `dismissToast` und setzt `window.kern`; `elements/live-announcer` exportiert `announce`;
 `elements/strings` (kein Tag) exportiert `setStrings`, `setLocale`, `followLang`, `en`, `de` und weitere
-(siehe [Texte und Sprache](#standardtexte-und-sprache)). Ohne Bundler liegen die Dateien unter
+(siehe [Texte und Sprache](#standardtexte-und-sprache)); `elements/season` (kein Tag) und `elements/season-decor`
+setzen `window.kern.season` und `window.kern.themeTexts` und exportieren `setSeason` und Co.
+(siehe [Saison- und Sondertag-Sets](#saison--und-sondertag-sets-optional)). Ohne Bundler liegen die Dateien unter
 `dist-elements/elements/<name>.js`. Beide Wege lassen sich mischen (die Registrierung ist
 idempotent), dann lädt die Seite aber zwei Kopien der Laufzeit; besser einen Weg wählen.
 
@@ -661,7 +663,8 @@ Die letzte Spalte ist die Verwendung in stuffcloud (aus dessen Referenz), kein V
 und wippt, wann und wo eine Figur auftaucht, entscheidet die Seite. Aliase sind nur andere Schreibweisen
 (`<Mascot name="axo" />` zeichnet Stuffy); `data-mascot` und `MASCOT_NAMES` kennen nur den Hauptnamen,
 `MASCOT_ALIASES` listet die Aliase, `resolveMascotName(name)` löst Namen und Aliase auf (Pfade und
-Unbekanntes ergeben `undefined`). Die Kleider der Figuren je Saison (Hüte, Ohren) sind Saison-Art (#184), keine Besetzung.
+Unbekanntes ergeben `undefined`). Die Kleider der Figuren je Saison (Hüte, Ohren) sind Saison-Art, keine Besetzung (siehe
+„Saison- und Sondertag-Sets“).
 
 Weitere Exporte: `MASCOT_NAMES`, `MASCOT_ALIASES`, `isMascotAlias`, `resolveMascotName`, `artPath`, `artUrl(base, name)`, `normaliseScale`, `integerScale`
 (größte ganze Skala für eine Zielbreite), `mascotSize`, `BOB_PERIOD_MS`, `BOB_OFFSET_PX`,
@@ -732,6 +735,131 @@ stickersOfCategory('network'); // ['subnet', 'mac']
 
 Welche Sticker in welche Kategorie gehören, steht in `assets/README.md` („Tool stickers“), dort auch Lizenz und
 Namensnennung der Grafiken.
+
+## Saison- und Sondertag-Sets (optional)
+
+17 Sets vom Winter bis Weihnachten bringen Deko aus der Code-Pixel-Art mit: ein paar Partikel, die langsam **hinter**
+dem Inhalt fallen, eine Leiste unter dem Header oder über dem Footer, ein Eck-Motiv und ein Accessoire für die
+Maskottchen (Mütze, Hasenohren, Hexenhut …). Der Theme-Button bekommt solange einen Saison-Knopf mit Symbol und Namen
+des Sets; er öffnet eine Karte mit zwei kurzen Fakten (die [Theme-Texte](#theme-texte)) und einem Schalter, mit dem
+Besucher die Deko ausblenden. **Ohne Aufruf passiert nichts:** Bis `setSeason` läuft, zeichnet keine Komponente etwas
+davon.
+
+```svelte
+<script lang="ts">
+  import { setSeason, SeasonDecor, ThemeToggle, Mascot } from '@mozra-the-great/kern';
+
+  // Einmal beim Start: das Set des Tages ('auto'), ein festes ('christmas') oder keins ('off').
+  // base: wo du assets/code/ ausspielst (wie bei Mascot); persist merkt sich den Schalter der Besucher.
+  setSeason('auto', { base: '/art/code', timeZone: 'Europe/Berlin', persist: 'kern-season' });
+</script>
+
+<SeasonDecor />                     <!-- Partikel und Eck-Motiv, fest hinter dem Inhalt -->
+<header>… <ThemeToggle /></header>  <!-- Hell/Dunkel plus Saison-Knopf -->
+<SeasonDecor edge="top" />          <!-- Leiste unter dem Header (nur bei Sets, deren Leiste oben sitzt) -->
+<main>… <Mascot name="stuffy" base="/art/code" /></main>  <!-- trägt das Accessoire des Sets -->
+<SeasonDecor edge="bottom" />       <!-- Leiste über dem Footer -->
+<footer>…</footer>
+```
+
+```html
+<!-- Custom Elements: kern-elements.js (oder elements/season) bringt window.kern.season -->
+<k-season-decor></k-season-decor>
+<header>… <k-theme-toggle></k-theme-toggle></header>
+<k-season-decor edge="top"></k-season-decor>
+<main>…</main>
+<k-season-decor edge="bottom"></k-season-decor>
+<script type="module">
+  kern.season.set('auto', { base: '/art/code' });
+  kern.themeTexts.set(kern.themeTexts.de); // die Fakten auf Deutsch; die Set-Namen kommen mit kern.strings.set(kern.strings.de)
+</script>
+```
+
+**Mit Bundler** (jede Datei bekommt ihre eigene URL) ist `base` eine Funktion vom Pfad unter `assets/code/` zur URL:
+
+```ts
+const art = import.meta.glob<string>('/node_modules/@mozra-the-great/kern/assets/code/seasonal/*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+});
+setSeason('auto', { base: (path) => art[`/node_modules/@mozra-the-great/kern/assets/code/${path}.svg`] });
+```
+
+Liefert die Funktion für ein Teil `undefined`, fehlt nur dieses Teil. Ohne `base` zeigt der Theme-Button den Namen ohne
+Symbol, und Deko und Accessoires bleiben weg.
+
+**Die Sets und ihre Tage** (deutscher Kalender, wie in der Designreferenz; bewegliche Tage werden berechnet):
+
+| Set (`SeasonSet`) | Zeitraum | Deko |
+| --- | --- | --- |
+| `winter` | 3. Januar bis Ende Februar, 27. bis 30. Dezember | Schneeflocken, Eiszapfen (oben), Mütze |
+| `newYear` | 31. Dezember bis 2. Januar | Konfetti, Funken (unten), Feuerwerk, Partyhut |
+| `valentine` | 13. und 14. Februar | Herzen, Herzgirlande (oben), Herz |
+| `carnival` | Weiberfastnacht (Ostern − 52) bis Fastnachtsdienstag (Ostern − 47) | Konfetti, Wimpel (oben), Narrenkappe |
+| `womensDay` | 8. März | Veilchen (unten), Venus-Zeichen, Veilchen |
+| `earthDay` | 22. April | Gras (unten), Erdkugel, Keimling |
+| `easter` | zwei Wochen vor Ostern bis Ostermontag | Eier (unten), Hasenohren |
+| `europeDay` | 9. Mai | EU-Flagge, Sternenkranz |
+| `pride` | 1. bis 30. Juni | Regenbogenlinie (oben), Regenbogen |
+| `autumn` | 1. September bis 30. November | Blätter, Laubhaufen (unten), Blatt |
+| `unityDay` | 3. Oktober | Schwarz-Rot-Gold-Linie (oben), Fahnenband |
+| `harvest` | Woche bis zum ersten Sonntag im Oktober (Montag bis Sonntag) | Blätter, Ernte (unten), Apfel |
+| `halloween` | 24. Oktober bis 2. November | Fledermäuse, Kürbisse (unten), Spinne, Hexenhut |
+| `stNicholas` | 6. Dezember | Stiefel (unten), Mitra |
+| `humanRightsDay` | 10. Dezember | Menschen an der Hand (unten), Taube |
+| `advent` | erster Advent bis 23. Dezember | wie Weihnachten, dazu der Kranz mit 1 bis 4 Kerzen |
+| `christmas` | 1. bis 26. Dezember | Schneeflocken, Lichterkette (oben), Weihnachtsmütze |
+
+Überschneiden sich Zeiträume, gewinnen Sondertage vor Festen (Weihnachten, Advent, Ostern, Halloween, Erntedank) und
+Feste vor Jahreszeiten; unter den Sondertagen der kürzere (`SEASON_PRIORITY`): Der 6. und der 10. Dezember schlagen den
+Advent, der Frauentag den Karneval, wenn der bis in den März reicht. Frühling und Sommer haben bewusst kein Set.
+
+**Datumsregeln als reine Funktionen.** Ein Tag ist ein Kalenderdatum (`{ year, month, day }`), kein Zeitpunkt; deshalb
+ergeben die Regeln in jeder Zeitzone dasselbe. Ein `Date` wird in `timeZone` (IANA, Standard: die Zone des Geräts) in
+ein Datum übersetzt, ein String `YYYY-MM-DD` gilt als dieses Datum (nie als UTC-Zeitpunkt):
+
+| Funktion | Ergebnis |
+| --- | --- |
+| `seasonOn(tag, timeZone?)` | `{ set, candles }` des Tages oder `undefined`; `candles` = brennende Adventskerzen (1 bis 4, sonst 0) |
+| `resolveSeason(wahl, tag, timeZone?)` | wie `seasonOn` für `'auto'`, ein festes Set für ein Set (fester Advent: Kerzen des Tages, außerhalb 4), `undefined` für `'off'` |
+| `easterSunday(jahr)`, `carnival(jahr)`, `adventSunday(jahr, n)`, `adventCandles(tag)`, `harvestSunday(jahr)` | die beweglichen Tage |
+| `seasonWindows(jahr)`, `seasonSetsOn(tag)` | alle Zeiträume eines Jahres; alle Sets eines Tages nach Vorrang |
+| `calendarDate(date, timeZone?)`, `toCalendarDate(wert, timeZone?)` | Kalenderdatum aus `Date` oder `YYYY-MM-DD` |
+| `SEASON_ART`, `seasonArtOf(tag)`, `accessoryBox(maskottchen, set)` | die Code-Art jedes Sets, Kranz mit Kerzen im Advent, Sitz des Accessoires |
+| `seasonVectorArt(set)` | Pfade der Pop- und Line-Grafik des Sets (`pop/outfits/stuffy-<set>.svg`, `line/outfits/…`, `pop/seasonal/badge-<set>.svg`) |
+
+**Zustand der Seite.** `setSeason(wahl, { base, date, timeZone, persist })` gibt das aktive Set zurück und gilt für die
+ganze Seite, beide Builds eingeschlossen (`globalThis[Symbol.for('kern.season')]`, wie die Texte). `getSeason()` liest
+den Zustand, `season()` reaktiv in Svelte, `resetSeason()` schaltet ab. Der Tag wird beim Aufruf bestimmt; wer eine
+Seite über Mitternacht offen hält, ruft `setSeason` noch einmal auf. Im Server-Render gilt der Zustand für alle Anfragen:
+dort `setSeason` nur mit denselben Argumenten für jede Anfrage aufrufen (oder erst im Browser). `setSeasonDecorations(false)`
+ist der Schalter der Besucher (der Theme-Button ruft ihn): Partikel, Leisten, Eck-Motiv und Accessoires verschwinden, der
+Saison-Knopf bleibt, damit man die Deko zurückholen kann. Mit `persist` wird der Schalter in `localStorage` gemerkt.
+
+**Komponenten.**
+
+- `SeasonDecor` / `<k-season-decor>`: ohne `edge` die Kulisse (`position: fixed`, `z-index: -1`, `pointer-events: none`):
+  Sie liegt auf dem Seitenhintergrund und unter allem im Fluss. `contained` hält sie in einer positionierten Box
+  (Vorschau). Mit `edge="top"`/`"bottom"` die Leiste des Sets, **im Fluss** der Seite: Sie nimmt ihre eigene Höhe ein und
+  liegt nie über Text oder Bedienelementen.
+- `ThemeToggle` / `<k-theme-toggle>`: zeigt neben dem Schalter den Saison-Knopf, solange ein Set aktiv ist (ein normales
+  Popover: Enter oder Leertaste öffnet, Escape schließt und gibt den Fokus zurück). `seasonal={false}` (`seasonal="false"`)
+  lässt ihn weg; `ondecorations` (Event `decorations`, `detail`: `true`/`false`) meldet den Schalter der Besucher.
+- `Mascot` / `<k-mascot>`: Die neun Figuren tragen das Accessoire des aktiven Sets, auf dem Kopf und im Takt des Wippens.
+  Über dem Kopf wird der Platz für den Teil reserviert, der hinausragt, damit nichts darüber verdeckt wird.
+  `seasonal={false}` behält die schlichte Figur.
+
+**Barrierefreiheit.** Die Deko ist reine Dekoration: `aria-hidden`, nie fokussierbar, keine Klicks; unter
+`prefers-reduced-motion` steht alles still (auch das Wippen des Accessoires), unter `forced-colors` und im Druck
+verschwindet sie (die festen Farben würden dort nur stören, Bedeutung trägt sie keine). Der Saison-Knopf ist ein
+benannter Button (der Name des Sets) mit Fokusring. Die Grafik hat feste Farben und ist für die violette Bühne des
+Code-Themes gezeichnet; sie erscheint in jedem Theme gleich (Flower hat keine eigene Saison-Art, für Pop und Line gibt
+es Outfits und Plaketten, siehe `seasonVectorArt` und `assets/README.md`).
+
+**Texte.** Die Namen der Sets (`strings().themeToggle.seasons`) und der Schalter (`decorationsLabel`) stehen im
+Textkatalog (`setStrings(de)`), die zwei Fakten je Set in den [Theme-Texten](#theme-texte) (`setThemeTexts(deThemeTexts)`).
+Maskottchen sprechen nie; die Fakten stehen in der Karte, nie neben einer Figur.
 
 ## Formulare und Inhalt: Abgleich mit stuffcloud und nagellacke
 
@@ -1113,7 +1241,7 @@ Bündels (`lang`), sonst die des Browsers. Wer nie ein Bündel wählt, merkt kei
 
 ### Theme-Texte
 
-Der Theme-Button (siehe die Saison- und Sondertag-Sets, [#184](https://github.com/Mozra-the-great/kern/issues/184))
+Der Theme-Button (siehe [Saison- und Sondertag-Sets](#saison--und-sondertag-sets-optional))
 zeigt, solange ein Set aktiv ist, zwei kurze, positive Fakten. Diese Texte sind keine Standardtexte einer
 Komponente, deshalb stehen sie nicht im Katalog von `setStrings`, sondern in einem **eigenen Katalog** mit
 denselben Regeln: getippte Schlüssel, Englisch eingebaut, ein vollständiges deutsches Bündel
@@ -1165,9 +1293,9 @@ setThemeTextsLocale(document.documentElement.lang);
 | `createThemeTextsStore()`, `sharedThemeTextsStore()` | Der Speicher selbst (für Tests oder eigene Anbindung). |
 
 Die Sprache der Theme-Texte ist unabhängig von `setStrings`: Wer die Sprache wechselt, ruft beide auf. Das
-deutsche Bündel ist eine eigene Datei; wer es nicht importiert, liefert es nicht aus. Die Custom Elements
-laden die Theme-Texte noch nicht (kein Element liest sie; der Zustand liegt auf der gemeinsamen Global, sodass
-die Season-Sets aus [#184](https://github.com/Mozra-the-great/kern/issues/184) beide Builds bedienen können).
+deutsche Bündel ist eine eigene Datei; wer es nicht importiert, liefert es nicht aus. Bei den Custom Elements
+liest `<k-theme-toggle>` die Theme-Texte; `window.kern.themeTexts` (All-in-one-Bundle oder `elements/season`) setzt
+sie (`kern.themeTexts.set(kern.themeTexts.de)`), der Zustand ist derselbe wie im Svelte-Paket.
 Neue Sprache im Repo: `theme-texts-de.ts` ist vollständig getypt, ein neuer englischer Text kompiliert erst,
 wenn er auch dort steht.
 
@@ -1383,7 +1511,7 @@ Daten: DataTable (Filter, Sortierung, Seiten, Zeilenauswahl), Stat, Sparkline, H
 Overlays: Modal, Drawer, Tooltip, Popover ·
 Navigation: Navbar, Breadcrumb, Pagination, Stepper, Tabs, TabLinks, Accordion/AccordionItem, TreeView ·
 Effekte: Typewriter, Caret, Scramble, CountUp, Odometer, Marquee, Reveal, Highlight, GridBackground, Terminal ·
-Pixel-Art: Mascot, Sticker ·
+Pixel-Art: Mascot, Sticker, SeasonDecor (Saison- und Sondertag-Sets, optional) ·
 Text und Barrierefreiheit: Prose, SkipLink, LiveAnnouncer, OnlineStatus
 
 Ziel ist ein Umfang wie [cock](https://github.com/JoshiCodes/cock) oder größer.

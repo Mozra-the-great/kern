@@ -63,7 +63,18 @@ describe('the catalogue', () => {
 	});
 
 	it('translates every text, except the few that read the same in German', () => {
-		const same = new Set(['code.label', 'heatmap.cellLabel', 'historyBar.summaryLabel', 'terminal.label', 'timeline.statuses.current']);
+		const same = new Set([
+			'code.label',
+			'heatmap.cellLabel',
+			'historyBar.summaryLabel',
+			'terminal.label',
+			'timeline.statuses.current',
+			// Set names that German uses as they are (#184).
+			'themeToggle.seasons.winter',
+			'themeToggle.seasons.pride',
+			'themeToggle.seasons.halloween',
+			'themeToggle.seasons.advent'
+		]);
 		const german = leaves(de);
 		const unchanged = [...leaves(en)].filter(([path, text]) => german.get(path) === text).map(([path]) => path);
 		expect(unchanged.filter((p) => !same.has(p))).toEqual([]);

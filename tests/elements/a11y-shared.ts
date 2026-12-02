@@ -20,6 +20,7 @@ export const PAGES = [
 	'parity',
 	'primitives',
 	'reorder',
+	'season',
 	'strings',
 	'visual',
 	'visually-hidden'
@@ -528,6 +529,7 @@ export const KEYBOARD: Record<string, 'keys' | 'overlays' | { static: string }> 
 	'k-scroll-area': 'keys',
 	'k-segmented-control': 'keys',
 	'k-select': 'keys',
+	'k-season-decor': { static: 'decoration, hidden from assistive technology; the season button is part of k-theme-toggle' },
 	'k-select-grid': 'keys',
 	'k-skeleton': { static: 'a placeholder' },
 	'k-skip-link': 'keys',

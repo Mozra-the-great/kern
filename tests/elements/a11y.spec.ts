@@ -4,7 +4,8 @@
  * fields with hint and error, CopyButton, DownloadButton, StatusMessage), the feedback components (Progress,
  * Toaster, Modal, Drawer), the navigation and content components (Tabs as a tab bar with badges,
  * TabLinks, CodeBlock, Tile/TileGrid), the sortable list and select grid (reorder, also with a selection and a focus ring), a form of every form element, every element with default texts (strings), and the
- * skip link, live announcer, online status and prose (primitives). The primitives page is also
+ * skip link, live announcer, online status and prose (primitives), and a season set with its decoration, the dressed mascots and the
+ * theme button's season card (season, #184). The primitives page is also
  * checked with the skip link focused and while offline, the states in which those parts are visible.
  * a11y-matrix.spec.ts checks every element on one page, closed and open.
  */
@@ -52,6 +53,15 @@ const cases: Case[] = [
 		}
 	},
 	{ name: 'strings' },
+	{ name: 'season' },
+	{
+		name: 'season',
+		label: 'season page with the season card open',
+		prepare: async (page) => {
+			await page.locator('#toggle .k-theme-season .trigger').click();
+			await expect(page.locator('#toggle .k-theme-season [role="dialog"]')).toBeVisible();
+		}
+	},
 	{ name: 'primitives' },
 	{
 		name: 'primitives',

@@ -87,6 +87,7 @@ import KSortableList from './KSortableList.svelte';
 import KSelectGrid from './KSelectGrid.svelte';
 import KMascot from './KMascot.svelte';
 import KSticker from './KSticker.svelte';
+import KSeasonDecor from './KSeasonDecor.svelte';
 import KProse from './KProse.svelte';
 import KSkipLink from './KSkipLink.svelte';
 import KLiveAnnouncer from './KLiveAnnouncer.svelte';
@@ -115,6 +116,23 @@ import {
 	installGlobal,
 	registerLocales
 } from './global.js';
+import {
+	installSeasonGlobal,
+	setSeason,
+	resetSeason,
+	getSeason,
+	setSeasonDecorations,
+	seasonOn,
+	SEASON_SETS,
+	setThemeTexts,
+	resetThemeTexts,
+	getThemeTexts,
+	getThemeTextsLang,
+	registerThemeTexts,
+	setThemeTextsLocale,
+	themeTextsEn,
+	deThemeTexts
+} from './season-global.js';
 
 export const elements = {
 	KButton,
@@ -202,6 +220,7 @@ export const elements = {
 	KSelectGrid,
 	KMascot,
 	KSticker,
+	KSeasonDecor,
 	KProse,
 	KSkipLink,
 	KLiveAnnouncer,
@@ -226,9 +245,24 @@ export {
 	setLocale,
 	followLang,
 	en,
-	de
+	de,
+	setSeason,
+	resetSeason,
+	getSeason,
+	setSeasonDecorations,
+	seasonOn,
+	SEASON_SETS,
+	setThemeTexts,
+	resetThemeTexts,
+	getThemeTexts,
+	getThemeTextsLang,
+	registerThemeTexts,
+	setThemeTextsLocale,
+	themeTextsEn,
+	deThemeTexts
 };
 
 for (const [name, component] of Object.entries(elements)) define(tagOf(name), component as ElementComponent);
 installGlobal();
 registerLocales();
+installSeasonGlobal();

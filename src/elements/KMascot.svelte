@@ -9,7 +9,8 @@
 			scale: { type: 'Number' },
 			compactScale: { type: 'Number', attribute: 'compact-scale' },
 			animated: { type: 'String' },
-			label: { type: 'String' }
+			label: { type: 'String' },
+			seasonal: { type: 'String' }
 		}
 	}}
 />
@@ -27,11 +28,13 @@
 	 * @prop compactScale Scale at max-width 760px; defaults to scale.
 	 * @prop animated animated="false" shows the still pose only.
 	 * @prop label Text alternative; without it the art is decorative (alt="", aria-hidden).
+	 * @prop seasonal seasonal="false" keeps the plain art; otherwise one of the nine mascots wears the accessory of the active season set (window.kern.season.set).
 	 */
 	import Mascot, { type MascotArt } from '../lib/components/Mascot.svelte';
-	let { name, src, base, cols, rows, scale, compactScale, animated, label } = $props();
+	let { name, src, base, cols, rows, scale, compactScale, animated, label, seasonal } = $props();
 	const art = $derived((name || undefined) as MascotArt | undefined);
 	const moving = $derived(animated === undefined || animated === null || (animated !== false && animated !== 'false'));
+	const dressed = $derived(seasonal !== false && seasonal !== 'false');
 </script>
 
 <Mascot
@@ -44,6 +47,7 @@
 	compactScale={compactScale ?? undefined}
 	animated={moving}
 	label={label ?? undefined}
+	seasonal={dressed}
 />
 
 <style>

@@ -26,7 +26,6 @@ const EXEMPT: Record<string, string> = {
 	Link: 'a link: LinkText with an underline and an outline ring, from the user agent palette',
 	LiveAnnouncer: 'visually hidden live regions',
 	Marquee: 'moving text; its pause button has a border',
-	Mascot: 'an image, which forced colors leave alone',
 	Odometer: 'text',
 	RelativeTime: 'text with a dotted underline',
 	Reveal: 'an animation wrapper',
