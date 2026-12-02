@@ -378,8 +378,10 @@ const CASES: Record<string, Case> = {
 		states: [{ name: 'open vs closed chevron', a: '#collapsible-open .trigger', b: '#collapsible-closed .trigger' }]
 	},
 	'k-color-picker': {
-		edge: ['#color .k-color', '#color .swatch-btn'],
-		focus: [['#color input[type=text]', '#color .k-color'], '#color .swatch-btn']
+		edge: ['#color .k-color', '#color .swatch-btn', '#color-button .swatch-btn', '#color-button .chip'],
+		focus: [['#color input[type=text]', '#color .k-color'], '#color .swatch-btn', '#color-button .swatch-btn'],
+		// the chip keeps a border of its own in the button without a text field (#201)
+		uses: [['#color-button .chip', 'border-top-color', 'ButtonText']]
 	},
 	'k-combobox': {
 		edge: ['#combobox .k-combobox', '#combobox .toggle'],

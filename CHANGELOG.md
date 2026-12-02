@@ -24,6 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `ColorPicker` without its own text field (#201, from stuffcloud#202): `field={false}` (`<k-color-picker no-field>`) renders
+  only the swatch button and the same panel (area, hue, opacity, swatches). The button is named by `pickerLabel` plus the current
+  value, is `--k-control-h` high (and at least `--k-tap-target` wide and high) so it sits next to an `Input`, and carries `id` and
+  `class`; there is no `Field` wrapper, label, hint, error or invalid text (the host has them). `value` / `onchange` / `change`
+  work as before and carry `#rrggbb` (`#rrggbbaa` with `alpha`); the host sets `value` from its own parser (any notation).
+  The chip keeps its border under forced colours. Default stays `true`.
 - Season and special-day sets, optional (#184, part of #181): the 17 sets from winter to Christmas with the Code pixel art
   they bring. Nothing shows until `setSeason('auto' | 'off' | <set>, { base, date, timeZone, persist })` is called
   (`window.kern.season.set` for the custom elements, from the all-in-one bundle or the new tagless entry `elements/season`).

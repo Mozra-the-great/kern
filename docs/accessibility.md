@@ -85,7 +85,7 @@ ansieht. Details und wie man eine Spec lokal startet: [`docs/testing.md`](testin
 - **Overlays ohne Portal:** ein Vorfahr mit `transform`, `filter` oder `contain` verschiebt Popover, Menüs und
   Kalender; die Bedienung bleibt, die Lage kann falsch sein.
 - **ColorPicker** behält im Kontrastmodus die Farben seiner Muster (sie sind der Inhalt); nur die Ränder werden
-  Systemfarben.
+  Systemfarben, auch der Rand des Farbmusters im Knopf ohne Textfeld (`field={false}`).
 
 ## Was die App beiträgt
 

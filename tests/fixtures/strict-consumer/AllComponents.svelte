@@ -189,7 +189,15 @@
 <Checkbox bind:checked bind:indeterminate={open} label={maybeString} hint={maybeString} />
 <Code code={maybeString} language={maybeString} block={maybeBoolean} startLine={maybeNumber} />
 <Collapsible bind:open label={maybeString} look={undefined} ontoggle={undefined}>Content</Collapsible>
-<ColorPicker bind:value={text} label={maybeString} alpha={maybeBoolean} name={maybeString} announce={maybeBoolean} />
+<ColorPicker bind:value={text} label={maybeString} alpha={maybeBoolean} name={maybeString} announce={maybeBoolean} field={maybeBoolean} />
+<ColorPicker
+	bind:value={text}
+	field={false}
+	pickerLabel={maybeString}
+	alpha={maybeBoolean}
+	swatches={['#f00', { value: '#0f0', label: 'Green' }]}
+	onchange={(v) => (text = v)}
+/>
 <Combobox options={comboOptions} bind:value={text} label={maybeString} placeholder={maybeString} announce={maybeBoolean} />
 <CommandPalette {commands} bind:open hotkey={maybeString} onselect={undefined} />
 <ContextMenu items={menu} label={maybeString} longPress={maybeNumber}>Area</ContextMenu>
