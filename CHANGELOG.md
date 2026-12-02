@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-02
+
 ### Added
 - `ColorPicker` without its own text field (#201, from stuffcloud#202): `field={false}` (`<k-color-picker no-field>`) renders
   only the swatch button and the same panel (area, hue, opacity, swatches). The button is named by `pickerLabel` plus the current
