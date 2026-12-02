@@ -1049,6 +1049,39 @@ bzw. `role="listitem"` auf sich); weitere Attribute gehen an das Wurzelelement.
 </TileGrid>
 ```
 
+**Table und DataTable: Zeilenköpfe, Knopfspalten, Zellen über mehrere Spalten** (#198, #199, #200). Drei
+optionale Felder einer Spalte (`Column`, `DataColumn`, beim Element `TableColumn`):
+
+- `rowHeader: true`: die Zellen der Spalte sind Zeilenköpfe (`<th scope="row">`, Rolle `rowheader`); ein Screenreader
+  nennt jede Zeile beim Namen („Host, example.org“). Für die erste Spalte, höchstens eine. Sie sehen aus wie Zellen, in
+  `--k-fg` mit dem Gewicht der Überschriften; als Karte (bis 760 px) ist der Zeilenkopf die Titelzeile der Karte.
+- `labelHidden: true`: der Spaltenkopf ist nur für Hilfsmittel da (eine Spalte mit Kopieren-Knöpfen oder Symbolen); der
+  Text steht unsichtbar in der Kopfzelle, die Karten drucken für die Zellen kein Label. Eine `sortable` Spalte behält
+  ihren sichtbaren Text (der Sortierknopf braucht ihn); dort wirkt `labelHidden` nicht.
+- `span: (row) => number`: über wie viele Spalten die Zelle dieser Spalte in einer Zeile reicht (`colspan`); die
+  verdeckten Zellen fallen weg. `Infinity` reicht bis zum Ende der Zeile, unter 1 zählt als 1. Als Karte ist eine solche
+  Zelle eine Zeile ohne Label. Die Spalte braucht wie jede einen `key` aus der Zeile; den Inhalt zeichnet wie sonst
+  `cell` (oder bei `DataTable` `format`). Beim Element ist `span` eine Funktion und geht nur über die Eigenschaft `columns`.
+
+```svelte
+<Table
+	caption="MAC-Adressen"
+	columns={[
+		{ key: 'input', label: 'Eingabe', rowHeader: true, mono: true },
+		{ key: 'normal', label: 'Normalisiert', span: (r) => (r.error ? Infinity : 1) },
+		{ key: 'type', label: 'Typ' },
+		{ key: 'copy', label: 'Kopieren', labelHidden: true }
+	]}
+	{rows}
+>
+	{#snippet cell({ row, column, value })}
+		{#if column.key === 'normal' && row.error}{row.error}
+		{:else if column.key === 'copy'}<CopyButton text={row.normal} label="{row.input} kopieren" />
+		{:else}{value}{/if}
+	{/snippet}
+</Table>
+```
+
 ## Sortieren und Auswählen: Abgleich mit stuffcloud
 
 | stuffcloud                                      | kern                                                                    |

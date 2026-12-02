@@ -4,7 +4,7 @@
  * `bind:sortDir`, `aria-sort`, `onsort`, numbers and strings), paging (`pageSize`, `bind:page`, the Pagination
  * labels, 0 = all), selection (`selectable`, `bind:selected`, `onselect`, `rowKey`, row labels from
  * `rowLabelKey`, the indeterminate select-all box of the page), loading placeholders, the empty texts, the
- * `cell` snippet and the layout props.
+ * `cell` snippet, the layout props and the column flags `rowHeader` (#198), `labelHidden` (#199) and `span` (#200).
  */
 import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
@@ -394,6 +394,85 @@ describe('DataTable', () => {
 		});
 		expect(column(0)).toEqual(['name:alpha report']);
 		expect(column(1)).toEqual(['size:30']);
+	});
+});
+
+describe('DataTable: row headers, hidden header labels and spanning cells (#198, #199, #200)', () => {
+	interface Line extends Record<string, unknown> {
+		id: string;
+		input: string;
+		normal?: string | undefined;
+		kind?: string | undefined;
+		error?: string | undefined;
+	}
+	const lines: Line[] = [
+		{ id: 'a', input: 'b-line', normal: 'B', kind: 'unicast' },
+		{ id: 'b', input: 'a-line', error: 'Not valid' },
+		{ id: 'c', input: 'c-line', normal: 'C', kind: 'multicast' }
+	];
+	const lineColumns: DataColumn<Line>[] = [
+		{ key: 'input', label: 'Input', rowHeader: true, sortable: true },
+		{ key: 'normal', label: 'Normalised', span: (r) => (r.error ? 2 : 1), format: (v, r) => r.error ?? String(v) },
+		{ key: 'kind', label: 'Kind' },
+		{ key: 'id', label: 'Copy', labelHidden: true }
+	];
+	const headerTexts = (): string[] => screen.getAllByRole('rowheader').map((h) => h.textContent.trim());
+
+	it('renders row headers that sort, filter and get selected with their rows', async () => {
+		const user = userEvent.setup();
+		render(DataTable<Line>, { columns: lineColumns, rows: lines, caption: 'Lines', selectable: true, rowKey: 'id' });
+		expect(headerTexts()).toEqual(['b-line', 'a-line', 'c-line']);
+		for (const h of screen.getAllByRole('rowheader')) {
+			expect(h.tagName).toBe('TH');
+			expect(h.getAttribute('scope')).toBe('row');
+			// the checkbox comes first, the row header right after it
+			expect(h.previousElementSibling?.classList.contains('sel')).toBe(true);
+		}
+		await user.click(screen.getByRole('button', { name: 'Input' }));
+		expect(headerTexts()).toEqual(['a-line', 'b-line', 'c-line']);
+		// the checkbox is named by the first column, the row header
+		await user.click(screen.getByRole('checkbox', { name: 'Select a-line' }));
+		expect(bodyRows()[0]?.classList.contains('selected')).toBe(true);
+		await user.type(screen.getByRole('searchbox'), 'multicast');
+		expect(headerTexts()).toEqual(['c-line']);
+	});
+
+	it('names a labelHidden column for assistive technology only and leaves the label out of the stacked cells', () => {
+		render(DataTable<Line>, { columns: lineColumns, rows: lines, caption: 'Lines' });
+		const header = screen.getByRole('columnheader', { name: 'Copy' });
+		expect(header.querySelector('.sr')?.textContent).toBe('Copy');
+		expect(bodyRows().map((r) => r.lastElementChild?.classList.contains('nolabel'))).toEqual([true, true, true]);
+		expect(document.querySelectorAll('tbody .nolabel')).toHaveLength(3);
+	});
+
+	it('ignores labelHidden on a sortable column', () => {
+		render(DataTable<Line>, {
+			columns: [{ key: 'input', label: 'Input', sortable: true, labelHidden: true }],
+			rows: lines,
+			caption: 'Lines'
+		});
+		expect(screen.getByRole('button', { name: 'Input' }).querySelector('.sr')).toBeNull();
+		expect(document.querySelector('tbody .nolabel')).toBeNull();
+	});
+
+	it('lets a cell span the remaining columns of its row, also when sorted and filtered', async () => {
+		const user = userEvent.setup();
+		render(DataTable<Line>, { columns: lineColumns, rows: lines, caption: 'Lines' });
+		const bad = bodyRows()[1] as HTMLElement;
+		const cells = within(bad).getAllByRole('cell');
+		// it covers Normalised and Kind; the Copy cell after them stays
+		expect(cells).toHaveLength(2);
+		expect(cells[0]?.getAttribute('colspan')).toBe('2');
+		expect(cells[0]?.classList.contains('spans')).toBe(true);
+		expect(cells[0]?.textContent.trim()).toBe('Not valid');
+		expect(cells[1]?.classList.contains('nolabel')).toBe(true);
+		expect(within(bodyRows()[0] as HTMLElement).getAllByRole('cell')).toHaveLength(3);
+		await user.click(screen.getByRole('button', { name: 'Input' }));
+		expect(bodyRows()[0]?.querySelector('[colspan]')?.textContent.trim()).toBe('Not valid');
+		expect(bodyRows()[1]?.querySelector('[colspan]')).toBeNull();
+		// the formatted text of the spanning cell is what the filter finds
+		await user.type(screen.getByRole('searchbox'), 'valid');
+		expect(headerTexts()).toEqual(['a-line']);
 	});
 });
 

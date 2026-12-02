@@ -1,10 +1,11 @@
 /**
  * data-utils.ts: the shared helpers of the data components. `fill` (string templates), `tipAnchor` (tooltip
  * position inside a wrapper), the locale-safe `numberFormat` / `dateFormat`, `withDefaults` (option merge that
- * ignores `undefined`) and `joinIds` (`aria-describedby` lists; also covered in tests/components).
+ * ignores `undefined`), `joinIds` (`aria-describedby` lists; also covered in tests/components) and `rowCells` (the cells of a
+ * table row with their `colspan`, #200).
  */
 import { describe, expect, it } from 'vitest';
-import { dateFormat, fill, joinIds, numberFormat, tipAnchor, withDefaults } from '../../src/lib/components/data-utils.js';
+import { dateFormat, fill, joinIds, numberFormat, rowCells, tipAnchor, withDefaults } from '../../src/lib/components/data-utils.js';
 
 function box(left: number, top: number, width: number): HTMLElement {
 	const rect = { left, top, width, height: 10, right: left + width, bottom: top + 10, x: left, y: top };
@@ -67,5 +68,38 @@ describe('joinIds', () => {
 	it('is undefined when nothing is left', () => {
 		expect(joinIds()).toBeUndefined();
 		expect(joinIds(null, ' ')).toBeUndefined();
+	});
+});
+
+describe('rowCells', () => {
+	interface R {
+		error?: string | undefined;
+	}
+	interface C {
+		key: string;
+		span?: ((row: R) => number) | undefined;
+	}
+	const spans = (columns: readonly C[], row: R): string[] => rowCells(columns, row).map((c) => `${c.column.key}:${c.span}`);
+	const plain: C[] = [{ key: 'a' }, { key: 'b' }, { key: 'c' }];
+
+	it('gives every column one cell without span', () => {
+		expect(spans(plain, {})).toEqual(['a:1', 'b:1', 'c:1']);
+		expect(spans([], {})).toEqual([]);
+	});
+
+	it('lets a cell cover the following columns of its row only', () => {
+		const columns: C[] = [{ key: 'a' }, { key: 'b', span: (r) => (r.error ? Infinity : 1) }, { key: 'c' }, { key: 'd' }];
+		expect(spans(columns, { error: 'bad' })).toEqual(['a:1', 'b:3']);
+		expect(spans(columns, {})).toEqual(['a:1', 'b:1', 'c:1', 'd:1']);
+	});
+
+	it('cuts a span at the end of the row and rounds it down', () => {
+		expect(spans([{ key: 'a', span: () => 2.9 }, { key: 'b' }, { key: 'c' }], {})).toEqual(['a:2', 'c:1']);
+		expect(spans([{ key: 'a' }, { key: 'b', span: () => 9 }], {})).toEqual(['a:1', 'b:1']);
+	});
+
+	it('counts a span below 1 or not a number as 1', () => {
+		for (const value of [0, -3, 0.5, Number.NaN])
+			expect(spans([{ key: 'a', span: () => value }, { key: 'b' }], {})).toEqual(['a:1', 'b:1']);
 	});
 });

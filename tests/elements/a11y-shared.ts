@@ -22,6 +22,7 @@ export const PAGES = [
 	'reorder',
 	'season',
 	'strings',
+	'table-headers',
 	'visual',
 	'visually-hidden'
 ] as const;

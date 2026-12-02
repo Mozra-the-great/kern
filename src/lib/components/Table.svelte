@@ -5,7 +5,23 @@
 		align?: 'start' | 'end' | 'center' | undefined;
 		/** Set in the mono family: numbers, ids. */
 		mono?: boolean | undefined;
+		/** A button sorts the rows by this column. Its label stays visible, also with `labelHidden`. */
 		sortable?: boolean | undefined;
+		/**
+		 * Cells of this column are the row headers (`<th scope="row">`): a screen reader names each row by them. Give it to
+		 * the first column, at most one; on a phone (`stack`) the row header is the title line of the card.
+		 */
+		rowHeader?: boolean | undefined;
+		/**
+		 * The header text is for assistive technology only (a column of buttons or icons); the cells of a stacked card print
+		 * no label either. Has no effect on a `sortable` column: a sort button needs its visible text.
+		 */
+		labelHidden?: boolean | undefined;
+		/**
+		 * How many columns the cell of this column covers in a row (`colspan`); the cells it covers are not rendered. Below
+		 * 1 counts as 1, `Infinity` covers the rest of the row. On a phone (`stack`) a spanning cell is one line without a label.
+		 */
+		span?: ((row: R) => number) | undefined;
 	}
 </script>
 
@@ -13,6 +29,7 @@
 	import { strings } from './strings.svelte.js';
 	import type { Snippet } from 'svelte';
 	import { hasFocus, watchScrollRegion } from './scroll-region.js';
+	import { rowCells } from './data-utils.js';
 
 	interface Props {
 		columns: readonly Column<Row>[];
@@ -106,7 +123,7 @@
 									<path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" />
 								</svg>
 							</button>
-						{:else}{c.label}{/if}
+						{:else if c.labelHidden}<span class="sr">{c.label}</span>{:else}{c.label}{/if}
 					</th>
 				{/each}
 			</tr>
@@ -114,10 +131,19 @@
 		<tbody>
 			{#each sorted as row, i (i)}
 				<tr>
-					{#each columns as c (c.key)}
-						<td data-align={c.align ?? 'start'} class:mono={c.mono} data-label={c.label}>
+					{#each rowCells(columns, row) as { column: c, span } (c.key)}
+						<svelte:element
+							this={c.rowHeader ? 'th' : 'td'}
+							scope={c.rowHeader ? 'row' : undefined}
+							colspan={span > 1 ? span : undefined}
+							data-align={c.align ?? 'start'}
+							class:mono={c.mono}
+							class:spans={span > 1}
+							class:nolabel={c.labelHidden && !c.sortable}
+							data-label={c.label}
+						>
 							{#if cell}{@render cell({ row, column: c, value: row[c.key] })}{:else}{row[c.key] ?? ''}{/if}
-						</td>
+						</svelte:element>
 					{/each}
 				</tr>
 			{:else}
@@ -212,15 +238,27 @@
 	th svg.desc {
 		transform: rotate(180deg);
 	}
-	td {
+	td,
+	tbody th {
 		padding: var(--k-space-3) var(--k-space-4);
 		border-bottom: var(--k-border-w) solid var(--k-line);
 		vertical-align: middle;
 	}
-	tbody tr:last-child td {
+	/* A row header (#198) looks like a cell whose text names the row: full colour and the heading weight, not the label style of the column headers. */
+	tbody th {
+		background: none;
+		color: var(--k-fg);
+		font-family: inherit;
+		font-size: inherit;
+		font-weight: var(--k-weight-heading);
+		text-transform: none;
+		letter-spacing: normal;
+		white-space: normal;
+	}
+	tbody tr:last-child :is(td, th) {
 		border-bottom: 0;
 	}
-	tbody tr:hover td {
+	tbody tr:hover :is(td, th) {
 		background: var(--k-selected);
 	}
 	[data-align='end'] {
@@ -243,6 +281,10 @@
 			border: 0;
 			background: none;
 			overflow: visible;
+		}
+		/* In a table that is a block the caption would shrink to its longest word; it takes the width of the cards instead. */
+		.stack caption {
+			display: block;
 		}
 		.stack thead {
 			position: absolute;
@@ -270,7 +312,7 @@
 			background: none;
 			overflow: visible;
 		}
-		.stack.sortable th {
+		.stack.sortable thead th {
 			position: absolute;
 			width: 1px;
 			height: 1px;
@@ -279,7 +321,7 @@
 			clip: rect(0 0 0 0);
 			border: 0;
 		}
-		.stack.sortable th.sortable {
+		.stack.sortable thead th.sortable {
 			position: static;
 			display: inline-flex;
 			align-items: center;
@@ -296,7 +338,8 @@
 		.stack table,
 		.stack tbody,
 		.stack tr,
-		.stack td {
+		.stack td,
+		.stack tbody th {
 			display: block;
 		}
 		.stack tr {
@@ -321,13 +364,28 @@
 			letter-spacing: var(--k-label-tracking);
 			text-align: left;
 		}
-		.stack td.empty::before {
+		.stack td.empty::before,
+		.stack td.nolabel::before,
+		.stack td.spans::before {
 			content: none;
 		}
-		.stack tbody tr:last-child td {
+		/* No label: the content (a button, an icon) sits where the values of the other lines sit. */
+		.stack td.nolabel {
+			justify-content: flex-end;
+		}
+		/* A spanning cell (#200) is one line of its own, read from the start like a sentence. */
+		.stack td.spans {
+			justify-content: flex-start;
+			text-align: left;
+		}
+		/* The row header is the title line of the card, without the column label (#198). */
+		.stack tbody th {
+			text-align: left;
+		}
+		.stack tbody tr:last-child :is(td, th) {
 			border-bottom: var(--k-border-w) solid var(--k-line);
 		}
-		.stack tr td:last-child {
+		.stack tr :is(td, th):last-child {
 			border-bottom: 0;
 		}
 	}
@@ -343,7 +401,7 @@
 		th svg:not(.active) {
 			opacity: 0.5;
 		}
-		tbody tr:hover td {
+		tbody tr:hover :is(td, th) {
 			outline: 1px solid Highlight;
 			outline-offset: -1px;
 		}

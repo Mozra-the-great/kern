@@ -54,3 +54,26 @@ export function joinIds(...ids: readonly (string | null | undefined)[]): string 
 	for (const list of ids) for (const id of (list ?? '').split(/\s+/)) if (id !== '' && !present.includes(id)) present.push(id);
 	return present.length ? present.join(' ') : undefined;
 }
+
+/** A column of a table row whose cell is rendered, and how many columns that cell covers (`colspan`). */
+export interface RowCell<C> {
+	column: C;
+	span: number;
+}
+
+/**
+ * The cells of one table row (#200): every column that no spanning cell before it covers, with the number of columns
+ * its cell covers. A column's `span(row)` that is below 1 or not a number counts as 1; one that reaches past the last
+ * column covers the rest of the row (`Infinity` = all the remaining columns). Without `span` every column is one cell.
+ */
+export function rowCells<R, C extends { span?: ((row: R) => number) | undefined }>(columns: readonly C[], row: R): RowCell<C>[] {
+	const cells: RowCell<C>[] = [];
+	for (let i = 0; i < columns.length;) {
+		const column = columns[i];
+		const wanted = column.span ? Math.floor(column.span(row)) : 1;
+		const span = Math.min(columns.length - i, wanted >= 1 ? wanted : 1);
+		cells.push({ column, span });
+		i += span;
+	}
+	return cells;
+}
