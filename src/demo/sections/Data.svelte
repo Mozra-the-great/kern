@@ -53,6 +53,38 @@
 		{ key: 'oui', label: 'OUI', mono: true }
 	];
 
+	/* Wide tables without cards (`stack={false}`): they scroll inside their box; the hidden header and caption stay inside it (#209) */
+	type Wide = { name: string; brand: string; finish: string; batch: string; shelf: string; note: string; open: string };
+	const wide: Wide[] = [
+		{
+			name: 'Mintgrün',
+			brand: 'Lackwerk',
+			finish: 'Creme',
+			batch: 'B-2041-0815',
+			shelf: 'Regal 3, Fach 12',
+			note: 'Zweimal lackieren',
+			open: '1'
+		},
+		{
+			name: 'Beerenrot',
+			brand: 'Farbkontor',
+			finish: 'Glitzer',
+			batch: 'B-2042-0933',
+			shelf: 'Regal 1, Fach 4',
+			note: 'Trocknet langsam',
+			open: '2'
+		}
+	];
+	const wideColumns: DataColumn<Wide>[] = [
+		{ key: 'name', label: 'Name', rowHeader: true },
+		{ key: 'brand', label: 'Marke' },
+		{ key: 'finish', label: 'Finish' },
+		{ key: 'batch', label: 'Charge', mono: true },
+		{ key: 'shelf', label: 'Lagerplatz' },
+		{ key: 'note', label: 'Hinweis' },
+		{ key: 'open', label: 'Öffnen', labelHidden: true, align: 'end' }
+	];
+
 	/* DataTable */
 	type Polish = { name: string; brand: string; finish: string; price: number; stock: number; added: string };
 	const names = [
@@ -237,6 +269,16 @@
 			{#if column.key === 'normal' && row.error}<span class="problem">{row.error}</span>{:else}{value ?? ''}{/if}
 		{/snippet}
 	</Table>
+</section>
+
+<section>
+	<h2>Breite Tabellen ohne Karten</h2>
+	<p class="muted m0">
+		Mit <code>stack={'{false}'}</code> bleibt die Tabelle eine Tabelle und scrollt in ihrem Rahmen; Überschrift und Beschriftung der letzten Spalte
+		sind nur für Hilfstechnik da.
+	</p>
+	<Table caption="Breite Tabelle" captionHidden stack={false} columns={wideColumns} rows={wide} />
+	<DataTable caption="Breite Datentabelle" captionHidden stack={false} columns={wideColumns} rows={wide} rowKey="name" />
 </section>
 
 <section>

@@ -32,6 +32,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   (new baseline entry `Sticker (bundled)`, +10 % over 12.3 kB gzip, and the bundle must not contain the category tables), and
   `size-budget.mjs --update <name>` rewrites only the named baseline entries.
 
+### Fixed
+- `Table` / `DataTable` (and `<k-table>` / `<k-data-table>`): a visually hidden column header (`labelHidden`) or caption
+  (`captionHidden`) in a table that scrolls sideways (`stack={false}`, or wider than its container) no longer widens the page
+  (#209). The hidden text is absolutely positioned and resolved against the initial containing block, so the scrolling box did
+  not clip it and a 1 px span at the far end of the table made the page scroll sideways (WCAG 1.4.10 reflow). The scrolling
+  box (`.k-table`) is now `position: relative`, so it is the containing block and clips the hidden text; the table still
+  scrolls inside its box.
+
 ## [0.16.0] - 2026-12-02
 
 ### Added
