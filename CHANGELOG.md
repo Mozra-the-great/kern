@@ -51,6 +51,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   - `window.kern.themeTexts` (all-in-one bundle and `elements/season`): the theme texts for pages without a bundler.
   - No new art: the 52 seasonal Code sprites are byte-identical to the design reference, the pop and line outfits already
     cover all 17 sets; the art stays GPL-3.0-or-later like the code.
+- Optional stage for `Mascot` and `Sticker` (#194): the new prop `stage` (attribute `stage` on `<k-mascot>` and `<k-sticker>`,
+  default off) paints `--k-bg-stage` behind the art, with room around it (`--k-stage-pad`, default `--k-space-3`; on a mascot
+  also the bob height above), and draws the theme's outline around the art's silhouette, a season accessory included. New
+  tokens `--k-stage-outline` (colour) and `--k-stage-outline-w` (whole pixels, 0 to 4): off in `base.css` (`transparent`,
+  `0px`); Code (every variant and the `stuffcloud*` names) sets 2px `#ffffff`, the white border of the design reference's
+  stickers on the violet panel (4.23:1 on `#8b5cf6`, recorded as `kern:#194` in `code.tokens.json`). Pop, Flower and Line
+  have no such outline in their designs and keep it off. CSS only: hard `drop-shadow` steps that stay crisp at every integer
+  scale, no inline style; under forced colours the panel is `Canvas` and the outline `CanvasText`, in print both go. With
+  `stage` on, every one of the 51 Code mascots and stickers reaches 3:1 against the stage (`tests/tokens/stage-art.test.ts`);
+  `docs/themes.md`, "Stage".
 
 ## [0.15.0] - 2026-11-26
 

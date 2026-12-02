@@ -288,7 +288,7 @@
 	<section data-csp-case="Link"><Link href="#main">Link</Link></section>
 	<section data-csp-case="LiveAnnouncer"><p>LiveAnnouncer is mounted at the top of the page.</p></section>
 	<section data-csp-case="Marquee"><Marquee label="Ticker" speed={60}>News · More news · Even more news</Marquee></section>
-	<section data-csp-case="Mascot"><Mascot name="stuffy" src={axolotl} scale={4} label="Axolotl" /></section>
+	<section data-csp-case="Mascot"><Mascot name="stuffy" src={axolotl} scale={4} label="Axolotl" stage /></section>
 	<section data-csp-case="Modal">
 		<Modal bind:open={modalOpen} title="Modal" description="A modal dialog">
 			Modal content
@@ -391,7 +391,7 @@
 		<Mascot name="stuffy" src={axolotl} scale={4} />
 		<ThemeToggle target={null} />
 	</section>
-	<section data-csp-case="Sticker"><Sticker name="qr" src={qrSticker} scale={4} label="QR code" /></section>
+	<section data-csp-case="Sticker"><Sticker name="qr" src={qrSticker} scale={4} label="QR code" stage /></section>
 	<section data-csp-case="Switch"><Switch label="Notifications" bind:checked={switchOn} /></section>
 	<section data-csp-case="TabLinks">
 		<TabLinks

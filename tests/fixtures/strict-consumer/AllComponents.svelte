@@ -249,6 +249,7 @@
 	animated={maybeBoolean}
 	label={maybeString}
 	seasonal={maybeBoolean}
+	stage={maybeBoolean}
 	class={maybeString}
 />
 <Modal
@@ -324,6 +325,7 @@
 	scale={maybeNumber}
 	compactScale={maybeNumber}
 	label={maybeString}
+	stage={maybeBoolean}
 	class={maybeString}
 />
 <SeasonDecor edge={undefined} contained={maybeBoolean} class={maybeString} />

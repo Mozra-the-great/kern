@@ -243,6 +243,8 @@ const CASES: Record<string, Case> = {
 	},
 	Mascot: async (_page, s) => {
 		await expect.poll(() => s.locator('img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+		// On the stage (#194): the panel and the outline come from the stylesheet alone, nothing inline.
+		await expect(s.locator('.k-mascot[data-stage] .art')).toHaveCSS('filter', /drop-shadow/);
 	},
 	Modal: async (page) => {
 		await page.getByRole('button', { name: 'Open modal' }).click();
@@ -357,6 +359,7 @@ const CASES: Record<string, Case> = {
 	},
 	Sticker: async (_page, s) => {
 		await expect.poll(() => s.locator('img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+		await expect(s.locator('.k-sticker[data-stage] img')).toHaveCSS('filter', /drop-shadow/);
 	},
 	Switch: async (_page, s) => {
 		await s.getByText('Notifications').click();

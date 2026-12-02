@@ -2141,6 +2141,7 @@ Code pixel art (a mascot or any shipped SVG) through &lt;img>, at whole-number s
 | `animated` | `boolean` | `true` | `false` shows the still pose only. Reduced-motion users always get the still pose. |
 | `label` | `string` |  | Text alternative; leave unset for the usual decorative art (hidden from assistive tech). |
 | `seasonal` | `boolean` | `true` | Wear the accessory of the active season set (#184) when one of the nine mascots is drawn and `setSeason` made a set active (Santa hat, bunny ears …). Default `true`; nothing changes before `setSeason` is called or after the visitor switched the decorations off. `false` keeps the plain art. |
+| `stage` | `boolean` |  | Stand on the stage (#194): paint `--k-bg-stage` behind the art and draw the theme's outline (`--k-stage-outline`, `--k-stage-outline-w`; Code: 2px white) around its silhouette, the season accessory included. Default `false`. |
 | `class` | `string` | `''` |  |
 
 ### Element: Attribute und Properties
@@ -2157,6 +2158,7 @@ Code pixel art (a mascot or any shipped SVG) through &lt;img>, at whole-number s
 | `animated` | `animated` | `string` | `true` (wie Mascot) | animated="false" shows the still pose only. |
 | `label` | `label` | `string` |  | Text alternative; without it the art is decorative (alt="", aria-hidden). |
 | `seasonal` | `seasonal` | `string` | `true` (wie Mascot) | seasonal="false" keeps the plain art; otherwise one of the nine mascots wears the accessory of the active season set (window.kern.season.set). |
+| `stage` | `stage` | `boolean` | `false` | The art stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette, the season accessory included. |
 
 ### Element: Ereignisse
 
@@ -3784,6 +3786,7 @@ One tool sticker (pixel art) through &lt;img>, at whole-number scales, in the ar
 | `scale` | `number` | `4` | Whole CSS pixels per art pixel (fractions are cut off, minimum 1). |
 | `compactScale` | `number` |  | Scale on phones (max-width 760px); defaults to `scale`. |
 | `label` | `string` |  | Text alternative; leave unset for the usual decorative sticker (hidden from assistive tech). |
+| `stage` | `boolean` |  | Stand on the stage (#194): paint `--k-bg-stage` behind the sticker and draw the theme's outline (`--k-stage-outline`, `--k-stage-outline-w`; Code: 2px white) around its silhouette. Default `false`. |
 | `class` | `string` | `''` |  |
 
 ### Element: Attribute und Properties
@@ -3796,6 +3799,7 @@ One tool sticker (pixel art) through &lt;img>, at whole-number scales, in the ar
 | `scale` | `scale` | `number` | `4` (wie Sticker) | Whole CSS pixels per art pixel (default 4). |
 | `compact-scale` | `compactScale` | `number` |  | Scale at max-width 760px; defaults to scale. |
 | `label` | `label` | `string` |  | Text alternative; without it the sticker is decorative (alt="", aria-hidden). |
+| `stage` | `stage` | `boolean` | `false` | The sticker stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette. |
 
 ### Element: Ereignisse
 

@@ -100,7 +100,7 @@ Außenmaße, der Rand zählt mit.
 eigenen Wert auf einen anderen zeigen: `--k-accent-mark` (Akzent als Markierung ohne Text: Fortschritt,
 aktiver Tab, gewählter Rand; braucht 3:1), `--k-line-strong` (Rand von Karten, Dialogen, Toasts,
 Menüs), `--k-line-dashed` (Ablagefläche), `--k-surface-info|ok|warn|danger|selected` (Grund ganzer
-Statusflächen), `--k-bg-code`/`--k-fg-code`, `--k-bg-stage` (die Fläche, auf der ein Maskottchen oder Sticker steht: Code violett, Pop grün, Flower creme, sonst `--k-bg-sunken`; [Stage](docs/themes.md#stage-the-panel-behind-a-mascot-188)), `--k-fg-hint`, `--k-fg-soft`, `--k-fg-disabled`,
+Statusflächen), `--k-bg-code`/`--k-fg-code`, `--k-bg-stage` (die Fläche, auf der ein Maskottchen oder Sticker steht: Code violett, Pop grün, Flower creme, sonst `--k-bg-sunken`; [Stage](docs/themes.md#stage-the-panel-behind-a-mascot-188)), `--k-stage-outline`/`--k-stage-outline-w`/`--k-stage-pad` (Umriss und Luft der Art mit `stage` auf `Mascot`/`Sticker`: Code 2 px weiß, sonst aus), `--k-fg-hint`, `--k-fg-soft`, `--k-fg-disabled`,
 `--k-shadow-sm` und die Zwischenabstände `--k-space-2-5|3-5|6-5` (10/14/28 px). Welche
 Stuffcloud-Variable welchem Token entspricht, steht in [`docs/themes.md`](docs/themes.md).
 
@@ -614,7 +614,10 @@ stuffclouds ADR 0008). `Mascot` (Custom Element `<k-mascot>`) zeigt **jede** mit
   (`visibilitychange`); `data-motion` ist `running`, `paused` oder `still`;
 - bei `prefers-reduced-motion: reduce` die stille Pose (per CSS, folgt einer Änderung ohne Reload),
   `animated={false}` ebenso;
-- dekorativ (`alt=""`, `aria-hidden`), mit `label` ein benanntes Bild; kein Text, kein Canvas.
+- dekorativ (`alt=""`, `aria-hidden`), mit `label` ein benanntes Bild; kein Text, kein Canvas;
+- optional auf der Bühne: `stage` (Attribut `stage`) malt `--k-bg-stage` hinter die Figur, mit Luft rundum
+  (`--k-stage-pad`, oben zusätzlich die Wipp-Höhe), und zieht den Umriss des Themes um ihre Silhouette, ein
+  Saison-Accessoire eingeschlossen (siehe „Sticker“, Bühne).
 
 **Regel: Maskottchen sprechen nie, und es gibt keinen Füllertext.** Keine Sprechblasen, keine Begrüßungen, kein
 Marketingtext neben der Figur: Seiten tragen Beschriftungen, Zustand und Daten. Eine Figur ist Beiwerk, nie der
@@ -707,21 +710,31 @@ Art, dieselbe URL-Regel, aber ein Sticker bewegt sich nie.
 - feste Farben: die Grafik bringt ihre eigenen mit und folgt keinem Theme, gezeichnet für eine dunkle Fläche;
 - dekorativ (`alt=""`, `aria-hidden`, nie fokussierbar), mit `label` ein benanntes Bild. `label` nur setzen, wenn der
   Sticker allein sagt, was gemeint ist; steht der Name des Tools daneben, bleibt er dekorativ;
-- ein `<img>` auf eine Datei vom eigenen Origin, also reicht `img-src 'self'` (keine `data:`-URIs, siehe „Mascot“, CSP).
+- ein `<img>` auf eine Datei vom eigenen Origin, also reicht `img-src 'self'` (keine `data:`-URIs, siehe „Mascot“, CSP);
+- optional auf der Bühne (#194): `stage` (Attribut `stage`) malt `--k-bg-stage` hinter den Sticker, mit `--k-stage-pad`
+  Luft (Standard `--k-space-3`), und zieht den Umriss des Themes um seine Silhouette: `--k-stage-outline` und
+  `--k-stage-outline-w` (ganze Pixel, 0 bis 4). Code zeichnet 2 px Weiß wie die Design-Referenz (4,23:1 auf dem Violett,
+  so erreicht jeder der 51 Code-Sticker und -Maskottchen 3:1), Pop, Flower und Line haben in ihren Designs keinen Umriss
+  und lassen ihn aus. Nur CSS (harte `drop-shadow`-Schritte, scharf in jeder ganzen Skala, kein Inline-Style); bei
+  erzwungenen Farben ist die Fläche `Canvas` und der Umriss `CanvasText`, im Druck fallen beide weg
+  ([docs/themes.md](docs/themes.md#stage-outline-194)).
 
 ```svelte
 <script>
   import { Sticker } from '@mozra-the-great/kern';
   import qr from '@mozra-the-great/kern/assets/code/tool-stickers/sticker-qr.svg?url';
+  import json from '@mozra-the-great/kern/assets/code/tool-stickers/sticker-json.svg?url';
 </script>
 
 <Sticker name="qr" src={qr} />
 <Sticker name="pdf-merge" base="/art/code" scale={6} compactScale={4} label="PDFs zusammenfügen" />
+<Sticker name="json" src={json} stage />
 ```
 
 ```html
 <k-sticker name="qr" base="/art/code" scale="6"></k-sticker>
 <k-sticker name="pdf-merge" base="/art/code" label="PDFs zusammenfügen"></k-sticker>
+<k-sticker name="json" base="/art/code" stage></k-sticker>
 ```
 
 `name` ist typisiert (`StickerName`, die Liste steht in `STICKER_NAMES`); ein unbekannter Name aus untypisiertem Code
