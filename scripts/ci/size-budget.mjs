@@ -6,6 +6,8 @@
 //   consumer imports it: `import { Sticker } from '@mozra-the-great/kern'`, minified, JS and CSS together.
 //   It guards the import graph of `Sticker` (it must not pull the sticker category tables or anything else
 //   it does not draw with); it needs `npm run package` (part of `npm run build`) first,
+// - `Sticker` on top of an app shell that has `Mascot` and `CODE_ART` (#208): the files of a lazy page that
+//   imports `Sticker`. They must hold the component and none of the art tables the shell already carries,
 // and fails when one of them grows more than 10 % over scripts/ci/size-baseline.json.
 // A size is the sum of the files a browser loads for that import, chunks shared once.
 // Usage: node scripts/ci/size-budget.mjs [--update [name ...]]
@@ -56,9 +58,12 @@ for (const [name, entries] of Object.entries(groups)) {
 
 /**
  * Bundles `source` (a module that imports from the package output) the way an app build does and returns
- * the size of every emitted .js and .css file. Vite is a dev dependency, loaded only here.
+ * the size of the emitted .js and .css files. Vite is a dev dependency, loaded only here.
+ * With `page` (the source of a second module, `./page.js`) the entry is a shell that loads that page lazily,
+ * and only the files of the page count: everything the shell loads up front is left out, so the number is what
+ * the page costs on top of the shell (`absent` is searched in those files only).
  */
-async function bundled(source, absent = []) {
+async function bundled(source, absent = [], page = undefined) {
 	const entryFile = join(pkgDist, 'index.js');
 	try {
 		readFileSync(entryFile);
@@ -71,16 +76,34 @@ async function bundled(source, absent = []) {
 	const dir = mkdtempSync(join(tmpdir(), 'kern-size-'));
 	try {
 		const input = join(dir, 'entry.js');
-		writeFileSync(input, source(pathToFileURL(entryFile).href));
+		const pkg = pathToFileURL(entryFile).href;
+		writeFileSync(input, source(pkg));
+		if (page !== undefined) writeFileSync(join(dir, 'page.js'), page(pkg));
 		const out = join(dir, 'out');
 		await build({
 			root: dir,
 			configFile: false,
 			logLevel: 'silent',
 			plugins: [svelte({ configFile: false })],
-			build: { outDir: out, emptyOutDir: true, minify: true, rollupOptions: { input } }
+			build: { outDir: out, emptyOutDir: true, minify: true, manifest: page !== undefined, rollupOptions: { input } }
 		});
-		const files = readdirSync(out, { recursive: true, encoding: 'utf8' }).filter((f) => /\.(js|css)$/.test(f));
+		let files = readdirSync(out, { recursive: true, encoding: 'utf8' })
+			.filter((f) => /\.(js|css)$/.test(f))
+			.map((f) => f.replaceAll('\\', '/'));
+		if (page !== undefined) {
+			// What the shell loads up front: its entry chunk, the chunks it imports statically and their CSS.
+			const manifest = JSON.parse(readFileSync(join(out, '.vite/manifest.json'), 'utf8'));
+			const upfront = new Set();
+			const visit = (key) => {
+				const chunk = manifest[key];
+				if (chunk === undefined || upfront.has(chunk.file)) return;
+				upfront.add(chunk.file);
+				for (const css of chunk.css ?? []) upfront.add(css);
+				for (const dep of chunk.imports ?? []) visit(dep);
+			};
+			for (const [key, chunk] of Object.entries(manifest)) if (chunk.isEntry === true) visit(key);
+			files = files.filter((f) => !upfront.has(f));
+		}
 		let raw = 0;
 		let gzip = 0;
 		const leaked = [];
@@ -102,8 +125,26 @@ async function bundled(source, absent = []) {
 // string only they contain (the category id "hosting"): it must not appear in a bundle that only draws a sticker.
 const sticker = await bundled((pkg) => `import { Sticker } from ${JSON.stringify(pkg)};\nconsole.log(Sticker);\n`, ['hosting']);
 result['Sticker (bundled)'] = sticker;
-const leakedIntoSticker = sticker.leaked.length > 0;
-if (leakedIntoSticker) console.error(`The bundled Sticker contains the sticker category tables (found: ${sticker.leaked.join(', ')}).`);
+let leakedFailed = sticker.leaked.length > 0;
+if (leakedFailed) console.error(`The bundled Sticker contains the sticker category tables (found: ${sticker.leaked.join(', ')}).`);
+
+// An app whose shell already has `Mascot` and `CODE_ART` and loads a page with `Sticker` lazily (#208): the files of
+// that page are what `Sticker` costs there. The grids must come from the shell's `CODE_ART`, not from a copy in the
+// page, and the page must not carry the name list either: a grid key (`sticker-qr`) or a name (`pdf-merge`) in the
+// page's files means a copy.
+const lazy = await bundled(
+	(pkg) =>
+		`import { Mascot, CODE_ART } from ${JSON.stringify(pkg)};\nconsole.log(Mascot, CODE_ART);\nimport('./page.js').then((m) => console.log(m.default));\n`,
+	['sticker-qr', 'pdf-merge'],
+	(pkg) => `import { Sticker } from ${JSON.stringify(pkg)};\nexport default Sticker;\n`
+);
+result['Sticker on top of Mascot'] = lazy;
+if (lazy.leaked.length > 0) {
+	leakedFailed = true;
+	console.error(
+		`A lazy page with Sticker carries its own copy of the sticker grids or names (found: ${lazy.leaked.join(', ')}); they must come from CODE_ART.`
+	);
+}
 
 const kb = (n) => `${(n / 1024).toFixed(1)} kB`;
 let baseline = (() => {
@@ -129,7 +170,7 @@ if (updateAt !== -1) {
 	console.log(`Baseline written (${entries.map(([k]) => k).join(', ')}): ${baselineFile}`);
 }
 
-let failed = leakedIntoSticker;
+let failed = leakedFailed;
 console.log('| bundle | files | raw | gzip | budget gzip (+10 %) |');
 console.log('|---|---:|---:|---:|---:|');
 for (const [name, v] of Object.entries(result)) {

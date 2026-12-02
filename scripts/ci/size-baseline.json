@@ -12,7 +12,11 @@
 		"gzip": 33389
 	},
 	"Sticker (bundled)": {
-		"raw": 34380,
-		"gzip": 12645
+		"raw": 34080,
+		"gzip": 12519
+	},
+	"Sticker on top of Mascot": {
+		"raw": 2877,
+		"gzip": 1197
 	}
 }

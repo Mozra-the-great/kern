@@ -23,6 +23,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- A page that draws a `Sticker` in an app whose shell already has `Mascot` and `CODE_ART` is smaller (#208, follow-up to 0.16.1):
+  `isStickerName` (what `Sticker` asks before it draws) now looks the sticker's file up in `CODE_ART`, the one grid table `Mascot`
+  shares, instead of searching the 42-name list, so the page's chunk no longer carries `STICKER_NAMES` (a copy of the grids was
+  never in it: `stickerGrid` already read `CODE_ART`). The result is the same for every input; `STICKER_NAMES` and every other
+  export are unchanged. Measured with Vite 8 on a shell with `Mascot` + `CODE_ART` and lazy pages with `Sticker` (minified, raw /
+  gzip bytes): the page's script 1705 / 952 to 1406 / 758 (-194 B gzip), its CSS 1581 / 484 unchanged, so `Sticker` costs
+  1.4 kB gzip per page before and 1.2 kB after, which is the component itself. `npm run size` guards this with the new baseline
+  entry `Sticker on top of Mascot` (the files of a lazy page with `Sticker`, +10 %, and it fails when the page carries a grid
+  key or a sticker name); `Sticker (bundled)` is 12.2 kB gzip (was 12.3).
+
 ## [0.16.1] - 2026-12-02
 
 ### Changed

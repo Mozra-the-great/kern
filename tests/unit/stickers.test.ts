@@ -53,6 +53,21 @@ describe('sticker names', () => {
 		expect(isStickerName('')).toBe(false);
 		expect(isStickerName(undefined)).toBe(false);
 		expect(isStickerName(42)).toBe(false);
+		expect(isStickerName('__proto__')).toBe(false);
+		expect(isStickerName('toString')).toBe(false);
+		expect(isStickerName(' qr')).toBe(false);
+		expect(isStickerName('QR')).toBe(false);
+		expect(isStickerName({ toString: () => 'qr' })).toBe(false);
+	});
+
+	it('knows exactly the names the catalogue has files for (#208: isStickerName asks CODE_ART, not the list)', () => {
+		const prefix = 'tool-stickers/sticker-';
+		const inCatalogue = Object.keys(CODE_ART)
+			.filter((key) => key.startsWith(prefix))
+			.map((key) => key.slice(prefix.length))
+			.sort();
+		expect(inCatalogue).toEqual([...STICKER_NAMES].sort());
+		for (const name of STICKER_NAMES) expect(isStickerName(name)).toBe(true);
 	});
 });
 
