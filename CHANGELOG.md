@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.16.3] - 2026-12-03
+
 ### Changed
 - The dev dependency `svelte` is raised from 5.58.0 to 5.59.2 (range `^5.59.2`; the peer range `^5.20.0` is unchanged, the lowest-Svelte CI job still builds against it) and the size budgets are raised accordingly (operator decision KF12, 2026-12-03: "switch to Svelte 5.59+ and raise the size budgets by about 5 kB"; follow-up to #222, Dependabot #219).
   5.60.0 and 5.60.1 were not taken: they are younger than the 7-day Dependabot cooldown, 5.59.2 is the newest older one.
