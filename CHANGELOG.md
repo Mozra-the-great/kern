@@ -23,6 +23,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- The dev dependency `svelte` is raised from 5.58.0 to 5.59.2 (range `^5.59.2`; the peer range `^5.20.0` is unchanged, the lowest-Svelte CI job still builds against it) and the size budgets are raised accordingly (operator decision KF12, 2026-12-03: "switch to Svelte 5.59+ and raise the size budgets by about 5 kB"; follow-up to #222, Dependabot #219).
+  5.60.0 and 5.60.1 were not taken: they are younger than the 7-day Dependabot cooldown, 5.59.2 is the newest older one.
+  The bundles of `npm run size` grow because Svelte 5.59.0 ("custom renderer api") makes its runtime bigger, not because of kern code
+  (no kern source file changed). Gzip sizes before / after (the new baseline is in `scripts/ci/size-baseline.json`, the budget is +10 % over it):
+  `all-in-one` 215.1 / 220.1 kB, `5 elements` 53.3 / 58.3 kB, `1 element` 32.8 / 37.8 kB, `Sticker (bundled)` 12.2 / 16.0 kB;
+  `Sticker on top of Mascot` stays at 1.2 kB and keeps its baseline. Only the entries that grew were rewritten
+  (`--update "<name>"`), no check was loosened. The Svelte path of the package is unaffected: consumers bring their own Svelte,
+  so they get the runtime size of the Svelte they install; only the custom-elements bundles and the bundled `Sticker`
+  measured here carry the Svelte runtime.
+
 ## [0.16.2] - 2026-12-03
 
 ### Changed
