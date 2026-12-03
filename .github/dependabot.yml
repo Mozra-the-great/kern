@@ -21,6 +21,10 @@ updates:
       default-days: 7
     commit-message:
       prefix: "chore(actions)"
+    groups:
+      # init and analyze must run the same CodeQL bundle; separate PRs fail Analyze.
+      codeql-action:
+        patterns: ["github/codeql-action/*"]
 
   # Node (package.json + package-lock.json in the repo root). Dev dependencies
   # only; svelte is also a peer dependency (^5), so minor/patch bumps are grouped.
