@@ -86,19 +86,28 @@
 
 	/* The repeats are copies of the real content. A cloned DOM works for children rendered here
 	 * and for slotted ones (custom element), where a second <slot> would stay empty. */
+	const fill = (clone: HTMLElement, first: HTMLElement): void => {
+		const slot = first.querySelector('slot');
+		const source: Node[] = slot ? slot.assignedNodes({ flatten: true }) : Array.from(first.childNodes);
+		clone.replaceChildren(...source.map((node) => node.cloneNode(true)));
+		for (const el of clone.querySelectorAll('[id]')) el.removeAttribute('id');
+	};
+	/* A new copy takes its content when it is mounted. This cannot hang on an effect that reads `copies`: that
+	 * effect can run before the {#each} has created the copies (the order of effects within one flush is not part
+	 * of Svelte's contract, and it changed in 5.59), and then it would never run again for them. */
+	const populate = (node: HTMLElement): void => {
+		if (origin) fill(node, origin);
+	};
+
+	/* Keep the existing copies in step with the content they mirror. */
 	$effect(() => {
-		void copies;
 		const first = origin;
 		if (!first) return;
 		const slot = first.querySelector('slot');
 		const owner = first.getRootNode();
 		const host = owner instanceof ShadowRoot ? owner.host : null;
 		const sync = (): void => {
-			const source: Node[] = slot ? slot.assignedNodes({ flatten: true }) : Array.from(first.childNodes);
-			for (const clone of first.parentElement?.querySelectorAll<HTMLElement>(':scope > .clone') ?? []) {
-				clone.replaceChildren(...source.map((node) => node.cloneNode(true)));
-				for (const el of clone.querySelectorAll('[id]')) el.removeAttribute('id');
-			}
+			for (const clone of first.parentElement?.querySelectorAll<HTMLElement>(':scope > .clone') ?? []) fill(clone, first);
 		};
 		sync();
 		const watch = new MutationObserver(sync);
@@ -131,7 +140,7 @@
 		<div class="track" class:reverse style:--shift="{shift}px" style:--seconds="{seconds}s">
 			<div class="seq" bind:this={origin}>{@render children?.()}</div>
 			{#each clones as c (c)}
-				<div class="seq clone" aria-hidden="true" inert></div>
+				<div class="seq clone" aria-hidden="true" inert use:populate></div>
 			{/each}
 		</div>
 	</div>
