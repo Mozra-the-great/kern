@@ -55,6 +55,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   not clip it and a 1 px span at the far end of the table made the page scroll sideways (WCAG 1.4.10 reflow). The scrolling
   box (`.k-table`) is now `position: relative`, so it is the containing block and clips the hidden text; the table still
   scrolls inside its box.
+- `Marquee` (and `<k-marquee>`) now works with Svelte 5.59 or newer, for consumers who bring their own Svelte: there the hidden
+  repeats stayed empty, so a marquee showed its content once and then blank space. Behaviour with Svelte 5.58 is unchanged. The repeats took their content from an effect that reads `copies`; Svelte 5.59 (custom renderer rework)
+  can run that effect before the `{#each}` has created the repeats, and it never ran again for them. Each repeat now fills itself
+  when it is mounted (a `use:` action, so the peer range `^5.20.0` is unchanged); the effect only keeps existing repeats in step
+  with the content (also slotted content in the custom element).
 - Development only: `cross-spawn` (via `eslint`) 7.0.6 → 7.1.2 for GHSA-ghv9-86vm-4v8m (#212); not part of the package.
 
 ## [0.16.0] - 2026-12-02
