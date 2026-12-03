@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.16.2] - 2026-12-03
+
 ### Changed
 - A page that draws a `Sticker` in an app whose shell already has `Mascot` and `CODE_ART` is smaller (#208, follow-up to 0.16.1):
   `isStickerName` (what `Sticker` asks before it draws) now looks the sticker's file up in `CODE_ART`, the one grid table `Mascot`
@@ -35,7 +37,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   key or a sticker name); `Sticker (bundled)` is 12.2 kB gzip (was 12.3). What stays per page is the component (script ~0.7 kB
   gzip) and its stage CSS (~0.5 kB gzip); that is not reduced further here: `Sticker` as a wrapper over `Mascot` would change
   its DOM and look and cost Sticker-only apps +4.2 kB gzip, and a sticker mode inside `Mascot` would add ~0.5 kB gzip for every
-  `Mascot` user (open in #208).
+  `Mascot` user (not planned, #208).
+
+### Fixed
+- `Marquee` (and `<k-marquee>`) now works with Svelte 5.59 or newer, for consumers who bring their own Svelte: there the hidden
+  repeats stayed empty, so a marquee showed its content once and then blank space. Behaviour with Svelte 5.58 is unchanged. The repeats took their content from an effect that reads `copies`; Svelte 5.59 (custom renderer rework)
+  can run that effect before the `{#each}` has created the repeats, and it never ran again for them. Each repeat now fills itself
+  when it is mounted (a `use:` action, so the peer range `^5.20.0` is unchanged); the effect only keeps existing repeats in step
+  with the content (also slotted content in the custom element).
 
 ## [0.16.1] - 2026-12-02
 
@@ -55,11 +64,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   not clip it and a 1 px span at the far end of the table made the page scroll sideways (WCAG 1.4.10 reflow). The scrolling
   box (`.k-table`) is now `position: relative`, so it is the containing block and clips the hidden text; the table still
   scrolls inside its box.
-- `Marquee` (and `<k-marquee>`) now works with Svelte 5.59 or newer, for consumers who bring their own Svelte: there the hidden
-  repeats stayed empty, so a marquee showed its content once and then blank space. Behaviour with Svelte 5.58 is unchanged. The repeats took their content from an effect that reads `copies`; Svelte 5.59 (custom renderer rework)
-  can run that effect before the `{#each}` has created the repeats, and it never ran again for them. Each repeat now fills itself
-  when it is mounted (a `use:` action, so the peer range `^5.20.0` is unchanged); the effect only keeps existing repeats in step
-  with the content (also slotted content in the custom element).
 - Development only: `cross-spawn` (via `eslint`) 7.0.6 → 7.1.2 for GHSA-ghv9-86vm-4v8m (#212); not part of the package.
 
 ## [0.16.0] - 2026-12-02
