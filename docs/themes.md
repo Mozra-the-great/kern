@@ -49,12 +49,12 @@ machine-readable list, with the place each value was oriented on, is `src/lib/th
 | spacing 4 … 56 | | `--k-space-1` … `--k-space-9` | same | |
 | spacing 10 / 14 / 28 | | `--k-space-2-5` / `--k-space-3-5` / `--k-space-6-5` | same | |
 
-**`--k-ok` as text (#173).** `StatusMessage tone="ok"` draws a result line in `--k-ok` itself; there is no separate
-text token because `--k-ok` already passes 4.5:1 as text on `--k-bg` and `--k-bg-raised` in every variant of every
-theme (`tests/tokens/contrast.test.ts`, the "ok text" pairs; Code dark `#3ddc84` is 10.65:1 on `--k-bg`). The test
+**`--k-ok` as text (#173, #193).** `StatusMessage tone="ok"` draws a result line in `--k-ok` itself; there is no separate
+text token because `--k-ok` passes 4.5:1 as text on `--k-bg`, `--k-bg-raised` and `--k-bg-sunken` in every variant of
+every theme (`tests/tokens/contrast.test.ts`, the "ok text" pairs; Code dark `#3ddc84` is 10.65:1 on `--k-bg`). The test
 fails when a theme changes `--k-ok` below that. Only an alert keeps `--k-danger`: `tone` does nothing with
-`kind="alert"`. On a `--k-bg-sunken` ground `--k-ok` is not guaranteed (Pop and Line light: 4.34:1 and 4.32:1), so
-put an `ok` line on the page or on a card, not on a sunken surface.
+`kind="alert"`. Pop light and Line light used to miss the sunken pair (4.34:1 and 4.32:1); #193 darkens their `--k-ok`
+(section "Choices for Flower and Pop" and the Line table), so an `ok` line may sit on a sunken surface as well.
 
 The light, paper and contrast variants exist only in the design system; it has no tinted
 state surfaces, code/hint colours or drop line for them, so they keep the base defaults.
@@ -420,6 +420,13 @@ shape with a *background* (a fill, a stripe, a dot) must have a forced-colors co
 - `--k-accent-mark`: Flower creme `#d06557` (coral-600 with 6 % less lightness), Flower wald
   coral-500 `#dd887a`, Pop light `#0e9413` (Pop's `green-hover` of the dark theme); Pop dark keeps
   `green`. Their accents reach only 2.5–2.9:1 as marks on the page.
+- `--k-ok` light (#193): Pop `#0b7a12` to `#04770d`, Line `#2b7a1c` to `#287718`. Rule: keep hue and chroma of the design
+  value in OKLCH (Pop h 143.1, C 0.163; Line h 140.8, C 0.149) and lower only the lightness (L 0.504 to 0.494 and 0.512 to
+  0.502, searched in steps of 0.001) to the first value whose hex colour reaches 4.5:1 on `--k-bg-sunken`. Contrast of the new
+  value on bg / raised / sunken / `--k-ok-soft`: Pop 5.21 / 5.75 / 4.52 / 5.05 (before 5.00 / 5.52 / 4.34 / 4.84), Line
+  5.02 / 5.61 / 4.51 / 4.91 (before 4.81 / 5.38 / 4.32 / 4.70). A darker colour on a light ground only raises every other
+  pair of the token (marks and fills at 3:1, badge and alert text on the soft tints), and no text sits on a `--k-ok` fill.
+  Pop's `--k-accent-text` and `--k-link` keep `#0b7a12` (their own pairs already pass); the dark variants are unchanged.
 - Pop `--k-danger-soft` light: `#ffe5ef` (pink-tint a touch lighter, so `pink-lo` on it reaches 4.5:1).
 - Flower wald `--k-warn`: `#e4b76a` (ochre-500 a touch lighter, 4.5:1 on the raised surface).
 - Pop sizes: `tap-s` 44px for every pointer (`--k-tap-target`), `tap-m` 48px for icon buttons.
@@ -453,7 +460,7 @@ and the fallback, `line-light` a full second theme. Values are dark / light.
 | `focus` | `#ffb81c` / `#4b3bd1` | `--k-focus` | same | 2.5px, offset 3px |
 | `sel-bg` | `#232327` / `#fff1c9` | `--k-surface-selected`; light `--k-accent-soft` | same | |
 | `sel` | `#ffb81c` / `#18181a` | not a token | | kern draws selection with the accent mark and focus |
-| `ok` | `#8fd86b` / `#2b7a1c` | `--k-ok` | same | |
+| `ok` | `#8fd86b` / `#2b7a1c` | `--k-ok` | `#8fd86b` / `#287718` | **deviation** in light (#193): `ok` is 4.32:1 as text on `bg2`; same hue and chroma in OKLCH, lightness 0.512 to 0.502, 4.51:1 on bg-sunken and 5.02:1 on bg |
 | `warn` | `#ffb81c` / `#8a5a00` | `--k-warn` | same | |
 | `danger` / `danger-bg` | `#ff8a7a` `#c9372c` / `#b92f26` `#c9372c` | `--k-danger` / `--k-on-danger` | `#ff8a7a` + `#18181a` / `#b92f26` + `#ffffff` | **deviation**: one kern token is both error text and destructive fill; dark takes the text value with `art` text (7.7:1), as `danger-bg` is 3.4:1 as text on bg; light takes the text value (`paper` on it 6.0:1; `danger-bg` would be 4.2:1 as text on bg-sunken) |
 | (none) | | `--k-ok-soft`, `--k-warn-soft`, `--k-danger-soft`, `--k-info-soft`, dark `--k-accent-soft` | dark `#30392f` `#3d3526` `#3d2f31` `#363541`; light `#eaf2e8` `#f3efe6` `#f8eae9` `#edebfa` | derived: status colour at 12 % over raised (dark) / 10 % over white (light); status text keeps >= 4.7:1 |

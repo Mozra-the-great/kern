@@ -23,6 +23,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- `--k-ok` in Pop light (`#0b7a12` to `#04770d`) and Line light (`#2b7a1c` to `#287718`) is a little darker (#193), so
+  `--k-ok` text (`StatusMessage tone="ok"`) passes 4.5:1 on `--k-bg-sunken` as well (4.52:1 and 4.51:1;
+  it was 4.34:1 and 4.32:1). Same hue and chroma in OKLCH, only the lightness is lower; the other pairs of the token gain
+  contrast. The contrast test now covers `--k-ok` on `--k-bg-sunken` in every theme variant. Other themes and variants are unchanged.
+
 ## [0.17.0] - 2026-12-04
 
 ### Added
@@ -173,6 +179,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
     the stacked cards a spanning cell is one line without a label. The `cell` snippet renders it as usual; `DataTable`'s
     filter still searches every column. For the elements it is set through the `columns` property (a function).
   - The caption of a stacked table now takes the width of the cards instead of wrapping at its longest word.
+
+### Changed
 
 ## [0.15.0] - 2026-11-26
 

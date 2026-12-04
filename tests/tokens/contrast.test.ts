@@ -44,6 +44,7 @@ const TEXT: [string, string, string][] = [
 	['--k-fg', '--k-surface-danger', 'danger alert text'],
 	['--k-ok', '--k-bg', 'ok text, StatusMessage tone="ok"'],
 	['--k-ok', '--k-bg-raised', 'ok text on cards, StatusMessage tone="ok" in a Card'],
+	['--k-ok', '--k-bg-sunken', 'ok text on sunken surfaces, StatusMessage tone="ok" there'],
 	['--k-ok', '--k-ok-soft', 'ok badge'],
 	['--k-ok', '--k-surface-ok', 'ok alert title'],
 	['--k-fg', '--k-surface-ok', 'ok alert text'],
