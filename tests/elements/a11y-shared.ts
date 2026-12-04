@@ -21,6 +21,7 @@ export const PAGES = [
 	'primitives',
 	'reorder',
 	'season',
+	'season-toggle',
 	'strings',
 	'table-headers',
 	'table-scroll',

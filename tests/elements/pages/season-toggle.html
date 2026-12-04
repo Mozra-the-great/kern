@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="code">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>kern elements: theme toggle, season button only and sizes</title>
+		<script>
+			// ?theme=flower picks the theme before the CSS applies; ?set=off shows the page without an active set (default:
+			// Advent on 2026-12-14).
+			const params = new URLSearchParams(location.search);
+			document.documentElement.dataset.theme = params.get('theme') || 'code';
+			window.errors = [];
+			window.themeChanges = [];
+			window.addEventListener('error', (e) => window.errors.push(String(e.message)));
+		</script>
+		<link rel="stylesheet" href="/dist/themes/index.css" />
+		<script type="module" src="/dist-elements/kern-elements.js"></script>
+		<script type="module">
+			// Runs after the bundle above (module scripts run in order): window.kern.season is there.
+			const params = new URLSearchParams(location.search);
+			window.kern.season.set(params.get('set') || 'advent', { base: '/assets/code', date: '2026-12-14' });
+			for (const id of ['full', 'only']) {
+				document.querySelector('#' + id).addEventListener('change', (e) => window.themeChanges.push(id + ':' + e.detail));
+			}
+		</script>
+		<style>
+			body {
+				margin: 0;
+				background: var(--k-bg);
+				color: var(--k-fg);
+				font-family: var(--k-font-sans);
+			}
+			header,
+			main,
+			footer {
+				padding: 16px;
+			}
+			main {
+				display: grid;
+				gap: 16px;
+				max-width: 760px;
+			}
+			.row {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 8px;
+			}
+		</style>
+	</head>
+	<body>
+		<header id="page-header">
+			<strong>Files</strong>
+		</header>
+		<main id="main">
+			<h1>Season button only</h1>
+			<!-- the theme is switched elsewhere: only the season button, no switch and no menu -->
+			<div class="row" id="only-row">
+				<span>Only the season button:</span>
+				<k-theme-toggle id="only" theme-control="false" target="html"></k-theme-toggle>
+			</div>
+			<!-- ... and with a list of themes, which would be a menu, it is still only the button -->
+			<div class="row" id="only-list-row">
+				<k-theme-toggle
+					id="only-list"
+					theme-control="false"
+					themes='[{"id":"code","label":"Code"},{"id":"flower","label":"Flower"},{"id":"pop","label":"Pop"}]'
+				></k-theme-toggle>
+			</div>
+			<h2>Sizes next to small buttons</h2>
+			<div class="row" id="sm-row">
+				<k-button id="sm-button" size="sm" variant="secondary">Small</k-button>
+				<k-theme-toggle id="sm" size="sm" target="html"></k-theme-toggle>
+				<k-theme-toggle
+					id="sm-menu"
+					size="sm"
+					target="#menu-target"
+					themes='[{"id":"code","label":"Code"},{"id":"flower","label":"Flower"},{"id":"pop","label":"Pop"}]'
+				></k-theme-toggle>
+				<k-theme-toggle id="sm-only" size="sm" theme-control="false"></k-theme-toggle>
+			</div>
+			<div class="row" id="md-row">
+				<k-button id="md-button" variant="secondary">Medium</k-button>
+				<k-theme-toggle id="full" target="html"></k-theme-toggle>
+			</div>
+			<div id="menu-target" data-theme="code"></div>
+			<h2>In a navbar whose actions move into the menu</h2>
+			<k-navbar id="nav" actions-in-menu label="Site" items='[{"label":"Tools","href":"#c","current":true},{"label":"About","href":"#d"}]'>
+				<span slot="brand">kern</span>
+				<k-button slot="actions" size="sm" variant="secondary">Search tools</k-button>
+				<k-theme-toggle slot="actions" id="nav-toggle" size="sm" target="html"></k-theme-toggle>
+			</k-navbar>
+			<k-navbar id="nav-only" actions-in-menu label="Site only" menu-label="More">
+				<span slot="brand">kern</span>
+				<k-button slot="actions" size="sm" variant="secondary">Search tools</k-button>
+				<k-theme-toggle slot="actions" id="nav-season" size="sm" theme-control="false"></k-theme-toggle>
+			</k-navbar>
+		</main>
+		<footer id="page-footer"><p>kern test page</p></footer>
+	</body>
+</html>

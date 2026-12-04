@@ -363,6 +363,8 @@
 <Textarea bind:value={text} label={maybeString} autosize={maybeBoolean} announce={maybeBoolean} />
 <ThemeToggle {themes} bind:value={text} target={undefined} persist={maybeString} followSystem={maybeBoolean} />
 <ThemeToggle seasonal={maybeBoolean} ondecorations={(visible: boolean) => (checked = visible)} />
+<ThemeToggle themeControl={maybeBoolean} size={undefined} />
+<ThemeToggle themeControl={false} seasonal={maybeBoolean} size="sm" />
 <Timeline items={timeline} label={maybeString} statusLabels={{ done: maybeString }} locale={maybeString} />
 <Toaster
 	position={undefined}

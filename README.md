@@ -874,6 +874,15 @@ Saison-Knopf bleibt, damit man die Deko zurückholen kann. Mit `persist` wird de
 - `ThemeToggle` / `<k-theme-toggle>`: zeigt neben dem Schalter den Saison-Knopf, solange ein Set aktiv ist (ein normales
   Popover: Enter oder Leertaste öffnet, Escape schließt und gibt den Fokus zurück). `seasonal={false}` (`seasonal="false"`)
   lässt ihn weg; `ondecorations` (Event `decorations`, `detail`: `true`/`false`) meldet den Schalter der Besucher.
+  Der Knopf heißt für Screenreader „Christmas (season)“, mit dem deutschen Bündel „Weihnachten (Saison)“ (Text `themeToggle.seasonLabel`, `{name}` zuerst: der Name beginnt mit
+  dem sichtbaren Text, WCAG 2.5.3; ein eigener Text behält `{name}` am Anfang); sichtbar bleibt nur der Name des Sets.
+  **Nur der Saison-Knopf:** `themeControl={false}` (`theme-control="false"`) lässt Schalter und Menü weg, etwa wenn die Seite das Theme
+  anderswo umschaltet. Dann gibt es kein `button[aria-pressed]` und kein Menü, und die Komponente liest und schreibt weder
+  `data-theme` noch den `persist`-Schlüssel (`themes`, `value`, `target`, `persist`, `followSystem`, `label`, `onchange` wirken nicht).
+  Der Saison-Knopf erscheint, solange ein Set aktiv ist; ohne aktives Set (oder mit `seasonal={false}`) rendert **nichts**, auch kein leeres
+  Element. **Größe:** `size="sm"` macht Schalter, Menü und Saison-Knopf so hoch wie ein `Button` mit `size="sm"`
+  (`--k-control-h-sm`, nie unter `--k-tap-target`); Vorgabe `md`. Schalter und Saison-Knopf liegen in einer Gruppe (`div.k-theme-group`) mit Abstand
+  (`gap`), ein Umbruch (Navbar mit `actionsInMenu` auf dem Handy) rückt den Knopf nicht mehr ein.
 - `Mascot` / `<k-mascot>`: Die neun Figuren tragen das Accessoire des aktiven Sets, auf dem Kopf und im Takt des Wippens.
   Über dem Kopf wird der Platz für den Teil reserviert, der hinausragt, damit nichts darüber verdeckt wird.
   `seasonal={false}` behält die schlichte Figur.
@@ -881,7 +890,7 @@ Saison-Knopf bleibt, damit man die Deko zurückholen kann. Mit `persist` wird de
 **Barrierefreiheit.** Die Deko ist reine Dekoration: `aria-hidden`, nie fokussierbar, keine Klicks; unter
 `prefers-reduced-motion` steht alles still (auch das Wippen des Accessoires), unter `forced-colors` und im Druck
 verschwindet sie (die festen Farben würden dort nur stören, Bedeutung trägt sie keine). Der Saison-Knopf ist ein
-benannter Button (der Name des Sets) mit Fokusring. Die Grafik hat feste Farben und ist für die violette Bühne des
+benannter Button (Name „{name} (Saison)“, sichtbar nur der Name des Sets) mit Fokusring. Die Grafik hat feste Farben und ist für die violette Bühne des
 Code-Themes gezeichnet; sie erscheint in jedem Theme gleich (Flower hat keine eigene Saison-Art, für Pop und Line gibt
 es Outfits und Plaketten, siehe `seasonVectorArt` und `assets/README.md`).
 

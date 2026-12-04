@@ -362,6 +362,7 @@ already there for all 17 sets. What kern does differently, and why:
 - **The theme button** is a button next to the light/dark toggle of `ThemeToggle` that opens a non-modal popover (the
   reference uses `<details>` in a fixed corner of the page): a page decides where the toggle sits. The switch is "Show
   decorations" (on by default) instead of a "Hide decorations" checkbox, so the switch is on while the art shows.
+  Since #228 `themeControl={false}` shows this button alone (no switch, no menu), `size="sm"` matches small buttons, and its accessible name is "{name} (season)" (starts with the visible set name, WCAG 2.5.3).
 - **The accessory** sits on the mascot inside `Mascot`, with the reference's placement (`accessoryBox`), and the space
   above the head that a hat needs is reserved, so it covers nothing above the mascot.
 - The art keeps its fixed colours in every theme (it is drawn for the violet stage of `code`); flower has no season art.

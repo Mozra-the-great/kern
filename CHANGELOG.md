@@ -23,6 +23,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `ThemeToggle` / `<k-theme-toggle>`: a documented way to show only the season button (#228). `themeControl={false}` (attribute `theme-control="false"`,
+  default `true`) leaves out the switch and the menu: no `button[aria-pressed]`, no select, whatever `themes` holds. The season button shows
+  while `setSeason` made a set active; while no set is active (or with `seasonal={false}`) nothing renders, not even an empty element.
+  The component then neither reads nor writes `data-theme`, the `persist` key or `value`, follows no system scheme and never calls `onchange`;
+  `themes`, `value`, `target`, `persist`, `followSystem` and `label` have no effect. Chosen over "one entry in `themes`" because that
+  would still run the theme handling (start-up, stored choice, writes to `data-theme`) and works only by accident of the list length.
+- `ThemeToggle` / `<k-theme-toggle>`: `size?: 'sm' | 'md'` (default `'md'`, attribute `size`), following `Button`. `sm` makes the switch, the menu and the
+  season button as high as a `size="sm"` Button (`--k-control-h-sm`, never below `--k-tap-target`), so they sit level with small neighbours
+  in a navbar. `md` is unchanged.
+- New default text `themeToggle.seasonLabel` (`{name} (season)`, German `{name} (Saison)`): the accessible name of the season button and its card.
+
+### Changed
+- The season button is no longer indented by a `margin-inline-start`: the switch (or menu) and the season button now sit in one
+  `div.k-theme-group` (`display: inline-flex`, `flex-wrap: wrap`, `gap: var(--k-space-2)`). In a Navbar `actionsInMenu` row
+  that wraps on a phone the button starts at the edge instead of being indented; on its own it has no leading space. The wrapper
+  is there whatever is shown, so the switch or menu keeps its element (and the focus) when a season set turns on or off; with only
+  one part it is `display: contents` and takes no part in the layout (one extra wrapper element around a `ThemeToggle`, no visual change).
+  `class` stays on the theme control (on the season button when `themeControl` is `false`); with a season set a layout class on the
+  control no longer positions the group, put it on a wrapper of your own.
+- The season button wraps a long set name (German "Tag der Deutschen Einheit") inside its container instead of overflowing 320 px, and its
+  height is at least `--k-tap-target`.
+- The accessible name of the season button (and the name of its card dialog) is now "{name} (season)" instead of the bare set name, so a screen reader says
+  what the button is for. The visible text stays the set name and the name starts with it, which satisfies WCAG 2.5.3 (Label in Name); a visible
+  label as the start of the name also keeps voice control ("click Christmas") working. Consumers that query it by the exact
+  name (tests) use the new name; `setStrings({ themeToggle: { seasonLabel: '{name}' } })` restores the old one.
+
 ## [0.16.3] - 2026-12-03
 
 ### Changed
