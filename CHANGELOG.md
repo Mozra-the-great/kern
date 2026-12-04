@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-04
+
 ### Added
 - `ThemeToggle` / `<k-theme-toggle>`: a documented way to show only the season button (#228). `themeControl={false}` (attribute `theme-control="false"`,
   default `true`) leaves out the switch and the menu: no `button[aria-pressed]`, no select, whatever `themes` holds. The season button shows
