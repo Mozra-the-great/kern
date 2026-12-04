@@ -358,7 +358,9 @@
 	}
 
 	/* The season button (#184): the set's pixel icon and name; the card holds the facts and the switch. */
-	:global(.k-popover.k-theme-season) {
+	/* inline-flex, not Popover's inline-block: the wrapper then is exactly as high as the trigger, whatever the font's line box. */
+	:global(div.k-popover.k-theme-season) {
+		display: inline-flex;
 		max-width: 100%;
 		vertical-align: middle;
 	}

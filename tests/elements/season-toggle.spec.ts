@@ -287,3 +287,18 @@ test('forced colours: the small season button keeps a visible edge and focus rin
 	expect(edge?.width).toBeGreaterThan(0);
 	expect(edge?.outline).not.toBe('none');
 });
+
+test('the season button wrapper is exactly as high as its trigger, so the group centres it whatever the font line box (linux CI, #228)', async ({
+	page
+}) => {
+	await openPage(page, 'season-toggle', { theme: 'flower' });
+	// a tall line box stands in for a font with a large ascent/descent: an inline-block wrapper would grow by the gap
+	await page.evaluate(() => (document.body.style.lineHeight = '3'));
+	for (const id of ['sm', 'full', 'sm-only']) {
+		const p = await parts(page, id);
+		expect(p.seasonBox?.height, `${id} wrapper`).toBeCloseTo(p.triggerBox?.height ?? -1, 1);
+	}
+	const sm = await parts(page, 'sm');
+	const centre = (b: { top: number; height: number } | null): number => (b?.top ?? 0) + (b?.height ?? 0) / 2;
+	expect(Math.abs(centre(sm.controlBox) - centre(sm.triggerBox))).toBeLessThan(0.5);
+});
