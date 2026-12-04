@@ -23,7 +23,100 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-04
+
 ### Added
+- `ThemeToggle` / `<k-theme-toggle>`: a documented way to show only the season button (#228). `themeControl={false}` (attribute `theme-control="false"`,
+  default `true`) leaves out the switch and the menu: no `button[aria-pressed]`, no select, whatever `themes` holds. The season button shows
+  while `setSeason` made a set active; while no set is active (or with `seasonal={false}`) nothing renders, not even an empty element.
+  The component then neither reads nor writes `data-theme`, the `persist` key or `value`, follows no system scheme and never calls `onchange`;
+  `themes`, `value`, `target`, `persist`, `followSystem` and `label` have no effect. Chosen over "one entry in `themes`" because that
+  would still run the theme handling (start-up, stored choice, writes to `data-theme`) and works only by accident of the list length.
+- `ThemeToggle` / `<k-theme-toggle>`: `size?: 'sm' | 'md'` (default `'md'`, attribute `size`), following `Button`. `sm` makes the switch, the menu and the
+  season button as high as a `size="sm"` Button (`--k-control-h-sm`, never below `--k-tap-target`), so they sit level with small neighbours
+  in a navbar. `md` is unchanged.
+- New default text `themeToggle.seasonLabel` (`{name} (season)`, German `{name} (Saison)`): the accessible name of the season button and its card.
+
+### Changed
+- The season button is no longer indented by a `margin-inline-start`: the switch (or menu) and the season button now sit in one
+  `div.k-theme-group` (`display: inline-flex`, `flex-wrap: wrap`, `gap: var(--k-space-2)`). In a Navbar `actionsInMenu` row
+  that wraps on a phone the button starts at the edge instead of being indented; on its own it has no leading space. The wrapper
+  is there whatever is shown, so the switch or menu keeps its element (and the focus) when a season set turns on or off; with only
+  one part it is `display: contents` and takes no part in the layout (one extra wrapper element around a `ThemeToggle`, no visual change).
+  `class` stays on the theme control (on the season button when `themeControl` is `false`); with a season set a layout class on the
+  control no longer positions the group, put it on a wrapper of your own.
+- The season button wraps a long set name (German "Tag der Deutschen Einheit") inside its container instead of overflowing 320 px, and its
+  height is at least `--k-tap-target`.
+- The accessible name of the season button (and the name of its card dialog) is now "{name} (season)" instead of the bare set name, so a screen reader says
+  what the button is for. The visible text stays the set name and the name starts with it, which satisfies WCAG 2.5.3 (Label in Name); a visible
+  label as the start of the name also keeps voice control ("click Christmas") working. Consumers that query it by the exact
+  name (tests) use the new name; `setStrings({ themeToggle: { seasonLabel: '{name}' } })` restores the old one.
+
+## [0.16.3] - 2026-12-03
+
+### Changed
+- The dev dependency `svelte` is raised from 5.58.0 to 5.59.2 (range `^5.59.2`; the peer range `^5.20.0` is unchanged, the lowest-Svelte CI job still builds against it) and the size budgets are raised accordingly (operator decision KF12, 2026-12-03: "switch to Svelte 5.59+ and raise the size budgets by about 5 kB"; follow-up to #222, Dependabot #219).
+  5.60.0 and 5.60.1 were not taken: they are younger than the 7-day Dependabot cooldown, 5.59.2 is the newest older one.
+  The bundles of `npm run size` grow because Svelte 5.59.0 ("custom renderer api") makes its runtime bigger, not because of kern code
+  (no kern source file changed). Gzip sizes before / after (the new baseline is in `scripts/ci/size-baseline.json`, the budget is +10 % over it):
+  `all-in-one` 215.1 / 220.1 kB, `5 elements` 53.3 / 58.3 kB, `1 element` 32.8 / 37.8 kB, `Sticker (bundled)` 12.2 / 16.0 kB;
+  `Sticker on top of Mascot` stays at 1.2 kB and keeps its baseline. Only the entries that grew were rewritten
+  (`--update "<name>"`), no check was loosened. The Svelte path of the package is unaffected: consumers bring their own Svelte,
+  so they get the runtime size of the Svelte they install; only the custom-elements bundles and the bundled `Sticker`
+  measured here carry the Svelte runtime.
+
+## [0.16.2] - 2026-12-03
+
+### Changed
+- A page that draws a `Sticker` in an app whose shell already has `Mascot` and `CODE_ART` is smaller (#208, follow-up to 0.16.1):
+  `isStickerName` (what `Sticker` asks before it draws) now looks the sticker's file up in `CODE_ART`, the one grid table `Mascot`
+  shares, instead of searching the 42-name list, so the page's chunk no longer carries `STICKER_NAMES` (a copy of the grids was
+  never in it: `stickerGrid` already read `CODE_ART`). The result is the same for every input; `STICKER_NAMES` and every other
+  export are unchanged. Measured with Vite 8 on a shell with `Mascot` + `CODE_ART` and lazy pages with `Sticker` (minified, raw /
+  gzip bytes): the page's script 1705 / 952 to 1406 / 758 (-194 B gzip), its CSS 1581 / 484 unchanged, so `Sticker` costs
+  1.4 kB gzip per page before and 1.2 kB after, which is the component itself. `npm run size` guards this with the new baseline
+  entry `Sticker on top of Mascot` (the files of a lazy page with `Sticker`, +10 %, and it fails when the page carries a grid
+  key or a sticker name); `Sticker (bundled)` is 12.2 kB gzip (was 12.3). What stays per page is the component (script ~0.7 kB
+  gzip) and its stage CSS (~0.5 kB gzip); that is not reduced further here: `Sticker` as a wrapper over `Mascot` would change
+  its DOM and look and cost Sticker-only apps +4.2 kB gzip, and a sticker mode inside `Mascot` would add ~0.5 kB gzip for every
+  `Mascot` user (not planned, #208).
+
+### Fixed
+- `Marquee` (and `<k-marquee>`) now works with Svelte 5.59 or newer, for consumers who bring their own Svelte: there the hidden
+  repeats stayed empty, so a marquee showed its content once and then blank space. Behaviour with Svelte 5.58 is unchanged. The repeats took their content from an effect that reads `copies`; Svelte 5.59 (custom renderer rework)
+  can run that effect before the `{#each}` has created the repeats, and it never ran again for them. Each repeat now fills itself
+  when it is mounted (a `use:` action, so the peer range `^5.20.0` is unchanged); the effect only keeps existing repeats in step
+  with the content (also slotted content in the custom element).
+
+## [0.16.1] - 2026-12-02
+
+### Changed
+- `Sticker` no longer depends on the sticker catalogue as a whole (#208): the module is split into `sticker-art.ts` (names, path,
+  grid and URL, which read only `CODE_ART` and `STICKER_NAMES`; all `Sticker` imports) and `sticker-categories.ts` (the category
+  tables); `stickers.ts` stays the barrel, so every export, type and import path is unchanged. A bundle that only draws a sticker
+  never carries the category tables, independent of how well a bundler tree-shakes them. With Vite 8 they were already dropped,
+  so the measured size is the same (a bundled `Sticker` alone: 12.3 kB gzip, less than `Mascot`); `npm run size` now guards it
+  (new baseline entry `Sticker (bundled)`, +10 % over 12.3 kB gzip, and the bundle must not contain the category tables), and
+  `size-budget.mjs --update <name>` rewrites only the named baseline entries.
+
+### Fixed
+- `Table` / `DataTable` (and `<k-table>` / `<k-data-table>`): a visually hidden column header (`labelHidden`) or caption
+  (`captionHidden`) in a table that scrolls sideways (`stack={false}`, or wider than its container) no longer widens the page
+  (#209). The hidden text is absolutely positioned and resolved against the initial containing block, so the scrolling box did
+  not clip it and a 1 px span at the far end of the table made the page scroll sideways (WCAG 1.4.10 reflow). The scrolling
+  box (`.k-table`) is now `position: relative`, so it is the containing block and clips the hidden text; the table still
+  scrolls inside its box.
+- Development only: `cross-spawn` (via `eslint`) 7.0.6 → 7.1.2 for GHSA-ghv9-86vm-4v8m (#212); not part of the package.
+
+## [0.16.0] - 2026-12-02
+
+### Added
+- `ColorPicker` without its own text field (#201, from stuffcloud#202): `field={false}` (`<k-color-picker no-field>`) renders
+  only the swatch button and the same panel (area, hue, opacity, swatches). The button is named by `pickerLabel` plus the current
+  value, is `--k-control-h` high (and at least `--k-tap-target` wide and high) so it sits next to an `Input`, and carries `id` and
+  `class`; there is no `Field` wrapper, label, hint, error or invalid text (the host has them). `value` / `onchange` / `change`
+  work as before and carry `#rrggbb` (`#rrggbbaa` with `alpha`); the host sets `value` from its own parser (any notation).
+  The chip keeps its border under forced colours. Default stays `true`.
 - Season and special-day sets, optional (#184, part of #181): the 17 sets from winter to Christmas with the Code pixel art
   they bring. Nothing shows until `setSeason('auto' | 'off' | <set>, { base, date, timeZone, persist })` is called
   (`window.kern.season.set` for the custom elements, from the all-in-one bundle or the new tagless entry `elements/season`).
@@ -45,6 +138,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   - `window.kern.themeTexts` (all-in-one bundle and `elements/season`): the theme texts for pages without a bundler.
   - No new art: the 52 seasonal Code sprites are byte-identical to the design reference, the pop and line outfits already
     cover all 17 sets; the art stays GPL-3.0-or-later like the code.
+- Optional stage for `Mascot` and `Sticker` (#194): the new prop `stage` (attribute `stage` on `<k-mascot>` and `<k-sticker>`,
+  default off) paints `--k-bg-stage` behind the art, with room around it (`--k-stage-pad`, default `--k-space-3`; on a mascot
+  also the bob height above), and draws the theme's outline around the art's silhouette, a season accessory included. New
+  tokens `--k-stage-outline` (colour) and `--k-stage-outline-w` (whole pixels, 0 to 4): off in `base.css` (`transparent`,
+  `0px`); Code (every variant and the `stuffcloud*` names) sets 2px `#ffffff`, the white border of the design reference's
+  stickers on the violet panel (4.23:1 on `#8b5cf6`, recorded as `kern:#194` in `code.tokens.json`). Pop, Flower and Line
+  have no such outline in their designs and keep it off. CSS only: hard `drop-shadow` steps that stay crisp at every integer
+  scale, no inline style; under forced colours the panel is `Canvas` and the outline `CanvasText`, in print both go. With
+  `stage` on, every one of the 51 Code mascots and stickers reaches 3:1 against the stage (`tests/tokens/stage-art.test.ts`);
+  `docs/themes.md`, "Stage".
+- `Navbar`: actions can live in the menu on narrow widths (#202, stuffcloud#202). The new prop `actionsInMenu` (attribute
+  `actions-in-menu` on `<k-navbar>`, default off) moves the `actions` snippet (slot) into the menu panel below the 720 px
+  container breakpoint, under the links, rendered once (on wide widths it stays on the right of the bar as before); the
+  menu button then shows even without `items` (still no `<nav>` without links). The `actions` snippet gets an argument
+  `{ close }` (type `NavbarActionsContext`) so an action can close the panel; the component instance has `close()` too
+  and `<k-navbar>` the method `el.close()`. Below the breakpoint, closing with the focus inside the panel (`close()`, a
+  link) moves the focus to the menu button first, so a dialog the action opens returns it there. Escape that an overlay
+  inside an action handled (`preventDefault`) does not close the panel as well. Opened by
+  keyboard, the focus goes to the first link or, without links, to the first action (also inside a slotted element's
+  shadow root). Escape, a link click and a click outside close the panel as before. A stuffcloud-like header (brand,
+  "Search tools Ctrl K", "Deutsch", "English", one link) measured at 320 px, Code theme: three rows, 161 px, labels broken
+  ("Deuts / ch") without the prop; one row, 80 px, with it.
+- `Table` / `DataTable` and `<k-table>` / `<k-data-table>`: three new optional column fields (`Column`, `DataColumn`,
+  `TableColumn`), asked for by stuffcloud's result tables (stuffcloud#202):
+  - `rowHeader` (#198): the cells of the column are row headers (`<th scope="row">`, role `rowheader`), so a screen reader
+    names each row by them. They look like cells with the heading weight in `--k-fg`; in the stacked cards (<= 760 px) the
+    row header is the card's title line without a column label, and it stays a row header in the accessibility tree.
+  - `labelHidden` (#199): the column header text is for assistive technology only (a column of copy buttons or icons); the
+    header cell keeps the text visually hidden, and the stacked cards print no label for its cells. No effect on a `sortable`
+    column, whose sort button needs its visible text.
+  - `span` (#200): `(row) => number`, how many columns the column's cell covers in that row (`colspan`); the covered cells
+    are not rendered. `Infinity` covers the rest of the row (a "this line could not be read" cell), below 1 counts as 1. In
+    the stacked cards a spanning cell is one line without a label. The `cell` snippet renders it as usual; `DataTable`'s
+    filter still searches every column. For the elements it is set through the `columns` property (a function).
+  - The caption of a stacked table now takes the width of the cards instead of wrapping at its longest word.
 
 ### Changed
 - `--k-ok` in Pop light (`#0b7a12` to `#04770d`) and Line light (`#2b7a1c` to `#287718`) is a little darker (#193), so

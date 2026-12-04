@@ -35,8 +35,9 @@ system; the kern theme it belongs to is `code` (the folder was called `stuffclou
 The colours are fixed and do not follow the theme; the art is drawn for the dark panel of the Code theme, which is the
 token `--k-bg-stage` (violet `#8b5cf6`; paint it on the box that holds the art, `docs/themes.md`, "Stage"). The art
 is not outlined: most pieces have a silhouette colour below 3:1 against that violet (43 of the 51 mascots and
-stickers), so on the stage give the art a light outline in your own CSS, as the design reference does (a 2px white
-outline; white is 4.23:1 on the violet). `tests/tokens/stage-art.test.ts` records the list.
+stickers), so on the stage give the art a light outline, as the design reference does (a 2px white outline; white is
+4.23:1 on the violet). `Mascot` and `Sticker` do that with `stage` (#194: the panel plus the theme's outline,
+`--k-stage-outline`); on a panel of your own, draw it in your own CSS. `tests/tokens/stage-art.test.ts` records the list.
 
 | Group | Files | Use |
 | --- | --- | --- |
@@ -76,8 +77,9 @@ product names:
 
 The grouping is the one of the design reference's sticker table. A consumer's own tool list may use other
 categories (an app can have fewer or different areas): `STICKER_CATEGORY` says where the art belongs, not how an
-app groups its tools. `src/lib/components/stickers.ts` holds the data; `tests/unit/stickers.test.ts` keeps the
-names, the files in `tool-stickers/` and the catalogue in step, in both directions.
+app groups its tools. The data lives in `src/lib/components/sticker-art.ts` (names, paths, grids, URLs) and
+`src/lib/components/sticker-categories.ts` (the category tables), with `stickers.ts` as the public barrel over both;
+`tests/unit/stickers.test.ts` keeps the names, the files in `tool-stickers/` and the catalogue in step, in both directions.
 
 ## pop
 

@@ -1,14 +1,22 @@
 {
 	"all-in-one": {
-		"raw": 919855,
-		"gzip": 204016
+		"raw": 993084,
+		"gzip": 225395
 	},
 	"5 elements": {
-		"raw": 161594,
-		"gzip": 54191
+		"raw": 178703,
+		"gzip": 59679
 	},
 	"1 element": {
-		"raw": 105065,
-		"gzip": 33389
+		"raw": 121685,
+		"gzip": 38701
+	},
+	"Sticker (bundled)": {
+		"raw": 44304,
+		"gzip": 16342
+	},
+	"Sticker on top of Mascot": {
+		"raw": 2877,
+		"gzip": 1197
 	}
 }

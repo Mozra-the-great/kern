@@ -2165,6 +2165,16 @@
 						},
 						{
 							"kind": "field",
+							"name": "noField",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "no-field",
+							"description": "Only the swatch button and its panel, no text field, label, hint or error: for a host that has its own text field (any notation). The button is named by `picker-label` (give it a text that names the colour); `label`, `hint`, `error`, `required`, `placeholder` and `invalid-text` have no effect. The `change` event still carries `#rrggbb` (`#rrggbbaa` with `alpha`)."
+						},
+						{
+							"kind": "field",
 							"name": "value",
 							"type": {
 								"text": "string"
@@ -2387,6 +2397,14 @@
 							},
 							"default": "false",
 							"fieldName": "noAnnounce"
+						},
+						{
+							"name": "no-field",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "noField"
 						},
 						{
 							"name": "value",
@@ -7384,6 +7402,16 @@
 							},
 							"attribute": "seasonal",
 							"description": "seasonal=\"false\" keeps the plain art; otherwise one of the nine mascots wears the accessory of the active season set (window.kern.season.set)."
+						},
+						{
+							"kind": "field",
+							"name": "stage",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "stage",
+							"description": "The art stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette, the season accessory included."
 						}
 					],
 					"attributes": [
@@ -7456,6 +7484,14 @@
 								"text": "string"
 							},
 							"fieldName": "seasonal"
+						},
+						{
+							"name": "stage",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "stage"
 						}
 					],
 					"events": [],
@@ -7680,7 +7716,7 @@
 					"customElement": true,
 					"tagName": "k-navbar",
 					"name": "KNavbarElement",
-					"description": "items: JSON list of { label, href, current? }, optional: without items (missing or []) only the brand and actions render, no menu button and no nav. Slots: brand, actions.",
+					"description": "items: JSON list of { label, href, current? }, optional: without items (missing or []) only the brand and actions render, no menu button and no nav (unless actions-in-menu puts the actions in the menu). Slots: brand, actions.",
 					"superclass": {
 						"name": "HTMLElement"
 					},
@@ -7693,6 +7729,16 @@
 							},
 							"default": "[]",
 							"attribute": "items"
+						},
+						{
+							"kind": "field",
+							"name": "actionsInMenu",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "actions-in-menu",
+							"description": "Below the 720 px breakpoint, the `actions` slot moves into the menu panel, under the links; the menu button then shows even without `items`."
 						},
 						{
 							"kind": "field",
@@ -7709,6 +7755,16 @@
 								"text": "string | undefined"
 							},
 							"attribute": "menu-label"
+						},
+						{
+							"kind": "method",
+							"name": "close",
+							"description": "Closes the menu panel of narrow widths (e.g. from the click handler of an action in it); does nothing while it is closed. Fires no event.",
+							"return": {
+								"type": {
+									"text": "void"
+								}
+							}
 						}
 					],
 					"attributes": [
@@ -7719,6 +7775,14 @@
 							},
 							"default": "[]",
 							"fieldName": "items"
+						},
+						{
+							"name": "actions-in-menu",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "actionsInMenu"
 						},
 						{
 							"name": "label",
@@ -13043,6 +13107,16 @@
 							},
 							"attribute": "label",
 							"description": "Text alternative; without it the sticker is decorative (alt=\"\", aria-hidden)."
+						},
+						{
+							"kind": "field",
+							"name": "stage",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "stage",
+							"description": "The sticker stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette."
 						}
 					],
 					"attributes": [
@@ -13087,6 +13161,14 @@
 								"text": "string"
 							},
 							"fieldName": "label"
+						},
+						{
+							"name": "stage",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "stage"
 						}
 					],
 					"events": [],
@@ -14929,6 +15011,24 @@
 							},
 							"attribute": "seasonal",
 							"description": "seasonal=\"false\" leaves out the season button (shown while window.kern.season.set made a set active)."
+						},
+						{
+							"kind": "field",
+							"name": "themeControl",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "theme-control",
+							"description": "theme-control=\"false\" shows only the season button: no toggle, no menu, and data-theme and the persist key are left alone. Nothing renders while no set is active."
+						},
+						{
+							"kind": "field",
+							"name": "size",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "size",
+							"description": "size=\"sm\" makes the toggle, the menu and the season button as high as a small k-button (default md)."
 						}
 					],
 					"attributes": [
@@ -14981,6 +15081,20 @@
 								"text": "string"
 							},
 							"fieldName": "seasonal"
+						},
+						{
+							"name": "theme-control",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "themeControl"
+						},
+						{
+							"name": "size",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "size"
 						}
 					],
 					"events": [

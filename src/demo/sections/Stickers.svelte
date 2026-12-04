@@ -26,6 +26,7 @@
 		hosting: 'Hosting und Sonstiges'
 	};
 	const scales = [2, 4, 8];
+	const stageNames: StickerName[] = ['qr', 'img-exif', 'json', 'cron'];
 </script>
 
 <section>
@@ -40,6 +41,15 @@
 		{/each}
 		<span class="tile"><Sticker name="pdf-merge" src={urlOf('pdf-merge')} scale={6} compactScale={4} label="PDFs zusammenfügen" /></span>
 		<span class="muted">Skala 2, 4 und 8, dann 6 mit <code>label</code> (auf dem Handy 4)</span>
+	</div>
+	<div class="row">
+		{#each stageNames as name (name)}
+			<Sticker {name} src={urlOf(name)} scale={4} stage />
+		{/each}
+		<span class="muted">
+			Mit <code>stage</code> auf der Bühne des Themes (<code>--k-bg-stage</code>) und mit dessen Umriss um die Silhouette (Code: 2 px weiß,
+			<code>--k-stage-outline</code>); Themes ohne Umriss im Design zeichnen keinen.
+		</span>
 	</div>
 	{#each STICKER_CATEGORIES as category (category)}
 		<h3>{titles[category]}</h3>

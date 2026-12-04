@@ -178,6 +178,10 @@
 	--k-filedrop-split-gap: var(--k-space-4);
 	/* the hint keeps its own width, so the button wraps under it as soon as both do not fit */
 	--k-filedrop-prompt-basis: auto;
+	/* the white border of stickers on the violet panel (reference stuff.css .st: four 2px #fff drop-shadows), 4.23:1 on the stage */
+	--k-stage-outline: #ffffff;
+	/* the reference's 2px sticker border, the same at every scale */
+	--k-stage-outline-w: 2px;
 }
 @media (max-width: 760px) {
 	[data-theme^='code'],

@@ -8,6 +8,7 @@ import { render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Mascot from '../../src/lib/components/Mascot.svelte';
 import { MASCOT_ALIASES, MASCOT_NAMES, MASCOT_SOURCES, type MascotAlias } from '../../src/lib/components/mascots.js';
+import { resetSeason, setSeason } from '../../src/lib/components/season.js';
 import { triggerIntersection } from './env.js';
 import { reactive } from './reactive.svelte.js';
 
@@ -227,5 +228,53 @@ describe('Mascot class', () => {
 	it('a nullish class from an untyped caller adds no "null" to the class', () => {
 		const { container } = render(Mascot, { name: 'boo', base: BASE, class: null as unknown as string });
 		expect(mascot(container).getAttribute('class')).not.toMatch(/null|undefined/);
+	});
+});
+
+describe('Mascot stage (#194)', () => {
+	afterEach(() => {
+		resetSeason();
+	});
+
+	it('has no stage by default, and undefined or false is the same', () => {
+		for (const stage of [undefined, false]) {
+			const { container } = render(Mascot, { name: 'stuffy', base: BASE, stage });
+			expect(mascot(container).hasAttribute('data-stage'), String(stage)).toBe(false);
+		}
+	});
+
+	it('marks the box with data-stage, keeps the art and adds no text, focus or inline style text', () => {
+		const { container } = render(Mascot, { name: 'stuffy', base: BASE, stage: true });
+		const host = mascot(container);
+		expect(host.getAttribute('data-stage')).toBe('');
+		expect(image(container).getAttribute('src')).toBe(`${BASE}/${MASCOT_SOURCES.stuffy.art}.svg`);
+		expect(image(container).getAttribute('aria-hidden')).toBe('true');
+		expect(container.textContent.trim()).toBe('');
+		expect(container.querySelectorAll('[tabindex], a, button, input')).toHaveLength(0);
+		for (let index = 0; index < host.style.length; index += 1) expect(host.style.item(index)).toMatch(/^--/);
+	});
+
+	it('stays a named image with a label on the stage', () => {
+		render(Mascot, { name: 'boo', base: BASE, label: 'Page expired', stage: true });
+		expect(screen.getByRole('img', { name: 'Page expired' })).toBeTruthy();
+	});
+
+	it('keeps the art and the season accessory in one art box, so the outline goes around both', async () => {
+		setSeason('easter', { base: BASE });
+		const { container } = render(Mascot, { name: 'mochi', base: BASE, scale: 4, stage: true });
+		await vi.waitFor(() => expect(mascot(container).querySelectorAll('.art > img')).toHaveLength(2));
+		expect(mascot(container).querySelector('.art > img.accessory')?.getAttribute('src')).toBe(`${BASE}/seasonal/deco-bunnyears.svg`);
+		expect(mascot(container).dataset['accessory']).toBe('seasonal/deco-bunnyears');
+		expect(mascot(container).style.getPropertyValue('--lift')).not.toBe('');
+		expect(mascot(container).hasAttribute('data-stage')).toBe(true);
+	});
+
+	it('follows the prop, and a null from an untyped caller means no stage', async () => {
+		const props = reactive<{ name: 'boo'; base: string; stage: boolean | undefined }>({ name: 'boo', base: BASE, stage: false });
+		const { container } = render(Mascot, { props });
+		props.stage = true;
+		await vi.waitFor(() => expect(mascot(container).hasAttribute('data-stage')).toBe(true));
+		props.stage = null as unknown as boolean;
+		await vi.waitFor(() => expect(mascot(container).hasAttribute('data-stage')).toBe(false));
 	});
 });

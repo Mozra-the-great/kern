@@ -219,6 +219,11 @@ const catalogue = {
 		menuLabel: 'Theme',
 		/** The switch in the season card that shows or hides the season decorations (#184). */
 		decorationsLabel: 'Show decorations',
+		/**
+		 * Accessible name of the season button and its card; `{name}` is the set name from `seasons`, which is also the
+		 * visible text of the button. Keep `{name}` first: the name then starts with the visible text (WCAG 2.5.3).
+		 */
+		seasonLabel: '{name} (season)',
 		/** Name of each season and special-day set, on the theme button and as the title of its card (#184). */
 		seasons: {
 			winter: 'Winter',

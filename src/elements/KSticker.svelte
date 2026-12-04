@@ -6,7 +6,8 @@
 			base: { type: 'String' },
 			scale: { type: 'Number' },
 			compactScale: { type: 'Number', attribute: 'compact-scale' },
-			label: { type: 'String' }
+			label: { type: 'String' },
+			stage: { type: 'Boolean' }
 		}
 	}}
 />
@@ -21,10 +22,11 @@
 	 * @prop scale Whole CSS pixels per art pixel (default 4).
 	 * @prop compactScale Scale at max-width 760px; defaults to scale.
 	 * @prop label Text alternative; without it the sticker is decorative (alt="", aria-hidden).
+	 * @prop stage The sticker stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette.
 	 */
 	import Sticker from '../lib/components/Sticker.svelte';
 	import type { StickerName } from '../lib/components/stickers.js';
-	let { name, src, base, scale, compactScale, label } = $props();
+	let { name, src, base, scale, compactScale, label, stage = false } = $props();
 	const art = $derived((name || '') as StickerName);
 </script>
 
@@ -35,6 +37,7 @@
 	scale={scale ?? undefined}
 	compactScale={compactScale ?? undefined}
 	label={label ?? undefined}
+	stage={stage === true}
 />
 
 <style>

@@ -7,7 +7,7 @@ Elements, erzeugt aus den Quellen. Wie man die Tabellen liest (Attribut oder Pro
 bei Nutzereingaben, Katalogtexte), steht in [`docs/api/README.md`](README.md). Die Beschreibungen stammen aus den
 Quelltext-Kommentaren und sind deshalb englisch.
 
-91 Komponenten, 90 Custom Elements, 42 Datentypen der Svelte-Komponenten und 32 der
+91 Komponenten, 90 Custom Elements, 43 Datentypen der Svelte-Komponenten und 32 der
 Elemente.
 
 [Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SeasonDecor](#seasondecor) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
@@ -736,6 +736,7 @@ Colour field with a picker popup. `swatches`: JSON list of hex strings or {"valu
 | `hint` | `string` |  |  |
 | `error` | `string` |  |  |
 | `announce` | `boolean` |  | Announce the error as `role="alert"` (the default); turn off when the page announces it itself. |
+| `field` | `boolean` | `true` | `false`: no text field, only the swatch button and its panel (the host has its own text field, with its own notations, label, hint and error). Then `label`, `hint`, `error`, `announce`, `placeholder`, `required` and `invalidText` have no effect; the button is named by `pickerLabel` and the value (give it a text that names the colour, e.g. "Pick the text colour"), is as high as `--k-control-h` and carries `id` and `class`. `value`, `onchange`, `alpha`, `swatches` and `name` work as before. |
 | `value` (`bind:`) | `string` |  | Hex colour, `#rrggbb` (or `#rrggbbaa` with `alpha`); '' = none. |
 | `alpha` | `boolean` | `false` | Offer an opacity slider; the value then carries alpha when not opaque. |
 | `swatches` | `readonly (string \| ColorSwatch)[]` | `[]` | Preset colours in the panel. |
@@ -768,6 +769,7 @@ Colour field with a picker popup. `swatches`: JSON list of hex strings or {"valu
 | `hint` | `hint` | `string` |  |  |
 | `error` | `error` | `string` |  |  |
 | `no-announce` | `noAnnounce` | `boolean` | `false` | The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control. |
+| `no-field` | `noField` | `boolean` | `false` | Only the swatch button and its panel, no text field, label, hint or error: for a host that has its own text field (any notation). The button is named by `picker-label` (give it a text that names the colour); `label`, `hint`, `error`, `required`, `placeholder` and `invalid-text` have no effect. The `change` event still carries `#rrggbb` (`#rrggbbaa` with `alpha`). |
 | `value` | `value` (gespiegelt) | `string` | `''` | Hex colour, `#rrggbb` (or `#rrggbbaa` with `alpha`); '' = none. |
 | `alpha` | `alpha` | `boolean` | `false` | Offer an opacity slider; the value then carries alpha when not opaque. |
 | `swatches` (JSON) | `swatches` | `readonly (string \| ColorSwatch)[]` | `[]` | Preset colours in the panel. |
@@ -2139,6 +2141,7 @@ Code pixel art (a mascot or any shipped SVG) through &lt;img>, at whole-number s
 | `animated` | `boolean` | `true` | `false` shows the still pose only. Reduced-motion users always get the still pose. |
 | `label` | `string` |  | Text alternative; leave unset for the usual decorative art (hidden from assistive tech). |
 | `seasonal` | `boolean` | `true` | Wear the accessory of the active season set (#184) when one of the nine mascots is drawn and `setSeason` made a set active (Santa hat, bunny ears …). Default `true`; nothing changes before `setSeason` is called or after the visitor switched the decorations off. `false` keeps the plain art. |
+| `stage` | `boolean` |  | Stand on the stage (#194): paint `--k-bg-stage` behind the art and draw the theme's outline (`--k-stage-outline`, `--k-stage-outline-w`; Code: 2px white) around its silhouette, the season accessory included. Default `false`. |
 | `class` | `string` | `''` |  |
 
 ### Element: Attribute und Properties
@@ -2155,6 +2158,7 @@ Code pixel art (a mascot or any shipped SVG) through &lt;img>, at whole-number s
 | `animated` | `animated` | `string` | `true` (wie Mascot) | animated="false" shows the still pose only. |
 | `label` | `label` | `string` |  | Text alternative; without it the art is decorative (alt="", aria-hidden). |
 | `seasonal` | `seasonal` | `string` | `true` (wie Mascot) | seasonal="false" keeps the plain art; otherwise one of the nine mascots wears the accessory of the active season set (window.kern.season.set). |
+| `stage` | `stage` | `boolean` | `false` | The art stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette, the season accessory included. |
 
 ### Element: Ereignisse
 
@@ -2240,13 +2244,14 @@ Svelte: `import { Navbar } from '@mozra-the-great/kern'` · Element: `<k-navbar>
 
 Quelle: [`Navbar.svelte`](../../src/lib/components/Navbar.svelte), [`KNavbar.svelte`](../../src/elements/KNavbar.svelte)
 
-items: JSON list of { label, href, current? }, optional: without items (missing or []) only the brand and actions render, no menu button and no nav. Slots: brand, actions.
+items: JSON list of { label, href, current? }, optional: without items (missing or []) only the brand and actions render, no menu button and no nav (unless actions-in-menu puts the actions in the menu). Slots: brand, actions.
 
 ### Svelte: Props
 
 | Prop | Typ | Vorgabe | Beschreibung |
 | --- | --- | --- | --- |
-| `items` | `readonly NavbarItem[]` | `[]` | Links of the bar. Without any (omitted or empty) the bar shows only `brand` and `actions`: no menu button, no `<nav>`. |
+| `items` | `readonly NavbarItem[]` | `[]` | Links of the bar. Without any (omitted or empty) the bar shows only `brand` and `actions`: no menu button, no `<nav>` (unless `actionsInMenu` puts the actions in the menu). |
+| `actionsInMenu` | `boolean` | `false` | Below the 720 px breakpoint, the actions move into the menu panel, under the links (rendered once, in the bar on wide widths). The menu button then shows even without `items`. |
 | `label` | `string` | Katalog `navbar.label` | Accessible name of the navigation landmark. |
 | `menuLabel` | `string` | Katalog `navbar.menuLabel` | Accessible name of the menu button shown on narrow widths. |
 | `class` | `string` | `''` |  |
@@ -2256,15 +2261,22 @@ items: JSON list of { label, href, current? }, optional: without items (missing 
 | Snippet | Typ | Beschreibung |
 | --- | --- | --- |
 | `brand` | `Snippet` | Logo or product name, on the left. |
-| `actions` | `Snippet` | Controls on the right, e.g. a theme switch or a sign-in button. Stays in the bar on narrow widths. |
+| `actions` | `Snippet<[NavbarActionsContext]>` | Controls on the right, e.g. a theme switch or a sign-in button. Stays in the bar on narrow widths unless `actionsInMenu` is set. Its argument has `close()`, which closes the menu panel. |
 
 ### Element: Attribute und Properties
 
 | Attribut | Property | Typ | Vorgabe | Beschreibung |
 | --- | --- | --- | --- | --- |
-| `items` (JSON) | `items` | `readonly NavbarItem[]` | `[]` | Links of the bar. Without any (omitted or empty) the bar shows only `brand` and `actions`: no menu button, no `<nav>`. |
+| `items` (JSON) | `items` | `readonly NavbarItem[]` | `[]` | Links of the bar. Without any (omitted or empty) the bar shows only `brand` and `actions`: no menu button, no `<nav>` (unless `actionsInMenu` puts the actions in the menu). |
+| `actions-in-menu` | `actionsInMenu` | `boolean` | `false` | Below the 720 px breakpoint, the `actions` slot moves into the menu panel, under the links; the menu button then shows even without `items`. |
 | `label` | `label` | `string` | Katalog `navbar.label` (wie Navbar) | Accessible name of the navigation landmark. |
 | `menu-label` | `menuLabel` | `string` | Katalog `navbar.menuLabel` (wie Navbar) | Accessible name of the menu button shown on narrow widths. |
+
+Nur als Property oder Methode:
+
+| Name | Typ | Beschreibung |
+| --- | --- | --- |
+| `close()` | `void` | Closes the menu panel of narrow widths (e.g. from the click handler of an action in it); does nothing while it is closed. Fires no event. |
 
 ### Element: Ereignisse
 
@@ -3782,6 +3794,7 @@ One tool sticker (pixel art) through &lt;img>, at whole-number scales, in the ar
 | `scale` | `number` | `4` | Whole CSS pixels per art pixel (fractions are cut off, minimum 1). |
 | `compactScale` | `number` |  | Scale on phones (max-width 760px); defaults to `scale`. |
 | `label` | `string` |  | Text alternative; leave unset for the usual decorative sticker (hidden from assistive tech). |
+| `stage` | `boolean` |  | Stand on the stage (#194): paint `--k-bg-stage` behind the sticker and draw the theme's outline (`--k-stage-outline`, `--k-stage-outline-w`; Code: 2px white) around its silhouette. Default `false`. |
 | `class` | `string` | `''` |  |
 
 ### Element: Attribute und Properties
@@ -3794,6 +3807,7 @@ One tool sticker (pixel art) through &lt;img>, at whole-number scales, in the ar
 | `scale` | `scale` | `number` | `4` (wie Sticker) | Whole CSS pixels per art pixel (default 4). |
 | `compact-scale` | `compactScale` | `number` |  | Scale at max-width 760px; defaults to scale. |
 | `label` | `label` | `string` |  | Text alternative; without it the sticker is decorative (alt="", aria-hidden). |
+| `stage` | `stage` | `boolean` | `false` | The sticker stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette. |
 
 ### Element: Ereignisse
 
@@ -4250,6 +4264,8 @@ themes: JSON list of {id,label}; default = light/dark pair of the current brand.
 | `followSystem` | `boolean` | `false` | Until the user chooses, follow the system light/dark setting. |
 | `label` | `string` |  | Accessible name. Default: "Dark mode" (toggle) or "Theme" (menu). |
 | `seasonal` | `boolean` | `true` | Offer the active season set (#184): while `setSeason` made a set active, a button with the set's icon and name sits next to the toggle and opens a card with two facts and a switch for the decorations. Default `true`; nothing shows before `setSeason` is called. `false` leaves the button out. |
+| `themeControl` | `boolean` | `true` | Show the theme control (the toggle button or the menu). Default `true`. `false` gives a season-button-only ThemeToggle for pages that switch themes elsewhere: no `button[aria-pressed]`, no menu, and the component neither reads nor writes `data-theme` or the `persist` key (`themes`, `value`, `target`, `persist`, `followSystem`, `label` and `onchange` have no effect). The season button shows while `setSeason` made a set active (and `seasonal` is not `false`); otherwise nothing renders at all, not even an empty element. |
+| `size` | `'sm' \| 'md'` | `'md'` | Height of the controls, following Button: `md` (default) or `sm`, which is as high as a `size="sm"` Button (`--k-control-h-sm`, never below `--k-tap-target`). Applies to the toggle, the menu and the season button. |
 | `class` | `string` | `''` |  |
 
 ### Svelte: Callbacks
@@ -4270,6 +4286,8 @@ themes: JSON list of {id,label}; default = light/dark pair of the current brand.
 | `follow-system` | `followSystem` | `boolean` | `false` | Until the user chooses, follow the system light/dark setting. |
 | `label` | `label` | `string` |  | Accessible name. Default: "Dark mode" (toggle) or "Theme" (menu). |
 | `seasonal` | `seasonal` | `string` | `true` (wie ThemeToggle) | seasonal="false" leaves out the season button (shown while window.kern.season.set made a set active). |
+| `theme-control` | `themeControl` | `string` | `true` (wie ThemeToggle) | theme-control="false" shows only the season button: no toggle, no menu, and data-theme and the persist key are left alone. Nothing renders while no set is active. |
+| `size` | `size` | `string` | `'md'` (wie ThemeToggle) | size="sm" makes the toggle, the menu and the season button as high as a small k-button (default md). |
 
 ### Element: Ereignisse
 
@@ -4688,7 +4706,10 @@ Generisch über `R`.
 | `label` (Pflicht) | `string` |  |
 | `align` | `'start' \| 'end' \| 'center'` |  |
 | `mono` | `boolean` | Set in the mono family: numbers, ids. |
-| `sortable` | `boolean` |  |
+| `sortable` | `boolean` | A button sorts the rows by this column. Its label stays visible, also with `labelHidden`. |
+| `rowHeader` | `boolean` | Cells of this column are the row headers (`<th scope="row">`): a screen reader names each row by them. Give it to the first column, at most one; on a phone (`stack`) the row header is the title line of the card. |
+| `labelHidden` | `boolean` | The header text is for assistive technology only (a column of buttons or icons); the cells of a stacked card print no label either. Has no effect on a `sortable` column: a sort button needs its visible text. |
+| `span` | `((row: R) => number)` | How many columns the cell of this column covers in a row (`colspan`); the cells it covers are not rendered. Below 1 counts as 1, `Infinity` covers the rest of the row. On a phone (`stack`) a spanning cell is one line without a label. |
 
 ### ComboboxOption
 
@@ -4733,7 +4754,10 @@ Generisch über `R`.
 | `label` (Pflicht) | `string` |  |
 | `align` | `'start' \| 'end' \| 'center'` |  |
 | `mono` | `boolean` | Set in the mono family: numbers, ids. |
-| `sortable` | `boolean` |  |
+| `sortable` | `boolean` | A button sorts the rows by this column. Its label stays visible, also with `labelHidden`. |
+| `rowHeader` | `boolean` | Cells of this column are the row headers (`<th scope="row">`): a screen reader names each row by them. Give it to the first column, at most one; on a phone (`stack`) the row header is the title line of the card. |
+| `labelHidden` | `boolean` | The header text is for assistive technology only (a column of buttons or icons); the cells of a stacked card print no label either. Has no effect on a `sortable` column: a sort button needs its visible text. |
+| `span` | `((row: R) => number)` | How many columns the cell of this column covers in a row (`colspan`); the cells it covers are not rendered (the filter still searches them). Below 1 counts as 1, `Infinity` covers the rest of the row. On a phone (`stack`) a spanning cell is one line without a label. |
 | `format` | `((value: unknown, row: R) => string)` | Text of a cell. Also what the filter searches. Default: the raw value. |
 
 ### DataRowKey
@@ -4857,6 +4881,14 @@ type MenuEntry =
 		| { type: 'separator' }
 		| { type: 'label'; label: string };
 ```
+
+### NavbarActionsContext
+
+Aus [`Navbar.svelte`](../../src/lib/components/Navbar.svelte): The argument of the `actions` snippet.
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `close` (Pflicht) | `() => void` | Closes the menu panel of narrow widths (does nothing while it is closed). Call it from an action that should not leave the panel open, e.g. a search button that opens a dialog. When the focus was inside the panel, it goes back to the menu button. |
 
 ### NavbarItem
 
@@ -5320,7 +5352,10 @@ Aus [`types.ts`](../../src/elements/types.ts).
 | `label` (Pflicht) | `string` |  |
 | `align` | `'start' \| 'end' \| 'center'` |  |
 | `mono` | `boolean` | Set in the mono family: numbers, ids. |
-| `sortable` | `boolean` |  |
+| `sortable` | `boolean` | A button sorts the rows by this column. Its label stays visible, also with `labelHidden`. |
+| `rowHeader` | `boolean` | Cells of this column are the row headers (`<th scope="row">`). Give it to the first column, at most one. |
+| `labelHidden` | `boolean` | The header text is for assistive technology only (a column of buttons or icons). No effect on a `sortable` column. |
+| `span` | `((row: TableRow) => number)` | How many columns the cell of this column covers in a row (`colspan`); the cells it covers are not rendered. `Infinity` covers the rest of the row. A function, so it is set through the `columns` property, not the attribute. |
 
 ### TableRow (Element)
 

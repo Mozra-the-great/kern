@@ -79,6 +79,15 @@
 			<span class="muted">Sticker und Deko über ihren Pfad, still (<code>animated=&#123;false&#125;</code>)</span>
 		</div>
 	</div>
+	<div class="row">
+		<Mascot name="stuffy" src={urlOf('stuffy')} scale={8} compactScale={5} {animated} stage />
+		<Mascot name="ember" src={urlOf('ember')} scale={5} compactScale={4} {animated} stage />
+		<Mascot name="mochi" src={urlOf('mochi')} scale={5} compactScale={4} {animated} stage />
+		<span class="muted">
+			Mit <code>stage</code> auf der Bühne des Themes (<code>--k-bg-stage</code>) und mit dessen Umriss um die Silhouette, ein
+			Saison-Accessoire eingeschlossen (Code: 2 px weiß)
+		</span>
+	</div>
 </section>
 
 <style>

@@ -53,6 +53,21 @@ describe('sticker names', () => {
 		expect(isStickerName('')).toBe(false);
 		expect(isStickerName(undefined)).toBe(false);
 		expect(isStickerName(42)).toBe(false);
+		expect(isStickerName('__proto__')).toBe(false);
+		expect(isStickerName('toString')).toBe(false);
+		expect(isStickerName(' qr')).toBe(false);
+		expect(isStickerName('QR')).toBe(false);
+		expect(isStickerName({ toString: () => 'qr' })).toBe(false);
+	});
+
+	it('knows exactly the names the catalogue has files for (#208: isStickerName asks CODE_ART, not the list)', () => {
+		const prefix = 'tool-stickers/sticker-';
+		const inCatalogue = Object.keys(CODE_ART)
+			.filter((key) => key.startsWith(prefix))
+			.map((key) => key.slice(prefix.length))
+			.sort();
+		expect(inCatalogue).toEqual([...STICKER_NAMES].sort());
+		for (const name of STICKER_NAMES) expect(isStickerName(name)).toBe(true);
 	});
 });
 
@@ -106,5 +121,27 @@ describe('sticker URLs', () => {
 	it('joins base and path with exactly one slash', () => {
 		expect(stickerUrl('/art/code', 'qr')).toBe('/art/code/tool-stickers/sticker-qr.svg');
 		expect(stickerUrl('/art/code/', 'pdf-merge')).toBe('/art/code/tool-stickers/sticker-pdf-merge.svg');
+	});
+});
+
+describe('sticker import graph (#208)', () => {
+	const components = resolve(import.meta.dirname, '../../src/lib/components');
+	/** The module specifiers a source file imports or re-exports from, type-only ones included. */
+	const specifiers = (file: string): string[] =>
+		[...readFileSync(resolve(components, file), 'utf8').matchAll(/(?:import|export)\s[^;]*?from\s*['"]([^'"]+)['"]/g)].map(
+			(m) => m[1] ?? ''
+		);
+
+	it('draws a sticker from the small module only, without the category tables', () => {
+		expect(specifiers('Sticker.svelte').filter((s) => s.includes('sticker'))).toEqual(['./sticker-art.js']);
+	});
+
+	it('keeps the small module on the art table: it reads nothing but code-art', () => {
+		expect(specifiers('sticker-art.ts')).toEqual(['./code-art.js']);
+	});
+
+	it('puts the category tables in their own module, and the barrel re-exports both', () => {
+		expect(specifiers('sticker-categories.ts')).toEqual(['./sticker-art.js']);
+		expect(new Set(specifiers('stickers.ts'))).toEqual(new Set(['./sticker-art.js', './sticker-categories.js']));
 	});
 });

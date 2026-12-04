@@ -39,10 +39,29 @@
 		 * or after the visitor switched the decorations off. `false` keeps the plain art.
 		 */
 		seasonal?: boolean | undefined;
+		/**
+		 * Stand on the stage (#194): paint `--k-bg-stage` behind the art and draw the theme's outline
+		 * (`--k-stage-outline`, `--k-stage-outline-w`; Code: 2px white) around its silhouette, the season
+		 * accessory included. Default `false`.
+		 */
+		stage?: boolean | undefined;
 		class?: string | undefined;
 	}
 
-	let { name, src, base, cols, rows, scale = 8, compactScale, animated = true, label, seasonal = true, class: cls = '' }: Props = $props();
+	let {
+		name,
+		src,
+		base,
+		cols,
+		rows,
+		scale = 8,
+		compactScale,
+		animated = true,
+		label,
+		seasonal = true,
+		stage,
+		class: cls = ''
+	}: Props = $props();
 
 	const path = $derived(name === undefined ? undefined : artPath(name));
 	/** `data-mascot`: the canonical name for a mascot or an alias, the given path otherwise. */
@@ -114,7 +133,18 @@
 	style:--scale-compact={compactFactor}
 	style:--lift={lift === 0 ? undefined : lift}
 	data-accessory={accessory === undefined || accessoryUrl === undefined ? undefined : accessory.art}
+	data-stage={stage === true ? '' : undefined}
 >
+	{#if stage === true}
+		<!-- On the stage the box is the panel, and the art box inside it holds the art and its accessory, outlined
+		     together, so the outline follows the shape of both and never runs between hat and head. -->
+		<span class="art">{@render pictures()}</span>
+	{:else}
+		{@render pictures()}
+	{/if}
+</span>
+
+{#snippet pictures()}
 	<!-- Keyed by the accessory, so art and accessory start their bob together and stay in step. -->
 	{#key accessoryUrl}
 		{#if url !== undefined}
@@ -143,20 +173,52 @@
 			/>
 		{/if}
 	{/key}
-</span>
+{/snippet}
 
 <style>
-	.k-mascot {
+	/* The art box: the mascot itself, or the inner .art on the stage. */
+	.k-mascot,
+	.art {
 		position: relative;
 		/* content-box: the reserved space above the art adds to the art's own size, whatever the page sets. */
 		box-sizing: content-box;
-		display: inline-block;
-		flex: none;
-		vertical-align: bottom;
 		width: calc(var(--cols) * var(--scale) * 1px);
 		height: calc(var(--rows) * var(--scale) * 1px);
 		padding-block-start: calc(var(--lift, 0) * var(--scale) * 1px);
+	}
+
+	.k-mascot {
+		display: inline-block;
+		flex: none;
+		vertical-align: bottom;
 		line-height: 0;
+	}
+
+	/* The stage (#194): the panel around the art box, with room for the outline and, above, for the bob. The
+	   outline follows the silhouette of art and accessory together: hard drop-shadows (no blur) on the art
+	   box, each one shadowing the result of the one before, grow its painted pixels to every side and into
+	   the corners, a square border as in the design reference (stuff.css .st). The reference's four shadows
+	   of the full width copy the art only at 0 and ±width, which leaves gaps where an art pixel is narrower
+	   than the outline (a 2px outline at scale 1); two steps per direction, width-1 and 1, reach every whole
+	   pixel from 0 to the width (exact up to 4px). Whole pixels in, whole pixels out: crisp at every integer
+	   scale, and it moves with the bob. A width of 0 (the default) draws nothing. */
+	.k-mascot[data-stage] {
+		width: auto;
+		height: auto;
+		padding: calc(var(--k-stage-pad) + var(--k-stage-outline-w));
+		padding-block-start: calc(var(--k-stage-pad) + var(--k-stage-outline-w) + var(--k-mascot-bob-offset, 4px));
+		border-radius: var(--k-radius-card);
+		background: var(--k-bg-stage);
+	}
+
+	.art {
+		--step-a: max(calc(var(--k-stage-outline-w) - 1px), 0px);
+		--step-b: min(var(--k-stage-outline-w), 1px);
+		display: block;
+		filter: drop-shadow(var(--step-a) 0 0 var(--k-stage-outline)) drop-shadow(calc(var(--step-a) * -1) 0 0 var(--k-stage-outline))
+			drop-shadow(var(--step-b) 0 0 var(--k-stage-outline)) drop-shadow(calc(var(--step-b) * -1) 0 0 var(--k-stage-outline))
+			drop-shadow(0 var(--step-a) 0 var(--k-stage-outline)) drop-shadow(0 calc(var(--step-a) * -1) 0 var(--k-stage-outline))
+			drop-shadow(0 var(--step-b) 0 var(--k-stage-outline)) drop-shadow(0 calc(var(--step-b) * -1) 0 var(--k-stage-outline));
 	}
 
 	/* The season accessory (#184), in art pixels of the mascot: on the head, bobbing with it. */
@@ -201,7 +263,8 @@
 	}
 
 	@media (max-width: 760px) {
-		.k-mascot {
+		.k-mascot,
+		.art {
 			width: calc(var(--cols) * var(--scale-compact) * 1px);
 			height: calc(var(--rows) * var(--scale-compact) * 1px);
 			padding-block-start: calc(var(--lift, 0) * var(--scale-compact) * 1px);
@@ -214,10 +277,31 @@
 		}
 	}
 
-	/* Forced colours: the accessory is season decoration and goes, like the rest of it (SeasonDecor). */
+	/* Forced colours: the accessory is season decoration and goes, like the rest of it (SeasonDecor). The
+	   stage turns into Canvas and the art keeps its colours, so the outline takes the system text colour,
+	   which always stands out from Canvas. */
 	@media (forced-colors: active) {
 		.accessory {
 			display: none;
+		}
+
+		.k-mascot[data-stage] {
+			background: Canvas;
+		}
+
+		[data-stage] .art {
+			--k-stage-outline: CanvasText;
+		}
+	}
+
+	/* Print: no panel and no outline (a white border means nothing on paper); the art prints as it is. */
+	@media print {
+		.k-mascot[data-stage] {
+			background: none;
+		}
+
+		[data-stage] .art {
+			filter: none;
 		}
 	}
 

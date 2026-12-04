@@ -5,7 +5,7 @@
  * Toaster, Modal, Drawer), the navigation and content components (Tabs as a tab bar with badges,
  * TabLinks, CodeBlock, Tile/TileGrid), the sortable list and select grid (reorder, also with a selection and a focus ring), a form of every form element, every element with default texts (strings), and the
  * skip link, live announcer, online status and prose (primitives), and a season set with its decoration, the dressed mascots and the
- * theme button's season card (season, #184). The primitives page is also
+ * theme button's season card (season, #184), the season button alone and in a small size, also in a Navbar menu (season-toggle, #228). The primitives page is also
  * checked with the skip link focused and while offline, the states in which those parts are visible.
  * a11y-matrix.spec.ts checks every element on one page, closed and open.
  */
@@ -60,6 +60,17 @@ const cases: Case[] = [
 		prepare: async (page) => {
 			await page.locator('#toggle .k-theme-season .trigger').click();
 			await expect(page.locator('#toggle .k-theme-season [role="dialog"]')).toBeVisible();
+		}
+	},
+	{ name: 'season-toggle' },
+	{
+		name: 'season-toggle',
+		label: 'season-toggle page at 320 px with a navbar menu and a season card open',
+		prepare: async (page) => {
+			await page.setViewportSize({ width: 320, height: 640 });
+			await page.locator('#nav').getByRole('button', { name: 'Menu' }).click();
+			await page.locator('#nav-toggle .k-theme-season .trigger').click();
+			await expect(page.locator('#nav-toggle .k-theme-season [role="dialog"]')).toBeVisible();
 		}
 	},
 	{ name: 'primitives' },

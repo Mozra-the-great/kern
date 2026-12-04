@@ -10,6 +10,7 @@
 	import Card from '../../lib/components/Card.svelte';
 	import Button from '../../lib/components/Button.svelte';
 	import Switch from '../../lib/components/Switch.svelte';
+	import Kbd from '../../lib/components/Kbd.svelte';
 
 	let loading = $state(true);
 	let page = $state(3);
@@ -129,6 +130,19 @@
 			<Navbar items={links} label="Hauptmenü, schmal" menuLabel="Menü">
 				{#snippet brand()}<a href="#main">nagellacke</a>{/snippet}
 				{#snippet actions()}<Button size="sm" variant="secondary">Anmelden</Button>{/snippet}
+			</Navbar>
+		</div>
+		<p class="m0 muted">
+			Mit <code>actionsInMenu</code> wandern auch die Aktionen ins Menü (der Menü-Knopf erscheint dann auch ohne Links); „Suchen“ schließt
+			es über <code>close()</code> aus dem Snippet.
+		</p>
+		<div class="frame-demo narrow">
+			<Navbar items={links} actionsInMenu label="Hauptmenü, Aktionen im Menü" menuLabel="Menü">
+				{#snippet brand()}<a href="#main">nagellacke</a>{/snippet}
+				{#snippet actions({ close })}
+					<Button size="sm" variant="secondary" onclick={close}>Suchen <Kbd>Strg K</Kbd></Button>
+					<Button size="sm" variant="secondary">Anmelden</Button>
+				{/snippet}
 			</Navbar>
 		</div>
 	</div>

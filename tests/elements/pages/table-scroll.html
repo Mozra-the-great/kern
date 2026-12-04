@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="code">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>kern elements: wide tables that scroll inside their box</title>
+		<link rel="stylesheet" href="/dist/themes/index.css" />
+		<script>
+			window.errors = [];
+			window.addEventListener('error', (e) => window.errors.push(String(e.message)));
+		</script>
+		<script type="module" src="/dist-elements/kern-elements.js"></script>
+		<style>
+			body {
+				margin: 0;
+				padding: 16px;
+				background: var(--k-bg);
+				color: var(--k-fg);
+				font-family: var(--k-font-sans);
+			}
+			main {
+				display: grid;
+				gap: 24px;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1>Wide tables without cards</h1>
+			<!-- #209: a hidden column header and a hidden caption in a table that scrolls sideways stay inside its box -->
+			<k-table id="wide-table" caption="Wide table" caption-hidden></k-table>
+			<k-data-table id="wide-data" caption="Wide data table" caption-hidden no-stack row-key="id" no-search></k-data-table>
+		</main>
+		<script type="module">
+			const columns = [
+				{ key: 'name', label: 'Name', rowHeader: true },
+				{ key: 'brand', label: 'Brand' },
+				{ key: 'finish', label: 'Finish' },
+				{ key: 'batch', label: 'Batch', mono: true },
+				{ key: 'shelf', label: 'Shelf' },
+				{ key: 'note', label: 'Note' },
+				{ key: 'open', label: 'Open', labelHidden: true, align: 'end' }
+			];
+			const rows = [
+				{ id: 'a', name: 'Mint', brand: 'Lackwerk', finish: 'Creme', batch: 'B-2041-0815', shelf: 'Shelf 3, slot 12', note: 'Two coats', open: '⧉' },
+				{ id: 'b', name: 'Berry', brand: 'Farbkontor', finish: 'Glitter', batch: 'B-2042-0933', shelf: 'Shelf 1, slot 4', note: 'Dries slowly', open: '⧉' }
+			];
+			const table = document.querySelector('#wide-table');
+			table.stack = false;
+			table.columns = columns;
+			table.rows = rows;
+			const data = document.querySelector('#wide-data');
+			data.columns = columns;
+			data.rows = rows;
+		</script>
+	</body>
+</html>

@@ -96,6 +96,7 @@
 		HistoryItem,
 		MenuEntry,
 		NavbarItem,
+		NavbarActionsContext,
 		RadioOption,
 		ResizablePanel,
 		SegmentOption,
@@ -137,14 +138,27 @@
 		name: string;
 	}
 	const rows: Row[] = [{ id: 1, name: 'One' }];
-	const columns: Column<Row>[] = $derived([{ key: 'name', label: 'Name', align: undefined, mono: maybeBoolean }]);
-	const dataColumns: DataColumn<Row>[] = $derived([{ key: 'name', label: 'Name', sortable: maybeBoolean, format: undefined }]);
+	const columns: Column<Row>[] = $derived([
+		{ key: 'name', label: 'Name', align: undefined, mono: maybeBoolean, rowHeader: maybeBoolean, labelHidden: undefined },
+		{ key: 'id', label: 'Id', labelHidden: maybeBoolean, rowHeader: undefined, span: (row: Row) => (row.id > 1 ? Infinity : 1) }
+	]);
+	const dataColumns: DataColumn<Row>[] = $derived([
+		{ key: 'name', label: 'Name', sortable: maybeBoolean, format: undefined, rowHeader: maybeBoolean },
+		{
+			key: 'id',
+			label: 'Id',
+			labelHidden: maybeBoolean,
+			rowHeader: undefined,
+			span: maybeBoolean ? undefined : (row: Row) => (row.name === '' ? 2 : 1)
+		}
+	]);
 	const accordion: AccordionEntry[] = [{ id: 'a', title: 'A' }];
 	const crumbs: BreadcrumbItem[] = $derived([{ label: 'Home', href: maybeString }]);
 	const comboOptions: ComboboxOption[] = $derived([{ value: 'a', label: 'A', disabled: maybeBoolean }]);
 	const commands: Command[] = $derived([{ id: 'c', label: 'C', group: maybeString, keywords: undefined, shortcut: maybeString }]);
 	const menu: MenuEntry[] = $derived([{ id: 'm', label: 'M', href: maybeString, danger: maybeBoolean }, { type: 'separator' }]);
 	const nav: NavbarItem[] = $derived([{ label: 'Home', href: '/', current: maybeBoolean }]);
+	let navbarRef: ReturnType<typeof Navbar> | undefined = $state();
 	const radios: RadioOption[] = $derived([{ value: 'a', label: 'A', hint: maybeString }]);
 	const panels: ResizablePanel[] = $derived([
 		{ id: 'l', label: maybeString, min: maybeNumber },
@@ -189,7 +203,15 @@
 <Checkbox bind:checked bind:indeterminate={open} label={maybeString} hint={maybeString} />
 <Code code={maybeString} language={maybeString} block={maybeBoolean} startLine={maybeNumber} />
 <Collapsible bind:open label={maybeString} look={undefined} ontoggle={undefined}>Content</Collapsible>
-<ColorPicker bind:value={text} label={maybeString} alpha={maybeBoolean} name={maybeString} announce={maybeBoolean} />
+<ColorPicker bind:value={text} label={maybeString} alpha={maybeBoolean} name={maybeString} announce={maybeBoolean} field={maybeBoolean} />
+<ColorPicker
+	bind:value={text}
+	field={false}
+	pickerLabel={maybeString}
+	alpha={maybeBoolean}
+	swatches={['#f00', { value: '#0f0', label: 'Green' }]}
+	onchange={(v) => (text = v)}
+/>
 <Combobox options={comboOptions} bind:value={text} label={maybeString} placeholder={maybeString} announce={maybeBoolean} />
 <CommandPalette {commands} bind:open hotkey={maybeString} onselect={undefined} />
 <ContextMenu items={menu} label={maybeString} longPress={maybeNumber}>Area</ContextMenu>
@@ -241,6 +263,7 @@
 	animated={maybeBoolean}
 	label={maybeString}
 	seasonal={maybeBoolean}
+	stage={maybeBoolean}
 	class={maybeString}
 />
 <Modal
@@ -266,6 +289,14 @@
 	{#snippet brand()}kern{/snippet}
 	{#snippet actions()}<button type="button">Sign in</button>{/snippet}
 </Navbar>
+<!-- #202: the actions move into the menu panel on narrow widths; the snippet argument closes the panel -->
+<Navbar items={nav} actionsInMenu={maybeBoolean} bind:this={navbarRef}>
+	{#snippet actions({ close }: NavbarActionsContext)}<button type="button" onclick={close}>Search</button>{/snippet}
+</Navbar>
+<Navbar actionsInMenu={undefined}>
+	{#snippet actions(ctx)}<button type="button" onclick={() => ctx.close()}>Search</button>{/snippet}
+</Navbar>
+<button type="button" onclick={() => navbarRef?.close()}>Close the menu</button>
 <NumberInput bind:value={nullableNum} min={maybeNumber} max={maybeNumber} step={maybeNumber} format={undefined} announce={maybeBoolean} />
 <Odometer value={1} duration={maybeNumber} locale={maybeString} />
 <Pagination bind:page={num} pageCount={5} siblings={maybeNumber} onchange={undefined} />
@@ -316,6 +347,7 @@
 	scale={maybeNumber}
 	compactScale={maybeNumber}
 	label={maybeString}
+	stage={maybeBoolean}
 	class={maybeString}
 />
 <SeasonDecor edge={undefined} contained={maybeBoolean} class={maybeString} />
@@ -331,6 +363,8 @@
 <Textarea bind:value={text} label={maybeString} autosize={maybeBoolean} announce={maybeBoolean} />
 <ThemeToggle {themes} bind:value={text} target={undefined} persist={maybeString} followSystem={maybeBoolean} />
 <ThemeToggle seasonal={maybeBoolean} ondecorations={(visible: boolean) => (checked = visible)} />
+<ThemeToggle themeControl={maybeBoolean} size={undefined} />
+<ThemeToggle themeControl={false} seasonal={maybeBoolean} size="sm" />
 <Timeline items={timeline} label={maybeString} statusLabels={{ done: maybeString }} locale={maybeString} />
 <Toaster
 	position={undefined}

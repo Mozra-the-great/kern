@@ -89,13 +89,13 @@ describe('Mascot with a season set', () => {
 describe('ThemeToggle with a season set', () => {
 	it('has no season button before setSeason or with seasonal={false}', async () => {
 		render(ThemeToggle, {});
-		expect(screen.queryByRole('button', { name: 'Advent' })).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Advent (season)' })).toBeNull();
 		setSeason('advent', { base: BASE, date: '2026-12-14' });
 		await flush();
-		expect(screen.getByRole('button', { name: 'Advent' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Advent (season)' })).toBeTruthy();
 		render(ThemeToggle, { seasonal: false });
 		await flush();
-		expect(screen.getAllByRole('button', { name: 'Advent' })).toHaveLength(1);
+		expect(screen.getAllByRole('button', { name: 'Advent (season)' })).toHaveLength(1);
 	});
 
 	it('opens a card with the facts and a switch that hides every decoration', async () => {
@@ -103,11 +103,11 @@ describe('ThemeToggle with a season set', () => {
 		setSeason('advent', { base: BASE, date: '2026-12-14' });
 		const ondecorations = vi.fn();
 		render(ThemeToggle, { ondecorations });
-		const trigger = screen.getByRole('button', { name: 'Advent' });
+		const trigger = screen.getByRole('button', { name: 'Advent (season)' });
 		expect(trigger.getAttribute('aria-expanded')).toBe('false');
 		expect(trigger.querySelector('img')?.getAttribute('src')).toBe(`${BASE}/seasonal/deco-advent-3.svg`);
 		await user.click(trigger);
-		const dialog = screen.getByRole('dialog', { name: 'Advent' });
+		const dialog = screen.getByRole('dialog', { name: 'Advent (season)' });
 		expect([...dialog.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
 			'Advent counts down to Christmas: one more candle is lit each Sunday.',
 			'Today: 3 of 4 candles.'
@@ -135,7 +135,7 @@ describe('ThemeToggle with a season set', () => {
 		setStrings(de);
 		setThemeTexts(deThemeTexts, { unityDay: { second: 'Eigener Text.' } });
 		await flush();
-		const trigger = screen.getByRole('button', { name: 'Tag der Deutschen Einheit' });
+		const trigger = screen.getByRole('button', { name: 'Tag der Deutschen Einheit (Saison)' });
 		await user.click(trigger);
 		expect(screen.getByRole('switch', { name: 'Dekoration zeigen' })).toBeTruthy();
 		expect(screen.getByRole('dialog').querySelectorAll('li')[1]?.textContent).toBe('Eigener Text.');
@@ -148,7 +148,7 @@ describe('ThemeToggle with a season set', () => {
 		render(ThemeToggle, { onchange });
 		await user.click(screen.getByRole('button', { name: 'Dark mode' }));
 		expect(onchange).toHaveBeenCalledWith('code-light');
-		expect(screen.getByRole('button', { name: 'Halloween' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Halloween (season)' })).toBeTruthy();
 	});
 });
 
@@ -165,7 +165,7 @@ describe('a bad art source or a foreign state', () => {
 		await flush();
 		expect(decor(decorView.container)).toBeNull();
 		expect(mascotView.container.querySelector('img.accessory')).toBeNull();
-		const trigger = screen.getByRole('button', { name: 'Christmas' });
+		const trigger = screen.getByRole('button', { name: 'Christmas (season)' });
 		expect(trigger.querySelector('img')).toBeNull();
 	});
 

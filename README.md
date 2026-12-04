@@ -100,7 +100,7 @@ Außenmaße, der Rand zählt mit.
 eigenen Wert auf einen anderen zeigen: `--k-accent-mark` (Akzent als Markierung ohne Text: Fortschritt,
 aktiver Tab, gewählter Rand; braucht 3:1), `--k-line-strong` (Rand von Karten, Dialogen, Toasts,
 Menüs), `--k-line-dashed` (Ablagefläche), `--k-surface-info|ok|warn|danger|selected` (Grund ganzer
-Statusflächen), `--k-bg-code`/`--k-fg-code`, `--k-bg-stage` (die Fläche, auf der ein Maskottchen oder Sticker steht: Code violett, Pop grün, Flower creme, sonst `--k-bg-sunken`; [Stage](docs/themes.md#stage-the-panel-behind-a-mascot-188)), `--k-fg-hint`, `--k-fg-soft`, `--k-fg-disabled`,
+Statusflächen), `--k-bg-code`/`--k-fg-code`, `--k-bg-stage` (die Fläche, auf der ein Maskottchen oder Sticker steht: Code violett, Pop grün, Flower creme, sonst `--k-bg-sunken`; [Stage](docs/themes.md#stage-the-panel-behind-a-mascot-188)), `--k-stage-outline`/`--k-stage-outline-w`/`--k-stage-pad` (Umriss und Luft der Art mit `stage` auf `Mascot`/`Sticker`: Code 2 px weiß, sonst aus), `--k-fg-hint`, `--k-fg-soft`, `--k-fg-disabled`,
 `--k-shadow-sm` und die Zwischenabstände `--k-space-2-5|3-5|6-5` (10/14/28 px). Welche
 Stuffcloud-Variable welchem Token entspricht, steht in [`docs/themes.md`](docs/themes.md).
 
@@ -177,24 +177,24 @@ Voraussetzungen: Node ≥ 22 und Svelte ≥ 5.20 (Peer-Abhängigkeit, nötig fü
 URL-Muster (Version einsetzen, der Dateiname enthält sie ebenfalls):
 
 ```text
-https://github.com/Mozra-the-great/kern/releases/download/v0.15.0/mozra-the-great-kern-0.15.0.tgz
+https://github.com/Mozra-the-great/kern/releases/download/v0.17.0/mozra-the-great-kern-0.17.0.tgz
 ```
 
 **pnpm** (stuffcloud):
 
 ```bash
-pnpm add https://github.com/Mozra-the-great/kern/releases/download/v0.15.0/mozra-the-great-kern-0.15.0.tgz
+pnpm add https://github.com/Mozra-the-great/kern/releases/download/v0.17.0/mozra-the-great-kern-0.17.0.tgz
 ```
 
 `package.json` bekommt die URL als Version, `pnpm-lock.yaml` einen Eintrag mit
-`resolution: {integrity: sha512-…, tarball: https://…/mozra-the-great-kern-0.15.0.tgz}`.
+`resolution: {integrity: sha512-…, tarball: https://…/mozra-the-great-kern-0.17.0.tgz}`.
 CI installiert mit `pnpm install --frozen-lockfile`. Den `integrity`-Hash schreibt pnpm ab
 Version 10; pnpm 9 speichert für URL-Tarballs nur die URL und prüft nichts.
 
 **npm-Workspace** (nagellacke), im Workspace-Paket, das kern braucht:
 
 ```bash
-npm install https://github.com/Mozra-the-great/kern/releases/download/v0.15.0/mozra-the-great-kern-0.15.0.tgz -w <workspace>
+npm install https://github.com/Mozra-the-great/kern/releases/download/v0.17.0/mozra-the-great-kern-0.17.0.tgz -w <workspace>
 ```
 
 `package.json` bekommt die URL als Version, `package-lock.json` unter
@@ -212,14 +212,14 @@ sowie den npm-Integritätswert in den Release-Notizen. Alle drei gegeneinander u
 [Leitfaden, Prüfsummen prüfen](docs/consumer-guide.md#prüfsummen-prüfen).
 
 ```bash
-curl -fLO https://github.com/Mozra-the-great/kern/releases/download/v0.15.0/mozra-the-great-kern-0.15.0.tgz
-curl -fLO https://github.com/Mozra-the-great/kern/releases/download/v0.15.0/mozra-the-great-kern-0.15.0.tgz.sha256
-sha256sum -c mozra-the-great-kern-0.15.0.tgz.sha256
+curl -fLO https://github.com/Mozra-the-great/kern/releases/download/v0.17.0/mozra-the-great-kern-0.17.0.tgz
+curl -fLO https://github.com/Mozra-the-great/kern/releases/download/v0.17.0/mozra-the-great-kern-0.17.0.tgz.sha256
+sha256sum -c mozra-the-great-kern-0.17.0.tgz.sha256
 # Wert der Lock-Datei (ohne das Präfix "sha512-"):
-openssl dgst -sha512 -binary mozra-the-great-kern-0.15.0.tgz | openssl base64 -A
+openssl dgst -sha512 -binary mozra-the-great-kern-0.17.0.tgz | openssl base64 -A
 ```
 
-Ein Git-Dependency (`github:Mozra-the-great/kern#v0.15.0`) funktioniert auch, weil `prepare`
+Ein Git-Dependency (`github:Mozra-the-great/kern#v0.17.0`) funktioniert auch, weil `prepare`
 `dist/` und `dist-elements/` baut. Die Lock-Datei hält dann nur den Commit, keinen Hash des
 Inhalts, und die Installation braucht die Dev-Abhängigkeiten; deshalb ist der Tarball der
 empfohlene Weg. Eine Veröffentlichung auf npm (mit Provenance) ist möglich, aber nicht eingerichtet.
@@ -358,6 +358,14 @@ Streifen (Code: `steps(4)`, nur `transform`), bei „Bewegung reduzieren“ steh
 Themes stellen `--k-progress-period`, `--k-progress-loop` und `--k-progress-ease` ein. Im
 Kontrastmodus (`forced-colors`) bleibt der Balken in `Highlight` sichtbar.
 
+Navbar: Unter 720 px Breite (Container, nicht Fenster) klappen die Links in ein Menü hinter dem
+Menü-Knopf; ohne `items` gibt es weder Knopf noch `<nav>`. `actionsInMenu` (`actions-in-menu`) legt
+dort auch die Aktionen ins Menü, unter die Links: einmal gerendert, breit wieder rechts in der
+Leiste, und der Menü-Knopf erscheint dann auch ohne Links. Eine Aktion schließt das Menü mit
+`close()` aus dem Snippet-Argument (`{#snippet actions({ close })}`), beim Element mit `el.close()`;
+Escape, ein Link und ein Klick daneben schließen es wie bisher. Per Tastatur geöffnet steht der
+Fokus auf dem ersten Link, ohne Links auf der ersten Aktion.
+
 Slots: Tab-Inhalte sind Kinder mit `data-tab="<id>"` (ohne Kinder ist `<k-tabs>` nur die Tab-Leiste), Folien von `<k-carousel>` sind seine
 Kinder. Benannte Slots: `footer` (Modal, Drawer, Card), `media` und `badges` (Card), `actions` (Alert,
 EmptyState, Navbar), `icon` (EmptyState), `brand` (Navbar), `trigger` (Popover, nur Inhalt
@@ -368,6 +376,13 @@ SegmentedControl und ColorPicker nehmen wie Input über `name` am Formular teil,
 Eintrag pro Schlagwort (wiederholter `name`). Marquee, Reveal, Highlight und GridBackground zeigen ihren
 Standard-Slot. Alle Effekte zeigen bei „Bewegung reduzieren“ sofort ihren Endzustand. Texte wie `prev-label`, `menu-label` oder `no-results` lassen sich
 per Attribut übersetzen; die Vorgaben sind englisch.
+
+`<k-color-picker>` bringt ein eigenes Hexfeld mit. Hat die Seite schon ein Textfeld, das mehr Schreibweisen versteht
+(`rgb()`, `hsl()` …), lässt `no-field` (Svelte: `field={false}`) nur den Farbknopf und sein Feld übrig: kein eigenes Textfeld,
+kein Label, Hinweis oder Fehler (die hat die Seite). Der Knopf heißt wie `picker-label` plus aktueller Wert, ist so hoch wie
+`--k-control-h` (also neben einem `<k-input>` in einer Zeile) und mindestens `--k-tap-target` groß; `value` und das
+`change`-Ereignis tragen `#rrggbb` (mit `alpha` auch `#rrggbbaa`), die Seite setzt `value` aus ihrem eigenen Parser.
+`label`, `hint`, `error`, `placeholder` und `invalid-text` entfallen dann.
 
 ### Einzelne Elemente laden
 
@@ -399,7 +414,7 @@ idempotent), dann lädt die Seite aber zwei Kopien der Laufzeit; besser einen We
 | 1 Element (button) | 85 kB | 26 kB |
 
 CI misst die Größen (`npm run size`) und schlägt fehl, wenn eine um mehr als 10 % über
-`scripts/ci/size-baseline.json` wächst.
+`scripts/ci/size-baseline.json` wächst. Dazu gehören ein gebündelter `Sticker` allein (Vite, aus `dist/`, minifiziert: 16,0 kB gzip mit Svelte 5.59.2, 12,2 kB mit 5.58) und eine lazy geladene Seite mit `Sticker` in einer App, deren Shell schon `Mascot` und `CODE_ART` hat (1,2 kB gzip, #208); beide dürfen weder Kategorie-Tabellen noch eine eigene Kopie der Raster oder Namen enthalten.
 
 **Tag-Präfix und Kollisionen:** Das Präfix `k-` ist für kern reserviert und fest (Svelte kompiliert
 jede Element-Klasse einmal, und eine Klasse lässt sich nur unter einem Namen registrieren). Die
@@ -607,7 +622,10 @@ stuffclouds ADR 0008). `Mascot` (Custom Element `<k-mascot>`) zeigt **jede** mit
   (`visibilitychange`); `data-motion` ist `running`, `paused` oder `still`;
 - bei `prefers-reduced-motion: reduce` die stille Pose (per CSS, folgt einer Änderung ohne Reload),
   `animated={false}` ebenso;
-- dekorativ (`alt=""`, `aria-hidden`), mit `label` ein benanntes Bild; kein Text, kein Canvas.
+- dekorativ (`alt=""`, `aria-hidden`), mit `label` ein benanntes Bild; kein Text, kein Canvas;
+- optional auf der Bühne: `stage` (Attribut `stage`) malt `--k-bg-stage` hinter die Figur, mit Luft rundum
+  (`--k-stage-pad`, oben zusätzlich die Wipp-Höhe), und zieht den Umriss des Themes um ihre Silhouette, ein
+  Saison-Accessoire eingeschlossen (siehe „Sticker“, Bühne).
 
 **Regel: Maskottchen sprechen nie, und es gibt keinen Füllertext.** Keine Sprechblasen, keine Begrüßungen, kein
 Marketingtext neben der Figur: Seiten tragen Beschriftungen, Zustand und Daten. Eine Figur ist Beiwerk, nie der
@@ -700,21 +718,31 @@ Art, dieselbe URL-Regel, aber ein Sticker bewegt sich nie.
 - feste Farben: die Grafik bringt ihre eigenen mit und folgt keinem Theme, gezeichnet für eine dunkle Fläche;
 - dekorativ (`alt=""`, `aria-hidden`, nie fokussierbar), mit `label` ein benanntes Bild. `label` nur setzen, wenn der
   Sticker allein sagt, was gemeint ist; steht der Name des Tools daneben, bleibt er dekorativ;
-- ein `<img>` auf eine Datei vom eigenen Origin, also reicht `img-src 'self'` (keine `data:`-URIs, siehe „Mascot“, CSP).
+- ein `<img>` auf eine Datei vom eigenen Origin, also reicht `img-src 'self'` (keine `data:`-URIs, siehe „Mascot“, CSP);
+- optional auf der Bühne (#194): `stage` (Attribut `stage`) malt `--k-bg-stage` hinter den Sticker, mit `--k-stage-pad`
+  Luft (Standard `--k-space-3`), und zieht den Umriss des Themes um seine Silhouette: `--k-stage-outline` und
+  `--k-stage-outline-w` (ganze Pixel, 0 bis 4). Code zeichnet 2 px Weiß wie die Design-Referenz (4,23:1 auf dem Violett,
+  so erreicht jeder der 51 Code-Sticker und -Maskottchen 3:1), Pop, Flower und Line haben in ihren Designs keinen Umriss
+  und lassen ihn aus. Nur CSS (harte `drop-shadow`-Schritte, scharf in jeder ganzen Skala, kein Inline-Style); bei
+  erzwungenen Farben ist die Fläche `Canvas` und der Umriss `CanvasText`, im Druck fallen beide weg
+  ([docs/themes.md](docs/themes.md#stage-outline-194)).
 
 ```svelte
 <script>
   import { Sticker } from '@mozra-the-great/kern';
   import qr from '@mozra-the-great/kern/assets/code/tool-stickers/sticker-qr.svg?url';
+  import json from '@mozra-the-great/kern/assets/code/tool-stickers/sticker-json.svg?url';
 </script>
 
 <Sticker name="qr" src={qr} />
 <Sticker name="pdf-merge" base="/art/code" scale={6} compactScale={4} label="PDFs zusammenfügen" />
+<Sticker name="json" src={json} stage />
 ```
 
 ```html
 <k-sticker name="qr" base="/art/code" scale="6"></k-sticker>
 <k-sticker name="pdf-merge" base="/art/code" label="PDFs zusammenfügen"></k-sticker>
+<k-sticker name="json" base="/art/code" stage></k-sticker>
 ```
 
 `name` ist typisiert (`StickerName`, die Liste steht in `STICKER_NAMES`); ein unbekannter Name aus untypisiertem Code
@@ -846,6 +874,15 @@ Saison-Knopf bleibt, damit man die Deko zurückholen kann. Mit `persist` wird de
 - `ThemeToggle` / `<k-theme-toggle>`: zeigt neben dem Schalter den Saison-Knopf, solange ein Set aktiv ist (ein normales
   Popover: Enter oder Leertaste öffnet, Escape schließt und gibt den Fokus zurück). `seasonal={false}` (`seasonal="false"`)
   lässt ihn weg; `ondecorations` (Event `decorations`, `detail`: `true`/`false`) meldet den Schalter der Besucher.
+  Der Knopf heißt für Screenreader „Christmas (season)“, mit dem deutschen Bündel „Weihnachten (Saison)“ (Text `themeToggle.seasonLabel`, `{name}` zuerst: der Name beginnt mit
+  dem sichtbaren Text, WCAG 2.5.3; ein eigener Text behält `{name}` am Anfang); sichtbar bleibt nur der Name des Sets.
+  **Nur der Saison-Knopf:** `themeControl={false}` (`theme-control="false"`) lässt Schalter und Menü weg, etwa wenn die Seite das Theme
+  anderswo umschaltet. Dann gibt es kein `button[aria-pressed]` und kein Menü, und die Komponente liest und schreibt weder
+  `data-theme` noch den `persist`-Schlüssel (`themes`, `value`, `target`, `persist`, `followSystem`, `label`, `onchange` wirken nicht).
+  Der Saison-Knopf erscheint, solange ein Set aktiv ist; ohne aktives Set (oder mit `seasonal={false}`) rendert **nichts**, auch kein leeres
+  Element. **Größe:** `size="sm"` macht Schalter, Menü und Saison-Knopf so hoch wie ein `Button` mit `size="sm"`
+  (`--k-control-h-sm`, nie unter `--k-tap-target`); Vorgabe `md`. Schalter und Saison-Knopf liegen in einer Gruppe (`div.k-theme-group`) mit Abstand
+  (`gap`), ein Umbruch (Navbar mit `actionsInMenu` auf dem Handy) rückt den Knopf nicht mehr ein.
 - `Mascot` / `<k-mascot>`: Die neun Figuren tragen das Accessoire des aktiven Sets, auf dem Kopf und im Takt des Wippens.
   Über dem Kopf wird der Platz für den Teil reserviert, der hinausragt, damit nichts darüber verdeckt wird.
   `seasonal={false}` behält die schlichte Figur.
@@ -853,7 +890,7 @@ Saison-Knopf bleibt, damit man die Deko zurückholen kann. Mit `persist` wird de
 **Barrierefreiheit.** Die Deko ist reine Dekoration: `aria-hidden`, nie fokussierbar, keine Klicks; unter
 `prefers-reduced-motion` steht alles still (auch das Wippen des Accessoires), unter `forced-colors` und im Druck
 verschwindet sie (die festen Farben würden dort nur stören, Bedeutung trägt sie keine). Der Saison-Knopf ist ein
-benannter Button (der Name des Sets) mit Fokusring. Die Grafik hat feste Farben und ist für die violette Bühne des
+benannter Button (Name „{name} (Saison)“, sichtbar nur der Name des Sets) mit Fokusring. Die Grafik hat feste Farben und ist für die violette Bühne des
 Code-Themes gezeichnet; sie erscheint in jedem Theme gleich (Flower hat keine eigene Saison-Art, für Pop und Line gibt
 es Outfits und Plaketten, siehe `seasonVectorArt` und `assets/README.md`).
 
@@ -1047,6 +1084,39 @@ bzw. `role="listitem"` auf sich); weitere Attribute gehen an das Wurzelelement.
 	<Tile as="li" href="/pdf"><PdfIcon /><span>PDF</span></Tile>
 	<Tile as="li"><span>Bald mehr</span></Tile>
 </TileGrid>
+```
+
+**Table und DataTable: Zeilenköpfe, Knopfspalten, Zellen über mehrere Spalten** (#198, #199, #200). Drei
+optionale Felder einer Spalte (`Column`, `DataColumn`, beim Element `TableColumn`):
+
+- `rowHeader: true`: die Zellen der Spalte sind Zeilenköpfe (`<th scope="row">`, Rolle `rowheader`); ein Screenreader
+  nennt jede Zeile beim Namen („Host, example.org“). Für die erste Spalte, höchstens eine. Sie sehen aus wie Zellen, in
+  `--k-fg` mit dem Gewicht der Überschriften; als Karte (bis 760 px) ist der Zeilenkopf die Titelzeile der Karte.
+- `labelHidden: true`: der Spaltenkopf ist nur für Hilfsmittel da (eine Spalte mit Kopieren-Knöpfen oder Symbolen); der
+  Text steht unsichtbar in der Kopfzelle, die Karten drucken für die Zellen kein Label. Eine `sortable` Spalte behält
+  ihren sichtbaren Text (der Sortierknopf braucht ihn); dort wirkt `labelHidden` nicht.
+- `span: (row) => number`: über wie viele Spalten die Zelle dieser Spalte in einer Zeile reicht (`colspan`); die
+  verdeckten Zellen fallen weg. `Infinity` reicht bis zum Ende der Zeile, unter 1 zählt als 1. Als Karte ist eine solche
+  Zelle eine Zeile ohne Label. Die Spalte braucht wie jede einen `key` aus der Zeile; den Inhalt zeichnet wie sonst
+  `cell` (oder bei `DataTable` `format`). Beim Element ist `span` eine Funktion und geht nur über die Eigenschaft `columns`.
+
+```svelte
+<Table
+	caption="MAC-Adressen"
+	columns={[
+		{ key: 'input', label: 'Eingabe', rowHeader: true, mono: true },
+		{ key: 'normal', label: 'Normalisiert', span: (r) => (r.error ? Infinity : 1) },
+		{ key: 'type', label: 'Typ' },
+		{ key: 'copy', label: 'Kopieren', labelHidden: true }
+	]}
+	{rows}
+>
+	{#snippet cell({ row, column, value })}
+		{#if column.key === 'normal' && row.error}{row.error}
+		{:else if column.key === 'copy'}<CopyButton text={row.normal} label="{row.input} kopieren" />
+		{:else}{value}{/if}
+	{/snippet}
+</Table>
 ```
 
 ## Sortieren und Auswählen: Abgleich mit stuffcloud
@@ -1538,7 +1608,7 @@ npm run test:types                # Element-Typen gegen eine strikte React-19-Fi
 npm run test:consumer             # Svelte-App mit strengen TS-Flags gegen dist/ (nach dem Build)
 npm run check:dts                 # kein `any` und keine veränderlichen Listen-Props in den veröffentlichten .d.ts (nach dem Build)
 npm run check:html                # kein {@html}/innerHTML in src/lib und src/elements
-npm run size                      # Größenbudget der Custom Elements
+npm run size                      # Größenbudget der Custom Elements und eines gebündelten Sticker (nach dem Build)
 npm run test:mascot               # Playwright: <k-mascot> unter strenger CSP (nach npm run build)
 npm run assets:check              # Marken-Grafiken gegen assets/*/manifest.json (Drift- und SVG-Check)
 npm run docs:api                  # API-Referenz docs/api/reference.md neu erzeugen (nach Änderungen an Props, Ereignissen, Kommentaren)

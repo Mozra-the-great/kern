@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import Popover from './Popover.svelte';
+	import { fill } from './data-utils.js';
 	import { seasonArtUrl, setSeasonDecorations } from './season.js';
 	import { season } from './season.svelte.js';
 	import { seasonArtOf } from './seasons.js';
@@ -37,6 +38,19 @@
 		 * Default `true`; nothing shows before `setSeason` is called. `false` leaves the button out.
 		 */
 		seasonal?: boolean | undefined;
+		/**
+		 * Show the theme control (the toggle button or the menu). Default `true`. `false` gives a season-button-only
+		 * ThemeToggle for pages that switch themes elsewhere: no `button[aria-pressed]`, no menu, and the component
+		 * neither reads nor writes `data-theme` or the `persist` key (`themes`, `value`, `target`, `persist`,
+		 * `followSystem`, `label` and `onchange` have no effect). The season button shows while `setSeason` made a
+		 * set active (and `seasonal` is not `false`); otherwise nothing renders at all, not even an empty element.
+		 */
+		themeControl?: boolean | undefined;
+		/**
+		 * Height of the controls, following Button: `md` (default) or `sm`, which is as high as a `size="sm"` Button
+		 * (`--k-control-h-sm`, never below `--k-tap-target`). Applies to the toggle, the menu and the season button.
+		 */
+		size?: 'sm' | 'md' | undefined;
 		/** Called when the user flips the decorations switch of the season card (`true` = show). */
 		ondecorations?: ((visible: boolean) => void) | undefined;
 		class?: string | undefined;
@@ -50,6 +64,8 @@
 		label,
 		onchange,
 		seasonal = true,
+		themeControl = true,
+		size = 'md',
 		ondecorations,
 		class: cls = ''
 	}: Props = $props();
@@ -59,6 +75,8 @@
 	// eslint-disable-next-line @typescript-eslint/no-unnecessary-boolean-literal-compare -- plain-JS callers may pass null, which keeps the default
 	const seasonDay = $derived(seasonal !== false ? page.day : undefined);
 	const seasonName = $derived(seasonDay === undefined ? '' : strings().themeToggle.seasons[seasonDay.set]);
+	// The name of the season button starts with its visible text (the set name), WCAG 2.5.3 Label in Name.
+	const seasonLabel = $derived(fill(strings().themeToggle.seasonLabel, { name: seasonName }));
 	const seasonFacts = $derived.by(() => {
 		if (seasonDay === undefined) return [];
 		const texts = themeTexts()[seasonDay.set];
@@ -70,6 +88,11 @@
 		setSeasonDecorations(visible);
 		ondecorations?.(visible);
 	}
+
+	// The theme control: on unless the consumer opted out (`themeControl={false}`: season button only, no theme handling).
+	// eslint-disable-next-line @typescript-eslint/no-unnecessary-boolean-literal-compare -- plain-JS callers may pass null, which keeps the default
+	const control = $derived(themeControl !== false);
+	const compact = $derived(size === 'sm');
 
 	const list = $derived<readonly ThemeOption[]>(themes ?? themePair(value));
 	const roles = $derived(toggleRoles(list));
@@ -119,7 +142,7 @@
 	}
 
 	$effect(() => {
-		el = resolveTarget(target);
+		el = control ? resolveTarget(target) : undefined;
 	});
 	// Start up per target, and follow changes that other code makes to its data-theme.
 	$effect(() => {
@@ -137,7 +160,7 @@
 		if (el && value && el.getAttribute('data-theme') !== value) el.setAttribute('data-theme', value);
 	});
 	$effect(() => {
-		if (!followSystem || typeof matchMedia !== 'function') return;
+		if (!control || !followSystem || typeof matchMedia !== 'function') return;
 		const query = matchMedia('(prefers-color-scheme: dark)');
 		const onSystemChange = (): void => {
 			if (chosen) return;
@@ -149,61 +172,69 @@
 	});
 </script>
 
-{#if list.length > 2}
-	<div class="k-theme-toggle menu {cls}">
-		<svg class="lead" viewBox="0 0 20 20" aria-hidden="true">
-			<path
-				d="M10 2.5a7.5 7.5 0 1 0 0 15c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.1-1.5-1.1-2.6 0-.9.7-1.5 1.6-1.5h1.8a3.4 3.4 0 0 0 3.4-3.4C17.5 5.5 14.1 2.5 10 2.5Z"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.6"
-				stroke-linejoin="round"
-			/>
-			<circle cx="6.3" cy="9.2" r="1" fill="currentColor" />
-			<circle cx="8.6" cy="5.9" r="1" fill="currentColor" />
-			<circle cx="12.4" cy="5.9" r="1" fill="currentColor" />
-		</svg>
-		<select aria-label={label ?? strings().themeToggle.menuLabel} value={value ?? ''} onchange={(e) => choose(e.currentTarget.value)}>
-			{#each list as t (t.id)}<option value={t.id}>{t.label}</option>{/each}
-		</select>
-		<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true">
-			<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" />
-		</svg>
-	</div>
-{:else if roles}
-	<button
-		type="button"
-		class="k-theme-toggle switch {cls}"
-		aria-pressed={pressed}
-		aria-label={label ?? strings().themeToggle.toggleLabel}
-		onclick={() => choose(pressed ? roles.off.id : roles.on.id)}
-	>
-		<span class="seg" class:on={!pressed}>
-			<svg viewBox="0 0 20 20" aria-hidden="true">
-				<circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+{#snippet themeControlView()}
+	{#if list.length > 2}
+		<div class="k-theme-toggle menu {cls}" data-size={compact ? 'sm' : 'md'}>
+			<svg class="lead" viewBox="0 0 20 20" aria-hidden="true">
 				<path
-					d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M4.5 15.5l1.4-1.4M14.1 5.9l1.4-1.4"
-					stroke="currentColor"
-					stroke-width="1.8"
-					stroke-linecap="round"
-				/>
-			</svg>
-		</span>
-		<span class="seg" class:on={pressed}>
-			<svg viewBox="0 0 20 20" aria-hidden="true">
-				<path
-					d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1Z"
+					d="M10 2.5a7.5 7.5 0 1 0 0 15c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.1-1.5-1.1-2.6 0-.9.7-1.5 1.6-1.5h1.8a3.4 3.4 0 0 0 3.4-3.4C17.5 5.5 14.1 2.5 10 2.5Z"
 					fill="none"
 					stroke="currentColor"
-					stroke-width="1.8"
+					stroke-width="1.6"
 					stroke-linejoin="round"
 				/>
+				<circle cx="6.3" cy="9.2" r="1" fill="currentColor" />
+				<circle cx="8.6" cy="5.9" r="1" fill="currentColor" />
+				<circle cx="12.4" cy="5.9" r="1" fill="currentColor" />
 			</svg>
-		</span>
-	</button>
-{/if}
-{#if seasonDay !== undefined}
-	<Popover label={seasonName} placement="bottom-end" class="k-theme-season" triggerVariant="secondary">
+			<select aria-label={label ?? strings().themeToggle.menuLabel} value={value ?? ''} onchange={(e) => choose(e.currentTarget.value)}>
+				{#each list as t (t.id)}<option value={t.id}>{t.label}</option>{/each}
+			</select>
+			<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true">
+				<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" />
+			</svg>
+		</div>
+	{:else if roles}
+		<button
+			type="button"
+			class="k-theme-toggle switch {cls}"
+			data-size={compact ? 'sm' : 'md'}
+			aria-pressed={pressed}
+			aria-label={label ?? strings().themeToggle.toggleLabel}
+			onclick={() => choose(pressed ? roles.off.id : roles.on.id)}
+		>
+			<span class="seg" class:on={!pressed}>
+				<svg viewBox="0 0 20 20" aria-hidden="true">
+					<circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+					<path
+						d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M4.5 15.5l1.4-1.4M14.1 5.9l1.4-1.4"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+					/>
+				</svg>
+			</span>
+			<span class="seg" class:on={pressed}>
+				<svg viewBox="0 0 20 20" aria-hidden="true">
+					<path
+						d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1Z"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linejoin="round"
+					/>
+				</svg>
+			</span>
+		</button>
+	{/if}
+{/snippet}
+{#snippet seasonView(day: NonNullable<typeof seasonDay>)}
+	<Popover
+		label={seasonLabel}
+		placement="bottom-end"
+		class="k-theme-season{compact ? ' k-theme-season-sm' : ''}{control ? '' : ` ${cls}`}"
+		triggerVariant="secondary"
+	>
 		{#snippet trigger()}
 			{#if seasonIcon !== undefined}<img class="season-icon" src={seasonIcon} alt="" width="24" height="24" draggable="false" />{/if}<span
 				class="season-name"
@@ -211,7 +242,7 @@
 				{seasonName}
 			</span>
 		{/snippet}
-		<div class="season-card" data-season={seasonDay.set}>
+		<div class="season-card" data-season={day.set}>
 			<p class="season-title">{seasonName}</p>
 			<ul class="season-facts">
 				{#each seasonFacts as fact, i (i)}<li>{fact}</li>{/each}
@@ -219,6 +250,17 @@
 			<Switch label={strings().themeToggle.decorationsLabel} bind:checked={() => page.decorations, (v: boolean) => showDecorations(v)} />
 		</div>
 	</Popover>
+{/snippet}
+{#if control || seasonDay !== undefined}
+	<!--
+		One wrapper whatever is shown, so the control keeps its element (and the focus) when a season set turns on or off.
+		With both parts it is a group: the gap sits between them, so a wrapped row never indents the season button. With one
+		part it is `display: contents` and takes no part in the layout.
+	-->
+	<div class="k-theme-group" class:solo={!control || seasonDay === undefined}>
+		{#if control}{@render themeControlView()}{/if}
+		{#if seasonDay !== undefined}{@render seasonView(seasonDay)}{/if}
+	</div>
 {/if}
 
 <style>
@@ -316,9 +358,43 @@
 	}
 
 	/* The season button (#184): the set's pixel icon and name; the card holds the facts and the switch. */
-	:global(.k-popover.k-theme-season) {
-		margin-inline-start: var(--k-space-2);
+	/* inline-flex, not Popover's inline-block: the wrapper then is exactly as high as the trigger, whatever the font's line box. */
+	:global(div.k-popover.k-theme-season) {
+		display: inline-flex;
+		max-width: 100%;
 		vertical-align: middle;
+	}
+	/* Never below the touch target (Popover's own height is --k-control-h); a long set name wraps instead of overflowing 320 px. */
+	:global(.k-popover.k-theme-season > .trigger) {
+		min-height: max(var(--k-control-h), var(--k-tap-target));
+		max-width: 100%;
+		padding-block: var(--k-space-1);
+	}
+	/* Control and season button: the gap is between them (no margin), and a row that wraps starts the button at the edge. */
+	.k-theme-group {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--k-space-2);
+		max-width: 100%;
+	}
+	.k-theme-group.solo {
+		display: contents;
+	}
+	/* size="sm": as high as a small Button (--k-control-h-sm), never below the touch target. */
+	.switch[data-size='sm'] {
+		min-height: max(var(--k-control-h-sm), var(--k-tap-target));
+	}
+	.switch[data-size='sm'] .seg {
+		width: max(32px, var(--k-tap-target));
+		height: auto;
+	}
+	.menu[data-size='sm'] select {
+		min-height: max(var(--k-control-h-sm), var(--k-tap-target));
+	}
+	:global(.k-popover.k-theme-season.k-theme-season-sm > .trigger) {
+		min-height: max(var(--k-control-h-sm), var(--k-tap-target));
+		padding-inline: var(--k-space-3);
 	}
 	.season-icon {
 		flex: none;
@@ -328,7 +404,8 @@
 		image-rendering: pixelated;
 	}
 	.season-name {
-		white-space: nowrap;
+		overflow-wrap: anywhere;
+		text-align: start;
 	}
 	.season-card {
 		display: flex;

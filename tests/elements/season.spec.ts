@@ -7,6 +7,7 @@
  * the card open, is in a11y.spec.ts; reduced motion and reflow of the page in every theme in a11y-motion and a11y-reflow.
  */
 import { expect, test, type Page } from '@playwright/test';
+import { stagePixels, VIOLET, WHITE } from '../mascot/stage-pixels.js';
 import { load } from './a11y-shared.js';
 
 interface SeasonWindow {
@@ -163,6 +164,31 @@ test.describe('season sets', () => {
 		expect(timing[0]).toBe(timing[1]);
 	});
 
+	test('on the stage (#194) the outline goes around mascot and accessory together, and both stay on the panel', async ({ page }) => {
+		await open(page);
+		const staged = await page.evaluate(() => {
+			const box = document.querySelector('#staged')?.shadowRoot?.querySelector<HTMLElement>('.k-mascot');
+			const art = box?.querySelector<HTMLElement>('.art');
+			const hat = art?.querySelector<HTMLImageElement>(':scope > img.accessory');
+			if (!box || !art || !hat) throw new Error('no staged mascot with its accessory');
+			const outer = box.getBoundingClientRect();
+			const top = hat.getBoundingClientRect().top;
+			return {
+				accessory: box.dataset['accessory'] ?? null,
+				loaded: hat.complete && hat.naturalWidth > 0,
+				filter: getComputedStyle(art).filter,
+				hatFilter: getComputedStyle(hat).filter,
+				// the hat and its 2 px outline lie on the panel, below its 12 px room
+				hatOnPanel: top - 2 >= outer.top + 12
+			};
+		});
+		expect(staged).toMatchObject({ accessory: 'seasonal/deco-santa', loaded: true, hatFilter: 'none', hatOnPanel: true });
+		expect(staged.filter).toContain('rgb(255, 255, 255) 1px 0px 0px');
+		const pixels = await stagePixels(page, page.locator('#staged').locator('.k-mascot'), VIOLET, WHITE);
+		expect(pixels.outline).toBeGreaterThan(0);
+		expect(pixels.touching, 'art pixels on the stage').toBe(0);
+	});
+
 	test('forced colours: the decoration and the accessories go, the season button stays with a visible edge', async ({ page }) => {
 		await page.emulateMedia({ forcedColors: 'active' });
 		await open(page);
@@ -181,7 +207,7 @@ test.describe('season sets', () => {
 	test('the season card: keyboard, focus, Escape, and the switch hides every decoration', async ({ page }) => {
 		await open(page);
 		const trigger = page.locator('#toggle .k-theme-season .trigger');
-		await expect(trigger).toHaveAccessibleName('Advent');
+		await expect(trigger).toHaveAccessibleName('Advent (season)');
 		await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 		// a full control, at least the theme's tap target (44 px in every theme)
 		const size = await trigger.boundingBox();
@@ -189,7 +215,7 @@ test.describe('season sets', () => {
 		expect(size?.width).toBeGreaterThanOrEqual(44);
 		await trigger.focus();
 		await page.keyboard.press('Enter');
-		const dialog = page.getByRole('dialog', { name: 'Advent' });
+		const dialog = page.getByRole('dialog', { name: 'Advent (season)' });
 		await expect(dialog).toBeVisible();
 		await expect(dialog.getByRole('listitem')).toHaveText([
 			'Advent counts down to Christmas: one more candle is lit each Sunday.',
@@ -235,12 +261,12 @@ test.describe('season sets', () => {
 			k.themeTexts.set(k.themeTexts.de);
 		});
 		const trigger = page.locator('#toggle .k-theme-season .trigger');
-		await expect(trigger).toHaveAccessibleName('Advent');
+		await expect(trigger).toHaveAccessibleName('Advent (Saison)');
 		await trigger.click();
 		await expect(page.getByRole('switch', { name: 'Dekoration zeigen' })).toBeVisible();
 		await expect(page.getByRole('dialog').getByRole('listitem').nth(1)).toHaveText('Heute: 3 von 4 Kerzen.');
 		await page.evaluate(() => (window as unknown as SeasonWindow).kern.season.set('pride', { base: '/assets/code' }));
-		await expect(trigger).toHaveAccessibleName('Pride');
+		await expect(trigger).toHaveAccessibleName('Pride (Saison)');
 		await page.evaluate(() => (window as unknown as SeasonWindow).kern.season.set('off'));
 		await expect(page.locator('#toggle .k-theme-season')).toHaveCount(0);
 		const d = await decor(page);

@@ -21,7 +21,10 @@ export const PAGES = [
 	'primitives',
 	'reorder',
 	'season',
+	'season-toggle',
 	'strings',
+	'table-headers',
+	'table-scroll',
 	'visual',
 	'visually-hidden'
 ] as const;
@@ -329,6 +332,13 @@ export const STATES: Record<string, State> = {
 			await expect(page.locator('#color .panel')).toBeVisible();
 		}
 	},
+	'color-picker-button': {
+		tags: ['k-color-picker'],
+		prepare: async (page) => {
+			await page.locator('#color-button .swatch-btn').click();
+			await expect(page.locator('#color-button .panel')).toBeVisible();
+		}
+	},
 	toaster: {
 		tags: ['k-toaster'],
 		prepare: async (page) => {
@@ -396,6 +406,14 @@ export const STATES: Record<string, State> = {
 		prepare: async (page) => {
 			await page.locator('#navbar button[aria-expanded]').first().click();
 			await expect(page.locator('#navbar button[aria-expanded=true]').first()).toBeVisible();
+		}
+	},
+	'navbar-menu-actions': {
+		tags: ['k-navbar'],
+		narrow: true,
+		prepare: async (page) => {
+			await page.locator('#navbar-menu button[aria-expanded]').first().click();
+			await expect(page.locator('#navbar-menu [slot=actions]').first()).toBeVisible();
 		}
 	}
 };

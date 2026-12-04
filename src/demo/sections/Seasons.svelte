@@ -2,6 +2,7 @@
 	/* Season and special-day sets (#184): setSeason turns them on for the whole page, SeasonDecor draws the
 	 * particles, corner and strips, ThemeToggle offers the season button, Mascot wears the accessory. Off until
 	 * a set is chosen here, so the rest of the demo looks as always. The art comes in as file URLs (`?url`). */
+	import Button from '../../lib/components/Button.svelte';
 	import Mascot from '../../lib/components/Mascot.svelte';
 	import SeasonDecor from '../../lib/components/SeasonDecor.svelte';
 	import Select from '../../lib/components/Select.svelte';
@@ -61,6 +62,12 @@
 	<div class="bar">
 		<span>Aktiv: {page.day === undefined ? 'nichts' : strings().themeToggle.seasons[page.day.set]}</span>
 		<span class="toggle"><ThemeToggle target={null} /></span>
+	</div>
+	<div class="bar">
+		<span>Nur der Saison-Knopf, <code>size="sm"</code> neben kleinen Buttons:</span>
+		<Button size="sm" variant="secondary">Suchen</Button>
+		<ThemeToggle themeControl={false} size="sm" />
+		<Button size="sm" variant="secondary">Anmelden</Button>
 	</div>
 	<div class="stage">
 		<SeasonDecor edge="top" />
