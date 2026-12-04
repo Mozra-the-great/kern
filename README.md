@@ -890,7 +890,7 @@ Saison-Knopf bleibt, damit man die Deko zurückholen kann. Mit `persist` wird de
 **Barrierefreiheit.** Die Deko ist reine Dekoration: `aria-hidden`, nie fokussierbar, keine Klicks; unter
 `prefers-reduced-motion` steht alles still (auch das Wippen des Accessoires), unter `forced-colors` und im Druck
 verschwindet sie (die festen Farben würden dort nur stören, Bedeutung trägt sie keine). Der Saison-Knopf ist ein
-benannter Button (der Name des Sets) mit Fokusring. Die Grafik hat feste Farben und ist für die violette Bühne des
+benannter Button (Name „{name} (Saison)“, sichtbar nur der Name des Sets) mit Fokusring. Die Grafik hat feste Farben und ist für die violette Bühne des
 Code-Themes gezeichnet; sie erscheint in jedem Theme gleich (Flower hat keine eigene Saison-Art, für Pop und Line gibt
 es Outfits und Plaketten, siehe `seasonVectorArt` und `assets/README.md`).
 
