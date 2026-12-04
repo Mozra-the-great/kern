@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-04
+
 ### Changed
 - `--k-ok` in Pop light (`#0b7a12` to `#04770d`) and Line light (`#2b7a1c` to `#287718`) is a little darker (#193), so
   `--k-ok` text (`StatusMessage tone="ok"`) passes 4.5:1 on `--k-bg-sunken` as well (4.52:1 and 4.51:1;
