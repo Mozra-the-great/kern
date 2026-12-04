@@ -229,7 +229,12 @@
 	{/if}
 {/snippet}
 {#snippet seasonView(day: NonNullable<typeof seasonDay>)}
-	<Popover label={seasonLabel} placement="bottom-end" class="k-theme-season{compact ? ' sm' : ''}" triggerVariant="secondary">
+	<Popover
+		label={seasonLabel}
+		placement="bottom-end"
+		class="k-theme-season{compact ? ' k-theme-season-sm' : ''}{control ? '' : ` ${cls}`}"
+		triggerVariant="secondary"
+	>
 		{#snippet trigger()}
 			{#if seasonIcon !== undefined}<img class="season-icon" src={seasonIcon} alt="" width="24" height="24" draggable="false" />{/if}<span
 				class="season-name"
@@ -246,13 +251,16 @@
 		</div>
 	</Popover>
 {/snippet}
-{#if control && seasonDay !== undefined}
-	<!-- Control and season button form one group: the gap sits between them, so a wrapped row never indents the button. -->
-	<span class="k-theme-group">{@render themeControlView()}{@render seasonView(seasonDay)}</span>
-{:else if control}
-	{@render themeControlView()}
-{:else if seasonDay !== undefined}
-	{@render seasonView(seasonDay)}
+{#if control || seasonDay !== undefined}
+	<!--
+		One wrapper whatever is shown, so the control keeps its element (and the focus) when a season set turns on or off.
+		With both parts it is a group: the gap sits between them, so a wrapped row never indents the season button. With one
+		part it is `display: contents` and takes no part in the layout.
+	-->
+	<div class="k-theme-group" class:solo={!control || seasonDay === undefined}>
+		{#if control}{@render themeControlView()}{/if}
+		{#if seasonDay !== undefined}{@render seasonView(seasonDay)}{/if}
+	</div>
 {/if}
 
 <style>
@@ -351,7 +359,14 @@
 
 	/* The season button (#184): the set's pixel icon and name; the card holds the facts and the switch. */
 	:global(.k-popover.k-theme-season) {
+		max-width: 100%;
 		vertical-align: middle;
+	}
+	/* Never below the touch target (Popover's own height is --k-control-h); a long set name wraps instead of overflowing 320 px. */
+	:global(.k-popover.k-theme-season > .trigger) {
+		min-height: max(var(--k-control-h), var(--k-tap-target));
+		max-width: 100%;
+		padding-block: var(--k-space-1);
 	}
 	/* Control and season button: the gap is between them (no margin), and a row that wraps starts the button at the edge. */
 	.k-theme-group {
@@ -360,6 +375,9 @@
 		align-items: center;
 		gap: var(--k-space-2);
 		max-width: 100%;
+	}
+	.k-theme-group.solo {
+		display: contents;
 	}
 	/* size="sm": as high as a small Button (--k-control-h-sm), never below the touch target. */
 	.switch[data-size='sm'] {
@@ -372,7 +390,7 @@
 	.menu[data-size='sm'] select {
 		min-height: max(var(--k-control-h-sm), var(--k-tap-target));
 	}
-	:global(.k-popover.k-theme-season.sm > .trigger) {
+	:global(.k-popover.k-theme-season.k-theme-season-sm > .trigger) {
 		min-height: max(var(--k-control-h-sm), var(--k-tap-target));
 		padding-inline: var(--k-space-3);
 	}
@@ -384,7 +402,8 @@
 		image-rendering: pixelated;
 	}
 	.season-name {
-		white-space: nowrap;
+		overflow-wrap: anywhere;
+		text-align: start;
 	}
 	.season-card {
 		display: flex;

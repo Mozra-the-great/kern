@@ -50,7 +50,7 @@ describe('ThemeToggle with themeControl={false} (season button only)', () => {
 		const season = screen.getByRole('button', { name: 'Advent (season)' });
 		expect(season.getAttribute('aria-haspopup')).toBe('dialog');
 		// the control and the season button are not grouped when there is only one of them
-		expect(container.querySelector('.k-theme-group')).toBeNull();
+		expect(container.querySelector('.k-theme-group:not(.solo)')).toBeNull();
 	});
 
 	it('gives no menu for a list of themes either', async () => {
@@ -137,7 +137,7 @@ describe('ThemeToggle with themeControl={false} (season button only)', () => {
 		props.themeControl = true;
 		await flush();
 		const toggle = screen.getByRole('button', { name: 'Dark mode' });
-		expect(container.querySelector('.k-theme-group')?.contains(toggle)).toBe(true);
+		expect(container.querySelector('.k-theme-group:not(.solo)')?.contains(toggle)).toBe(true);
 		await user.click(toggle);
 		expect(html.getAttribute('data-theme')).toBe('code-light');
 		props.themeControl = false;
@@ -159,22 +159,23 @@ describe('ThemeToggle with the control and the season button', () => {
 		advent();
 		const { container } = render(ThemeToggle, {});
 		await flush();
-		const group = container.querySelector('.k-theme-group');
+		const group = container.querySelector('.k-theme-group:not(.solo)');
 		expect(group).not.toBeNull();
 		expect([...(group?.children ?? [])].map((c) => c.className.split(' ')[0])).toEqual(['k-theme-toggle', 'k-popover']);
-		// a toggle on its own is not wrapped: the markup of existing users is unchanged
+		// a toggle on its own sits in a wrapper that takes no part in the layout (display: contents)
 		resetSeason();
 		await flush();
-		expect(container.querySelector('.k-theme-group')).toBeNull();
-		expect(container.firstElementChild?.matches('button.k-theme-toggle')).toBe(true);
+		expect(container.querySelector('.k-theme-group:not(.solo)')).toBeNull();
+		expect(container.firstElementChild?.matches('.k-theme-group.solo')).toBe(true);
+		expect(container.querySelector('.k-theme-group.solo > button.k-theme-toggle')).not.toBeNull();
 	});
 
 	it('works with the menu too', async () => {
 		advent();
 		const { container } = render(ThemeToggle, { themes: THREE, value: 'code' });
 		await flush();
-		expect(container.querySelector('.k-theme-group select')).not.toBeNull();
-		expect(container.querySelector('.k-theme-group .k-theme-season')).not.toBeNull();
+		expect(container.querySelector('.k-theme-group:not(.solo) select')).not.toBeNull();
+		expect(container.querySelector('.k-theme-group:not(.solo) .k-theme-season')).not.toBeNull();
 	});
 });
 
@@ -187,14 +188,14 @@ describe('ThemeToggle size', () => {
 		const toggle = (): Element | null => container.querySelector('.k-theme-toggle');
 		const season = (): Element | null => container.querySelector('.k-theme-season');
 		expect(toggle()?.getAttribute('data-size')).toBe('md');
-		expect(season()?.classList.contains('sm')).toBe(false);
+		expect(season()?.classList.contains('k-theme-season-sm')).toBe(false);
 		props.size = 'md';
 		await flush();
 		expect(toggle()?.getAttribute('data-size')).toBe('md');
 		props.size = 'sm';
 		await flush();
 		expect(toggle()?.getAttribute('data-size')).toBe('sm');
-		expect(season()?.classList.contains('sm')).toBe(true);
+		expect(season()?.classList.contains('k-theme-season-sm')).toBe(true);
 		props.themes = THREE;
 		await flush();
 		expect(toggle()?.matches('div.menu')).toBe(true);
@@ -205,7 +206,7 @@ describe('ThemeToggle size', () => {
 		advent();
 		const { container } = render(ThemeToggle, { themeControl: false, size: 'sm' });
 		await flush();
-		expect(container.querySelector('.k-theme-season')?.classList.contains('sm')).toBe(true);
+		expect(container.querySelector('.k-theme-season')?.classList.contains('k-theme-season-sm')).toBe(true);
 	});
 });
 
@@ -245,5 +246,48 @@ describe('the accessible name of the season button', () => {
 		setStrings({ themeToggle: { seasonLabel: '{name}, Jahreszeit' } });
 		await flush();
 		expect(screen.getByRole('button', { name: 'Advent, Jahreszeit' })).toBeTruthy();
+	});
+});
+
+describe('the toggle keeps its element and focus when a season set turns on or off', () => {
+	it('does not remount the switch', async () => {
+		const { container } = render(ThemeToggle, {});
+		await flush();
+		const toggle = screen.getByRole('button', { name: 'Dark mode' });
+		toggle.focus();
+		expect(document.activeElement).toBe(toggle);
+		advent();
+		await flush();
+		expect(screen.getByRole('button', { name: 'Dark mode' })).toBe(toggle);
+		expect(document.activeElement).toBe(toggle);
+		expect(container.querySelector('.k-theme-group:not(.solo)')).not.toBeNull();
+		setSeason('off');
+		await flush();
+		expect(screen.getByRole('button', { name: 'Dark mode' })).toBe(toggle);
+		expect(document.activeElement).toBe(toggle);
+	});
+
+	it('does not remount the menu', async () => {
+		render(ThemeToggle, { themes: THREE, value: 'code' });
+		await flush();
+		const menu = screen.getByRole('combobox');
+		menu.focus();
+		advent();
+		await flush();
+		expect(screen.getByRole('combobox')).toBe(menu);
+		expect(document.activeElement).toBe(menu);
+	});
+});
+
+describe('the class prop', () => {
+	it('stays on the theme control, and goes to the season button when there is no control', async () => {
+		advent();
+		const { container } = render(ThemeToggle, { class: 'mine' });
+		await flush();
+		expect(container.querySelector('.k-theme-toggle.mine')).not.toBeNull();
+		expect(container.querySelector('.k-theme-season.mine')).toBeNull();
+		const only = render(ThemeToggle, { class: 'mine', themeControl: false });
+		await flush();
+		expect(only.container.querySelector('.k-theme-season.mine')).not.toBeNull();
 	});
 });

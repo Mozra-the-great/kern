@@ -114,7 +114,7 @@ describe('the theme button on the server', () => {
 		expect(tags(only, 'button')).toHaveLength(1);
 		expect(one(only, 'button', { 'aria-haspopup': 'dialog' }).attrs['aria-label']).toBe('Advent (season)');
 		expect(only).not.toContain('aria-pressed');
-		expect(only).not.toContain('k-theme-group');
+		expect(only).toMatch(/k-theme-group[^"]*\bsolo\b/);
 		expect(
 			tags(
 				html(ThemeToggle, {
@@ -129,10 +129,10 @@ describe('the theme button on the server', () => {
 			)
 		).toEqual([]);
 		// the control and the season button share one group with a gap
-		expect(html(ThemeToggle, { value: 'code' })).toContain('k-theme-group');
+		expect(html(ThemeToggle, { value: 'code' })).toMatch(/k-theme-group(?![^"]*\bsolo\b)/);
 		resetSeason();
 		expect(html(ThemeToggle, { value: 'code', themeControl: false }).trim()).toBe('');
-		expect(html(ThemeToggle, { value: 'code' })).not.toContain('k-theme-group');
+		expect(html(ThemeToggle, { value: 'code' })).toMatch(/k-theme-group[^"]*\bsolo\b/);
 	});
 });
 

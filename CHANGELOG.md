@@ -37,9 +37,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 - The season button is no longer indented by a `margin-inline-start`: the switch (or menu) and the season button now sit in one
-  `span.k-theme-group` (`display: inline-flex`, `flex-wrap: wrap`, `gap: var(--k-space-2)`), rendered only while both are shown. In a Navbar `actionsInMenu` row
-  that wraps on a phone the button starts at the edge instead of being indented; on its own it has no leading space. A `ThemeToggle` without a
-  season set renders the same markup as before.
+  `div.k-theme-group` (`display: inline-flex`, `flex-wrap: wrap`, `gap: var(--k-space-2)`). In a Navbar `actionsInMenu` row
+  that wraps on a phone the button starts at the edge instead of being indented; on its own it has no leading space. The wrapper
+  is there whatever is shown, so the switch or menu keeps its element (and the focus) when a season set turns on or off; with only
+  one part it is `display: contents` and takes no part in the layout (one extra wrapper element around a `ThemeToggle`, no visual change).
+  `class` stays on the theme control (on the season button when `themeControl` is `false`); with a season set a layout class on the
+  control no longer positions the group, put it on a wrapper of your own.
+- The season button wraps a long set name (German "Tag der Deutschen Einheit") inside its container instead of overflowing 320 px, and its
+  height is at least `--k-tap-target`.
 - The accessible name of the season button (and the name of its card dialog) is now "{name} (season)" instead of the bare set name, so a screen reader says
   what the button is for. The visible text stays the set name and the name starts with it, which satisfies WCAG 2.5.3 (Label in Name); a visible
   label as the start of the name also keeps voice control ("click Christmas") working. Consumers that query it by the exact

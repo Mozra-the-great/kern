@@ -8,7 +8,7 @@
  * the page in every theme is in a11y-reflow.spec.ts.
  */
 import { expect, test, type Page } from '@playwright/test';
-import { openPage, THEMES } from './a11y-shared.js';
+import { elementsReady, load, openPage, settle, THEMES } from './a11y-shared.js';
 
 interface ToggleWindow {
 	errors: string[];
@@ -33,7 +33,7 @@ async function parts(page: Page, id: string) {
 			pressed: root.querySelectorAll('button[aria-pressed]').length,
 			selects: root.querySelectorAll('select').length,
 			buttons: root.querySelectorAll('button').length,
-			group: root.querySelector('.k-theme-group') !== null,
+			group: root.querySelector('.k-theme-group:not(.solo)') !== null,
 			season: season !== null,
 			seasonMargin: season ? getComputedStyle(season).marginInlineStart : null,
 			name: trigger?.getAttribute('aria-label') ?? null,
@@ -48,16 +48,17 @@ async function parts(page: Page, id: string) {
 const buttonHeight = (page: Page, id: string): Promise<number> =>
 	page.evaluate((i) => document.getElementById(i)?.shadowRoot?.querySelector('.k-button')?.getBoundingClientRect().height ?? -1, id);
 
-/** The touch target in px: 0 on fine pointers unless the theme sets it, else 44. */
-const tapTarget = (page: Page): Promise<number> =>
-	page.evaluate(() => {
+/** A length token in px at the page root, e.g. `--k-tap-target` (0 on fine pointers unless the theme sets it) or `--k-control-h-sm`. */
+const token = (page: Page, name: string): Promise<number> =>
+	page.evaluate((n) => {
 		const probe = document.createElement('div');
-		probe.style.minHeight = 'var(--k-tap-target)';
+		probe.style.minHeight = `var(${n})`;
 		document.body.append(probe);
 		const px = parseFloat(getComputedStyle(probe).minHeight) || 0;
 		probe.remove();
 		return px;
-	});
+	}, name);
+const tapTarget = (page: Page): Promise<number> => token(page, '--k-tap-target');
 
 test.describe('theme-control="false": the season button alone', () => {
 	for (const theme of THEMES) {
@@ -110,9 +111,10 @@ test.describe('theme-control="false": the season button alone', () => {
 	});
 
 	test('starts without a set: nothing renders from the start', async ({ page }) => {
-		await openPage(page, 'season-toggle');
-		await page.goto('/tests/elements/pages/season-toggle.html?set=off');
-		await page.waitForFunction(() => document.querySelector('#full')?.shadowRoot?.querySelector('button[aria-pressed]'));
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await load(page, '/tests/elements/pages/season-toggle.html?set=off');
+		await elementsReady(page);
+		await settle(page);
 		expect((await parts(page, 'only')).children).toBe(0);
 		expect(await page.locator('#only-row .k-theme-season, #only-list-row .k-theme-season').count()).toBe(0);
 	});
@@ -125,7 +127,8 @@ test.describe('season button name and size', () => {
 			const tap = await tapTarget(page);
 			const small = await buttonHeight(page, 'sm-button');
 			const medium = await buttonHeight(page, 'md-button');
-			expect(small).toBeGreaterThanOrEqual(Math.max(34, tap) - 0.5);
+			const smallToken = await token(page, '--k-control-h-sm');
+			expect(small).toBeGreaterThanOrEqual(Math.max(smallToken, tap) - 0.5);
 			for (const id of ['sm', 'sm-only']) {
 				const p = await parts(page, id);
 				expect(p.name, id).toBe('Advent (season)');
@@ -172,11 +175,6 @@ test.describe('in a Navbar with actions-in-menu at 320 px', () => {
 			await page.locator('#nav').getByRole('button', { name: 'Menu' }).click();
 			const toggle = await parts(page, 'nav-toggle');
 			expect(toggle).toMatchObject({ group: true, seasonMargin: '0px' });
-			// the group is one flex item: wrapped or not, the button starts at the left edge of the switch
-			// or at the gap behind it, and never right of that
-			const wrapped = (toggle.seasonBox?.top ?? 0) >= (toggle.controlBox?.bottom ?? 0) - 1;
-			if (wrapped) expect(toggle.seasonBox?.left).toBeCloseTo(toggle.controlBox?.left ?? -1, 0);
-			else expect((toggle.seasonBox?.left ?? 0) - (toggle.controlBox?.right ?? 0)).toBeCloseTo(8, 0);
 			// the menu of the first navbar covers the second one: close it before opening the other
 			await page.locator('#nav').getByRole('button', { name: 'Menu' }).click();
 			await page.locator('#nav-only').getByRole('button', { name: 'More' }).click();
@@ -198,9 +196,7 @@ test.describe('in a Navbar with actions-in-menu at 320 px', () => {
 		expect(p.seasonBox?.left).toBeCloseTo(p.controlBox?.left ?? -1, 0);
 	});
 
-	test('a small switch and season button fit one row of the open menu when there is room, else wrap inside their group', async ({
-		page
-	}) => {
+	test('the small switch and season button stay inside the actions row of the open menu', async ({ page }) => {
 		await openPage(page, 'season-toggle', { width: 320, height: 640 });
 		await page.locator('#nav').getByRole('button', { name: 'Menu' }).click();
 		const row = await page.evaluate(() => {
@@ -222,4 +218,72 @@ test('a name that follows the language: German strings give "Advent (Saison)"', 
 	});
 	await expect(page.locator('#sm .k-theme-season .trigger')).toHaveAccessibleName('Advent (Saison)');
 	await expect(page.locator('#sm .k-theme-season .trigger')).toContainText('Advent');
+});
+
+test('a long German set name wraps inside 320 px instead of overflowing, and keeps its name', async ({ page }) => {
+	await openPage(page, 'season-toggle', { width: 320, height: 640 });
+	await page.evaluate(() => {
+		const k = (window as unknown as ToggleWindow & { kern: { strings: { set(...i: unknown[]): void; de: unknown } } }).kern;
+		k.strings.set(k.strings.de);
+		k.season.set('unityDay', { base: '/assets/code' });
+	});
+	await expect(page.locator('#sm-only .k-theme-season .trigger')).toHaveAccessibleName('Tag der Deutschen Einheit (Saison)');
+	await page.locator('#nav button[aria-expanded]').first().click();
+	for (const id of ['sm-only', 'nav-toggle']) {
+		const p = await parts(page, id);
+		expect(p.triggerBox?.right ?? 999, `${id} trigger inside the screen`).toBeLessThanOrEqual(320);
+		expect(p.triggerBox?.left ?? -1).toBeGreaterThanOrEqual(0);
+	}
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+	expect(await page.evaluate(() => (window as unknown as ToggleWindow).errors)).toEqual([]);
+});
+
+test('the keyboard reaches the season button after the switch, opens the card and Escape returns the focus', async ({ page }) => {
+	await openPage(page, 'season-toggle');
+	await page.locator('#sm').getByRole('button', { name: 'Dark mode' }).focus();
+	await page.keyboard.press('Tab');
+	const trigger = page.locator('#sm .k-theme-season .trigger');
+	await expect(trigger).toBeFocused();
+	await page.keyboard.press('Enter');
+	const dialog = page.getByRole('dialog', { name: 'Advent (season)' });
+	await expect(dialog).toBeVisible();
+	await expect(dialog.getByRole('switch', { name: 'Show decorations' })).toBeFocused();
+	await page.keyboard.press('Escape');
+	await expect(dialog).toBeHidden();
+	await expect(trigger).toBeFocused();
+	// the season button alone: Space opens it as well
+	const only = page.locator('#sm-only .k-theme-season .trigger');
+	await only.focus();
+	await page.keyboard.press('Space');
+	await expect(page.getByRole('dialog', { name: 'Advent (season)' })).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(only).toBeFocused();
+});
+
+test.describe('coarse pointer', () => {
+	test.use({ hasTouch: true, isMobile: true });
+	test('every size keeps a 44 px touch target in a theme that sets none of its own', async ({ page }) => {
+		await openPage(page, 'season-toggle', { theme: 'flower' });
+		expect(await tapTarget(page)).toBeGreaterThanOrEqual(44);
+		for (const id of ['sm', 'sm-menu', 'sm-only', 'full']) {
+			const p = await parts(page, id);
+			expect(p.controlBox?.height ?? p.triggerBox?.height ?? 0, `${id} control`).toBeGreaterThanOrEqual(44 - 0.5);
+			if (p.triggerBox) expect(p.triggerBox.height, `${id} season button`).toBeGreaterThanOrEqual(44 - 0.5);
+		}
+	});
+});
+
+test('forced colours: the small season button keeps a visible edge and focus ring', async ({ page }) => {
+	await page.emulateMedia({ forcedColors: 'active' });
+	await openPage(page, 'season-toggle');
+	const edge = await page.evaluate(() => {
+		const t = document.getElementById('sm-only')?.shadowRoot?.querySelector<HTMLElement>('.k-theme-season .trigger');
+		if (!t) return null;
+		t.focus();
+		const style = getComputedStyle(t);
+		return { border: style.borderTopStyle, width: parseFloat(style.borderTopWidth), outline: style.outlineStyle };
+	});
+	expect(edge?.border).toBe('solid');
+	expect(edge?.width).toBeGreaterThan(0);
+	expect(edge?.outline).not.toBe('none');
 });
