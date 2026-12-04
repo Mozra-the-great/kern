@@ -4264,6 +4264,8 @@ themes: JSON list of {id,label}; default = light/dark pair of the current brand.
 | `followSystem` | `boolean` | `false` | Until the user chooses, follow the system light/dark setting. |
 | `label` | `string` |  | Accessible name. Default: "Dark mode" (toggle) or "Theme" (menu). |
 | `seasonal` | `boolean` | `true` | Offer the active season set (#184): while `setSeason` made a set active, a button with the set's icon and name sits next to the toggle and opens a card with two facts and a switch for the decorations. Default `true`; nothing shows before `setSeason` is called. `false` leaves the button out. |
+| `themeControl` | `boolean` | `true` | Show the theme control (the toggle button or the menu). Default `true`. `false` gives a season-button-only ThemeToggle for pages that switch themes elsewhere: no `button[aria-pressed]`, no menu, and the component neither reads nor writes `data-theme` or the `persist` key (`themes`, `value`, `target`, `persist`, `followSystem`, `label` and `onchange` have no effect). The season button shows while `setSeason` made a set active (and `seasonal` is not `false`); otherwise nothing renders at all, not even an empty element. |
+| `size` | `'sm' \| 'md'` | `'md'` | Height of the controls, following Button: `md` (default) or `sm`, which is as high as a `size="sm"` Button (`--k-control-h-sm`, never below `--k-tap-target`). Applies to the toggle, the menu and the season button. |
 | `class` | `string` | `''` |  |
 
 ### Svelte: Callbacks
@@ -4284,6 +4286,8 @@ themes: JSON list of {id,label}; default = light/dark pair of the current brand.
 | `follow-system` | `followSystem` | `boolean` | `false` | Until the user chooses, follow the system light/dark setting. |
 | `label` | `label` | `string` |  | Accessible name. Default: "Dark mode" (toggle) or "Theme" (menu). |
 | `seasonal` | `seasonal` | `string` | `true` (wie ThemeToggle) | seasonal="false" leaves out the season button (shown while window.kern.season.set made a set active). |
+| `theme-control` | `themeControl` | `string` | `true` (wie ThemeToggle) | theme-control="false" shows only the season button: no toggle, no menu, and data-theme and the persist key are left alone. Nothing renders while no set is active. |
+| `size` | `size` | `string` | `'md'` (wie ThemeToggle) | size="sm" makes the toggle, the menu and the season button as high as a small k-button (default md). |
 
 ### Element: Ereignisse
 

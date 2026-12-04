@@ -92,7 +92,7 @@ describe('the theme button on the server', () => {
 		setSeason('auto', { base: BASE, date: '2026-12-14' });
 		const markup = html(ThemeToggle, { value: 'code' });
 		const trigger = one(markup, 'button', { 'aria-haspopup': 'dialog' });
-		expect(trigger.attrs['aria-label']).toBe('Advent');
+		expect(trigger.attrs['aria-label']).toBe('Advent (season)');
 		expect(trigger.attrs['aria-expanded']).toBe('false');
 		const icon = one(markup, 'img');
 		expect(icon.attrs['src']).toBe(`${BASE}/seasonal/deco-advent-3.svg`);
@@ -103,9 +103,36 @@ describe('the theme button on the server', () => {
 	it('shows the name without an icon when there is no art source, and nothing with seasonal={false}', () => {
 		setSeason('pride', {});
 		const markup = html(ThemeToggle, { value: 'code' });
-		expect(one(markup, 'button', { 'aria-haspopup': 'dialog' }).attrs['aria-label']).toBe('Pride');
+		expect(one(markup, 'button', { 'aria-haspopup': 'dialog' }).attrs['aria-label']).toBe('Pride (season)');
 		expect(tags(markup, 'img')).toEqual([]);
 		expect(tags(html(ThemeToggle, { value: 'code', seasonal: false }), 'button')).toHaveLength(1);
+	});
+
+	it('themeControl={false} renders only the season button, and nothing while no set is active (#228)', () => {
+		setSeason('advent', { base: BASE, date: '2026-12-14' });
+		const only = html(ThemeToggle, { value: 'code', themeControl: false });
+		expect(tags(only, 'button')).toHaveLength(1);
+		expect(one(only, 'button', { 'aria-haspopup': 'dialog' }).attrs['aria-label']).toBe('Advent (season)');
+		expect(only).not.toContain('aria-pressed');
+		expect(only).not.toContain('k-theme-group');
+		expect(
+			tags(
+				html(ThemeToggle, {
+					themes: [
+						{ id: 'a', label: 'A' },
+						{ id: 'b', label: 'B' },
+						{ id: 'c', label: 'C' }
+					],
+					themeControl: false
+				}),
+				'select'
+			)
+		).toEqual([]);
+		// the control and the season button share one group with a gap
+		expect(html(ThemeToggle, { value: 'code' })).toContain('k-theme-group');
+		resetSeason();
+		expect(html(ThemeToggle, { value: 'code', themeControl: false }).trim()).toBe('');
+		expect(html(ThemeToggle, { value: 'code' })).not.toContain('k-theme-group');
 	});
 });
 

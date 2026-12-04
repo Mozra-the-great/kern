@@ -166,6 +166,7 @@ export const de: KernBundle = {
 		toggleLabel: 'Dunkelmodus',
 		menuLabel: 'Design',
 		decorationsLabel: 'Dekoration zeigen',
+		seasonLabel: '{name} (Saison)',
 		seasons: {
 			winter: 'Winter',
 			newYear: 'Neujahr',

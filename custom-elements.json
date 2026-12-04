@@ -15011,6 +15011,24 @@
 							},
 							"attribute": "seasonal",
 							"description": "seasonal=\"false\" leaves out the season button (shown while window.kern.season.set made a set active)."
+						},
+						{
+							"kind": "field",
+							"name": "themeControl",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "theme-control",
+							"description": "theme-control=\"false\" shows only the season button: no toggle, no menu, and data-theme and the persist key are left alone. Nothing renders while no set is active."
+						},
+						{
+							"kind": "field",
+							"name": "size",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "size",
+							"description": "size=\"sm\" makes the toggle, the menu and the season button as high as a small k-button (default md)."
 						}
 					],
 					"attributes": [
@@ -15063,6 +15081,20 @@
 								"text": "string"
 							},
 							"fieldName": "seasonal"
+						},
+						{
+							"name": "theme-control",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "themeControl"
+						},
+						{
+							"name": "size",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "size"
 						}
 					],
 					"events": [

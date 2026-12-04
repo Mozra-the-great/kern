@@ -207,7 +207,7 @@ test.describe('season sets', () => {
 	test('the season card: keyboard, focus, Escape, and the switch hides every decoration', async ({ page }) => {
 		await open(page);
 		const trigger = page.locator('#toggle .k-theme-season .trigger');
-		await expect(trigger).toHaveAccessibleName('Advent');
+		await expect(trigger).toHaveAccessibleName('Advent (season)');
 		await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 		// a full control, at least the theme's tap target (44 px in every theme)
 		const size = await trigger.boundingBox();
@@ -215,7 +215,7 @@ test.describe('season sets', () => {
 		expect(size?.width).toBeGreaterThanOrEqual(44);
 		await trigger.focus();
 		await page.keyboard.press('Enter');
-		const dialog = page.getByRole('dialog', { name: 'Advent' });
+		const dialog = page.getByRole('dialog', { name: 'Advent (season)' });
 		await expect(dialog).toBeVisible();
 		await expect(dialog.getByRole('listitem')).toHaveText([
 			'Advent counts down to Christmas: one more candle is lit each Sunday.',
@@ -261,12 +261,12 @@ test.describe('season sets', () => {
 			k.themeTexts.set(k.themeTexts.de);
 		});
 		const trigger = page.locator('#toggle .k-theme-season .trigger');
-		await expect(trigger).toHaveAccessibleName('Advent');
+		await expect(trigger).toHaveAccessibleName('Advent (Saison)');
 		await trigger.click();
 		await expect(page.getByRole('switch', { name: 'Dekoration zeigen' })).toBeVisible();
 		await expect(page.getByRole('dialog').getByRole('listitem').nth(1)).toHaveText('Heute: 3 von 4 Kerzen.');
 		await page.evaluate(() => (window as unknown as SeasonWindow).kern.season.set('pride', { base: '/assets/code' }));
-		await expect(trigger).toHaveAccessibleName('Pride');
+		await expect(trigger).toHaveAccessibleName('Pride (Saison)');
 		await page.evaluate(() => (window as unknown as SeasonWindow).kern.season.set('off'));
 		await expect(page.locator('#toggle .k-theme-season')).toHaveCount(0);
 		const d = await decor(page);
