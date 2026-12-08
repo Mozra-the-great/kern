@@ -23,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+- Development only: `minimatch` (via `eslint` and `typescript-eslint`) 11.0.9 → 11.0.12 for Dependabot alert #13
+  (proto key bypass in the shared matcher cache); not part of the package.
+
 ## [0.17.1] - 2026-12-04
 
 ### Changed
