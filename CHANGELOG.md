@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   catalogue (`selectionFrame`, en and de). Shade `--k-backdrop`, two lines `--k-accent` and `--k-bg` for 3:1 on any picture, corner
   handles with a `--k-tap-target` hit area, system colours in forced colours, nothing animated.
 - Selection geometry, pure and exported: `clampRect`, `moveRect`, `dragCorner`, `setSide`, `stepSide`, `centredRatioRect`,
-  `wholeRect`, `isSelectionRect`, `SELECTION_CORNERS` and the types `SelectionRect`, `SelectionRatio`, `SelectionCorner`.
+  `wholeRect`, `isSelectionRect`, `SELECTION_CORNERS`, `SELECTION_MAX_SIDE` (frame sides are capped at a million pixels) and the types `SelectionRect`, `SelectionRatio`, `SelectionCorner`.
 
 ### Security
 - Development only: `minimatch` (via `eslint` and `typescript-eslint`) 11.0.9 → 11.0.12 for Dependabot alert #13

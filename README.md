@@ -1284,7 +1284,7 @@ bleibt so von der Anzeigegröße unabhängig. Er bleibt immer im Bild und ist mi
 - **Geometrie** (reine Funktionen, exportiert): `clampRect`, `moveRect`, `dragCorner` (mit oder ohne Verhältnis), `setSide` (eine
   Seite setzen, die andere folgt dem Verhältnis), `stepSide` (eine Seite um eine Taste ändern, ohne an Rundungen hängen zu
   bleiben), `centredRatioRect` (das größte mittige Rechteck eines Verhältnisses), `wholeRect`, `isSelectionRect`,
-  `SELECTION_CORNERS`; Typen `SelectionRect`, `SelectionRatio`, `SelectionCorner`.
+  `SELECTION_CORNERS`, `SELECTION_MAX_SIDE` (Bildseiten über eine Million Pixel gelten als eine Million); Typen `SelectionRect`, `SelectionRatio`, `SelectionCorner`.
 - **Aussehen:** außerhalb abgedunkelt mit `--k-backdrop`; zwei Linien (`--k-accent` außen, `--k-bg` innen), damit eine davon auf
   jedem Bild 3:1 erreicht (WCAG 1.4.11). Eck-Griffe mit einer Trefferfläche von `--k-tap-target` (mindestens 24 px, höchstens ein
   Drittel des Rahmens), der Fokusring liegt innen. Nichts bewegt sich animiert; im Kontrastmodus Systemfarben ohne Abdunklung.
