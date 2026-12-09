@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="code">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>kern elements: selection frame</title>
+		<link rel="stylesheet" href="/dist/themes/index.css" />
+		<script>
+			window.errors = [];
+			window.addEventListener('error', (e) => window.errors.push(String(e.message)));
+		</script>
+		<script type="module" src="/dist-elements/kern-elements.js"></script>
+		<style>
+			body {
+				margin: 0;
+				padding: 16px;
+				background: var(--k-bg);
+				color: var(--k-fg);
+				font-family: var(--k-font-sans);
+			}
+			main {
+				display: grid;
+				gap: 24px;
+				max-width: 880px;
+			}
+			canvas {
+				width: 100%;
+				height: auto;
+			}
+			/* A picture of the page with the frame laid over it (no child picture: the element fills the box). */
+			.stage {
+				position: relative;
+			}
+			.stage k-selection-frame {
+				position: absolute;
+				inset: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<k-live-announcer id="announcer"></k-live-announcer>
+		<main>
+			<h1>Selection frame</h1>
+			<section>
+				<h2>Free</h2>
+				<k-selection-frame id="free" frame-width="1600" frame-height="900" rect='{"x":200,"y":150,"width":800,"height":450}'>
+					<canvas width="1600" height="900"></canvas>
+				</k-selection-frame>
+			</section>
+			<section>
+				<h2>Square, keeps its ratio</h2>
+				<k-selection-frame id="square" frame-width="1600" frame-height="900" ratio="1:1" rect='{"x":600,"y":100,"width":500,"height":500}' label="Square crop">
+					<canvas width="1600" height="900"></canvas>
+				</k-selection-frame>
+			</section>
+			<section>
+				<h2>Read only</h2>
+				<k-selection-frame id="readonly" frame-width="1600" frame-height="900" readonly rect='{"x":0,"y":0,"width":1600,"height":900}'>
+					<canvas width="1600" height="900"></canvas>
+				</k-selection-frame>
+			</section>
+			<section>
+				<h2>Decorative, over a picture of the page</h2>
+				<div class="stage">
+					<canvas width="1600" height="900"></canvas>
+					<k-selection-frame id="decorative" frame-width="1600" frame-height="900" decorative rect='{"x":1200,"y":600,"width":400,"height":300}'></k-selection-frame>
+				</div>
+			</section>
+		</main>
+		<script>
+			// Pictures with light and dark parts, so the frame's two lines are seen on both.
+			for (const canvas of document.querySelectorAll('canvas')) {
+				const g = canvas.getContext('2d');
+				if (!g) continue;
+				const fill = g.createLinearGradient(0, 0, canvas.width, canvas.height);
+				fill.addColorStop(0, '#f4f1e8');
+				fill.addColorStop(0.5, '#4d7a9c');
+				fill.addColorStop(1, '#111318');
+				g.fillStyle = fill;
+				g.fillRect(0, 0, canvas.width, canvas.height);
+				g.fillStyle = '#ffffff';
+				g.fillRect(canvas.width * 0.1, canvas.height * 0.55, canvas.width * 0.25, canvas.height * 0.3);
+				g.fillStyle = '#000000';
+				g.fillRect(canvas.width * 0.65, canvas.height * 0.1, canvas.width * 0.2, canvas.height * 0.25);
+			}
+		</script>
+	</body>
+</html>

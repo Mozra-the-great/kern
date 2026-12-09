@@ -11439,6 +11439,244 @@
 		},
 		{
 			"kind": "javascript-module",
+			"path": "dist-elements/elements/selection-frame.js",
+			"declarations": [
+				{
+					"kind": "class",
+					"customElement": true,
+					"tagName": "k-selection-frame",
+					"name": "KSelectionFrameElement",
+					"description": "A frame over a picture that the user moves (drag inside) and resizes (drag a corner), e.g. a crop box. The picture is the child of the element (`<img>`, `<canvas>` …); without one, give the element a size (for example `position: absolute; inset: 0` inside a positioned box over the picture). `frame-width` and `frame-height` are the picture's own pixels, and `rect` is in those pixels. Keyboard: the frame is a tab stop, arrow keys move it (`step`, Shift: `large-step`), Alt + arrow keys resize it, and the result is announced. `decorative` drops the keyboard route and hides the frame from assistive technology, for a page with its own x, y, width and height fields; `readonly` only shows the frame.",
+					"superclass": {
+						"name": "HTMLElement"
+					},
+					"members": [
+						{
+							"kind": "field",
+							"name": "rect",
+							"type": {
+								"text": "SelectionRect | undefined"
+							},
+							"attribute": "rect",
+							"description": "The selection in pixels of the picture: JSON attribute or property. Default: the whole picture."
+						},
+						{
+							"kind": "field",
+							"name": "frameWidth",
+							"type": {
+								"text": "number | undefined"
+							},
+							"attribute": "frame-width"
+						},
+						{
+							"kind": "field",
+							"name": "frameHeight",
+							"type": {
+								"text": "number | undefined"
+							},
+							"attribute": "frame-height"
+						},
+						{
+							"kind": "field",
+							"name": "ratio",
+							"type": {
+								"text": "string | SelectionRatio | undefined"
+							},
+							"attribute": "ratio",
+							"description": "Width to height ratio kept while resizing: \"16:9\" (also \"16/9\") or `{ width, height }`."
+						},
+						{
+							"kind": "field",
+							"name": "readonly",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "readonly",
+							"description": "The frame is shown and cannot be moved or resized."
+						},
+						{
+							"kind": "field",
+							"name": "decorative",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "decorative"
+						},
+						{
+							"kind": "field",
+							"name": "step",
+							"type": {
+								"text": "number | undefined"
+							},
+							"attribute": "step"
+						},
+						{
+							"kind": "field",
+							"name": "largeStep",
+							"type": {
+								"text": "number | undefined"
+							},
+							"attribute": "large-step"
+						},
+						{
+							"kind": "field",
+							"name": "label",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "label"
+						},
+						{
+							"kind": "field",
+							"name": "hint",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "hint"
+						},
+						{
+							"kind": "field",
+							"name": "valueText",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "value-text"
+						},
+						{
+							"kind": "field",
+							"name": "locale",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "locale"
+						}
+					],
+					"attributes": [
+						{
+							"name": "rect",
+							"type": {
+								"text": "SelectionRect (JSON)"
+							},
+							"fieldName": "rect"
+						},
+						{
+							"name": "frame-width",
+							"type": {
+								"text": "number"
+							},
+							"fieldName": "frameWidth"
+						},
+						{
+							"name": "frame-height",
+							"type": {
+								"text": "number"
+							},
+							"fieldName": "frameHeight"
+						},
+						{
+							"name": "ratio",
+							"type": {
+								"text": "string | SelectionRatio"
+							},
+							"fieldName": "ratio"
+						},
+						{
+							"name": "readonly",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "readonly"
+						},
+						{
+							"name": "decorative",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "decorative"
+						},
+						{
+							"name": "step",
+							"type": {
+								"text": "number"
+							},
+							"fieldName": "step"
+						},
+						{
+							"name": "large-step",
+							"type": {
+								"text": "number"
+							},
+							"fieldName": "largeStep"
+						},
+						{
+							"name": "label",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "label"
+						},
+						{
+							"name": "hint",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "hint"
+						},
+						{
+							"name": "value-text",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "valueText"
+						},
+						{
+							"name": "locale",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "locale"
+						}
+					],
+					"events": [
+						{
+							"name": "input",
+							"type": {
+								"text": "CustomEvent<SelectionRect>"
+							},
+							"description": "The selection while the user drags, and after every key press that changes it."
+						},
+						{
+							"name": "change",
+							"type": {
+								"text": "CustomEvent<SelectionRect>"
+							},
+							"description": "The selection when a drag ends or a key press changed it."
+						}
+					],
+					"slots": [
+						{
+							"name": ""
+						}
+					]
+				}
+			],
+			"exports": [
+				{
+					"kind": "custom-element-definition",
+					"name": "k-selection-frame",
+					"declaration": {
+						"name": "KSelectionFrameElement",
+						"module": "dist-elements/elements/selection-frame.js"
+					}
+				}
+			]
+		},
+		{
+			"kind": "javascript-module",
 			"path": "dist-elements/elements/skeleton.js",
 			"declarations": [
 				{
@@ -16563,6 +16801,14 @@
 					"declaration": {
 						"name": "KSelectGridElement",
 						"module": "dist-elements/elements/select-grid.js"
+					}
+				},
+				{
+					"kind": "custom-element-definition",
+					"name": "k-selection-frame",
+					"declaration": {
+						"name": "KSelectionFrameElement",
+						"module": "dist-elements/elements/selection-frame.js"
 					}
 				},
 				{

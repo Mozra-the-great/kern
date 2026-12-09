@@ -58,6 +58,7 @@
 		Scramble,
 		ScrollArea,
 		SegmentedControl,
+		SelectionFrame,
 		Select,
 		Skeleton,
 		Slider,
@@ -100,6 +101,8 @@
 		RadioOption,
 		ResizablePanel,
 		SegmentOption,
+		SelectionRatio,
+		SelectionRect,
 		SelectOption,
 		StepItem,
 		TabItem,
@@ -132,6 +135,8 @@
 	let sortKey: string | null | undefined = $state();
 	let sortDir: DataSortDir | undefined = $state();
 	let sizes: number[] | undefined = $state();
+	let selection: SelectionRect | undefined = $state();
+	const ratio: SelectionRatio | undefined = $derived(maybeBoolean ? { width: 16, height: 9 } : undefined);
 
 	interface Row extends Record<string, unknown> {
 		id: number;
@@ -323,6 +328,27 @@
 <Reveal direction={undefined} delay={maybeNumber} once={maybeBoolean}>Reveal</Reveal>
 <Scramble text="Scramble" duration={maybeNumber} glyphs={maybeString} hover={maybeBoolean} />
 <ScrollArea maxHeight={maybeString} direction={undefined} label={maybeString}>Scroll</ScrollArea>
+<SelectionFrame
+	bind:rect={selection}
+	frameWidth={1600}
+	frameHeight={1200}
+	{ratio}
+	editable={maybeBoolean}
+	decorative={maybeBoolean}
+	step={maybeNumber}
+	largeStep={maybeNumber}
+	label={maybeString}
+	hint={maybeString}
+	valueText={maybeString}
+	locale={maybeString}
+	announcer={undefined}
+	onchange={(r: SelectionRect) => (selection = r)}
+	ondone={undefined}
+	class={maybeString}
+>
+	<canvas width="160" height="120"></canvas>
+</SelectionFrame>
+<SelectionFrame frameWidth={maybeNumber ?? 1} frameHeight={1} decorative />
 <SegmentedControl options={segments} bind:value={text} label={maybeString} block={maybeBoolean} announce={maybeBoolean} />
 <Select options={selectOptions} bind:value={text} label={maybeString} placeholder={maybeString} announce={maybeBoolean} />
 <Skeleton variant={undefined} width={maybeString} height={maybeNumber} lines={maybeNumber} />

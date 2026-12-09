@@ -84,6 +84,7 @@ export { default as Tile } from './components/Tile.svelte';
 export { default as TileGrid } from './components/TileGrid.svelte';
 export { default as SortableList } from './components/SortableList.svelte';
 export { default as SelectGrid } from './components/SelectGrid.svelte';
+export { default as SelectionFrame } from './components/SelectionFrame.svelte';
 
 export { default as Prose } from './components/Prose.svelte';
 export { default as SkipLink } from './components/SkipLink.svelte';
@@ -152,6 +153,18 @@ export type { TimelineItem, TimelineStatus } from './components/Timeline.svelte'
 export type { SortableItem } from './components/SortableList.svelte';
 export type { SelectGridItem } from './components/SelectGrid.svelte';
 export { moveItem } from './components/reorder.js';
+export {
+	SELECTION_CORNERS,
+	centredRatioRect,
+	clampRect,
+	dragCorner,
+	isSelectionRect,
+	moveRect,
+	setSide,
+	stepSide,
+	wholeRect
+} from './components/selection.js';
+export type { SelectionCorner, SelectionRatio, SelectionRect } from './components/selection.js';
 export type { ItemKey } from './components/reorder.js';
 export { themeScript, createThemeScript, scriptHash, themeScriptHash, themePair, isDarkTheme } from './components/theme.js';
 export type { ThemeOption, ThemeScriptOptions } from './components/theme.js';

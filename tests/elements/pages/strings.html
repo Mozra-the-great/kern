@@ -68,6 +68,9 @@
 				<div data-panel="nav" data-label="Navigation">Navigation</div>
 				<div data-panel="main" data-label="Inhalt">Inhalt</div>
 			</k-resizable>
+			<k-selection-frame id="selection" frame-width="320" frame-height="180" rect='{"x":10,"y":10,"width":100,"height":50}'>
+				<canvas width="320" height="180" style="width: 100%; max-width: 320px; height: auto"></canvas>
+			</k-selection-frame>
 			<k-scroll-area id="scroll" max-height="40"><p>Eins</p><p>Zwei</p><p>Drei</p><p>Vier</p></k-scroll-area>
 			<k-sparkline id="spark" values="[40,43,41,48]"></k-sparkline>
 			<k-sparkline id="spark-empty" values="[]"></k-sparkline>

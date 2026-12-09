@@ -85,6 +85,7 @@ import KTile from './KTile.svelte';
 import KTileGrid from './KTileGrid.svelte';
 import KSortableList from './KSortableList.svelte';
 import KSelectGrid from './KSelectGrid.svelte';
+import KSelectionFrame from './KSelectionFrame.svelte';
 import KMascot from './KMascot.svelte';
 import KSticker from './KSticker.svelte';
 import KSeasonDecor from './KSeasonDecor.svelte';
@@ -218,6 +219,7 @@ export const elements = {
 	KTileGrid,
 	KSortableList,
 	KSelectGrid,
+	KSelectionFrame,
 	KMascot,
 	KSticker,
 	KSeasonDecor,

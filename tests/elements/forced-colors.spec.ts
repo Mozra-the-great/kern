@@ -531,6 +531,11 @@ const CASES: Record<string, Case> = {
 	'k-relative-time': { exempt: 'text' },
 	'k-resizable': { edge: ['#resizable .group'], focus: [['#resizable .handle', '#resizable .handle .grip']] },
 	'k-reveal': { exempt: 'a wrapper that animates its child in' },
+	'k-selection-frame': {
+		edge: ['#selection .box', '#selection .handle.top-left::after'],
+		focus: ['#selection .box'],
+		uses: [['#selection .box', 'border-top-color', 'Highlight']]
+	},
 	'k-scramble': { exempt: 'text' },
 	'k-scroll-area': { focus: [['#scroll .scroller', '#scroll .k-scroll-area']] },
 	'k-segmented-control': {
