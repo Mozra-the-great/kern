@@ -11446,7 +11446,7 @@
 					"customElement": true,
 					"tagName": "k-selection-frame",
 					"name": "KSelectionFrameElement",
-					"description": "A frame over a picture that the user moves (drag inside) and resizes (drag a corner), e.g. a crop box. The picture is the child of the element (`<img>`, `<canvas>` …); without one, give the element a size (for example `position: absolute; inset: 0` inside a positioned box over the picture). `frame-width` and `frame-height` are the picture's own pixels, and `rect` is in those pixels. Keyboard: the frame is a tab stop, arrow keys move it (`step`, Shift: `large-step`), Alt + arrow keys resize it, and the result is announced. `decorative` drops the keyboard route and hides the frame from assistive technology, for a page with its own x, y, width and height fields; `readonly` only shows the frame.",
+					"description": "A frame over a picture that the user moves (drag inside) and resizes (drag a corner), e.g. a crop box. The picture is the child of the element (`<img>`, `<canvas>` …); without one, give the element a size (for example `position: absolute; inset: 0` inside a positioned box over the picture). `frame-width` and `frame-height` are the picture's own pixels (at most a million each), and `rect` is in those pixels. Keyboard: the frame is a tab stop, arrow keys move it (`step`, Shift: `large-step`), Alt + arrow keys resize it, and the result is announced. `decorative` drops the keyboard route and hides the frame from assistive technology, for a page with its own x, y, width and height fields; `readonly` only shows the frame.",
 					"superclass": {
 						"name": "HTMLElement"
 					},

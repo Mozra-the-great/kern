@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { createAnnouncer, sharedAnnouncer, type Announcer } from './announcer.js';
-	import { fill } from './data-utils.js';
+	import { fill, numberFormat } from './data-utils.js';
 	import { formatLocale, strings } from './strings.svelte.js';
 	import {
 		SELECTION_CORNERS,
@@ -21,7 +21,7 @@
 		 * Default: the whole picture. It is shown clamped to the picture and at least one pixel wide and high.
 		 */
 		rect?: SelectionRect | undefined;
-		/** Width of the picture in its own pixels (not on screen): the frame is placed in % of it. */
+		/** Width of the picture in its own pixels (not on screen): the frame is placed in % of it. At most `SELECTION_MAX_SIDE` (a million). */
 		frameWidth: number;
 		/** Height of the picture in its own pixels. */
 		frameHeight: number;
@@ -87,7 +87,8 @@
 	/** The keyboard route: a focusable group that is named, described and announces its changes. */
 	const keys = $derived(editable && !decorative);
 
-	const numbers = $derived(new Intl.NumberFormat(formatLocale(locale), { maximumFractionDigits: 0 }));
+	// A locale tag the browser does not know falls back to its own format instead of throwing.
+	const numbers = $derived(numberFormat(formatLocale(locale), { maximumFractionDigits: 0 }));
 	function describe(r: SelectionRect): string {
 		return fill(valueText, {
 			x: numbers.format(r.x),
@@ -171,6 +172,8 @@
 	let box: HTMLElement | null | undefined = $state();
 	interface Drag {
 		readonly pointer: number;
+		/** The element that holds the pointer capture: the frame or a handle. */
+		readonly target: HTMLElement;
 		/** The corner held, or `undefined` when the frame is moved. */
 		readonly corner: SelectionCorner | undefined;
 		readonly startX: number;
@@ -188,11 +191,13 @@
 		e.preventDefault();
 		e.stopPropagation();
 		if (keys) box?.focus({ preventScroll: true });
-		(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-		drag = { pointer: e.pointerId, corner, startX: e.clientX, startY: e.clientY, from: current, latest: current, moved: false };
+		const target = e.currentTarget as HTMLElement;
+		target.setPointerCapture(e.pointerId);
+		drag = { pointer: e.pointerId, target, corner, startX: e.clientX, startY: e.clientY, from: current, latest: current, moved: false };
 		dragging = true;
 	}
 	function move(e: PointerEvent): void {
+		if (!editable) return;
 		if (drag?.pointer !== e.pointerId || layer == null) return;
 		const area = layer.getBoundingClientRect();
 		if (area.width <= 0 || area.height <= 0) return;
@@ -215,6 +220,22 @@
 		ondone?.(finished.latest);
 		say(finished.latest);
 	}
+
+	/*
+	 * A frame that stops being editable during a drag drops it: no more changes, no `ondone` (the user did not let go).
+	 * A handle that held the capture leaves the DOM with `editable`, so its `pointerup` would never arrive.
+	 */
+	function cancel(): void {
+		const stopped = drag;
+		if (stopped === undefined) return;
+		drag = undefined;
+		dragging = false;
+		if (stopped.target.isConnected && stopped.target.hasPointerCapture(stopped.pointer))
+			stopped.target.releasePointerCapture(stopped.pointer);
+	}
+	$effect(() => {
+		if (!editable) cancel();
+	});
 
 	const left = $derived((current.x / frame.width) * 100);
 	const top = $derived((current.y / frame.height) * 100);

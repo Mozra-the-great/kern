@@ -22,7 +22,7 @@
 	 * A frame over a picture that the user moves (drag inside) and resizes (drag a corner), e.g. a crop box. The
 	 * picture is the child of the element (`<img>`, `<canvas>` …); without one, give the element a size (for example
 	 * `position: absolute; inset: 0` inside a positioned box over the picture). `frame-width` and `frame-height` are
-	 * the picture's own pixels, and `rect` is in those pixels. Keyboard: the frame is a tab stop, arrow keys move it
+	 * the picture's own pixels (at most a million each), and `rect` is in those pixels. Keyboard: the frame is a tab stop, arrow keys move it
 	 * (`step`, Shift: `large-step`), Alt + arrow keys resize it, and the result is announced. `decorative` drops the
 	 * keyboard route and hides the frame from assistive technology, for a page with its own x, y, width and height
 	 * fields; `readonly` only shows the frame.
@@ -33,7 +33,7 @@
 	 * @event change {SelectionRect} The selection when a drag ends or a key press changed it.
 	 */
 	import SelectionFrame from '../lib/components/SelectionFrame.svelte';
-	import { isSelectionRect, type SelectionRatio, type SelectionRect } from '../lib/components/selection.js';
+	import { SELECTION_MAX_SIDE, isSelectionRect, type SelectionRatio, type SelectionRect } from '../lib/components/selection.js';
 	import { emit } from './form.js';
 	let {
 		rect = $bindable(),
@@ -64,7 +64,8 @@
 			: undefined;
 	}
 	const keep = $derived(parseRatio(ratio));
-	const size = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : 1);
+	/** A frame side from an attribute: a positive number up to SELECTION_MAX_SIDE (a million pixels), else 1. */
+	const size = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? Math.min(v, SELECTION_MAX_SIDE) : 1);
 </script>
 
 <!-- The snippet reads `host`, so Svelte keeps it in the component (a hoisted snippet cannot hold a slot). -->

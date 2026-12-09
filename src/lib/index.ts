@@ -155,6 +155,7 @@ export type { SelectGridItem } from './components/SelectGrid.svelte';
 export { moveItem } from './components/reorder.js';
 export {
 	SELECTION_CORNERS,
+	SELECTION_MAX_SIDE,
 	centredRatioRect,
 	clampRect,
 	dragCorner,

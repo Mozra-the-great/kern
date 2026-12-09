@@ -3311,14 +3311,14 @@ Svelte: `import { SelectionFrame } from '@mozra-the-great/kern'` · Element: `<k
 
 Quelle: [`SelectionFrame.svelte`](../../src/lib/components/SelectionFrame.svelte), [`KSelectionFrame.svelte`](../../src/elements/KSelectionFrame.svelte)
 
-A frame over a picture that the user moves (drag inside) and resizes (drag a corner), e.g. a crop box. The picture is the child of the element (`<img>`, `<canvas>` …); without one, give the element a size (for example `position: absolute; inset: 0` inside a positioned box over the picture). `frame-width` and `frame-height` are the picture's own pixels, and `rect` is in those pixels. Keyboard: the frame is a tab stop, arrow keys move it (`step`, Shift: `large-step`), Alt + arrow keys resize it, and the result is announced. `decorative` drops the keyboard route and hides the frame from assistive technology, for a page with its own x, y, width and height fields; `readonly` only shows the frame.
+A frame over a picture that the user moves (drag inside) and resizes (drag a corner), e.g. a crop box. The picture is the child of the element (`<img>`, `<canvas>` …); without one, give the element a size (for example `position: absolute; inset: 0` inside a positioned box over the picture). `frame-width` and `frame-height` are the picture's own pixels (at most a million each), and `rect` is in those pixels. Keyboard: the frame is a tab stop, arrow keys move it (`step`, Shift: `large-step`), Alt + arrow keys resize it, and the result is announced. `decorative` drops the keyboard route and hides the frame from assistive technology, for a page with its own x, y, width and height fields; `readonly` only shows the frame.
 
 ### Svelte: Props
 
 | Prop | Typ | Vorgabe | Beschreibung |
 | --- | --- | --- | --- |
 | `rect` (`bind:`) | `SelectionRect` |  | The selection in pixels of the picture. Read it with `bind:rect`, or pass it and follow `onchange`. Default: the whole picture. It is shown clamped to the picture and at least one pixel wide and high. |
-| `frameWidth` (Pflicht) | `number` |  | Width of the picture in its own pixels (not on screen): the frame is placed in % of it. |
+| `frameWidth` (Pflicht) | `number` |  | Width of the picture in its own pixels (not on screen): the frame is placed in % of it. At most `SELECTION_MAX_SIDE` (a million). |
 | `frameHeight` (Pflicht) | `number` |  | Height of the picture in its own pixels. |
 | `ratio` | `SelectionRatio` |  | Width to height ratio kept while a corner is dragged or a key changes the size. Default: free. |
 | `editable` | `boolean` | `true` | Whether the frame can be moved and resized. `false` only shows it. Default true. |
@@ -3350,7 +3350,7 @@ A frame over a picture that the user moves (drag inside) and resizes (drag a cor
 | Attribut | Property | Typ | Vorgabe | Beschreibung |
 | --- | --- | --- | --- | --- |
 | `rect` (JSON) | `rect` | `SelectionRect` |  | The selection in pixels of the picture: JSON attribute or property. Default: the whole picture. |
-| `frame-width` | `frameWidth` | `number` |  | Width of the picture in its own pixels (not on screen): the frame is placed in % of it. |
+| `frame-width` | `frameWidth` | `number` |  | Width of the picture in its own pixels (not on screen): the frame is placed in % of it. At most `SELECTION_MAX_SIDE` (a million). |
 | `frame-height` | `frameHeight` | `number` |  | Height of the picture in its own pixels. |
 | `ratio` | `ratio` | `string \| SelectionRatio` |  | Width to height ratio kept while resizing: "16:9" (also "16/9") or `{ width, height }`. |
 | `readonly` | `readonly` | `boolean` | `false` | The frame is shown and cannot be moved or resized. |

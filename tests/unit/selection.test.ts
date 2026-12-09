@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
 	SELECTION_CORNERS,
+	SELECTION_MAX_SIDE,
 	centredRatioRect,
 	clampRect,
 	dragCorner,
@@ -81,6 +82,11 @@ describe('isSelectionRect and wholeRect', () => {
 		expect(wholeRect(640, 480)).toEqual({ x: 0, y: 0, width: 640, height: 480 });
 		expect(wholeRect(10.6, 0)).toEqual({ x: 0, y: 0, width: 11, height: 1 });
 		expect(wholeRect(Number.NaN, -5)).toEqual({ x: 0, y: 0, width: 1, height: 1 });
+	});
+	it('takes a frame side above a million pixels, or infinite, as a million', () => {
+		expect(SELECTION_MAX_SIDE).toBe(1_000_000);
+		expect(wholeRect(5e7, Number.POSITIVE_INFINITY)).toEqual({ x: 0, y: 0, width: 1_000_000, height: 1_000_000 });
+		expect(clampRect({ x: 2 ** 60, y: 0, width: 10, height: 10 }, 2 ** 60, 10)).toEqual({ x: 999_990, y: 0, width: 10, height: 10 });
 	});
 	it('lists the four corners', () => {
 		expect(SELECTION_CORNERS).toEqual(['top-left', 'top-right', 'bottom-left', 'bottom-right']);
@@ -313,6 +319,54 @@ describe('stepSide', () => {
 		// At 1:100 a height of 101 is still one pixel wide, so 100 high: the step goes on to 150 (1.5 rounds to 2).
 		const tall = { width: 1, height: 100 };
 		expect(stepSide({ x: 0, y: 0, width: 1, height: 100 }, 'height', 1, 10, 1000, tall)).toEqual({ x: 0, y: 0, width: 2, height: 200 });
+	});
+	it('returns at once when the side is as large as the ratio allows, even in the largest frame (#234)', () => {
+		const square = { width: 1, height: 1 };
+		// A square in a wide frame: its height is the frame's, so the width cannot grow any further.
+		const full = { x: 0, y: 0, width: 1_000_000, height: 1_000_000 };
+		const started = performance.now();
+		expect(stepSide(full, 'width', 1, 5e7, 5e7, square)).toEqual(full);
+		expect(stepSide({ x: 0, y: 0, width: 10, height: 10 }, 'width', 1, 2 ** 60, 10, square)).toEqual({ x: 0, y: 0, width: 10, height: 10 });
+		expect(stepSide({ x: 0, y: 0, width: 1, height: 1 }, 'height', -1, 2 ** 60, 2 ** 60, square)).toEqual({
+			x: 0,
+			y: 0,
+			width: 1,
+			height: 1
+		});
+		expect(performance.now() - started).toBeLessThan(250);
+	});
+	it('finds the same step as trying every step in turn (seeded random steps)', () => {
+		/** The step search as a plain loop: the first value from + k * by that moves the side, else the end of the range. */
+		function linear(
+			r: SelectionRect,
+			which: 'width' | 'height',
+			by: number,
+			fw: number,
+			fh: number,
+			ratio?: SelectionRatio
+		): SelectionRect {
+			const from = clampRect(r, fw, fh);
+			const limit = which === 'width' ? fw : fh;
+			const moved = (n: SelectionRect): boolean => (by > 0 ? n[which] > from[which] : n[which] < from[which]);
+			for (let v = from[which] + by; v >= 1 && v <= limit; v += by) {
+				const n = setSide(from, which, v, fw, fh, ratio);
+				if (moved(n)) return n;
+			}
+			const edge = setSide(from, which, by > 0 ? limit : 1, fw, fh, ratio);
+			return moved(edge) ? edge : from;
+		}
+		const next = random(8);
+		for (let n = 0; n < 2000; n++) {
+			const fw = whole(next, 1, 400);
+			const fh = whole(next, 1, 400);
+			const from = inside(next, fw, fh);
+			const ratio = next() < 0.7 ? { width: whole(next, 1, 60), height: whole(next, 1, 60) } : undefined;
+			const which = next() < 0.5 ? 'width' : 'height';
+			const by = (next() < 0.5 ? -1 : 1) * whole(next, 1, 25);
+			expect(stepSide(from, which, by, fw, fh, ratio), JSON.stringify({ from, which, by, fw, fh, ratio })).toEqual(
+				linear(from, which, by, fw, fh, ratio)
+			);
+		}
 	});
 	it('does nothing for a step of 0 or not a number', () => {
 		expect(stepSide(r, 'width', 0, 100, 100)).toEqual(r);

@@ -190,6 +190,53 @@ describe('SelectionFrame', () => {
 		announcer.clear();
 	});
 
+	it('falls back to the default number format for a locale the browser does not know, instead of failing to render (#234)', () => {
+		setup({ locale: 'not a locale!' });
+		expect(screen.getByRole('group', { name: 'Selection' })).toBeTruthy();
+		expect(described()).toContain('800 by 600 pixels, 400 from the left, 300 from the top');
+	});
+
+	it('readonly toggled mid-drag: a drag by a handle ends quietly and the next drag works (#234)', async () => {
+		const { props, onchange, ondone } = setup();
+		const corner = handle('bottom-right');
+		corner.dispatchEvent(pointer('pointerdown', { x: 300, y: 200 }));
+		corner.dispatchEvent(pointer('pointermove', { x: 350, y: 250 }));
+		expect(onchange).toHaveBeenCalledTimes(1);
+		props.editable = false;
+		await tick();
+		// The handle has left the DOM: its pointerup never arrives, and moves of the captured pointer change nothing.
+		expect(corner.isConnected).toBe(false);
+		frame().dispatchEvent(pointer('pointermove', { x: 450, y: 300 }));
+		expect(onchange).toHaveBeenCalledTimes(1);
+		expect(ondone).not.toHaveBeenCalled();
+		expect(document.querySelector('.k-selection-frame')?.classList.contains('dragging')).toBe(false);
+		const kept = props.rect;
+		props.editable = true;
+		await tick();
+		expect(props.rect).toEqual(kept);
+		// Not stuck: a new drag starts and ends.
+		frame().dispatchEvent(pointer('pointerdown', { id: 2, x: 200, y: 150 }));
+		frame().dispatchEvent(pointer('pointermove', { id: 2, x: 210, y: 150 }));
+		frame().dispatchEvent(pointer('pointerup', { id: 2, x: 210, y: 150 }));
+		expect(ondone).toHaveBeenCalledOnce();
+	});
+
+	it('readonly toggled mid-drag: a drag of the frame releases its pointer capture and fires nothing more (#234)', async () => {
+		const { props, onchange, ondone } = setup();
+		const box = frame();
+		vi.spyOn(Element.prototype, 'hasPointerCapture').mockReturnValue(true);
+		const release = vi.spyOn(Element.prototype, 'releasePointerCapture');
+		box.dispatchEvent(pointer('pointerdown', { x: 200, y: 150 }));
+		props.editable = false;
+		await tick();
+		expect(release).toHaveBeenCalledWith(1);
+		expect(release.mock.contexts[0]).toBe(box);
+		box.dispatchEvent(pointer('pointermove', { x: 300, y: 150 }));
+		box.dispatchEvent(pointer('pointerup', { x: 300, y: 150 }));
+		expect(onchange).not.toHaveBeenCalled();
+		expect(ondone).not.toHaveBeenCalled();
+	});
+
 	it('formats the pixels for the locale', () => {
 		setup({ rect: { x: 1234, y: 0, width: 1, height: 1 }, frameWidth: 5000, locale: 'de-DE' });
 		expect(described()).toContain('1.234 from the left');

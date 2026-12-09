@@ -30,9 +30,19 @@ function between(low: number, value: number, high: number): number {
 	return Math.min(high, Math.max(low, value));
 }
 
-/** A side of the frame: a whole number of at least one pixel (`NaN`, infinities and anything below one become 1). */
+/**
+ * The largest side of a frame, in pixels: a million, far above any picture a browser can decode, and far below
+ * where a rounded double stops counting whole pixels. A larger frame is taken as this size.
+ */
+export const SELECTION_MAX_SIDE = 1_000_000;
+
+/**
+ * A side of the frame: a whole number from one pixel to `SELECTION_MAX_SIDE` (`NaN` and anything below one become
+ * 1, infinities and anything above the maximum become the maximum).
+ */
 function side(size: number): number {
-	return Number.isFinite(size) ? Math.max(1, Math.round(size)) : 1;
+	if (Number.isNaN(size)) return 1;
+	return Math.min(SELECTION_MAX_SIDE, Math.max(1, Math.round(size)));
 }
 
 /** `n` rounded, or `fallback` when it is not a finite number. */
@@ -176,13 +186,23 @@ export function stepSide(
 	const by = whole(delta, 0);
 	if (by === 0) return from;
 	const limit = which === 'width' ? fw : fh;
-	for (let value = from[which] + by; value >= 1 && value <= limit; value += by) {
-		const next = setSide(from, which, value, fw, fh, ratio);
-		if (by > 0 ? next[which] > from[which] : next[which] < from[which]) return next;
+	const at = (value: number): SelectionRect => setSide(from, which, value, fw, fh, ratio);
+	const moved = (next: SelectionRect): boolean => (by > 0 ? next[which] > from[which] : next[which] < from[which]);
+	// Not even the end of the range (the frame's side, or one pixel) moves the side: it is as far as it goes.
+	const edge = at(by > 0 ? limit : 1);
+	if (!moved(edge)) return from;
+	// The steps from + k * by for k = 1 .. last stay inside the range. `setSide` grows with its value, so whether a step
+	// moves the side is false up to some k and true from there on: a binary search finds the first one in log steps.
+	const last = Math.floor(by > 0 ? (limit - from[which]) / by : (from[which] - 1) / -by);
+	if (last < 1 || !moved(at(from[which] + last * by))) return edge;
+	let low = 1;
+	let high = last;
+	while (low < high) {
+		const mid = Math.floor((low + high) / 2);
+		if (moved(at(from[which] + mid * by))) high = mid;
+		else low = mid + 1;
 	}
-	// The last step may overshoot the limit: one more try at the limit itself.
-	const edge = setSide(from, which, by > 0 ? limit : 1, fw, fh, ratio);
-	return (by > 0 ? edge[which] > from[which] : edge[which] < from[which]) ? edge : from;
+	return at(from[which] + low * by);
 }
 
 /**
