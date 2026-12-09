@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-09
+
 ### Added
 - `SelectionFrame` and `<k-selection-frame>` (#233): a rectangle over a picture that the user moves (drag inside) and resizes
   (drag a corner; the opposite corner stays, dragging past it turns the frame over), e.g. a crop box. `rect` (bindable) is in
