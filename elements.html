@@ -268,6 +268,9 @@
 				<div data-panel="nav" data-label="Navigation" data-min="20" data-max="60" style="padding:12px">Navigation</div>
 				<div data-panel="main" data-label="Inhalt" style="padding:12px">Inhalt</div>
 			</k-resizable>
+			<k-selection-frame id="sel" frame-width="320" frame-height="320" ratio="1:1" rect='{"x":64,"y":48,"width":192,"height":192}' label="Ausschnitt" style="max-width: 320px">
+				<img id="sel-img" alt="Axolotl in Pixel-Art" width="320" height="320" style="width: 100%; height: auto; image-rendering: pixelated; background: var(--k-bg-sunken)" />
+			</k-selection-frame>
 			<k-scroll-area max-height="96" fade label="Lackliste">
 				<p>Lack 1</p><p>Lack 2</p><p>Lack 3</p><p>Lack 4</p><p>Lack 5</p><p>Lack 6</p><p>Lack 7</p><p>Lack 8</p>
 			</k-scroll-area>
@@ -317,6 +320,7 @@
 			$('#m-stage').src = axoUrl;
 			$('#s-stage-qr').src = qrUrl;
 			$('#s-stage-pdf').src = pdfMergeUrl;
+			$('#sel-img').src = axoUrl;
 			// Season sets (#184): the art as bundled file URLs, so `base` is a function from the art path to its URL.
 			const seasonArt = import.meta.glob('./assets/code/*/*.svg', { eager: true, query: '?url', import: 'default' });
 			const artOf = (path) => seasonArt[`./assets/code/${path}.svg`];
@@ -424,6 +428,7 @@
 			$('#tt').addEventListener('change', (e) => window.kern.toast('Theme: ' + e.detail));
 			$('#tm').addEventListener('change', (e) => window.kern.toast('Theme: ' + e.detail));
 			$('#co').addEventListener('toggle', (e) => window.kern.toast(e.detail ? 'Geöffnet' : 'Geschlossen'));
+			$('#sel').addEventListener('change', (e) => window.kern.toast('Ausschnitt: ' + e.detail.width + ' × ' + e.detail.height + ' bei ' + e.detail.x + ', ' + e.detail.y));
 			$('#rz').addEventListener('change', (e) => window.kern.toast('Größen: ' + e.detail.map(Math.round).join(' / ') + ' %'));
 			$('#dt').addEventListener('select', (e) => window.kern.toast('Gewählt: ' + e.detail.length));
 			$('#dt').addEventListener('sort', (e) => window.kern.toast('Sortiert: ' + e.detail.key + ' ' + e.detail.dir));

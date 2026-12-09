@@ -130,6 +130,11 @@ export const de: KernBundle = {
 		label: 'Auswählbare Einträge',
 		reorderHint: 'Alt gedrückt halten und eine Pfeiltaste drücken, um den fokussierten Eintrag zu verschieben.'
 	},
+	selectionFrame: {
+		label: 'Auswahl',
+		hint: 'Pfeiltasten verschieben die Auswahl um {step} Pixel, mit Umschalt um {largeStep}. Alt und eine Pfeiltaste ändern ihre Größe.',
+		valueText: '{width} mal {height} Pixel, {x} von links, {y} von oben'
+	},
 	skipLink: { label: 'Zum Hauptinhalt springen' },
 	sortableList: {
 		label: 'Einträge',

@@ -19,6 +19,7 @@ import type { HistoryItem, HistoryStatus } from '../lib/components/HistoryBar.sv
 import type { HeatmapDatum } from '../lib/components/Heatmap.svelte';
 import type { TerminalLine } from '../lib/components/Terminal.svelte';
 import type { ResizablePanel } from '../lib/components/Resizable.svelte';
+import type { SelectionRatio, SelectionRect } from '../lib/components/selection.js';
 import type { DotStatus } from '../lib/components/StatusDot.svelte';
 import type { DataRowKey, DataSortDir } from '../lib/components/DataTable.svelte';
 import type { ThemeOption } from '../lib/components/theme.js';
@@ -58,6 +59,8 @@ export type Checks = [
 	Assert<Same<E.HeatmapDatum, HeatmapDatum>>,
 	Assert<Same<E.TerminalLine, TerminalLine>>,
 	Assert<Same<E.ResizablePanel, ResizablePanel>>,
+	Assert<Same<E.SelectionRect, SelectionRect>>,
+	Assert<Same<E.SelectionRatio, SelectionRatio>>,
 	Assert<Same<E.DotStatus, DotStatus>>,
 	Assert<Same<E.DataRowKey, DataRowKey>>,
 	Assert<Same<E.DataSortDir, DataSortDir>>,

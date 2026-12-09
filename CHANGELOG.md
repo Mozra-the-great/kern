@@ -23,6 +23,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `SelectionFrame` and `<k-selection-frame>` (#233): a rectangle over a picture that the user moves (drag inside) and resizes
+  (drag a corner; the opposite corner stays, dragging past it turns the frame over), e.g. a crop box. `rect` (bindable) is in
+  pixels of the picture (`frameWidth` x `frameHeight`), optional `ratio`, `editable`, `onchange` while dragging and `ondone` at
+  the end (element: `input` and `change`). Keyboard route (WCAG 2.5.7): the frame is a focusable group, arrow keys move it by
+  `step` (1 px), Shift by `largeStep` (10 px), Alt + arrow keys resize it from the right or bottom edge (keeping the ratio); the
+  result describes the group and is announced through the page's `LiveAnnouncer` (else a status region of its own). `decorative`
+  drops the keyboard route and hides the frame from assistive technology, for hosts with their own numeric fields. Texts in the
+  catalogue (`selectionFrame`, en and de). Shade `--k-backdrop`, two lines `--k-accent` and `--k-bg` for 3:1 on any picture, corner
+  handles with a `--k-tap-target` hit area, system colours in forced colours, nothing animated.
+- Selection geometry, pure and exported: `clampRect`, `moveRect`, `dragCorner`, `setSide`, `stepSide`, `centredRatioRect`,
+  `wholeRect`, `isSelectionRect`, `SELECTION_CORNERS`, `SELECTION_MAX_SIDE` (frame sides are capped at a million pixels) and the types `SelectionRect`, `SelectionRatio`, `SelectionCorner`.
+
 ### Security
 - Development only: `minimatch` (via `eslint` and `typescript-eslint`) 11.0.9 → 11.0.12 for Dependabot alert #13
   (proto key bypass in the shared matcher cache); not part of the package.

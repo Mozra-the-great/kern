@@ -588,6 +588,27 @@ test.describe('data and content', () => {
 		expect((await events(page, '#resizable', 'change')).length).toBeGreaterThan(2);
 	});
 
+	test('k-selection-frame: arrows move the frame, Shift+arrow moves more, Alt+arrow resizes, the result is announced', async ({ page }) => {
+		await listen(page, '#selection', 'input', 'change');
+		const frame = page.locator('#selection').getByRole('group', { name: 'Crop' });
+		const rect = (): Promise<unknown> => prop(page, '#selection', 'rect');
+		await frame.focus();
+		await key(page, 'ArrowRight', 'ArrowDown');
+		expect(await rect()).toEqual({ x: 41, y: 31, width: 160, height: 100 });
+		await key(page, 'Shift+ArrowLeft');
+		expect(await rect()).toEqual({ x: 31, y: 31, width: 160, height: 100 });
+		await key(page, 'Alt+ArrowRight', 'Alt+ArrowRight', 'Alt+ArrowLeft', 'Alt+Shift+ArrowUp');
+		expect(await rect()).toEqual({ x: 31, y: 31, width: 161, height: 90 });
+		await expect(page.locator('#announcer [role=status]')).toHaveText('161 by 90 pixels, 31 from the left, 31 from the top');
+		const done = await events(page, '#selection', 'change');
+		expect(done).toHaveLength(7);
+		expect(done.at(-1)).toEqual({ x: 31, y: 31, width: 161, height: 90 });
+		expect(await events(page, '#selection', 'input')).toHaveLength(7);
+		// Alt+arrow did not leave the page (Alt+Left is "back" in the browser), and the focus stayed on the frame.
+		expect(page.url()).toContain('forced-colors.html');
+		await expect(frame).toBeFocused();
+	});
+
 	test('k-sortable-list: the move buttons work with Enter and keep the focus', async ({ page }) => {
 		await listen(page, '#sortable', 'move');
 		const down = page.locator('#sortable').getByRole('button', { name: 'Move Invoice.pdf down' });

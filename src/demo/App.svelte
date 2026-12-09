@@ -41,6 +41,7 @@
 	import Effects from './sections/Effects.svelte';
 	import Primitives from './sections/Primitives.svelte';
 	import Layout from './sections/Layout.svelte';
+	import Selection from './sections/Selection.svelte';
 	import Accent from './sections/Accent.svelte';
 	import Assets from './sections/Assets.svelte';
 	import Mascots from './sections/Mascots.svelte';
@@ -318,6 +319,7 @@
 	<Data />
 	<Primitives />
 	<Layout />
+	<Selection />
 	<Effects />
 	<Mascots />
 	<Stickers />

@@ -5,7 +5,8 @@
  * Toaster, Modal, Drawer), the navigation and content components (Tabs as a tab bar with badges,
  * TabLinks, CodeBlock, Tile/TileGrid), the sortable list and select grid (reorder, also with a selection and a focus ring), a form of every form element, every element with default texts (strings), and the
  * skip link, live announcer, online status and prose (primitives), and a season set with its decoration, the dressed mascots and the
- * theme button's season card (season, #184), the season button alone and in a small size, also in a Navbar menu (season-toggle, #228). The primitives page is also
+ * theme button's season card (season, #184), the season button alone and in a small size, also in a Navbar menu (season-toggle, #228), the
+ * selection frame free, with a ratio, read only and decorative over a picture, also focused and at 320 px (selection, #233). The primitives page is also
  * checked with the skip link focused and while offline, the states in which those parts are visible.
  * a11y-matrix.spec.ts checks every element on one page, closed and open.
  */
@@ -63,6 +64,17 @@ const cases: Case[] = [
 		}
 	},
 	{ name: 'season-toggle' },
+	{ name: 'selection' },
+	{
+		name: 'selection',
+		label: 'selection page with a frame focused, moved by a key and announced, at 320 px',
+		prepare: async (page) => {
+			await page.setViewportSize({ width: 320, height: 640 });
+			await page.locator('#square').getByRole('group', { name: 'Square crop' }).focus();
+			await page.keyboard.press('Alt+ArrowDown');
+			await expect(page.locator('#announcer [role=status]')).toHaveText('501 by 501 pixels, 600 from the left, 100 from the top');
+		}
+	},
 	{
 		name: 'season-toggle',
 		label: 'season-toggle page at 320 px with a navbar menu and a season card open',

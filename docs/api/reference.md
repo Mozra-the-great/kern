@@ -7,10 +7,10 @@ Elements, erzeugt aus den Quellen. Wie man die Tabellen liest (Attribut oder Pro
 bei Nutzereingaben, Katalogtexte), steht in [`docs/api/README.md`](README.md). Die Beschreibungen stammen aus den
 Quelltext-Kommentaren und sind deshalb englisch.
 
-91 Komponenten, 90 Custom Elements, 43 Datentypen der Svelte-Komponenten und 32 der
+92 Komponenten, 91 Custom Elements, 43 Datentypen der Svelte-Komponenten und 34 der
 Elemente.
 
-[Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SeasonDecor](#seasondecor) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
+[Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SeasonDecor](#seasondecor) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [SelectionFrame](#selectionframe) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
 
 ## Accordion
 
@@ -3305,6 +3305,76 @@ Keine Slots.
 
 `--k-select-grid-min`, `--k-select-grid-ratio`
 
+## SelectionFrame
+
+Svelte: `import { SelectionFrame } from '@mozra-the-great/kern'` · Element: `<k-selection-frame>` aus `@mozra-the-great/kern/elements/selection-frame`
+
+Quelle: [`SelectionFrame.svelte`](../../src/lib/components/SelectionFrame.svelte), [`KSelectionFrame.svelte`](../../src/elements/KSelectionFrame.svelte)
+
+A frame over a picture that the user moves (drag inside) and resizes (drag a corner), e.g. a crop box. The picture is the child of the element (`<img>`, `<canvas>` …); without one, give the element a size (for example `position: absolute; inset: 0` inside a positioned box over the picture). `frame-width` and `frame-height` are the picture's own pixels (at most a million each), and `rect` is in those pixels. Keyboard: the frame is a tab stop, arrow keys move it (`step`, Shift: `large-step`), Alt + arrow keys resize it, and the result is announced. `decorative` drops the keyboard route and hides the frame from assistive technology, for a page with its own x, y, width and height fields; `readonly` only shows the frame.
+
+### Svelte: Props
+
+| Prop | Typ | Vorgabe | Beschreibung |
+| --- | --- | --- | --- |
+| `rect` (`bind:`) | `SelectionRect` |  | The selection in pixels of the picture. Read it with `bind:rect`, or pass it and follow `onchange`. Default: the whole picture. It is shown clamped to the picture and at least one pixel wide and high. |
+| `frameWidth` (Pflicht) | `number` |  | Width of the picture in its own pixels (not on screen): the frame is placed in % of it. At most `SELECTION_MAX_SIDE` (a million). |
+| `frameHeight` (Pflicht) | `number` |  | Height of the picture in its own pixels. |
+| `ratio` | `SelectionRatio` |  | Width to height ratio kept while a corner is dragged or a key changes the size. Default: free. |
+| `editable` | `boolean` | `true` | Whether the frame can be moved and resized. `false` only shows it. Default true. |
+| `decorative` | `boolean` | `false` | The frame is a picture for the eyes only: no tab stop, no keyboard route, no announcements, hidden from assistive technology (`aria-hidden`); a pointer still drags it. For a host that pairs it with numeric fields of its own (x, y, width, height), the route that needs no dragging (WCAG 2.5.7). |
+| `step` | `number` | `1` | Pixels an arrow key moves or resizes by. Default 1. |
+| `largeStep` | `number` | `10` | Pixels Shift + arrow key moves or resizes by. Default 10. |
+| `label` | `string` | Katalog `selectionFrame.label` | Accessible name of the frame. Default: the text `selectionFrame.label` ("Selection"). |
+| `hint` | `string` | Katalog `selectionFrame.hint` | How the keys work, read with the focused frame; `{step}` and `{largeStep}` are replaced. |
+| `valueText` | `string` | Katalog `selectionFrame.valueText` | The selection as text, described and announced; `{x}`, `{y}`, `{width}` and `{height}` are replaced. |
+| `locale` | `string` |  | Number format of the announced pixels. Default: the language of the texts, else the browser's. |
+| `announcer` | `Announcer` |  | Live-region announcer for the changes. Default: the page-wide one behind `announce()`; without a mounted one the frame speaks itself. |
+| `class` | `string` | `''` |  |
+
+### Svelte: Callbacks
+
+| Prop | Typ | Beschreibung |
+| --- | --- | --- |
+| `onchange` | `(rect: SelectionRect) => void` | Called with the new rectangle while it is dragged and after every key press that changes it. |
+| `ondone` | `(rect: SelectionRect) => void` | Called once when a drag ends or a key press changed the rectangle, with the rectangle it ended with. |
+
+### Svelte: Snippets
+
+| Snippet | Typ | Beschreibung |
+| --- | --- | --- |
+| `children` | `Snippet` | The picture (an `<img>`, `<canvas>` …). Without it the frame fills the nearest positioned ancestor. |
+
+### Element: Attribute und Properties
+
+| Attribut | Property | Typ | Vorgabe | Beschreibung |
+| --- | --- | --- | --- | --- |
+| `rect` (JSON) | `rect` | `SelectionRect` |  | The selection in pixels of the picture: JSON attribute or property. Default: the whole picture. |
+| `frame-width` | `frameWidth` | `number` |  | Width of the picture in its own pixels (not on screen): the frame is placed in % of it. At most `SELECTION_MAX_SIDE` (a million). |
+| `frame-height` | `frameHeight` | `number` |  | Height of the picture in its own pixels. |
+| `ratio` | `ratio` | `string \| SelectionRatio` |  | Width to height ratio kept while resizing: "16:9" (also "16/9") or `{ width, height }`. |
+| `readonly` | `readonly` | `boolean` | `false` | The frame is shown and cannot be moved or resized. |
+| `decorative` | `decorative` | `boolean` | `false` | The frame is a picture for the eyes only: no tab stop, no keyboard route, no announcements, hidden from assistive technology (`aria-hidden`); a pointer still drags it. For a host that pairs it with numeric fields of its own (x, y, width, height), the route that needs no dragging (WCAG 2.5.7). |
+| `step` | `step` | `number` | `1` (wie SelectionFrame) | Pixels an arrow key moves or resizes by. Default 1. |
+| `large-step` | `largeStep` | `number` | `10` (wie SelectionFrame) | Pixels Shift + arrow key moves or resizes by. Default 10. |
+| `label` | `label` | `string` | Katalog `selectionFrame.label` (wie SelectionFrame) | Accessible name of the frame. Default: the text `selectionFrame.label` ("Selection"). |
+| `hint` | `hint` | `string` | Katalog `selectionFrame.hint` (wie SelectionFrame) | How the keys work, read with the focused frame; `{step}` and `{largeStep}` are replaced. |
+| `value-text` | `valueText` | `string` | Katalog `selectionFrame.valueText` (wie SelectionFrame) | The selection as text, described and announced; `{x}`, `{y}`, `{width}` and `{height}` are replaced. |
+| `locale` | `locale` | `string` |  | Number format of the announced pixels. Default: the language of the texts, else the browser's. |
+
+### Element: Ereignisse
+
+| Ereignis | `detail` | Beschreibung |
+| --- | --- | --- |
+| `input` | `SelectionRect` | The selection while the user drags, and after every key press that changes it. |
+| `change` | `SelectionRect` | The selection when a drag ends or a key press changed it. |
+
+### Element: Slots
+
+| Slot | Beschreibung |
+| --- | --- |
+| (Standard) |  |
+
 ## Skeleton
 
 Svelte: `import { Skeleton } from '@mozra-the-great/kern'` · Element: `<k-skeleton>` aus `@mozra-the-great/kern/elements/skeleton`
@@ -5295,6 +5365,26 @@ Aus [`types.ts`](../../src/elements/types.ts): Item of &lt;k-select-grid>.
 | `label` (Pflicht) | `string` | The item's name: its accessible name and the caption under the picture. |
 | `src` | `string` | URL of the picture. |
 | `description` | `string` | Second, muted line under the caption. |
+
+### SelectionRatio (Element)
+
+Aus [`types.ts`](../../src/elements/types.ts): A width to height ratio, e.g. `{ width: 16, height: 9 }`. Both parts must be positive.
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `width` (Pflicht) | `number` |  |
+| `height` (Pflicht) | `number` |  |
+
+### SelectionRect (Element)
+
+Aus [`types.ts`](../../src/elements/types.ts): A rectangle in pixels of the picture (`<k-selection-frame>`).
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `x` (Pflicht) | `number` |  |
+| `y` (Pflicht) | `number` |  |
+| `width` (Pflicht) | `number` |  |
+| `height` (Pflicht) | `number` |  |
 
 ### SelectOption (Element)
 

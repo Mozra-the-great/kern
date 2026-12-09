@@ -206,6 +206,18 @@ export interface ResizablePanel {
 	/** Largest size in %. Default 100. */
 	max?: number | undefined;
 }
+/** A rectangle in pixels of the picture (`<k-selection-frame>`). */
+export interface SelectionRect {
+	readonly x: number;
+	readonly y: number;
+	readonly width: number;
+	readonly height: number;
+}
+/** A width to height ratio, e.g. `{ width: 16, height: 9 }`. Both parts must be positive. */
+export interface SelectionRatio {
+	readonly width: number;
+	readonly height: number;
+}
 export type DotStatus = 'ok' | 'warn' | 'down' | 'idle' | 'busy';
 
 export type ToastTone = 'info' | 'ok' | 'warn' | 'danger';

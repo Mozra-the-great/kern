@@ -17,6 +17,11 @@ describe('fill', () => {
 		expect(fill('{n} of {total}, {missing}', { n: 2, total: 'ten' })).toBe('2 of ten, {missing}');
 		expect(fill('no placeholders', {})).toBe('no placeholders');
 	});
+	it('takes only the own keys of the values, never inherited ones', () => {
+		expect(fill('{toString} {constructor} {__proto__} {hasOwnProperty}', {})).toBe('{toString} {constructor} {__proto__} {hasOwnProperty}');
+		const inherited = Object.create({ n: 'parent' }) as Record<string, string>;
+		expect(fill('{n}', inherited)).toBe('{n}');
+	});
 });
 
 describe('tipAnchor', () => {

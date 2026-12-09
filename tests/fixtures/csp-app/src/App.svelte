@@ -66,6 +66,7 @@
 		SegmentedControl,
 		Select,
 		SelectGrid,
+		SelectionFrame,
 		Skeleton,
 		SkipLink,
 		Slider,
@@ -149,6 +150,7 @@
 	let files: File[] = $state([]);
 	let theme: string | undefined = $state();
 	let sizes = $state([50, 50]);
+	let selection = $state({ x: 0, y: 0, width: 160, height: 120 });
 	const message = 'Saved';
 
 	const menu: MenuEntry[] = [
@@ -328,6 +330,11 @@
 		<Resizable panels={[{ id: 'left', label: 'Left' }, { id: 'right' }]} bind:sizes height="120px">
 			{#snippet panel(p)}<p>{p.id}</p>{/snippet}
 		</Resizable>
+	</section>
+	<section data-csp-case="SelectionFrame">
+		<SelectionFrame frameWidth={160} frameHeight={120} bind:rect={selection}>
+			<canvas width="160" height="120"></canvas>
+		</SelectionFrame>
 	</section>
 	<section data-csp-case="Reveal"><Reveal>Revealed</Reveal></section>
 	<section data-csp-case="Scramble"><Scramble text="Scramble" /></section>

@@ -1,6 +1,6 @@
 /** Replaces `{name}` placeholders in a text template. Unknown placeholders stay as they are. */
 export function fill(template: string, vars: Record<string, string | number>): string {
-	return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+	return template.replace(/\{(\w+)\}/g, (m, k: string) => (Object.hasOwn(vars, k) ? String(vars[k]) : m));
 }
 
 /**

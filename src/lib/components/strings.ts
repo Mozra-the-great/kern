@@ -173,6 +173,14 @@ const catalogue = {
 		/** Read with every option while the grid can be reordered. */
 		reorderHint: 'Hold Alt and press an arrow key to move the focused item.'
 	},
+	selectionFrame: {
+		/** Accessible name of the frame when `label` is not set. */
+		label: 'Selection',
+		/** Read with the focused frame: how the keyboard works. `{step}` and `{largeStep}` are replaced (pixels). */
+		hint: 'Arrow keys move the selection by {step} pixels, with Shift by {largeStep}. Alt and an arrow key change its size.',
+		/** The selection in pixels of the picture, described and announced after every change; `{x}`, `{y}`, `{width}` and `{height}` are replaced. */
+		valueText: '{width} by {height} pixels, {x} from the left, {y} from the top'
+	},
 	skipLink: { label: 'Skip to main content' },
 	sortableList: {
 		/** Accessible name of the list when `label` is not set. */

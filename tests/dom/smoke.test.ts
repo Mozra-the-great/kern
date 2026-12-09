@@ -154,6 +154,11 @@ const SMOKE: Record<string, Smoke> = {
 		props: { items: items, label: 'Pick', key: (i: { id: string }) => i.id, itemLabel: (i: { label: string }) => i.label },
 		root: '.k-select-grid'
 	},
+	SelectionFrame: {
+		props: { frameWidth: 640, frameHeight: 480 },
+		root: '.k-selection-frame',
+		role: { role: 'group', name: 'Selection' }
+	},
 	Skeleton: { root: '.k-skeleton' },
 	SkipLink: { props: { target: 'main', label: 'Skip to content' }, root: '.k-skip-link', role: { role: 'link', name: 'Skip to content' } },
 	Slider: { props: { label: 'Volume' }, root: '.k-slider', role: { role: 'slider', name: 'Volume' } },

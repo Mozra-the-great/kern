@@ -305,6 +305,32 @@ const CASES: Record<string, Case> = {
 		}
 	},
 	Reveal: 'static',
+	SelectionFrame: async (page, s) => {
+		const frame = s.getByRole('group', { name: 'Selection' });
+		await frame.focus();
+		// Smaller by 20 x 10 pixels and 10 pixels to the right, so a drag can move it back to the left.
+		await page.keyboard.press('Alt+Shift+ArrowLeft');
+		await page.keyboard.press('Alt+Shift+ArrowLeft');
+		await page.keyboard.press('Alt+Shift+ArrowUp');
+		await page.keyboard.press('Shift+ArrowRight');
+		const box = await frame.boundingBox();
+		if (box) {
+			// Move the frame from its middle, then resize it by the bottom-right corner.
+			await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+			await page.mouse.down();
+			await page.mouse.move(box.x + box.width / 2 - 20, box.y + box.height / 2 - 10, { steps: 4 });
+			await page.mouse.up();
+			const moved = await frame.boundingBox();
+			expect(moved?.x).toBeLessThan(box.x);
+			if (moved) {
+				await page.mouse.move(moved.x + moved.width - 2, moved.y + moved.height - 2);
+				await page.mouse.down();
+				await page.mouse.move(moved.x + moved.width / 2, moved.y + moved.height / 2, { steps: 4 });
+				await page.mouse.up();
+				expect((await frame.boundingBox())?.width).toBeLessThan(moved.width);
+			}
+		}
+	},
 	Scramble: async (_page, s) => {
 		await s.hover();
 	},

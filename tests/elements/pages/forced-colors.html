@@ -275,6 +275,9 @@
 					<div data-panel="nav" data-label="Navigation" style="padding: 12px">Navigation</div>
 					<div data-panel="main" data-label="Content" style="padding: 12px">Content</div>
 				</k-resizable>
+				<k-selection-frame id="selection" frame-width="320" frame-height="180" rect='{"x":40,"y":30,"width":160,"height":100}' label="Crop">
+					<canvas width="320" height="180" style="width: 100%; max-width: 320px; height: auto"></canvas>
+				</k-selection-frame>
 				<k-sortable-list id="sortable" label="Files to merge"></k-sortable-list>
 				<k-select-grid id="selectgrid" label="Pages" min="90px" reorderable></k-select-grid>
 				<p>

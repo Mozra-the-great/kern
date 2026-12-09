@@ -288,14 +288,15 @@ es meldet das Ende einer Animation.
 - `complete`: PinInput (alle Felder gefüllt, `detail` = Code), Typewriter (ohne `loop`), Scramble,
   CountUp, Terminal
 - `step`: Stepper mit `clickable`, Klick auf einen erledigten Schritt (`detail` = Index)
-- `input`: Slider, während des Ziehens
+- `input`: Slider, während des Ziehens; SelectionFrame (`detail` = `{x, y, width, height}`), beim Ziehen und nach jeder Taste
 - `select`: DropdownMenu, ContextMenu, CommandPalette, TreeView (`detail` = id), DataTable (`detail` =
   gewählte Schlüssel nach `row-key`), Heatmap (`detail` = `{date, value}`)
 - `sort`: DataTable (`detail` = `{key, dir}`)
 - `copy`: CopyButton, Code und CodeBlock (`detail` = kopierter Text) · `copy-error`: CopyButton, CodeBlock
 - `download`: DownloadButton (`detail` = `{name, size, type}`) · `download-error`: DownloadButton (`detail` = `{code, message}`)
 - `action`: Card mit `clickable` (Klick, Enter oder Leertaste auf den Karten-Button)
-- `change` außerdem: ThemeToggle (Theme-Id), Resizable (Größen in %, `number[]`) · `toggle` außerdem: Collapsible
+- `change` außerdem: ThemeToggle (Theme-Id), Resizable (Größen in %, `number[]`), SelectionFrame (Rechteck am Ende eines
+  Ziehens oder nach einer Taste) · `toggle` außerdem: Collapsible
 - `toggle`: Popover (`detail` = offen), TreeView (`detail` = `{id, expanded}`)
 - `files`: FileDrop (`detail` = `File[]`, auch als `el.files`) · `reject`: FileDrop (abgelehnte Dateien, `File[]`)
 - `close`: Modal, Drawer, Popover, CommandPalette · `dismiss`: Alert · `remove`: Tag. Modal und Drawer
@@ -1247,6 +1248,53 @@ Ereignisse: `change` (Liste der `id` in der Reihenfolge von `items`) und `move` 
 bei Nutzereingaben. Das Seitenverhältnis des Bildfelds ist über `--k-select-grid-ratio` (Vorgabe `1 / 1`)
 einstellbar. Auch hier gilt: Das Element sortiert nicht selbst, der `move`-Handler setzt `items` neu.
 
+## Auswahlrahmen über einem Bild: SelectionFrame
+
+Ein Rechteck über einem Bild oder Canvas, das man mit dem Zeiger verschiebt (innen ziehen) und an den vier Ecken in der
+Größe ändert (die gegenüberliegende Ecke bleibt; über sie hinaus gezogen klappt der Rahmen um): der Zuschnitt eines
+Bildeditors, der Bereich eines Screenshots, ein Zoomfenster (#233; vorher `CropFrame` in stuffcloud). Alle Angaben sind
+in Pixeln des Bildes (`frameWidth` × `frameHeight`), nicht des Bildschirms; der Rahmen liegt in Prozent darüber und
+bleibt so von der Anzeigegröße unabhängig. Er bleibt immer im Bild und ist mindestens 1 Pixel groß.
+
+```svelte
+<script lang="ts">
+	import { SelectionFrame, centredRatioRect, type SelectionRect } from '@mozra-the-great/kern';
+	let crop: SelectionRect | undefined = $state(centredRatioRect(1600, 1000, { width: 16, height: 9 }));
+</script>
+
+<SelectionFrame bind:rect={crop} frameWidth={1600} frameHeight={1000} ratio={{ width: 16, height: 9 }} ondone={(r) => save(r)}>
+	<img src={url} alt="Urlaubsfoto" width="1600" height="1000" />
+</SelectionFrame>
+```
+
+- **Props:** `rect` (bindbar; ohne Wert das ganze Bild), `frameWidth`, `frameHeight`, `ratio` (`{ width, height }`, wird beim
+  Ziehen einer Ecke und bei Alt + Pfeil gehalten), `editable` (Vorgabe `true`; `false` zeigt den Rahmen nur), `decorative`,
+  `step` (Vorgabe 1 px), `largeStep` (Vorgabe 10 px), `label`, `hint`, `valueText`, `locale`, `announcer`. `onchange(rect)` kommt
+  während des Ziehens und nach jeder Taste, die etwas ändert; `ondone(rect)` einmal am Ende eines Ziehens oder nach der Taste.
+- **Bild:** als Kind (Snippet `children`); ohne Kind füllt der Rahmen den nächsten positionierten Vorfahren (`position: relative`
+  um Bild und Rahmen).
+- **Tastatur (WCAG 2.5.7):** Der Rahmen ist eine fokussierbare Gruppe („Selection“, deutsch „Auswahl“). Pfeiltasten verschieben um
+  `step`, Umschalt + Pfeil um `largeStep`, Alt + Pfeil ändert Breite (links/rechts) oder Höhe (hoch/runter) von der rechten
+  bzw. unteren Kante aus, mit `ratio` folgt die andere Seite. Das Ergebnis („800 by 600 pixels, 400 from the left, 300 from the
+  top“, deutsch „800 mal 600 Pixel, 400 von links, 300 von oben“) beschreibt die Gruppe und wird angesagt: über den
+  `<LiveAnnouncer />` der Seite, ohne ihn über eine eigene Statusregion. Texte: Props oder der Katalog (`selectionFrame`).
+- **`decorative`:** für eine Seite mit eigenen Zahlenfeldern (x, y, Breite, Höhe) als Weg ohne Ziehen. Dann ist der Rahmen nur ein
+  Bild für die Augen: kein Tab-Stopp, keine Ansage, `aria-hidden`; der Zeiger zieht ihn weiter. Die Felder rechnen mit denselben
+  Funktionen wie der Rahmen.
+- **Geometrie** (reine Funktionen, exportiert): `clampRect`, `moveRect`, `dragCorner` (mit oder ohne Verhältnis), `setSide` (eine
+  Seite setzen, die andere folgt dem Verhältnis), `stepSide` (eine Seite um eine Taste ändern, ohne an Rundungen hängen zu
+  bleiben), `centredRatioRect` (das größte mittige Rechteck eines Verhältnisses), `wholeRect`, `isSelectionRect`,
+  `SELECTION_CORNERS`, `SELECTION_MAX_SIDE` (Bildseiten über eine Million Pixel gelten als eine Million); Typen `SelectionRect`, `SelectionRatio`, `SelectionCorner`.
+- **Aussehen:** außerhalb abgedunkelt mit `--k-backdrop`; zwei Linien (`--k-accent` außen, `--k-bg` innen), damit eine davon auf
+  jedem Bild 3:1 erreicht (WCAG 1.4.11). Eck-Griffe mit einer Trefferfläche von `--k-tap-target` (mindestens 24 px, höchstens ein
+  Drittel des Rahmens), der Fokusring liegt innen. Nichts bewegt sich animiert; im Kontrastmodus Systemfarben ohne Abdunklung.
+
+Element: `<k-selection-frame frame-width="1600" frame-height="1000" ratio="16:9" rect='{"x":0,"y":0,"width":1600,"height":900}'>`
+mit dem Bild als Kind (ohne Kind braucht das Element eine Größe, z. B. `position: absolute; inset: 0` in einem positionierten
+Kasten). `ratio` auch als `16/9` oder Objekt, `readonly` statt `editable={false}`, außerdem `decorative`, `step`, `large-step`,
+`label`, `hint`, `value-text`, `locale`. Ereignisse: `input` (beim Ziehen und nach jeder Taste) und `change` (am Ende), beide mit
+dem Rechteck als `detail` und nur bei Nutzereingaben; `el.rect` liest den aktuellen Stand.
+
 ## Texte, Sprache und Barrierefreiheit
 
 ### Standardtexte und Sprache
@@ -1576,7 +1624,8 @@ Aktionen: Button, IconButton, Link, CopyButton, DownloadButton, ThemeToggle, Dro
 Status: Badge, Tag, Avatar, StatusDot, StatusMessage, Spinner, Progress, ProgressRing, Skeleton, Alert, Toaster/`toast()` ·
 Formulare: Field, Label, Input, Textarea, Select, Combobox, DatePicker, NumberInput, PinInput, TagInput, ColorPicker, Slider, Rating, FileDrop, Checkbox, RadioGroup, SegmentedControl, Switch ·
 Inhalt: Card, Tile/TileGrid, Divider, EmptyState, Table (sortierbar, auf Mobil als Karten), Carousel, Code, CodeBlock, Kbd, RelativeTime,
-Collapsible, ScrollArea, Resizable (Paneele mit tastaturbedienbaren Trennern), SortableList, SelectGrid ·
+Collapsible, ScrollArea, Resizable (Paneele mit tastaturbedienbaren Trennern), SortableList, SelectGrid,
+SelectionFrame (Auswahlrahmen über einem Bild, etwa zum Zuschneiden) ·
 Daten: DataTable (Filter, Sortierung, Seiten, Zeilenauswahl), Stat, Sparkline, Heatmap, HistoryBar, Timeline ·
 Overlays: Modal, Drawer, Tooltip, Popover ·
 Navigation: Navbar, Breadcrumb, Pagination, Stepper, Tabs, TabLinks, Accordion/AccordionItem, TreeView ·
