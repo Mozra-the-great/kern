@@ -47,7 +47,7 @@
 		<p class="big m0"><Typewriter text={phrases} loop /></p>
 	</div>
 	<div class="row">
-		{#key typeRun}<p class="m0"><Typewriter text="Aeterna ist bereit." speed={45} caretShape="block" /></p>{/key}
+		{#key typeRun}<p class="m0"><Typewriter text="Alles ist bereit." speed={45} caretShape="block" /></p>{/key}
 		<Button size="sm" variant="secondary" onclick={() => (typeRun += 1)}>Nochmal</Button>
 	</div>
 </section>

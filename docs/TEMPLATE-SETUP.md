@@ -94,7 +94,7 @@ If you create a **private** repo from this template, the decisions of
   Actions minutes for private repositories are available (D2). The required
   checks (`build`, `workflow-lint`, `gitleaks`) can be made required as soon as
   they ran green on a test PR (C4).
-- **The own runner on CT121 (label `pr-runner`) is the exception (D1)**: only for
+- **The self-hosted runner (label `pr-runner`) is the exception (D1)**: only for
   private homelab jobs or as a fallback if hosted minutes ever run out again.
   Change `runs-on` in every workflow of that repo, declare the label to actionlint
   in `.github/actionlint.yaml`, and install the Claude Code CLI on the runner for

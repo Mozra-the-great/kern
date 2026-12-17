@@ -129,7 +129,7 @@ test('constraint validation reflects into ElementInternals', async ({ page }) =>
 });
 
 test('a form of kern elements submits all values', async ({ page }) => {
-	await page.locator('#user input').fill('moritz');
+	await page.locator('#user input').fill('jane');
 	await page.locator('#bio textarea').pressSequentially('hello world');
 	await page.locator('#size select').selectOption('l');
 	// Rows toggle through their label (it covers the row for the 44px touch target).
@@ -164,7 +164,7 @@ test('a form of kern elements submits all values', async ({ page }) => {
 	await page.waitForFunction(() => (window as unknown as { submitted: unknown }).submitted !== null);
 	const submitted = await page.evaluate(() => (window as unknown as { submitted: [string, string][] }).submitted);
 	expect(submitted).toEqual([
-		['user', 'moritz'],
+		['user', 'jane'],
 		['age', ''],
 		['bio', 'hello'],
 		['size', 'l'],
