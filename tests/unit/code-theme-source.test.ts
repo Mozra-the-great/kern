@@ -347,7 +347,7 @@ describe('instance-neutrality guard', () => {
 		expect(hits('mail me at someone@stuff.example.de')).toEqual(expect.arrayContaining(['an e-mail address']));
 		expect(hits('see https://files.example-operator.com/x').join()).toContain('a URL');
 		expect(hits('served from cloud.someoperator.de').join()).toContain('a domain name');
-		expect(hits('host 192.168.0.10').join()).toContain('IPv4');
+		expect(hits('host 192.0.2.10').join()).toContain('IPv4');
 		expect(hits('<path d="M1.5.3.2.4"/>', true)).toEqual([]);
 		expect(hits('xmlns="http://www.w3.org/2000/svg" from claude.ai artifacts, site.example.com, a.sites.test')).toEqual([]);
 		expect(hits('brands/code.css, manifest.json, stuff.css, S.dc.html, .k-button')).toEqual([]);

@@ -541,7 +541,7 @@ The design sets its own where it wants one (titles 1.05 to 1.1, textarea 1.6, th
 Eine App, deren Betreiber eine eigene Farbe wählt (nagellacke: `branding.accentColor` vom Server),
 setzt **nur diese Farbe auf ein Standard-Theme**. kern baut dafür **kein Theme pro Marke**: es gibt kein
 `nagellacke`- oder `nailvault`-Theme, und nichts davon bildet das Aussehen einer App nach (Entscheidung
-von Moritz, #41). nagellacke und nailvault.de nutzen das Standard-Theme `flower`; die Instanz-Presets
+vom Maintainer, #41). nagellacke und nailvault.de nutzen das Standard-Theme `flower`; die Instanz-Presets
 setzen darauf nur den Akzent. Die Akzent-API (`@mozra-the-great/kern`, im Browser `window.kern.accent`)
 ist die allgemeine Funktion dafür und gilt für `code`, `flower`, `pop` und `line`, hell und dunkel.
 

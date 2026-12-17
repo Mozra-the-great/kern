@@ -1,6 +1,6 @@
 # Branch rulesets
 
-`default.json` is the ruleset shape used by nagellacke and homelab-infra,
+`default.json` is the ruleset shape shared by the maintainer's repositories,
 generalised for this scaffold. It lives here so that the merge gate is
 traceable in the repo and not only in the web UI.
 

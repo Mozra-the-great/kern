@@ -4,8 +4,8 @@
 Goal: every issue and every PR carries labels that say what it is (type/),
 where it lives (area/, topic/) and how urgent it is (prio/), so triage does not
 start by reading the text. Hand-maintained labels drift, so the taxonomy lives
-in the repo as code and this script enforces it. Originally written for
-homelab-infra and extended in nagellacke by what that repo's titles already
+in the repo as code and this script enforces it. Ported from
+nagellacke, where it was extended by what that repo's titles already
 carry: Conventional-Commit scopes on PRs (`fix(web): ...`) and `[Web]`/`[Server]`
 tags on issues.
 

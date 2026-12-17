@@ -18,7 +18,7 @@ name: Labels
 # pin and keep current.
 
 # pull_request_target is justified below: only code from main runs, the PR is never
-# checked out (#226 in homelab-infra).
+# checked out.
 on:  # zizmor: ignore[dangerous-triggers]
   push:
     branches: [main]
