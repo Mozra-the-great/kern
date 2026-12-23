@@ -10,6 +10,8 @@ import '@mozra-the-great/kern/elements/radio-group';
 import '@mozra-the-great/kern/elements/combobox';
 import '@mozra-the-great/kern/elements/date-picker';
 import '@mozra-the-great/kern/elements/number-input';
+import '@mozra-the-great/kern/elements/code-field';
+import '@mozra-the-great/kern/elements/pin-input';
 import '@mozra-the-great/kern/elements/segmented-control';
 import '@mozra-the-great/kern/elements/tag-input';
 import '@mozra-the-great/kern/elements/modal';

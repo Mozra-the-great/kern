@@ -77,6 +77,56 @@ describe('PinInput', () => {
 		expect(document.activeElement).toBe(boxes()[3]);
 	});
 
+	// #254
+	it.each([
+		['keeps', undefined, [['1234']], ['1', '2', '3', '4']],
+		['clears', '', [], ['', '', '', '']],
+		['replaces', '9876', [], ['9', '8', '7', '6']]
+	])('oncomplete sees the value after onchange: a parent that %s the code', async (_, next, completed, shown) => {
+		const user = userEvent.setup();
+		const oncomplete = vi.fn();
+		const props = reactive<{
+			label: string;
+			length: number;
+			value: string | undefined;
+			onchange: (v: string) => void;
+			oncomplete: typeof oncomplete;
+		}>({
+			label: 'Code',
+			length: 4,
+			value: undefined,
+			onchange: (v) => {
+				if (next !== undefined && v === '1234') props.value = next;
+			},
+			oncomplete
+		});
+		render(PinInput, { props });
+		await user.click(boxes()[0]);
+		await user.keyboard('1234');
+		await flush();
+		expect(oncomplete.mock.calls).toEqual(completed);
+		expect(props.value).toBe(next ?? '1234');
+		expect(values()).toEqual(shown);
+		// the next code completes again
+		await user.click(boxes()[0]);
+		await user.paste('5555');
+		expect(oncomplete).toHaveBeenLastCalledWith('5555');
+	});
+
+	it('takes boxes that are all filled before their input events come, as a password manager does', async () => {
+		const onchange = vi.fn();
+		const oncomplete = vi.fn();
+		render(PinInput, { label: 'Code', length: 4, onchange, oncomplete });
+		for (const [i, box] of boxes().entries()) box.value = String(i + 1);
+		for (const box of boxes()) {
+			box.dispatchEvent(new InputEvent('input', { bubbles: true }));
+			await flush();
+		}
+		expect(values()).toEqual(['1', '2', '3', '4']);
+		expect(onchange.mock.calls).toEqual([['1'], ['12'], ['123'], ['1234']]);
+		expect(oncomplete.mock.calls).toEqual([['1234']]);
+	});
+
 	it('blocks characters that are not allowed, but lets shortcuts through', async () => {
 		const user = userEvent.setup();
 		const onchange = vi.fn();

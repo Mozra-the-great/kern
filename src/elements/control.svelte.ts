@@ -3,7 +3,7 @@
  * validation into ElementInternals, and `autofocus`. Call during component init (the
  * functions create effects).
  */
-import { flushSync } from 'svelte';
+import { flushSync, untrack } from 'svelte';
 import { BOOLEAN_ATTRS, type NativeAttr } from './native.js';
 import { setFormValue, type FormHost } from './form.js';
 import { submitOnEnter } from './implicit-submit.js';
@@ -43,7 +43,26 @@ export function forwardAttributes<const N extends NativeAttr>(
 	};
 }
 
+/**
+ * Whether the element is disabled: by its own `disabled` or by a <fieldset disabled> around it (#253). The browser knows the
+ * second part (nested fieldsets, the first <legend>, moves in the document) and reports it to `formDisabledCallback()`. The
+ * own property is only read, so it stays as the page set it. For the inner control; `formControl()` returns the same.
+ */
+export function disabledState(host: HTMLElement, own: () => boolean): { readonly current: boolean } {
+	// Includes the own attribute, which follows the property only with the next flush: hence the `||`.
+	let matched = $state(host.matches(':disabled'));
+	(host as FormHost).kernDisabled = (disabled) => (matched = disabled);
+	return {
+		get current() {
+			return own() || matched;
+		}
+	};
+}
+
 type ConstraintControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+function isConstraintControl(el: HTMLElement | null | undefined): el is ConstraintControl {
+	return el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement;
+}
 export type ProbeAttrs = Record<string, string | number | boolean | null | undefined>;
 
 export interface FormControlConfig {
@@ -61,8 +80,8 @@ export interface FormControlConfig {
 	probe?: () => { attrs: ProbeAttrs; value: string };
 	/** Reactive reads that should re-check validity when they change (value, required …). */
 	watch?: () => unknown;
-	/** A disabled control is barred from constraint validation. */
-	disabled?: () => boolean;
+	/** The element's own `disabled`. A disabled control, also one in a disabled <fieldset>, is barred from constraint validation. */
+	disabled: () => boolean;
 }
 
 const FLAGS = [
@@ -105,15 +124,17 @@ function probeControl({ attrs, value }: { attrs: ProbeAttrs; value: string }): H
  * `form.reportValidity()`, `:invalid`/`:user-invalid` and the submit-time check work like
  * on native fields. Also keeps the submitted value current, honours `autofocus` on the host and
  * `setCustomValidity()`, and submits the form on Enter in a one-line text field (implicit-submit.ts).
+ * Returns the state for the `disabled` prop of the inner control (see `disabledState()`).
  */
-export function formControl(host: HTMLElement, config: FormControlConfig): void {
+export function formControl(host: HTMLElement, config: FormControlConfig): { readonly disabled: boolean } {
 	const internals = (host as FormHost).internals;
+	const disabled = disabledState(host, config.disabled);
 	let queued = false;
 
 	function update() {
 		queued = false;
 		if (!internals) return;
-		if (config.disabled?.()) {
+		if (disabled.current) {
 			internals.setValidity({});
 			return;
 		}
@@ -148,6 +169,36 @@ export function formControl(host: HTMLElement, config: FormControlConfig): void 
 			if (queued) update();
 		});
 	}
+	/** The inner control enabled ahead of Svelte, see below. */
+	let released: ConstraintControl | undefined;
+	const follow = (host as FormHost).kernDisabled;
+	/*
+	 * The page may enable a fieldset and submit in the same task, before the next flush: the validity has to be back by then.
+	 * A disabled control reports none and cannot take the focus for the message, so the inner one is enabled here already.
+	 * Disabled again before the flush, Svelte sees no change and writes nothing, so that is undone here too. No `flushSync()`:
+	 * the browser also calls this while Svelte reflects the attribute.
+	 */
+	(host as FormHost).kernDisabled = (now) => {
+		follow?.(now);
+		untrack(() => {
+			if (disabled.current) {
+				if (released) released.disabled = true;
+				released = undefined;
+				return;
+			}
+			const inner = config.control?.() ?? config.anchor();
+			// A radio may be disabled for a reason of its own (an option), and a probe does not need it.
+			if (isConstraintControl(inner) && inner.type !== 'radio' && inner.disabled) {
+				inner.disabled = false;
+				released = inner;
+			}
+			update();
+		});
+	};
+	// Flushed: from here on Svelte writes the attribute itself.
+	$effect(() => {
+		if (!disabled.current) released = undefined;
+	});
 	const submitValue = () => setFormValue(host, config.value());
 	(host as FormHost).kernSync = () => {
 		try {
@@ -164,7 +215,7 @@ export function formControl(host: HTMLElement, config: FormControlConfig): void 
 
 	$effect(() => {
 		config.watch?.();
-		config.disabled?.();
+		void disabled.current;
 		config.probe?.();
 		schedule();
 	});
@@ -195,6 +246,11 @@ export function formControl(host: HTMLElement, config: FormControlConfig): void 
 		if (!host.hasAttribute('autofocus')) return;
 		queueMicrotask(() => config.anchor()?.focus());
 	});
+	return {
+		get disabled() {
+			return disabled.current;
+		}
+	};
 }
 
 /**

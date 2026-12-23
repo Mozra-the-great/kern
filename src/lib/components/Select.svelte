@@ -89,6 +89,10 @@
 		outline-offset: var(--k-focus-offset);
 		border-color: var(--k-field-focus-border, var(--k-accent-mark));
 	}
+	select:disabled {
+		opacity: var(--k-field-disabled-opacity);
+		cursor: not-allowed;
+	}
 	.invalid select {
 		border-color: var(--k-danger);
 	}

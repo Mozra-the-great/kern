@@ -334,7 +334,7 @@
 />
 <Progress label="Indeterminate" value={null} tone="warn" />
 <ProgressRing label="Ring" value={maybeNumber} size={maybeNumber} format={undefined} />
-<RadioGroup label="Radio" options={radios} bind:value={text} inline={maybeBoolean} error={maybeString} />
+<RadioGroup label="Radio" options={radios} bind:value={text} inline={maybeBoolean} disabled={maybeBoolean} error={maybeString} />
 <Rating bind:value={num} max={maybeNumber} readonly={maybeBoolean} announce={maybeBoolean} />
 <RelativeTime value={0} locale={maybeString} now={undefined} />
 <Resizable {panels} bind:sizes direction={undefined} height={maybeString}>

@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { Codes } from './Codes';
 import { Data } from './Data';
 import { Example } from './Example';
 import { Forms } from './Forms';
@@ -17,5 +18,6 @@ export const scenarios: Record<string, ComponentType<{ rid: string }>> = {
 	data: Data,
 	lists: Lists,
 	keyed: Keyed,
-	example: Example
+	example: Example,
+	codes: Codes
 };

@@ -53,7 +53,7 @@
 		invalidText
 	} = $props();
 	const host = $host();
-	formControl(host, {
+	const field = formControl(host, {
 		value: () => value ?? '',
 		anchor: () => inShadow<HTMLInputElement>(host, 'input[type="text"]'),
 		probe: () => ({ attrs: { type: 'date', min, max, required }, value: value ?? '' }),
@@ -74,7 +74,7 @@
 	{weekStart}
 	{name}
 	{required}
-	{disabled}
+	disabled={field.disabled}
 	{placeholder}
 	{calendarLabel}
 	{prevMonthLabel}

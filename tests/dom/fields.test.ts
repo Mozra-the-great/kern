@@ -363,6 +363,19 @@ describe('RadioGroup', () => {
 		expect(radios[0]?.getAttribute('aria-describedby')).toBe(screen.getByText('Fits one').id);
 	});
 
+	it('disabled turns every option off and on again, but not an option of its own', async () => {
+		const props = reactive<{ label: string; options: typeof options; disabled: boolean | undefined }>({
+			label: 'Size',
+			options,
+			disabled: true
+		});
+		render(RadioGroup, { props });
+		const off = () => screen.getAllByRole('radio').map((r) => r.matches(':disabled'));
+		expect(off()).toEqual([true, true, true]);
+		props.disabled = undefined;
+		await vi.waitFor(() => expect(off()).toEqual([false, false, true]));
+	});
+
 	it('new option objects with the same values update labels and hints in place', async () => {
 		const props = reactive<{ label: string; options: { value: string; label: string; hint?: string }[]; value: string | undefined }>({
 			label: 'Size',

@@ -444,7 +444,9 @@ Laden folgen, Entfernen entfernt sie auch innen:
 
 Für alle Formular-Elemente gilt außerdem: `autofocus` fokussiert das innere Feld, `form="id"`
 verknüpft mit einem Formular außerhalb, `disabled` nimmt das Element aus Validierung und Versand
-(beides nativ über `ElementInternals`). ID-Verweise (`aria-labelledby`, `aria-describedby`,
+(beides nativ über `ElementInternals`). Ein `<fieldset disabled>` sperrt seine Elemente wie native Felder, auch verschachtelt
+und mit Ausnahme der ersten `<legend>`; das eigene `disabled` bleibt, wie die Seite es gesetzt hat, und gilt nach dem
+Freigeben weiter. Ein `<k-button href>` ist ein Link und bleibt darin wie ein nativer Link benutzbar. ID-Verweise (`aria-labelledby`, `aria-describedby`,
 `list`) reichen nicht durch die Shadow-Grenze; dafür gibt es `label`, `hint` und `error`.
 
 Die Validierung läuft wie bei nativen Feldern: `required`, `pattern`, `minlength`, `maxlength`,
@@ -1059,7 +1061,9 @@ Einfügen, Rückgängig, Auswahl und Cursor sind die des Browsers, und Autofill 
 - `inputmode="numeric"` und `autocomplete="one-time-code"` sind Vorgaben und überschreibbar. Weitere Attribute und Ereignisse gehen ans
   `<input>` wie bei `Input`; `maxlength`, `type` und `placeholder` nicht, weil sie das Einfügen oder die Zellen stören würden.
 - `onchange(digits)` und `oncomplete(digits)` laufen nur bei Nutzereingaben. Formularwert und Gültigkeit sind dann schon aktuell, das
-  Formular lässt sich also direkt aus `oncomplete` (Element: `complete`) mit `form.requestSubmit()` abschicken.
+  Formular lässt sich also direkt aus `oncomplete` (Element: `complete`) mit `form.requestSubmit()` abschicken. `oncomplete` kommt nach
+  `onchange` und nur, wenn der Wert dann noch der eingegebene Code ist: Leert oder ersetzt ihn der `onchange`-Handler, bleibt es aus.
+  Das gilt auch für `PinInput`.
 - **Sicherheit:** Die Prüfung im Browser ist nur Komfort, der Server muss Länge und Format des Codes selbst prüfen. Der Code steht außer im
   `<input>` auch als Text in den Zellen: Werkzeuge, die Sitzungen aufzeichnen (Session Replay), müssen die ganze Komponente
   maskieren, nicht nur Eingabefelder.

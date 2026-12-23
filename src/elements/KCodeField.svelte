@@ -26,7 +26,7 @@
 	 * or a field per character use <k-pin-input>.
 	 * `value` is deliberately not reflected: a one-time code has no place in an attribute of the page.
 	 * @event change {string} The digits so far, after user input.
-	 * @event complete {string} The code, once user input fills the last cell.
+	 * @event complete {string} The code, once user input fills the last cell; not when a `change` listener cleared or replaced it.
 	 * @prop groups {string | readonly number[]} Sizes of the groups: "3-3" (also "3 3" or "3,3") or the property `[3, 3]`. They must be positive whole numbers with the sum `length`, otherwise all cells form one group.
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */
@@ -54,7 +54,7 @@
 	const native = forwardAttributes(host, CODE_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input');
 
-	formControl(host, {
+	const field = formControl(host, {
 		value: () => codeDigits(value, codeLength(length)),
 		anchor: control,
 		control,
@@ -75,7 +75,7 @@
 	groups={parseCodeGroups(groups)}
 	{name}
 	{required}
-	{disabled}
+	disabled={field.disabled}
 	{autocomplete}
 	{inputmode}
 	{...native.current}

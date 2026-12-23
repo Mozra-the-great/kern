@@ -56,7 +56,7 @@
 		incrementLabel
 	} = $props();
 	const host = $host();
-	formControl(host, {
+	const field = formControl(host, {
 		value: () => (typeof value === 'number' && Number.isFinite(value) ? String(value) : null),
 		anchor: () => inShadow<HTMLInputElement>(host, 'input[role="spinbutton"]'),
 		probe: () => ({
@@ -81,7 +81,7 @@
 	{locale}
 	{name}
 	{required}
-	{disabled}
+	disabled={field.disabled}
 	{readonly}
 	{placeholder}
 	{decrementLabel}

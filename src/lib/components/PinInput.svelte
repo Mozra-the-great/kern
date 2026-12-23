@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { strings } from './strings.svelte.js';
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import Field from './Field.svelte';
 	import Label from './Label.svelte';
 
@@ -30,7 +30,7 @@
 		id?: string | undefined;
 		/** Called when the value changes by user input. */
 		onchange?: ((value: string) => void) | undefined;
-		/** Called when every box is filled. */
+		/** Called when every box is filled, after `onchange` and only if `value` is still that code. */
 		oncomplete?: ((value: string) => void) | undefined;
 		class?: string | undefined;
 	}
@@ -78,6 +78,12 @@
 		if (chars.join('') === (value ?? '') && chars.length === count) return;
 		const next = clean(value ?? '').slice(0, count);
 		chars = Array.from({ length: count }, (_, i) => next[i] ?? '');
+		// `oninput` writes the typed character into its box. When `onchange` clears the value at once, the attribute of that box
+		// never changes for Svelte, and the character would stay. Only here: after user input, a box may hold a character whose
+		// `input` event is still to come (a password manager fills all boxes first).
+		untrack(() => {
+			for (const [i, box] of boxes.entries()) if (box) box.value = next[i] ?? '';
+		});
 	});
 
 	function update(next: string[]) {
@@ -87,7 +93,8 @@
 		if (joined === (value ?? '')) return;
 		value = joined;
 		onchange?.(joined);
-		if (joined.length === count) oncomplete?.(joined);
+		// `onchange` may have cleared or replaced the value.
+		if (joined.length === count && value === joined) oncomplete?.(joined);
 	}
 	async function focusBox(i: number) {
 		await tick();
@@ -201,7 +208,7 @@
 				/>
 			{/each}
 		</div>
-		{#if name}<input type="hidden" {name} value={value ?? ''} />{/if}
+		{#if name}<input type="hidden" {name} {disabled} value={value ?? ''} />{/if}
 	{/snippet}
 </Field>
 

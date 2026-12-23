@@ -13,17 +13,19 @@
 		name?: string | undefined;
 		/** Lay options out in a row. */
 		inline?: boolean | undefined;
+		/** Disables every option. */
+		disabled?: boolean | undefined;
 		error?: string | undefined;
 		/** Called when the user picks an option, not when `value` is set from outside. */
 		onchange?: ((value: string) => void) | undefined;
 		class?: string | undefined;
 	}
-	let { label, options, value = $bindable(), name, inline = false, error, onchange, class: cls = '' }: Props = $props();
+	let { label, options, value = $bindable(), name, inline = false, disabled = false, error, onchange, class: cls = '' }: Props = $props();
 	const uid = $props.id();
 	const groupName = $derived(name ?? `${uid}-radio`);
 </script>
 
-<fieldset class="k-radio-group {cls}" class:inline aria-describedby={error ? `${uid}-err` : undefined}>
+<fieldset class="k-radio-group {cls}" class:inline {disabled} aria-describedby={error ? `${uid}-err` : undefined}>
 	<legend>{label}</legend>
 	<div class="opts">
 		{#each options as o (o.value)}

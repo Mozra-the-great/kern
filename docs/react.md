@@ -88,8 +88,10 @@ Die Formular-Elemente sind echte Formularfelder über `ElementInternals`:
   `<k-button type="submit">` oder Enter in einem Textfeld (Regeln wie nativ, README „Formulare: native Attribute und
   Validierung“); `preventDefault()` in `onKeyDown` verhindert das.
 - In `onchange` und `oncomplete` sind Formularwert und Gültigkeit schon aktuell, `form.requestSubmit()` geht also direkt.
+  Setzt der `onchange`-Handler eines Einmalcodes den State auf einen anderen Wert, kommt kein `complete`.
 - `required`, `pattern`, `minlength`, `min`/`max` blockieren das Absenden; `onSubmit` läuft nur, wenn alles gültig ist.
 - `disabled` nimmt ein Feld aus Validierung und Versand; `form="id"` verbindet ein Feld außerhalb des `<form>`.
+  `<fieldset disabled={busy}>` sperrt alle Felder darin, ohne deren `disabled` zu ändern.
 - Reset: `<k-button type="reset">` oder `form.reset()` setzt jedes Element auf seinen Anfangswert, ohne Ereignis;
   `<form onReset>` setzt den React-State zurück.
 - Serverfehler: `ref.current.setCustomValidity('Name ist vergeben')` markiert ein Feld als ungültig; `''` hebt es auf.
@@ -133,6 +135,7 @@ strengem TypeScript (`skipLibCheck: false`, also auch die erzeugten `.d.ts`). Be
 | --- | --- |
 | `react-readme.spec.ts` | das README-Beispiel: Validierung blockiert, gültiges Formular sendet, Reset leert |
 | `react-forms.spec.ts` | Arrays als Properties, Strings als Attribute; kein Ereignis beim Mount und bei neuen Props; Eingabe-Rundlauf ohne Schleife; Cursor bleibt; ein Ereignis pro Nutzeraktion; Pflichtfelder blockieren über `ElementInternals`; Reset ohne Ereignis; Refs mit Formular-API |
+| `react-codes.spec.ts` | kontrollierte Einmalcodes: `complete` nur für den Code, den React behält; ein von React gesperrtes `<fieldset>` sperrt die inneren Felder ohne Ereignis |
 | `react-overlays.spec.ts` | Modal aus State, Fokus, React-Kinder, Escape mit `cancel` + `close`; Schließen aus React meldet nichts; Hintergrund und ✕; `dismissible={false}`; `preventDefault()` in `oncancel`; `closeOnBackdrop={false}`; Drawer; Popover |
 | `react-nav-data.spec.ts` | Tabs (ein Ereignis, kein Absturz, kein Echo), Tastatur, TabLinks mit Routing im Client; DataTable sortieren und auswählen, Pagination |
 | `react-lists.spec.ts` | SortableList, SelectGrid, FileDrop (`el.files`, `reset()` aus React) |

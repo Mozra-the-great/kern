@@ -46,7 +46,7 @@
 	const host = $host();
 	const native = forwardAttributes(host, SLIDER_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input[type="range"]');
-	formControl(host, {
+	const field = formControl(host, {
 		value: () => (value === undefined ? null : String(value)),
 		anchor: control,
 		control,
@@ -69,7 +69,7 @@
 	{showValue}
 	{format}
 	{name}
-	{disabled}
+	disabled={field.disabled}
 	{...native.current}
 	oninput={() => emit(host, 'input', value)}
 	onchange={() => emit(host, 'change', value)}

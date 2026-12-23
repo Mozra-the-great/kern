@@ -26,7 +26,13 @@
 	const host = $host();
 	const native = forwardAttributes(host, SWITCH_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input');
-	formControl(host, { value: () => (checked ? value : null), anchor: control, control, watch: () => [checked], disabled: () => disabled });
+	const field = formControl(host, {
+		value: () => (checked ? value : null),
+		anchor: control,
+		control,
+		watch: () => [checked],
+		disabled: () => disabled
+	});
 	resetWithForm(host, checked, (initial) => (checked = initial));
 </script>
 
@@ -36,7 +42,7 @@
 	{hint}
 	{name}
 	{value}
-	{disabled}
+	disabled={field.disabled}
 	{labelFirst}
 	{...native.current}
 	onchange={() => emit(host, 'change', checked)}

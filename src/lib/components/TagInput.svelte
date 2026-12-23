@@ -193,6 +193,10 @@
 		expanded = false;
 		active = -1;
 	}
+	// Disabled while open: the suggestions must not stay usable.
+	$effect.pre(() => {
+		if (disabled) closeList();
+	});
 	function move(stepBy: 1 | -1) {
 		const n = filtered.length;
 		if (!n) return;
@@ -386,7 +390,7 @@
 				{onblur}
 			/>
 			{#if name}
-				{#each tags as t, i (i)}<input type="hidden" {name} value={t} />{/each}
+				{#each tags as t, i (i)}<input type="hidden" {name} {disabled} value={t} />{/each}
 			{/if}
 		</div>
 		<span class="sr" id={helpId}>{instructions}</span>

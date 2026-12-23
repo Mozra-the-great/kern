@@ -124,6 +124,10 @@
 		expanded = false;
 		active = -1;
 	}
+	// Disabled while open: the list must not stay usable.
+	$effect.pre(() => {
+		if (disabled) closeList();
+	});
 	function choose(o: ComboboxOption) {
 		if (o.disabled) return;
 		setValue(o.value);
@@ -295,7 +299,7 @@
 			>
 				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
 			</button>
-			{#if name}<input type="hidden" {name} value={currentValue} />{/if}
+			{#if name}<input type="hidden" {name} {disabled} value={currentValue} />{/if}
 		</div>
 		<div class="popup" hidden={!expanded} bind:this={popup}>
 			<ul class="list" role="listbox" id={listId} aria-label={label} bind:this={list}>

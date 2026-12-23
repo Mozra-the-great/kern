@@ -40,7 +40,7 @@
 	} = $props();
 	const host = $host();
 	// No constraints of its own; this adds autofocus and setCustomValidity().
-	formControl(host, {
+	const field = formControl(host, {
 		value: () => value || null,
 		anchor: () => inShadow<HTMLInputElement>(host, 'input:checked') ?? inShadow<HTMLInputElement>(host, 'input'),
 		disabled: () => disabled
@@ -57,7 +57,7 @@
 	{options}
 	bind:value
 	{name}
-	{disabled}
+	disabled={field.disabled}
 	{block}
 	onchange={(v) => emit(host, 'change', v)}
 />
