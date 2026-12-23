@@ -24,10 +24,12 @@ export default defineConfig({
 		// Firefox makes a scroll container a keyboard stop of its own (a tab strip that overflowed by 1px, #153), Chromium
 		// does not: a11y-tab-strip.spec.ts, which checks the strips' Tab order and scroll metrics, also runs there, in CI too
 		// (`npm run test:elements` needs `npx playwright install firefox`). It has no screenshots, so no Firefox baselines.
-		// `KERN_FIREFOX=1` adds the hit-target spec (#150), which is run in Firefox by hand only.
+		// `KERN_FIREFOX=1` adds the hit-target spec (#150) and the code field (#246), which are run in Firefox by hand only.
 		{
 			name: 'firefox',
-			testMatch: process.env.KERN_FIREFOX ? ['a11y-tab-strip.spec.ts', 'hit-target.spec.ts'] : 'a11y-tab-strip.spec.ts',
+			testMatch: process.env.KERN_FIREFOX
+				? ['a11y-tab-strip.spec.ts', 'hit-target.spec.ts', 'code-field.spec.ts']
+				: 'a11y-tab-strip.spec.ts',
 			use: { ...devices['Desktop Firefox'] }
 		},
 		// A pill strip with more tabs than fit widened the page in Firefox only (#159: its grid column was as wide as the

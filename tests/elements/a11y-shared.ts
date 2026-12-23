@@ -12,6 +12,7 @@ export const THEMES = ['code', 'code-light', 'flower', 'flower-wald', 'pop', 'po
 /** Every page of tests/elements/pages that shows components (entries.html only tests the per-element entry points). */
 export const PAGES = [
 	'accent',
+	'code-field',
 	'download',
 	'feedback',
 	'forced-colors',
@@ -371,6 +372,7 @@ export const STATES: Record<string, State> = {
 			'k-date-picker',
 			'k-color-picker',
 			'k-number-input',
+			'k-code-field',
 			'k-pin-input',
 			'k-radio-group',
 			'k-rating',
@@ -382,7 +384,7 @@ export const STATES: Record<string, State> = {
 			// every field that has an `error` shows one, and the required ones are invalid for the browser too
 			await page.evaluate(() => {
 				const fields = document.querySelectorAll(
-					'#form :is(k-input, k-textarea, k-select, k-file-drop, k-combobox, k-date-picker, k-color-picker, k-number-input, k-pin-input, k-radio-group, k-rating, k-segmented-control, k-slider, k-tag-input)'
+					'#form :is(k-input, k-textarea, k-select, k-file-drop, k-combobox, k-date-picker, k-color-picker, k-number-input, k-code-field, k-pin-input, k-radio-group, k-rating, k-segmented-control, k-slider, k-tag-input)'
 				);
 				for (const el of fields) el.setAttribute('error', 'This field needs a valid value.');
 				for (const id of ['#input', '#textarea', '#check-off', '#combobox', '#date'])
@@ -434,6 +436,7 @@ export const REACHABLE = [
 	'k-checkbox',
 	'k-code',
 	'k-code-block',
+	'k-code-field',
 	'k-collapsible',
 	'k-color-picker',
 	'k-combobox',
@@ -502,6 +505,7 @@ export const KEYBOARD: Record<string, 'keys' | 'overlays' | { static: string }> 
 	'k-checkbox': 'keys',
 	'k-code': 'keys',
 	'k-code-block': 'keys',
+	'k-code-field': 'keys',
 	'k-collapsible': 'keys',
 	'k-color-picker': 'overlays',
 	'k-combobox': 'keys',

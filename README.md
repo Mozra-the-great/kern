@@ -283,9 +283,9 @@ Nutzereingaben:** Setzt der Code `value`, `tabs`, `options`, `open`, `index` usw
 Renderns ausgelöst; ein Handler darf also sofort andere kern-Elemente ändern. Ausnahme `complete`:
 es meldet das Ende einer Animation.
 
-- `change`: Felder, Tabs, Combobox, DatePicker, Slider, NumberInput (Zahl oder `null`), PinInput,
+- `change`: Felder, Tabs, Combobox, DatePicker, Slider, NumberInput (Zahl oder `null`), PinInput, CodeField,
   Rating, SegmentedControl, ColorPicker (Hex), TagInput (`string[]`), Pagination (Seite), Carousel (Folienindex)
-- `complete`: PinInput (alle Felder gefüllt, `detail` = Code), Typewriter (ohne `loop`), Scramble,
+- `complete`: PinInput und CodeField (alle Stellen gefüllt, `detail` = Code), Typewriter (ohne `loop`), Scramble,
   CountUp, Terminal
 - `step`: Stepper mit `clickable`, Klick auf einen erledigten Schritt (`detail` = Index)
 - `input`: Slider, während des Ziehens; SelectionFrame (`detail` = `{x, y, width, height}`), beim Ziehen und nach jeder Taste
@@ -372,7 +372,7 @@ Kinder. Benannte Slots: `footer` (Modal, Drawer, Card), `media` und `badges` (Ca
 EmptyState, Navbar), `icon` (EmptyState), `brand` (Navbar), `trigger` (Popover, nur Inhalt
 des Buttons). Bei `<k-context-menu>` ist der Standard-Slot die Zielfläche.
 
-Combobox, DatePicker (sendet ISO `yyyy-mm-dd`), Slider, FileDrop, NumberInput, PinInput, Rating,
+Combobox, DatePicker (sendet ISO `yyyy-mm-dd`), Slider, FileDrop, NumberInput, PinInput, CodeField, Rating,
 SegmentedControl und ColorPicker nehmen wie Input über `name` am Formular teil, TagInput mit einem
 Eintrag pro Schlagwort (wiederholter `name`). Marquee, Reveal, Highlight und GridBackground zeigen ihren
 Standard-Slot. Alle Effekte zeigen bei „Bewegung reduzieren“ sofort ihren Endzustand. Texte wie `prev-label`, `menu-label` oder `no-results` lassen sich
@@ -449,7 +449,7 @@ Browsers am inneren Feld. Jedes Formular-Element hat `validity`, `validationMess
 `checkValidity()`, `reportValidity()` und `setCustomValidity()` wie ein natives Feld.
 NumberInput und DatePicker prüfen `min`/`max`, RadioGroup (neu: `required`), Rating, Combobox,
 ColorPicker, TagInput (mindestens ein Schlagwort) und FileDrop `required`; ein halb gefüllter
-PinInput ist ungültig. Nach `el.value = …` sind `el.validity` und `el.checkValidity()` sofort aktuell;
+PinInput oder CodeField ist ungültig. Nach `el.value = …` sind `el.validity` und `el.checkValidity()` sofort aktuell;
 `form.checkValidity()` im selben Task sieht die Änderung erst nach einem Mikrotask.
 `form.reset()` setzt alle Felder auf ihren Anfangswert zurück.
 
@@ -461,7 +461,7 @@ Geprüft mit Chrome 157 (Windows) und den Autofill-Diagnose-Schaltern
 `one-time-code` ergeben dieselben Typen; der Passwort-Manager markiert Benutzername- und
 Passwortfeld (`username_element`, `password_element`), und die Felder eines `<form>` aus
 kern-Elementen bilden ein gemeinsames Formular. `autocomplete` und `name` gehen ans innere Feld,
-`<k-pin-input>` setzt `one-time-code` selbst. Nicht geprüft: Firefox, Safari und
+`<k-code-field>` und `<k-pin-input>` setzen `one-time-code` selbst. Nicht geprüft: Firefox, Safari und
 Passwort-Manager-Erweiterungen (die meisten durchsuchen offene Shadow Roots). Erkennt ein Manager
 die Felder nicht, für Login, Registrierung und Passwort-Reset native `<input>` mit den Theme-Tokens
 verwenden; die Werte gehen dann ohnehin direkt ins Formular.
@@ -971,7 +971,7 @@ eigenes Steuerelement legt, bekommt im Snippet `{ describedby, invalid, required
 schon selbst an (eine eigene `role="status"`-Region), macht `announce={false}` den Fehler stumm: er bleibt
 sichtbar, `aria-describedby` nennt ihn weiter zuerst und das Steuerelement bleibt `aria-invalid`, nur das
 `role="alert"` entfällt. `announce` (Vorgabe `true`) gibt es an `Input`, `Select`, `Textarea`, `Combobox`,
-`NumberInput`, `DatePicker`, `ColorPicker`, `TagInput`, `PinInput`, `Rating`, `SegmentedControl`, `Slider` und
+`NumberInput`, `DatePicker`, `ColorPicker`, `TagInput`, `PinInput`, `CodeField`, `Rating`, `SegmentedControl`, `Slider` und
 `FileDrop` (dort nur für den `error`-Prop, die eigenen Meldungen zu abgelehnten Dateien bleiben still). Die
 Elemente schalten es mit dem Attribut `no-announce` (Property `noAnnounce`) ab, wie `no-reject-messages`.
 
@@ -1000,6 +1000,43 @@ in der Gefahrfarbe. Der Text sagt, was passiert ist, die Farbe verstärkt es nur
 <StatusMessage message={result} tone="ok" />
 <StatusMessage message={problem} kind="alert" />
 ```
+
+### Einmalcode: CodeField oder PinInput
+
+`CodeField` ist **ein** echtes `<input>`, über Zellen gelegt: ein Label, ein Tab-Stopp, ein Wert, eine Fehlermeldung.
+Einfügen, Rückgängig, Auswahl und Cursor sind die des Browsers, und Autofill füllt genau ein Feld.
+
+```svelte
+<script lang="ts">
+	import { CodeField } from '@mozra-the-great/kern';
+	let code = $state('');
+</script>
+
+<CodeField label="Einmalcode" name="otp" groups={[3, 3]} bind:value={code} required oncomplete={(c) => verify(c)} />
+```
+
+- **Wann was:** `CodeField` für Zifferncodes, vor allem den zweiten Faktor (SMS, Authenticator-App). `PinInput` für Buchstaben
+  (`type="alphanumeric"`), verdeckte Zeichen (`mask`) oder wenn jede Stelle ein eigenes Feld sein soll.
+- `value` und der abgeschickte Formularwert enthalten nur Ziffern. Leerzeichen, Bindestriche und Buchstaben aus getipptem oder
+  eingefügtem Text fallen weg, Ziffern in voller Breite zählen. Ein ganzer eingefügter Code ersetzt den Inhalt, ein Teil landet am
+  Cursor; was über `length` hinausgeht, fällt hinten weg. Ein `value` von außen wird bereinigt angezeigt, aber nicht zurückgeschrieben.
+- `length`: 1 bis 32, Vorgabe 6 (auch bei einem Wert, der keine Zahl ist). `groups`: Größen der Gruppen, `[3, 3]` zeigt `000-000`; der Strich
+  ist nur Zierde. Die Gruppen müssen positive ganze Zahlen mit der Summe `length` sein, sonst (und ohne `groups`) stehen alle Zellen
+  in einer Gruppe.
+- Ein teilweise gefüllter Code ist auch in der Svelte-Komponente ungültig: Das Feld trägt `pattern="[0-9]{6}"` (je nach `length`), der
+  Browser hält das Absenden an und zeigt seine Meldung. Leer ist er nur mit `required` ungültig. Ein eigenes `pattern` ersetzt die
+  Regel, `novalidate` am Formular schaltet sie ab.
+- `inputmode="numeric"` und `autocomplete="one-time-code"` sind Vorgaben und überschreibbar. Weitere Attribute und Ereignisse gehen ans
+  `<input>` wie bei `Input`; `maxlength`, `type` und `placeholder` nicht, weil sie das Einfügen oder die Zellen stören würden.
+- `onchange(digits)` und `oncomplete(digits)` laufen nur bei Nutzereingaben. Formularwert und Gültigkeit sind dann schon aktuell, das
+  Formular lässt sich also direkt aus `oncomplete` (Element: `complete`) mit `form.requestSubmit()` abschicken.
+- **Sicherheit:** Die Prüfung im Browser ist nur Komfort, der Server muss Länge und Format des Codes selbst prüfen. Der Code steht außer im
+  `<input>` auch als Text in den Zellen: Werkzeuge, die Sitzungen aufzeichnen (Session Replay), müssen die ganze Komponente
+  maskieren, nicht nur Eingabefelder.
+
+Element: `<k-code-field label="Einmalcode" name="otp" groups="3-3" required>`; `groups` auch als `"3 3"`, `"3,3"` oder als Property
+`[3, 3]`. Ereignisse `change` und `complete` mit den Ziffern als `detail`. `value` wird bewusst nicht ins Attribut
+gespiegelt, der Code steht also nicht im Markup des Elements; lesen über die Property `el.value`.
 
 ## Navigation und Inhalt: Abgleich mit stuffcloud und nagellacke
 
@@ -1622,7 +1659,7 @@ fehlgeschlagen“) ist immer sichtbarer Text mit `role="alert"` unter dem Button
 
 Aktionen: Button, IconButton, Link, CopyButton, DownloadButton, ThemeToggle, DropdownMenu, ContextMenu, CommandPalette ·
 Status: Badge, Tag, Avatar, StatusDot, StatusMessage, Spinner, Progress, ProgressRing, Skeleton, Alert, Toaster/`toast()` ·
-Formulare: Field, Label, Input, Textarea, Select, Combobox, DatePicker, NumberInput, PinInput, TagInput, ColorPicker, Slider, Rating, FileDrop, Checkbox, RadioGroup, SegmentedControl, Switch ·
+Formulare: Field, Label, Input, Textarea, Select, Combobox, DatePicker, NumberInput, CodeField (Einmalcode in einem Feld), PinInput, TagInput, ColorPicker, Slider, Rating, FileDrop, Checkbox, RadioGroup, SegmentedControl, Switch ·
 Inhalt: Card, Tile/TileGrid, Divider, EmptyState, Table (sortierbar, auf Mobil als Karten), Carousel, Code, CodeBlock, Kbd, RelativeTime,
 Collapsible, ScrollArea, Resizable (Paneele mit tastaturbedienbaren Trennern), SortableList, SelectGrid,
 SelectionFrame (Auswahlrahmen über einem Bild, etwa zum Zuschneiden) ·

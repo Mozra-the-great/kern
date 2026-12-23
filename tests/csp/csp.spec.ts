@@ -270,6 +270,13 @@ const CASES: Record<string, Case> = {
 	Pagination: async (_page, s) => {
 		await s.getByRole('button').last().click();
 	},
+	CodeField: async (page, s) => {
+		await s.locator('.cell').nth(4).click({ force: true });
+		await page.keyboard.type('12 3456');
+		await expect(s.getByRole('textbox')).toHaveValue('123456');
+		await page.keyboard.press('Shift+Home');
+		await expect(s.locator('.cell.selected')).toHaveCount(6);
+	},
 	PinInput: async (page, s) => {
 		await s.getByRole('textbox').first().click();
 		await page.keyboard.type('1234');
@@ -549,6 +556,24 @@ test.describe('strict CSP: every exported component', () => {
 				});
 			}
 			expect(broken, 'cases whose interaction failed').toEqual([]);
+		});
+	}
+});
+
+// Here because this is the page with the Svelte component in a native form; the element is tested in tests/elements/code-field.spec.ts.
+test.describe('CodeField in a native form (#246)', () => {
+	for (const novalidate of [false, true]) {
+		test(`submitting from oncomplete sends the code of that moment${novalidate ? ' with novalidate' : ''}`, async ({ page }) => {
+			await open(page, '/index.html', 'code');
+			const s = page.locator('[data-csp-case="CodeField"]');
+			if (novalidate) await s.locator('form').evaluate((form) => ((form as HTMLFormElement).noValidate = true));
+			await s.getByRole('textbox').focus();
+			await page.keyboard.type('123456');
+			await expect(s.locator('output')).toHaveText('123456');
+			// the last digit corrected
+			await page.keyboard.press('Shift+ArrowLeft');
+			await page.keyboard.type('7');
+			await expect(s.locator('output')).toHaveText('123456 123457');
 		});
 	}
 });

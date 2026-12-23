@@ -110,6 +110,7 @@ const SMOKE: Record<string, Smoke> = {
 	Odometer: { props: { value: 42 }, root: '.k-odometer' },
 	OnlineStatus: { root: '.k-online-status' },
 	Pagination: { props: { pageCount: 5 }, root: '.k-pagination', role: { role: 'navigation', name: /.+/ } },
+	CodeField: { props: { label: 'Code', groups: [3, 3] }, root: '.k-code-field', role: { role: 'textbox', name: 'Code' } },
 	PinInput: { props: { label: 'Code', length: 4 }, root: '.k-pin' },
 	Popover: { props: { label: 'Info', children: textSnippet('Details') }, root: '.k-popover', role: { role: 'button', name: 'Info' } },
 	Progress: { props: { label: 'Upload', value: 40 }, root: '.k-progress', role: { role: 'progressbar', name: 'Upload' } },

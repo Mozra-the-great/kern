@@ -18,6 +18,7 @@
 		Code,
 		CodeBlock,
 		Collapsible,
+		CodeField,
 		ColorPicker,
 		Combobox,
 		CommandPalette,
@@ -136,6 +137,14 @@
 	let color = $state('#336699');
 	let tags = $state(['svelte']);
 	let pin = $state('');
+	let otp = $state('');
+	let otpForm: HTMLFormElement | undefined = $state();
+	const otpSent: string[] = $state([]);
+	function sendOtp(e: SubmitEvent & { currentTarget: HTMLFormElement }) {
+		e.preventDefault();
+		const code = new FormData(e.currentTarget).get('otp');
+		otpSent.push(typeof code === 'string' ? code : '');
+	}
 	let amount: number | null = $state(3);
 	let volume = $state(40);
 	let stars = $state(3);
@@ -309,6 +318,13 @@
 	<section data-csp-case="Odometer"><Odometer value={4711} /></section>
 	<section data-csp-case="OnlineStatus"><OnlineStatus /></section>
 	<section data-csp-case="Pagination"><Pagination bind:page pageCount={9} /></section>
+	<section data-csp-case="CodeField">
+		<!-- A native form that submits itself on completion; the output lists what each submit carried. -->
+		<form bind:this={otpForm} onsubmit={sendOtp}>
+			<CodeField label="One-time code" name="otp" groups={[3, 3]} bind:value={otp} oncomplete={() => otpForm?.requestSubmit()} />
+			<output>{otpSent.join(' ')}</output>
+		</form>
+	</section>
 	<section data-csp-case="PinInput"><PinInput label="Code" length={4} bind:value={pin} /></section>
 	<section data-csp-case="Popover"><Popover label="Info">Popover details</Popover></section>
 	<section data-csp-case="Progress"><Progress label="Upload" value={40} showValue /><Progress label="Waiting" value={null} /></section>

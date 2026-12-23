@@ -302,6 +302,27 @@ test.describe('fields', () => {
 		await expect(page.locator('#number [role=spinbutton]')).toHaveAttribute('aria-valuenow', '10');
 	});
 
+	test('k-code-field: typing, arrows, Shift+arrow, Backspace and Delete work on the one field, the cells follow', async ({ page }) => {
+		await listen(page, '#codefield', 'complete');
+		await page.locator('#codefield input').focus();
+		const cells = page.locator('#codefield .cell');
+		await key(page, 'End');
+		await expect(cells.nth(3)).toHaveClass(/active/);
+		await page.keyboard.type('4x56');
+		expect(await prop(page, '#codefield', 'value')).toBe('123456');
+		expect(await events(page, '#codefield', 'complete')).toHaveLength(1);
+		await key(page, 'ArrowLeft', 'ArrowLeft');
+		await expect(cells.nth(4)).toHaveClass(/active/);
+		await key(page, 'Backspace');
+		expect(await prop(page, '#codefield', 'value')).toBe('12356');
+		await key(page, 'Shift+ArrowRight');
+		await expect(page.locator('#codefield .cell.selected')).toHaveText(['5']);
+		await key(page, 'Delete');
+		expect(await prop(page, '#codefield', 'value')).toBe('1236');
+		await key(page, 'Home');
+		await expect(cells.first()).toHaveClass(/active/);
+	});
+
 	test('k-pin-input: typing fills the cells and moves on, Backspace moves back', async ({ page }) => {
 		await listen(page, '#pin', 'complete');
 		await page.locator('#pin input').first().focus();

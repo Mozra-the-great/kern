@@ -495,6 +495,15 @@ const CASES: Record<string, Case> = {
 		focus: ['#pagination .page:not([aria-current])'],
 		states: [{ name: 'current vs other page', a: '#pagination .page[aria-current=page]', b: '#pagination .page:not([aria-current])' }]
 	},
+	'k-code-field': {
+		edge: ['#codefield .cell'],
+		focus: [['#codefield input', '#codefield .cell.active']],
+		states: [{ name: 'invalid vs valid', a: '#codefield-invalid .cell', b: '#codefield .cell' }],
+		uses: [
+			['#codefield-disabled .cell', 'color', 'GrayText'],
+			['#codefield-disabled .cell', 'border-top-color', 'GrayText']
+		]
+	},
 	'k-pin-input': { edge: ['#pin .box'], focus: ['#pin .box'] },
 	'k-popover': { edge: ['#popover .trigger'], focus: ['#popover .trigger'] },
 	'k-progress': {

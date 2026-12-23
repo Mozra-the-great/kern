@@ -2005,6 +2005,394 @@
 		},
 		{
 			"kind": "javascript-module",
+			"path": "dist-elements/elements/code-field.js",
+			"declarations": [
+				{
+					"kind": "class",
+					"customElement": true,
+					"tagName": "k-code-field",
+					"name": "KCodeFieldElement",
+					"description": "One-time code in one real text field, drawn as `length` cells: one label, one tab stop, one value. The form gets the digits only. A partly filled code is invalid; `required` rejects an empty one. For letters, hidden characters or a field per character use <k-pin-input>. `value` is deliberately not reflected: a one-time code has no place in an attribute of the page.",
+					"superclass": {
+						"name": "HTMLElement"
+					},
+					"members": [
+						{
+							"kind": "field",
+							"name": "label",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "label"
+						},
+						{
+							"kind": "field",
+							"name": "hint",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "hint"
+						},
+						{
+							"kind": "field",
+							"name": "error",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "error"
+						},
+						{
+							"kind": "field",
+							"name": "noAnnounce",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "no-announce",
+							"description": "The error is not announced (no `role=\"alert\"`); use it when the page announces the message itself. The error stays visible and keeps describing the control."
+						},
+						{
+							"kind": "field",
+							"name": "keepHint",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "keep-hint"
+						},
+						{
+							"kind": "field",
+							"name": "value",
+							"type": {
+								"text": "string"
+							},
+							"default": "''",
+							"attribute": "value"
+						},
+						{
+							"kind": "field",
+							"name": "length",
+							"type": {
+								"text": "number"
+							},
+							"default": "6",
+							"attribute": "length"
+						},
+						{
+							"kind": "field",
+							"name": "groups",
+							"type": {
+								"text": "string | readonly number[] | undefined"
+							},
+							"attribute": "groups",
+							"description": "Sizes of the groups: \"3-3\" (also \"3 3\" or \"3,3\") or the property `[3, 3]`. They must be positive whole numbers with the sum `length`, otherwise all cells form one group."
+						},
+						{
+							"kind": "field",
+							"name": "name",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "name",
+							"reflects": true
+						},
+						{
+							"kind": "field",
+							"name": "required",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "required"
+						},
+						{
+							"kind": "field",
+							"name": "disabled",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "disabled",
+							"reflects": true
+						},
+						{
+							"kind": "field",
+							"name": "autocomplete",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "autocomplete"
+						},
+						{
+							"kind": "field",
+							"name": "inputmode",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "inputmode"
+						},
+						{
+							"kind": "field",
+							"name": "form",
+							"type": {
+								"text": "HTMLFormElement | null"
+							},
+							"readonly": true,
+							"description": "The form the element belongs to."
+						},
+						{
+							"kind": "field",
+							"name": "validity",
+							"type": {
+								"text": "ValidityState"
+							},
+							"readonly": true,
+							"description": "Constraint validation state, mirrored from the inner control."
+						},
+						{
+							"kind": "field",
+							"name": "validationMessage",
+							"type": {
+								"text": "string"
+							},
+							"readonly": true,
+							"description": "The browser's validation message."
+						},
+						{
+							"kind": "field",
+							"name": "willValidate",
+							"type": {
+								"text": "boolean"
+							},
+							"readonly": true,
+							"description": "Whether the element takes part in constraint validation."
+						},
+						{
+							"kind": "method",
+							"name": "checkValidity",
+							"description": "Like the native method; fires `invalid` when the value is invalid.",
+							"return": {
+								"type": {
+									"text": "boolean"
+								}
+							}
+						},
+						{
+							"kind": "method",
+							"name": "reportValidity",
+							"description": "Like the native method; also shows the message at the inner control.",
+							"return": {
+								"type": {
+									"text": "boolean"
+								}
+							}
+						},
+						{
+							"kind": "method",
+							"name": "setCustomValidity",
+							"description": "A non-empty message makes the element invalid (customError).",
+							"parameters": [
+								{
+									"name": "message",
+									"type": {
+										"text": "string"
+									}
+								}
+							],
+							"return": {
+								"type": {
+									"text": "void"
+								}
+							}
+						}
+					],
+					"attributes": [
+						{
+							"name": "label",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "label"
+						},
+						{
+							"name": "hint",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "hint"
+						},
+						{
+							"name": "error",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "error"
+						},
+						{
+							"name": "no-announce",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "noAnnounce"
+						},
+						{
+							"name": "keep-hint",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "keepHint"
+						},
+						{
+							"name": "value",
+							"type": {
+								"text": "string"
+							},
+							"default": "''",
+							"fieldName": "value"
+						},
+						{
+							"name": "length",
+							"type": {
+								"text": "number"
+							},
+							"default": "6",
+							"fieldName": "length"
+						},
+						{
+							"name": "groups",
+							"type": {
+								"text": "string | readonly number[]"
+							},
+							"fieldName": "groups"
+						},
+						{
+							"name": "name",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "name"
+						},
+						{
+							"name": "required",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "required"
+						},
+						{
+							"name": "disabled",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "disabled"
+						},
+						{
+							"name": "autocomplete",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "autocomplete"
+						},
+						{
+							"name": "inputmode",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "inputmode"
+						},
+						{
+							"name": "readonly",
+							"type": {
+								"text": "string"
+							},
+							"description": "Forwarded to the inner control. Not editable; also exempt from validation."
+						},
+						{
+							"name": "pattern",
+							"type": {
+								"text": "string"
+							},
+							"description": "Forwarded to the inner control. Regular expression the value must match."
+						},
+						{
+							"name": "enterkeyhint",
+							"type": {
+								"text": "string"
+							},
+							"description": "Forwarded to the inner control. Label of the Enter key on virtual keyboards."
+						},
+						{
+							"name": "title",
+							"type": {
+								"text": "string"
+							},
+							"description": "Forwarded to the inner control. Advisory text (tooltip and accessible description)."
+						},
+						{
+							"name": "aria-label",
+							"type": {
+								"text": "string"
+							},
+							"description": "Forwarded to the inner control. Accessible name when there is no visible label."
+						},
+						{
+							"name": "aria-description",
+							"type": {
+								"text": "string"
+							},
+							"description": "Forwarded to the inner control. Accessible description."
+						},
+						{
+							"name": "autofocus",
+							"type": {
+								"text": "boolean"
+							},
+							"description": "Focuses the inner control when the element is connected."
+						},
+						{
+							"name": "form",
+							"type": {
+								"text": "string"
+							},
+							"description": "Id of the form owner (native form association)."
+						}
+					],
+					"events": [
+						{
+							"name": "change",
+							"type": {
+								"text": "CustomEvent<string>"
+							},
+							"description": "The digits so far, after user input."
+						},
+						{
+							"name": "complete",
+							"type": {
+								"text": "CustomEvent<string>"
+							},
+							"description": "The code, once user input fills the last cell."
+						}
+					],
+					"slots": []
+				}
+			],
+			"exports": [
+				{
+					"kind": "custom-element-definition",
+					"name": "k-code-field",
+					"declaration": {
+						"name": "KCodeFieldElement",
+						"module": "dist-elements/elements/code-field.js"
+					}
+				}
+			]
+		},
+		{
+			"kind": "javascript-module",
 			"path": "dist-elements/elements/collapsible.js",
 			"declarations": [
 				{
@@ -16409,6 +16797,14 @@
 					"declaration": {
 						"name": "KCodeBlockElement",
 						"module": "dist-elements/elements/code-block.js"
+					}
+				},
+				{
+					"kind": "custom-element-definition",
+					"name": "k-code-field",
+					"declaration": {
+						"name": "KCodeFieldElement",
+						"module": "dist-elements/elements/code-field.js"
 					}
 				},
 				{

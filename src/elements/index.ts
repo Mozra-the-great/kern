@@ -69,6 +69,7 @@ import KHistoryBar from './KHistoryBar.svelte';
 import KTimeline from './KTimeline.svelte';
 import KCode from './KCode.svelte';
 import KCodeBlock from './KCodeBlock.svelte';
+import KCodeField from './KCodeField.svelte';
 import KCopyButton from './KCopyButton.svelte';
 import KDownloadButton from './KDownloadButton.svelte';
 import KStatusMessage from './KStatusMessage.svelte';
@@ -203,6 +204,7 @@ export const elements = {
 	KTimeline,
 	KCode,
 	KCodeBlock,
+	KCodeField,
 	KCopyButton,
 	KDownloadButton,
 	KStatusMessage,

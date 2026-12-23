@@ -149,6 +149,7 @@
 				<div><k-label for="nick" required>Spitzname</k-label> <input id="nick" name="nick" /></div>
 				<k-number-input name="qty" label="Menge" value="2" min="0" max="10" decrement-label="Weniger" increment-label="Mehr"></k-number-input>
 				<k-number-input name="price" label="Preis" value="12.5" step="0.5" locale="de-DE" format='{"style":"currency","currency":"EUR"}' decrement-label="Weniger" increment-label="Mehr"></k-number-input>
+				<k-code-field id="otp" name="otp" label="Einmalcode" groups="3-3" hint="Sechs Ziffern aus der Authenticator-App."></k-code-field>
 				<k-pin-input id="pin" name="code" label="Bestätigungscode" length="6" digit-label="Ziffer {index} von {length}"></k-pin-input>
 				<k-rating name="stars" label="Bewertung" value="3" star-label="{value} von {max} Sternen"></k-rating>
 				<k-rating label="Durchschnitt" value="4.5" readonly star-label="{value} von {max} Sternen"></k-rating>

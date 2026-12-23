@@ -444,6 +444,7 @@ describe('announce is forwarded from every Field-based component', () => {
 		{ name: 'ColorPicker', props: { label: 'Colour', value: '#336699' } },
 		{ name: 'TagInput', props: { label: 'Tags' } },
 		{ name: 'PinInput', props: { label: 'Code', length: 4 } },
+		{ name: 'CodeField', props: { label: 'Code' } },
 		{ name: 'Rating', props: { label: 'Rating', value: 3 } },
 		{ name: 'SegmentedControl', props: { label: 'View', options } },
 		{ name: 'Slider', props: { label: 'Volume' } },

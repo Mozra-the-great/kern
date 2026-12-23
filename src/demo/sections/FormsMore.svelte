@@ -2,6 +2,7 @@
 	import Input from '../../lib/components/Input.svelte';
 	import Label from '../../lib/components/Label.svelte';
 	import NumberInput from '../../lib/components/NumberInput.svelte';
+	import CodeField from '../../lib/components/CodeField.svelte';
 	import PinInput from '../../lib/components/PinInput.svelte';
 	import Rating from '../../lib/components/Rating.svelte';
 	import SegmentedControl from '../../lib/components/SegmentedControl.svelte';
@@ -18,6 +19,8 @@
 	let price = $state<number | null>(12.5);
 	let code = $state('');
 	let codeDone = $state(false);
+	let otp = $state('');
+	let otpDone = $state(false);
 	let stars = $state(4);
 	let view = $state('grid');
 	let period = $state('month');
@@ -112,6 +115,29 @@
 			incrementLabel="Mehr"
 		/>
 		<p class="muted">Werte: {amount ?? '–'} · {price ?? '–'}</p>
+	</div>
+</section>
+
+<section>
+	<h2>CodeField</h2>
+	<div class="grid2">
+		<CodeField
+			label="Einmalcode"
+			bind:value={otp}
+			groups={[3, 3]}
+			hint="Sechs Ziffern aus der Authenticator-App. „123 456“ lässt sich einfügen."
+			keepHint
+			error={otpDone && otp !== '123456' ? 'Der Code stimmt nicht (Demo: 123456).' : undefined}
+			onchange={() => (otpDone = false)}
+			oncomplete={(v) => {
+				otpDone = true;
+				if (v === '123456') toast.ok('Code bestätigt');
+			}}
+			name="otp"
+		/>
+		<CodeField label="Gerätecode" length={8} groups={[4, 4]} value="2468" hint="Ein einziges Eingabefeld, acht Ziffern." />
+		<CodeField label="Abgelaufener Code" value="483920" groups={[3, 3]} disabled />
+		<p class="muted">Wert: {otp || '–'} (nur Ziffern, ohne Trennstrich)</p>
 	</div>
 </section>
 
