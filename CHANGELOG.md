@@ -34,6 +34,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   only; form value and validity are current by then, so a listener can submit the form. `<k-code-field>` deliberately
   does not reflect `value` to its attribute: a one-time code does not belong there. `PinInput` is unchanged and stays the choice for
   letters, hidden characters or a field per character.
+- Width tokens for the layout of an app (#250): `--k-width-form` (420px), `--k-width-content` (760px) and `--k-width-page` (1240px),
+  in every theme, to be used as `max-width`. No component reads them, so nothing changes its look. Texts keep `--k-prose-measure`
+  (`docs/themes.md`, "Layout widths").
 
 ### Changed
 - **BREAKING:** `<k-input>` and `<k-pin-input>` no longer reflect `value` to the attribute, so typed text such as a password does not

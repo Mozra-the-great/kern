@@ -522,6 +522,34 @@ The design sets its own where it wants one (titles 1.05 to 1.1, textarea 1.6, th
 - `tests/elements/leading-body.spec.ts` checks the computed `line-height` of the root, a theme box and plain text in every
   variant (Code `normal`, the others 1.5), nesting in both directions, the migration override, Alert and Toast.
 
+## Layout widths (#250)
+
+Three tokens for how wide a block of the page may get. They are for the app: **no component reads them**, so a kern
+component still fills the box it is put in. `base.css` sets them for every theme; the values are the widths stuffcloud's
+pages use. A theme or an app may override them.
+
+| Token | Value | For |
+| --- | --- | --- |
+| `--k-width-form` | `420px` | one column of fields: sign-in, account, a short dialog-like page |
+| `--k-width-content` | `760px` | a form with text beside it, settings, a tool, an article with its controls |
+| `--k-width-page` | `1240px` | the page frame: navigation, tile grids, tables |
+
+```css
+.login {
+	box-sizing: border-box; /* the padding counts */
+	max-inline-size: var(--k-width-form);
+	margin-inline: auto;
+	padding-inline: var(--k-space-4);
+}
+```
+
+- **Use them as a maximum**, never as `width` or `min-width`: a block then shrinks with the viewport and causes no
+  horizontal scroll bar at 320 px (WCAG 1.4.10).
+- **Running text and short texts use `--k-prose-measure`** (`68ch`), which `Prose` sets itself. It is a line length and
+  follows the font; the widths here are layout. A text inside a `--k-width-content` block still takes the measure.
+- They are `px`, like the control heights and the spacing scale, so they do not depend on the root font size of the app.
+- Custom properties do not work in a `@media` condition; a breakpoint stays a number.
+
 ## Contract
 
 `npm test` checks, for every `data-theme` value a theme file names:
