@@ -54,6 +54,16 @@ export const INPUT_ATTRS = [
 	'aria-description'
 ] as const satisfies readonly NativeAttr[];
 
+/** <k-code-field>: no `maxlength`, it would cut a pasted "123 456" before the space is dropped. */
+export const CODE_ATTRS = [
+	'readonly',
+	'pattern',
+	'enterkeyhint',
+	'title',
+	'aria-label',
+	'aria-description'
+] as const satisfies readonly NativeAttr[];
+
 export const TEXTAREA_ATTRS = [
 	'maxlength',
 	'minlength',

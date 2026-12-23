@@ -104,6 +104,8 @@ test('constraint validation reflects into ElementInternals', async ({ page }) =>
 	expect(await flags(page, 'qty')).toEqual({ rangeOverflow: true });
 	await setProp(page, 'day', 'value', '2025-05-01');
 	expect(await flags(page, 'day')).toEqual({ rangeUnderflow: true });
+	await setProp(page, 'otp', 'value', '123');
+	expect(await flags(page, 'otp')).toEqual({ patternMismatch: true });
 	await setProp(page, 'pin', 'value', '12');
 	expect(await flags(page, 'pin')).toEqual({ patternMismatch: true });
 
@@ -148,6 +150,7 @@ test('a form of kern elements submits all values', async ({ page }) => {
 	await tag.press('Enter');
 	await tag.fill('b');
 	await tag.press('Enter');
+	await page.locator('#otp input').pressSequentially('123456');
 	await page.locator('#pin input.box').first().pressSequentially('1234');
 	await setProp(page, 'stars', 'value', 4);
 
@@ -177,6 +180,7 @@ test('a form of kern elements submits all values', async ({ page }) => {
 		['city', 'ber'],
 		['tag', 'a'],
 		['tag', 'b'],
+		['otp', '123456'],
 		['pin', '1234'],
 		['stars', '4'],
 		['view', 'grid'],

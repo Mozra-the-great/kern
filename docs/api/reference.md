@@ -7,10 +7,10 @@ Elements, erzeugt aus den Quellen. Wie man die Tabellen liest (Attribut oder Pro
 bei Nutzereingaben, Katalogtexte), steht in [`docs/api/README.md`](README.md). Die Beschreibungen stammen aus den
 Quelltext-Kommentaren und sind deshalb englisch.
 
-92 Komponenten, 91 Custom Elements, 43 Datentypen der Svelte-Komponenten und 34 der
+93 Komponenten, 92 Custom Elements, 43 Datentypen der Svelte-Komponenten und 34 der
 Elemente.
 
-[Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SeasonDecor](#seasondecor) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [SelectionFrame](#selectionframe) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
+[Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [CodeField](#codefield) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SeasonDecor](#seasondecor) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [SelectionFrame](#selectionframe) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
 
 ## Accordion
 
@@ -662,6 +662,73 @@ Code block (stuffcloud's CodeBlock): the `code` attribute or the element's text 
 | --- | --- | --- |
 | `copy` | `string` | The copied text. |
 | `copy-error` | `null` | Copying failed (no clipboard, permission denied). |
+
+### Element: Slots
+
+Keine Slots.
+
+## CodeField
+
+Svelte: `import { CodeField } from '@mozra-the-great/kern'` · Element: `<k-code-field>` aus `@mozra-the-great/kern/elements/code-field`
+
+Quelle: [`CodeField.svelte`](../../src/lib/components/CodeField.svelte), [`KCodeField.svelte`](../../src/elements/KCodeField.svelte)
+
+One-time code in one real text field, drawn as `length` cells: one label, one tab stop, one value. The form gets the digits only. A partly filled code is invalid; `required` rejects an empty one. For letters, hidden characters or a field per character use &lt;k-pin-input>.
+
+### Svelte: Props
+
+| Prop | Typ | Vorgabe | Beschreibung |
+| --- | --- | --- | --- |
+| `label` | `string` |  |  |
+| `hint` | `string` |  |  |
+| `error` | `string` |  |  |
+| `announce` | `boolean` |  | Announce the error as `role="alert"` (the default); turn off when the page announces it itself. |
+| `keepHint` | `boolean` |  | Show the hint under the error instead of hiding it (both are referenced, the error first). |
+| `value` (`bind:`) | `string` |  | The digits, without separators. Other characters in a value set from outside are not shown. |
+| `length` | `number` |  | Number of digits, 1 to 32. |
+| `groups` | `readonly number[]` |  | Sizes of the groups, e.g. `[3, 3]` for `000-000`; the separator is decoration. They must be positive whole numbers with the sum `length`, otherwise (and by default) all cells form one group. |
+| `inputmode` | `HTMLInputAttributes['inputmode']` | `'numeric'` | Keyboard of a phone. |
+| `autocomplete` | `HTMLInputAttributes['autocomplete']` | `'one-time-code'` | Autofill hint. |
+| `pattern` | `string \| null` |  | Native constraint of the field. Default: exactly `length` digits, so a partly filled code is invalid. |
+| `class` | `string` | `''` |  |
+
+Weitere Attribute aus `Omit< HTMLInputAttributes, 'value' \| 'onchange' \| 'type' \| 'maxlength' \| 'minlength' \| 'placeholder' \| 'size' \| 'class' >` gehen an das Wurzelelement.
+
+### Svelte: Callbacks
+
+| Prop | Typ | Beschreibung |
+| --- | --- | --- |
+| `onchange` | `(value: string) => void` | Called when the digits change by user input. |
+| `oncomplete` | `(value: string) => void` | Called when user input fills the last cell (again after a change of a full code). |
+
+### Element: Attribute und Properties
+
+| Attribut | Property | Typ | Vorgabe | Beschreibung |
+| --- | --- | --- | --- | --- |
+| `label` | `label` | `string` |  |  |
+| `hint` | `hint` | `string` |  |  |
+| `error` | `error` | `string` |  |  |
+| `no-announce` | `noAnnounce` | `boolean` | `false` | The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control. |
+| `keep-hint` | `keepHint` | `boolean` | `false` | Show the hint under the error instead of hiding it (both are referenced, the error first). |
+| `value` | `value` (gespiegelt) | `string` | `''` | The digits, without separators. Other characters in a value set from outside are not shown. |
+| `length` | `length` | `number` | `6` | Number of digits, 1 to 32. |
+| `groups` | `groups` | `string \| readonly number[]` |  | Sizes of the groups: "3-3" (also "3 3" or "3,3") or the property `[3, 3]`. They must be positive whole numbers with the sum `length`, otherwise all cells form one group. |
+| `name` | `name` (gespiegelt) | `string` |  |  |
+| `required` | `required` | `boolean` | `false` |  |
+| `disabled` | `disabled` (gespiegelt) | `boolean` | `false` |  |
+| `autocomplete` | `autocomplete` | `string` | `'one-time-code'` (wie CodeField) | Autofill hint. |
+| `inputmode` | `inputmode` | `string` | `'numeric'` (wie CodeField) | Keyboard of a phone. |
+
+Weitergereichte native Attribute (ans innere Feld): `readonly`, `pattern`, `enterkeyhint`, `title`, `aria-label`, `aria-description`.
+
+Formular-assoziiert (`ElementInternals`), wie ein natives Feld: `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()`, `setCustomValidity()` und die Attribute `form` (Id des Formulars) und `autofocus`.
+
+### Element: Ereignisse
+
+| Ereignis | `detail` | Beschreibung |
+| --- | --- | --- |
+| `change` | `string` | The digits so far, after user input. |
+| `complete` | `string` | The code, once user input fills the last cell. |
 
 ### Element: Slots
 

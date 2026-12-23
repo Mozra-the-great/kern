@@ -389,6 +389,7 @@ const ANNOUNCE_ELEMENTS: [tag: string, attrs: Record<string, string>][] = [
 	['k-color-picker', {}],
 	['k-tag-input', {}],
 	['k-pin-input', {}],
+	['k-code-field', {}],
 	['k-rating', {}],
 	['k-segmented-control', { options: '[{"value":"a","label":"List"}]' }],
 	['k-slider', {}],

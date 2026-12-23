@@ -23,6 +23,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `CodeField` and `<k-code-field>` (#246): a one-time code in **one** real input, drawn as `length` cells (default 6) with optional
+  `groups` (`[3, 3]` shows `000-000`, element `groups="3-3"`; the separator is decoration). One label, one tab stop, one value; paste,
+  undo, selection and caret are the browser's own and the cells follow them. `value` and the submitted value are digits only: spaces,
+  hyphens and letters of typed or pasted text are dropped, full-width digits count, a pasted whole code replaces what is there.
+  `inputmode="numeric"` and `autocomplete="one-time-code"` are defaults that can be overridden; `label`, `hint`, `error`, `announce`,
+  `keepHint` and further input attributes work as in `Input`. A partly filled code is invalid for the browser (a `pattern` for
+  exactly `length` digits), an empty one with `required`. `onchange` and `oncomplete` (element: `change` and `complete`) for user input
+  only. `PinInput` is unchanged and stays the choice for letters, hidden characters or a field per character.
+
 ## [0.18.0] - 2026-12-09
 
 ### Added

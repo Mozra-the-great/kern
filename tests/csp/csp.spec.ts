@@ -270,6 +270,13 @@ const CASES: Record<string, Case> = {
 	Pagination: async (_page, s) => {
 		await s.getByRole('button').last().click();
 	},
+	CodeField: async (page, s) => {
+		await s.locator('.cell').nth(4).click({ force: true });
+		await page.keyboard.type('12 3456');
+		await expect(s.getByRole('textbox')).toHaveValue('123456');
+		await page.keyboard.press('Shift+Home');
+		await expect(s.locator('.cell.selected')).toHaveCount(6);
+	},
 	PinInput: async (page, s) => {
 		await s.getByRole('textbox').first().click();
 		await page.keyboard.type('1234');

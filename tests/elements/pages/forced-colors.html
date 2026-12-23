@@ -110,6 +110,9 @@
 					<k-slider id="slider" name="volume" label="Volume" value="40" show-value unit=" %"></k-slider>
 					<k-slider id="slider-disabled" name="volume2" label="Volume disabled" value="70" disabled></k-slider>
 					<k-number-input id="number" name="qty" label="Quantity" value="2" min="0" max="10"></k-number-input>
+					<k-code-field id="codefield" name="otp" label="One-time code" groups="3-3" value="123"></k-code-field>
+					<k-code-field id="codefield-invalid" name="otp2" label="One-time code invalid" groups="3-3" value="123456" error="Wrong code"></k-code-field>
+					<k-code-field id="codefield-disabled" name="otp3" label="One-time code disabled" value="123456" disabled></k-code-field>
 					<k-pin-input id="pin" name="code" label="Code" length="4"></k-pin-input>
 					<k-rating id="rating" name="stars" label="Rating" value="3"></k-rating>
 					<k-rating id="rating-ro" label="Average" value="4" readonly></k-rating>

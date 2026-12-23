@@ -15,6 +15,7 @@
 		Checkbox,
 		Code,
 		Collapsible,
+		CodeField,
 		ColorPicker,
 		Combobox,
 		CommandPalette,
@@ -305,6 +306,20 @@
 <NumberInput bind:value={nullableNum} min={maybeNumber} max={maybeNumber} step={maybeNumber} format={undefined} announce={maybeBoolean} />
 <Odometer value={1} duration={maybeNumber} locale={maybeString} />
 <Pagination bind:page={num} pageCount={5} siblings={maybeNumber} onchange={undefined} />
+<CodeField
+	bind:value={text}
+	length={maybeNumber}
+	groups={[3, 3] as const}
+	inputmode={undefined}
+	autocomplete={undefined}
+	pattern={maybeString}
+	announce={maybeBoolean}
+	keepHint={maybeBoolean}
+	required={maybeBoolean}
+	onchange={(digits) => (text = digits)}
+	oncomplete={undefined}
+	onfocus={undefined}
+/>
 <PinInput bind:value={text} length={maybeNumber} type={undefined} mask={maybeBoolean} announce={maybeBoolean} />
 <Popover bind:open label="Popover" placement={undefined} triggerVariant={undefined}>Popover</Popover>
 <Progress

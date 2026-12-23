@@ -18,6 +18,7 @@
 		Code,
 		CodeBlock,
 		Collapsible,
+		CodeField,
 		ColorPicker,
 		Combobox,
 		CommandPalette,
@@ -136,6 +137,7 @@
 	let color = $state('#336699');
 	let tags = $state(['svelte']);
 	let pin = $state('');
+	let otp = $state('');
 	let amount: number | null = $state(3);
 	let volume = $state(40);
 	let stars = $state(3);
@@ -309,6 +311,7 @@
 	<section data-csp-case="Odometer"><Odometer value={4711} /></section>
 	<section data-csp-case="OnlineStatus"><OnlineStatus /></section>
 	<section data-csp-case="Pagination"><Pagination bind:page pageCount={9} /></section>
+	<section data-csp-case="CodeField"><CodeField label="One-time code" groups={[3, 3]} bind:value={otp} /></section>
 	<section data-csp-case="PinInput"><PinInput label="Code" length={4} bind:value={pin} /></section>
 	<section data-csp-case="Popover"><Popover label="Info">Popover details</Popover></section>
 	<section data-csp-case="Progress"><Progress label="Upload" value={40} showValue /><Progress label="Waiting" value={null} /></section>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="code">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>kern elements: code field</title>
+		<link rel="stylesheet" href="/dist/themes/index.css" />
+		<script>
+			window.errors = [];
+			window.addEventListener('error', (e) => window.errors.push(String(e.message)));
+		</script>
+		<script type="module" src="/dist-elements/kern-elements.js"></script>
+		<style>
+			body {
+				margin: 0;
+				padding: 16px;
+				background: var(--k-bg);
+				color: var(--k-fg);
+				font-family: var(--k-font-sans);
+			}
+			main,
+			form {
+				display: grid;
+				gap: 24px;
+				max-width: 480px;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1>Code field</h1>
+			<form id="f">
+				<k-code-field id="otp" name="otp" label="One-time code" groups="3-3" hint="Six digits from your app." required></k-code-field>
+				<k-button id="submit" type="submit">Send</k-button>
+				<k-button id="reset" type="reset" variant="ghost">Reset</k-button>
+			</form>
+			<k-code-field id="partial" label="Partly filled" groups="3-3" value="123"></k-code-field>
+			<k-code-field id="full" label="Full" groups="3-3" value="123456"></k-code-field>
+			<k-code-field id="error" label="With an error" groups="3-3" value="123456" error="The code is wrong."></k-code-field>
+			<k-code-field id="disabled" label="Disabled" groups="3-3" value="123456" disabled></k-code-field>
+			<k-code-field id="readonly" label="Read only" value="1234" length="4" readonly></k-code-field>
+			<k-code-field id="eight" label="Eight digits" length="8" groups="4-4" value="12345678"></k-code-field>
+			<k-code-field id="long" label="Twenty digits" length="20" groups="5 5 5 5" value="12345678901234567890"></k-code-field>
+			<div dir="rtl"><k-code-field id="rtl" label="Right to left" groups="3-3" value="1234"></k-code-field></div>
+			<label>Scratch <input id="scratch" /></label>
+		</main>
+		<script>
+			window.submitted = null;
+			window.log = [];
+			document.getElementById('f').addEventListener('submit', (e) => {
+				e.preventDefault();
+				window.submitted = [...new FormData(e.target).entries()];
+			});
+			for (const type of ['change', 'complete'])
+				document.addEventListener(type, (e) => {
+					if (e.target.localName === 'k-code-field') window.log.push([type, e.detail]);
+				});
+		</script>
+	</body>
+</html>

@@ -68,6 +68,7 @@ export { default as HistoryBar } from './components/HistoryBar.svelte';
 export { default as Timeline } from './components/Timeline.svelte';
 export { default as Code } from './components/Code.svelte';
 export { default as CodeBlock } from './components/CodeBlock.svelte';
+export { default as CodeField } from './components/CodeField.svelte';
 export { default as CopyButton } from './components/CopyButton.svelte';
 export { default as DownloadButton } from './components/DownloadButton.svelte';
 export { default as StatusMessage } from './components/StatusMessage.svelte';

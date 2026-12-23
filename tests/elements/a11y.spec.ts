@@ -6,7 +6,7 @@
  * TabLinks, CodeBlock, Tile/TileGrid), the sortable list and select grid (reorder, also with a selection and a focus ring), a form of every form element, every element with default texts (strings), and the
  * skip link, live announcer, online status and prose (primitives), and a season set with its decoration, the dressed mascots and the
  * theme button's season card (season, #184), the season button alone and in a small size, also in a Navbar menu (season-toggle, #228), the
- * selection frame free, with a ratio, read only and decorative over a picture, also focused and at 320 px (selection, #233). The primitives page is also
+ * selection frame free, with a ratio, read only and decorative over a picture, also focused and at 320 px (selection, #233), and the code field in every state (code-field, #246). The primitives page is also
  * checked with the skip link focused and while offline, the states in which those parts are visible.
  * a11y-matrix.spec.ts checks every element on one page, closed and open.
  */
@@ -64,6 +64,17 @@ const cases: Case[] = [
 		}
 	},
 	{ name: 'season-toggle' },
+	{ name: 'code-field' },
+	{
+		name: 'code-field',
+		label: 'code-field page with a selected range, at 320 px',
+		prepare: async (page) => {
+			await page.setViewportSize({ width: 320, height: 640 });
+			await page.locator('#full input').focus();
+			await page.keyboard.press('Shift+Home');
+			await expect(page.locator('#full .cell.selected')).toHaveCount(6);
+		}
+	},
 	{ name: 'selection' },
 	{
 		name: 'selection',
