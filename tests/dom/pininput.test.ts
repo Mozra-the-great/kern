@@ -113,6 +113,20 @@ describe('PinInput', () => {
 		expect(oncomplete).toHaveBeenLastCalledWith('5555');
 	});
 
+	it('takes boxes that are all filled before their input events come, as a password manager does', async () => {
+		const onchange = vi.fn();
+		const oncomplete = vi.fn();
+		render(PinInput, { label: 'Code', length: 4, onchange, oncomplete });
+		for (const [i, box] of boxes().entries()) box.value = String(i + 1);
+		for (const box of boxes()) {
+			box.dispatchEvent(new InputEvent('input', { bubbles: true }));
+			await flush();
+		}
+		expect(values()).toEqual(['1', '2', '3', '4']);
+		expect(onchange.mock.calls).toEqual([['1'], ['12'], ['123'], ['1234']]);
+		expect(oncomplete.mock.calls).toEqual([['1234']]);
+	});
+
 	it('blocks characters that are not allowed, but lets shortcuts through', async () => {
 		const user = userEvent.setup();
 		const onchange = vi.fn();

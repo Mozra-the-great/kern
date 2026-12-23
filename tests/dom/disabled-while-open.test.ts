@@ -10,9 +10,13 @@ import ColorPicker from '../../src/lib/components/ColorPicker.svelte';
 import Combobox from '../../src/lib/components/Combobox.svelte';
 import DatePicker from '../../src/lib/components/DatePicker.svelte';
 import FileDrop from '../../src/lib/components/FileDrop.svelte';
+import NumberInput from '../../src/lib/components/NumberInput.svelte';
+import PinInput from '../../src/lib/components/PinInput.svelte';
+import RadioGroup from '../../src/lib/components/RadioGroup.svelte';
 import Rating from '../../src/lib/components/Rating.svelte';
+import SegmentedControl from '../../src/lib/components/SegmentedControl.svelte';
 import TagInput from '../../src/lib/components/TagInput.svelte';
-import { dragEvent, flush } from './helpers.js';
+import { dragEvent, fileOf, flush } from './helpers.js';
 import { reactive } from './reactive.svelte.js';
 
 type User = ReturnType<typeof userEvent.setup>;
@@ -46,11 +50,14 @@ describe('disabled while the popup is open', () => {
 	});
 });
 
-it('ColorPicker: a drag in the area ends when the picker is disabled', async () => {
-	const props = reactive<{ label: string; value: string | undefined; disabled: boolean }>({
+it.each(['#ff0000', undefined])('ColorPicker: a drag from %s is taken back when the picker is disabled', async (start) => {
+	const onchange = vi.fn();
+	const props = reactive<{ label: string; name: string; value: string | undefined; disabled: boolean; onchange: typeof onchange }>({
 		label: 'Colour',
-		value: '#ff0000',
-		disabled: false
+		name: 'c',
+		value: start,
+		disabled: false,
+		onchange
 	});
 	render(ColorPicker, { props });
 	const trigger = screen.getByRole('button');
@@ -58,16 +65,20 @@ it('ColorPicker: a drag in the area ends when the picker is disabled', async () 
 	const area = () => document.querySelector<HTMLElement>('.area') as HTMLElement;
 	area().getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
 	await fireEvent(area(), new MouseEvent('pointerdown', { bubbles: true, button: 0, clientX: 50, clientY: 50 }));
-	const dragged = props.value;
-	expect(dragged).not.toBe('#ff0000');
+	expect(props.value).toMatch(/^#/);
+	expect(props.value).not.toBe(start);
 	props.disabled = true;
 	await flush();
+	// never reported by `onchange`, so it must not be submitted later either
+	expect(props.value).toBe(start ?? '');
 	props.disabled = false;
 	await flush();
+	expect(document.querySelector<HTMLInputElement>('input[type="hidden"]')?.value).toBe(start ?? '');
 	await fireEvent.click(trigger);
 	area().getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
 	await fireEvent(area(), new MouseEvent('pointermove', { bubbles: true, clientX: 90, clientY: 10 }));
-	expect(props.value).toBe(dragged);
+	expect(props.value).toBe(start ?? '');
+	expect(onchange).not.toHaveBeenCalled();
 });
 
 it('FileDrop: the drag highlight ends', async () => {
@@ -86,4 +97,37 @@ it('Rating: the hover preview ends', async () => {
 	expect(container.querySelectorAll('.star.on')).toHaveLength(4);
 	props.disabled = true;
 	await vi.waitFor(() => expect(container.querySelectorAll('.star.on')).toHaveLength(1));
+});
+
+describe('a disabled component submits nothing in a native form', () => {
+	const options = [{ value: 'a', label: 'A' }];
+	it.each<[string, unknown, Record<string, unknown>]>([
+		['PinInput', PinInput, { value: '123456' }],
+		['Combobox', Combobox, { value: 'a', options }],
+		['DatePicker', DatePicker, { value: '2026-03-04' }],
+		['NumberInput', NumberInput, { value: 5 }],
+		['TagInput', TagInput, { value: ['a', 'b'] }],
+		['ColorPicker', ColorPicker, { value: '#ff0000' }],
+		['ColorPicker without field', ColorPicker, { value: '#ff0000', field: false }],
+		['RadioGroup', RadioGroup, { value: 'a', options }],
+		['SegmentedControl', SegmentedControl, { value: 'a', options }],
+		['Rating', Rating, { value: 3 }]
+	])('%s', async (_, component, extra) => {
+		const form = document.body.appendChild(document.createElement('form'));
+		const props = reactive<Record<string, unknown>>({ label: 'Field', name: 'n', disabled: false, ...extra });
+		const { unmount } = render(component as Component<Record<string, unknown>>, { target: form, props });
+		expect(new FormData(form).getAll('n').length).toBeGreaterThan(0);
+		props.disabled = true;
+		await flush();
+		expect(new FormData(form).getAll('n')).toEqual([]);
+		props.disabled = false;
+		await flush();
+		expect(new FormData(form).getAll('n').length).toBeGreaterThan(0);
+		unmount();
+		form.remove();
+	});
+	it('FileDrop: its native input is disabled', () => {
+		const { container } = render(FileDrop, { name: 'n', files: [fileOf('a.txt')], disabled: true });
+		expect(container.querySelector('input')?.matches(':disabled')).toBe(true);
+	});
 });

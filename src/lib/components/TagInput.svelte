@@ -390,7 +390,7 @@
 				{onblur}
 			/>
 			{#if name}
-				{#each tags as t, i (i)}<input type="hidden" {name} value={t} />{/each}
+				{#each tags as t, i (i)}<input type="hidden" {name} {disabled} value={t} />{/each}
 			{/if}
 		</div>
 		<span class="sr" id={helpId}>{instructions}</span>

@@ -49,6 +49,8 @@
 	const state = disabledState(host, () => disabled);
 	// The inner <button> lives in the shadow root, so it cannot submit the page's form itself.
 	function onclick() {
+		// Disabled in this very task: the inner button follows with the next flush.
+		if (host.matches(':disabled')) return;
 		const form = (host as FormHost).internals?.form ?? null;
 		if (!form) return;
 		// Through the prototype: a form control named `reset` or `submit` (id or name) shadows the method on the form.

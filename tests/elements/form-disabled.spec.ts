@@ -243,6 +243,137 @@ test('an element in a disabled fieldset is barred from validation, and invalid a
 	expect(await valid()).toEqual([true, false, true]);
 });
 
+test.describe('enabled and submitted in the same task', () => {
+	/** Elements that must block the submit; native ones as a reference. No `el.validity` before the check: reading it repairs the state. */
+	const INVALID: Record<string, string> = {
+		'native input': '<input id="a" name="n" required>',
+		'k-input': '<k-input id="a" name="n" required></k-input>',
+		'k-input pattern': '<k-input id="a" name="n" value="1" pattern="[a-z]+"></k-input>',
+		'k-textarea': '<k-textarea id="a" name="n" required></k-textarea>',
+		'k-select': `<k-select id="a" name="n" required placeholder="Pick" ${options}></k-select>`,
+		'k-checkbox': '<k-checkbox id="a" name="n" label="L" required></k-checkbox>',
+		'k-code-field': '<k-code-field id="a" name="n" required></k-code-field>',
+		'k-pin-input partly filled': '<k-pin-input id="a" name="n" value="12"></k-pin-input>',
+		'k-radio-group': `<k-radio-group id="a" name="n" required ${options}></k-radio-group>`,
+		'k-rating': '<k-rating id="a" name="n" required></k-rating>',
+		'k-number-input': '<k-number-input id="a" name="n" required></k-number-input>',
+		'k-date-picker': '<k-date-picker id="a" name="n" required></k-date-picker>',
+		'k-color-picker': '<k-color-picker id="a" name="n" required></k-color-picker>',
+		'k-combobox': `<k-combobox id="a" name="n" required ${options}></k-combobox>`,
+		'k-tag-input': '<k-tag-input id="a" name="n" required></k-tag-input>',
+		'k-file-drop': '<k-file-drop id="a" name="n" required></k-file-drop>'
+	};
+	for (const [name, html] of Object.entries(INVALID)) {
+		test(`${name}: is validated`, async ({ page }) => {
+			const problems: string[] = [];
+			page.on('pageerror', (e) => problems.push(e.message));
+			for (const by of ['requestSubmit', 'checkValidity', 'click', 'move', 'attribute']) {
+				await mount(
+					page,
+					by === 'attribute'
+						? `${html.replace('id="a"', 'id="a" disabled')}<button id="s">S</button>`
+						: `<fieldset id="fs" disabled>${html}</fieldset><div id="free"></div><button id="s">S</button>`
+				);
+				const valid = await page.evaluate((by) => {
+					const get = (id: string) => document.getElementById(id) as HTMLElement;
+					const form = get('t') as HTMLFormElement;
+					if (by === 'move') get('free').append(get('a'));
+					else if (by === 'attribute') get('a').removeAttribute('disabled');
+					else (get('fs') as HTMLFieldSetElement).disabled = false;
+					if (by === 'checkValidity') return form.checkValidity();
+					if (by === 'click') get('s').click();
+					else form.requestSubmit();
+					return null;
+				}, by);
+				expect(valid, by).toBe(by === 'checkValidity' ? false : null);
+				await page.evaluate(() => new Promise((r) => setTimeout(r, 30)));
+				expect(await fired(page), by).toEqual([]);
+				// and still once everything is flushed
+				expect(await page.evaluate(() => (document.getElementById('t') as HTMLFormElement).checkValidity()), by).toBe(false);
+				if (name !== 'native input') expect(await inner(page), by).toBe('none');
+			}
+			expect(problems).toEqual([]);
+		});
+	}
+
+	test('the message can take the focus', async ({ page }) => {
+		for (const name of ['k-input', 'k-code-field', 'k-pin-input partly filled', 'k-date-picker', 'k-checkbox']) {
+			await mount(page, `<fieldset id="fs" disabled>${INVALID[name]}</fieldset>`);
+			await page.evaluate(() => {
+				(document.getElementById('fs') as HTMLFieldSetElement).disabled = false;
+				(document.getElementById('t') as HTMLFormElement).requestSubmit();
+			});
+			expect(await page.evaluate(() => document.activeElement?.id), name).toBe('a');
+		}
+	});
+
+	for (const tag of Object.keys(CASES)) {
+		test(`${tag}: stays disabled when it only passes through an enabled state`, async ({ page }) => {
+			await mount(page, `<fieldset id="fs" disabled>${make(tag, 'a')}</fieldset><fieldset id="to" disabled></fieldset>`);
+			await run(page, () => document.getElementById('to')?.append(document.getElementById('a') as HTMLElement));
+			expect(await inner(page), 'moved').toBe('all');
+			await run(page, () => {
+				const to = document.getElementById('to') as HTMLFieldSetElement;
+				to.disabled = false;
+				to.disabled = true;
+			});
+			expect(await inner(page), 'toggled').toBe('all');
+			await run(page, () => {
+				(document.getElementById('to') as HTMLFieldSetElement).disabled = false;
+				(document.getElementById('a') as HTMLButtonElement).disabled = true;
+			});
+			expect(await inner(page), 'own disabled instead').toBe('all');
+			await run(page, () => ((document.getElementById('a') as HTMLButtonElement).disabled = false));
+			expect(await inner(page), 'enabled').toBe('none');
+		});
+	}
+
+	test('<k-button>: a click right after the fieldset was disabled does not submit or reset', async ({ page }) => {
+		for (const type of ['submit', 'reset']) {
+			await mount(page, `<fieldset id="fs"><input id="i"><k-button id="a" type="${type}">Go</k-button></fieldset>`);
+			await run(page, () => {
+				(document.getElementById('i') as HTMLInputElement).value = 'x';
+				(document.getElementById('fs') as HTMLFieldSetElement).disabled = true;
+				document.getElementById('a')?.shadowRoot?.querySelector('button')?.click();
+			});
+			expect(await fired(page), type).toEqual([]);
+			await expect(page.locator('#i'), type).toHaveValue('x');
+		}
+	});
+});
+
+test('<k-color-picker>: a drag that the fieldset interrupts is taken back', async ({ page }) => {
+	await mount(page, `<fieldset id="fs">${make('k-color-picker', 'a')}</fieldset>`);
+	await page.locator('#a .swatch-btn').click();
+	const box = await page.locator('#a .area').boundingBox();
+	if (!box) throw new Error('no area');
+	await page.mouse.move(box.x + 20, box.y + 20);
+	await page.mouse.down();
+	await page.mouse.move(box.x + 40, box.y + 40);
+	const value = () => page.locator('#a').evaluate((el) => (el as HTMLInputElement).value);
+	expect(await value()).not.toBe('#ff0000');
+	await setDisabled(page, 'fs', true);
+	await page.mouse.up();
+	await setDisabled(page, 'fs', false);
+	expect(await value()).toBe('#ff0000');
+	expect(await page.evaluate(() => new FormData(document.getElementById('t') as HTMLFormElement).get('n'))).toBe('#ff0000');
+	expect(await fired(page)).toEqual([]);
+});
+
+test('<k-pin-input>: boxes filled before their input events come give the whole code', async ({ page }) => {
+	await mount(page, '<k-pin-input id="a" name="n" length="4"></k-pin-input>');
+	await page.locator('#a').evaluate(async (el) => {
+		const boxes = [...(el.shadowRoot?.querySelectorAll<HTMLInputElement>('input.box') ?? [])];
+		for (const [i, box] of boxes.entries()) box.value = String(i + 1);
+		for (const box of boxes) {
+			box.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
+			await new Promise((r) => setTimeout(r, 5));
+		}
+	});
+	expect(await fired(page)).toEqual(['change', 'change', 'change', 'change', 'complete']);
+	expect(await page.evaluate(() => new FormData(document.getElementById('t') as HTMLFormElement).get('n'))).toBe('1234');
+});
+
 test('text typed before the fieldset is disabled is kept and reported once, as by a native field', async ({ page }) => {
 	const problems: string[] = [];
 	page.on('pageerror', (e) => problems.push(e.message));

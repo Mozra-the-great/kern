@@ -42,6 +42,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   (`change`); it reported the old code when the handler had cleared or replaced the value (#254).
 - `Select` and `<k-select>`: a disabled field is dimmed with `--k-field-disabled-opacity` like `Input`. It had only the browser's own
   look, which in Firefox was none.
+- `PinInput`, `Combobox`, `DatePicker`, `NumberInput`, `TagInput` and `ColorPicker` with `name` no longer submit their value while
+  `disabled`: the hidden input that carries it is disabled as well.
+- `ColorPicker` disabled during a drag goes back to the last value that `onchange` reported.
 - `PinInput`: the last typed character no longer stays in its box when `onchange` clears the value at once.
 
 ## [0.19.0] - 2026-12-23

@@ -3,7 +3,7 @@
  * validation into ElementInternals, and `autofocus`. Call during component init (the
  * functions create effects).
  */
-import { flushSync } from 'svelte';
+import { flushSync, untrack } from 'svelte';
 import { BOOLEAN_ATTRS, type NativeAttr } from './native.js';
 import { setFormValue, type FormHost } from './form.js';
 import { submitOnEnter } from './implicit-submit.js';
@@ -60,6 +60,9 @@ export function disabledState(host: HTMLElement, own: () => boolean): { readonly
 }
 
 type ConstraintControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+function isConstraintControl(el: HTMLElement | null | undefined): el is ConstraintControl {
+	return el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement;
+}
 export type ProbeAttrs = Record<string, string | number | boolean | null | undefined>;
 
 export interface FormControlConfig {
@@ -166,6 +169,36 @@ export function formControl(host: HTMLElement, config: FormControlConfig): { rea
 			if (queued) update();
 		});
 	}
+	/** The inner control enabled ahead of Svelte, see below. */
+	let released: ConstraintControl | undefined;
+	const follow = (host as FormHost).kernDisabled;
+	/*
+	 * The page may enable a fieldset and submit in the same task, before the next flush: the validity has to be back by then.
+	 * A disabled control reports none and cannot take the focus for the message, so the inner one is enabled here already.
+	 * Disabled again before the flush, Svelte sees no change and writes nothing, so that is undone here too. No `flushSync()`:
+	 * the browser also calls this while Svelte reflects the attribute.
+	 */
+	(host as FormHost).kernDisabled = (now) => {
+		follow?.(now);
+		untrack(() => {
+			if (disabled.current) {
+				if (released) released.disabled = true;
+				released = undefined;
+				return;
+			}
+			const inner = config.control?.() ?? config.anchor();
+			// A radio may be disabled for a reason of its own (an option), and a probe does not need it.
+			if (isConstraintControl(inner) && inner.type !== 'radio' && inner.disabled) {
+				inner.disabled = false;
+				released = inner;
+			}
+			update();
+		});
+	};
+	// Flushed: from here on Svelte writes the attribute itself.
+	$effect(() => {
+		if (!disabled.current) released = undefined;
+	});
 	const submitValue = () => setFormValue(host, config.value());
 	(host as FormHost).kernSync = () => {
 		try {

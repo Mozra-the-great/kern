@@ -417,7 +417,7 @@
 					<rect x="3" y="4.5" width="14" height="12.5" rx="1.5" /><path d="M3 8.5h14M7 2.5v4M13 2.5v4" />
 				</svg>
 			</button>
-			{#if name}<input type="hidden" {name} value={value ?? ''} />{/if}
+			{#if name}<input type="hidden" {name} {disabled} value={value ?? ''} />{/if}
 		</div>
 		{#if expanded}
 			<div

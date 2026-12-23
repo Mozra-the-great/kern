@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { strings } from './strings.svelte.js';
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import Field from './Field.svelte';
 	import { anchorTo, composedContains, eventWithin } from './anchor.js';
 	import { describeColor, hsvToRgb, normalizeHex, parseHex, prefersDarkInk, rgbToHsv, toHex, type Hsv } from './color.js';
@@ -200,11 +200,17 @@
 		commit();
 		if (refocus) btn?.focus();
 	}
-	// Disabled while open: the panel must not stay usable. No `commit()` here: `onchange` is for user input only.
+	// Disabled while open: the panel must not stay usable. A drag that did not end was never reported: back to the last
+	// committed value, without `onchange`, which is for user input only.
 	$effect.pre(() => {
 		if (!disabled) return;
 		expanded = false;
 		dragging = false;
+		untrack(() => {
+			if ((current ?? '') === committed) return;
+			load(committed);
+			setValue(committed);
+		});
 	});
 	function onPanelKey(e: KeyboardEvent) {
 		if (e.key === 'Escape') {
@@ -440,14 +446,14 @@
 						if (e.key === 'Enter' && !commitText()) e.preventDefault();
 					}}
 				/>
-				{#if name}<input type="hidden" {name} value={current ?? ''} />{/if}
+				{#if name}<input type="hidden" {name} {disabled} value={current ?? ''} />{/if}
 			</div>
 			{@render popup()}
 		{/snippet}
 	</Field>
 {:else}
 	{@render trigger()}
-	{#if name}<input type="hidden" {name} value={current ?? ''} />{/if}
+	{#if name}<input type="hidden" {name} {disabled} value={current ?? ''} />{/if}
 	{@render popup()}
 {/if}
 

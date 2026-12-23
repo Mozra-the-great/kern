@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { strings } from './strings.svelte.js';
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import Field from './Field.svelte';
 	import Label from './Label.svelte';
 
@@ -78,15 +78,12 @@
 		if (chars.join('') === (value ?? '') && chars.length === count) return;
 		const next = clean(value ?? '').slice(0, count);
 		chars = Array.from({ length: count }, (_, i) => next[i] ?? '');
-	});
-
-	// `oninput` writes the typed character into its box. When `onchange` clears the value at once, the attribute of that box
-	// never changes for Svelte, and the character would stay.
-	$effect(() => {
-		for (const [i, box] of boxes.entries()) {
-			const char = chars[i] ?? '';
-			if (box && box.value !== char) box.value = char;
-		}
+		// `oninput` writes the typed character into its box. When `onchange` clears the value at once, the attribute of that box
+		// never changes for Svelte, and the character would stay. Only here: after user input, a box may hold a character whose
+		// `input` event is still to come (a password manager fills all boxes first).
+		untrack(() => {
+			for (const [i, box] of boxes.entries()) if (box) box.value = next[i] ?? '';
+		});
 	});
 
 	function update(next: string[]) {
@@ -211,7 +208,7 @@
 				/>
 			{/each}
 		</div>
-		{#if name}<input type="hidden" {name} value={value ?? ''} />{/if}
+		{#if name}<input type="hidden" {name} {disabled} value={value ?? ''} />{/if}
 	{/snippet}
 </Field>
 

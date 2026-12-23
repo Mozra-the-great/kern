@@ -294,7 +294,7 @@
 			>
 				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="2" /></svg>
 			</button>
-			{#if name}<input type="hidden" {name} value={current ?? ''} />{/if}
+			{#if name}<input type="hidden" {name} {disabled} value={current ?? ''} />{/if}
 		</div>
 	{/snippet}
 </Field>
