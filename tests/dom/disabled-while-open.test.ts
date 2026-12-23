@@ -17,9 +17,9 @@ import { reactive } from './reactive.svelte.js';
 
 type User = ReturnType<typeof userEvent.setup>;
 const byButton = (name: RegExp) => (user: User) => user.click(screen.getByRole('button', { name }));
-const byKey = async (user: User) => {
-	screen.getByRole('combobox').focus();
-	await user.keyboard('{ArrowDown}');
+/** Without focusing the field: whether disabling a focused field fires `blur` (which closes the list too) is up to the browser. */
+const byKey = async () => {
+	await fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowDown' });
 };
 
 describe('disabled while the popup is open', () => {

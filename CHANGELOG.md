@@ -36,8 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - A `<fieldset disabled>` disables the inner controls of every form element and of `<k-button>`, as with native controls (#253): on
   the first render, after a move, in nested fieldsets, not in the first `<legend>`. The element's own `disabled` stays as the page set
   it and applies again once the fieldset is enabled. A `<k-button href>` is a link and stays usable there, like a native one.
-- `DatePicker`, `ColorPicker`, `Combobox` and `TagInput` (and their elements) close an open popup when they become disabled; it stayed
-  usable before. The drag highlight of `FileDrop` and the hover preview of `Rating` end as well.
+- `DatePicker` and `ColorPicker` (and their elements) close an open popup when they become disabled; it stayed usable before.
+  `Combobox` and `TagInput` close their list then without relying on the `blur` of the field. The drag highlight of `FileDrop` and the hover preview of `Rating` end as well.
 - `oncomplete` of `PinInput` and `CodeField` (elements: `complete`) fires only if the value is still the entered code after `onchange`
   (`change`); it reported the old code when the handler had cleared or replaced the value (#254).
 - `PinInput`: the last typed character no longer stays in its box when `onchange` clears the value at once.
