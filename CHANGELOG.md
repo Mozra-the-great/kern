@@ -40,6 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `Combobox` and `TagInput` close their list then without relying on the `blur` of the field. The drag highlight of `FileDrop` and the hover preview of `Rating` end as well.
 - `oncomplete` of `PinInput` and `CodeField` (elements: `complete`) fires only if the value is still the entered code after `onchange`
   (`change`); it reported the old code when the handler had cleared or replaced the value (#254).
+- `Select` and `<k-select>`: a disabled field is dimmed with `--k-field-disabled-opacity` like `Input`. It had only the browser's own
+  look, which in Firefox was none.
 - `PinInput`: the last typed character no longer stays in its box when `onchange` clears the value at once.
 
 ## [0.19.0] - 2026-12-23
