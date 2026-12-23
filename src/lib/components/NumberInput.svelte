@@ -86,7 +86,7 @@
 	/*
 	 * A click on the submit button first takes the focus from the field. The number that replaces the text then is on screen
 	 * for the length of the click, so this one click must not submit it: the field stays invalid, with the reason, until the
-	 * next action of the user.
+	 * next action of the user, a new value or `disabled`. Not for a shorter time: without the problem the browser closes the message.
 	 */
 	let held = $state<TextProblem | undefined>();
 	let committed: number | null = null;
@@ -234,6 +234,9 @@
 		() => input,
 		() => hidden
 	);
+	$effect.pre(() => {
+		if (disabled) held = undefined;
+	});
 	function release() {
 		if (!held) return;
 		held = undefined;

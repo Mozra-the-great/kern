@@ -434,6 +434,25 @@ test('a change listener that rejects the edit during the submit: the form is che
 	expect(await submits(page)).toEqual([]);
 });
 
+test('a change listener that makes another element invalid during the submit', async ({ page }) => {
+	for (const [tag, reject] of [
+		['k-date-picker', 'empty'],
+		['k-date-picker', 'message'],
+		['k-input', 'empty']
+	]) {
+		await mount(page, `<k-date-picker id="a" name="from"></k-date-picker><${tag} id="b" name="to" required value="2026-05-05"></${tag}>`);
+		await page.evaluate((reject) => {
+			const other = document.getElementById('b') as Field;
+			document.getElementById('a')?.addEventListener('change', () => {
+				if (reject === 'empty') other.value = '';
+				else other.setCustomValidity('no');
+			});
+		}, reject);
+		await typeAnd(page, '2026-03-04', 'requestSubmit');
+		expect(await submits(page), `${tag} ${reject}`).toEqual([]);
+	}
+});
+
 test('moved into a shadow root in one task, a submit there still takes over the edit; the reason of a held click stays', async ({
 	page
 }) => {

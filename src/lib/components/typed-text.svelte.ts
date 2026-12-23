@@ -80,13 +80,25 @@ export function watchForm(
 	const submit = (e: Event) => {
 		const owner = form();
 		if (!owner || e.target !== owner || node.matches(':disabled')) return;
-		const again = field()?.commit();
-		sync();
-		if (!again) return;
+		let again: boolean | undefined = true;
+		try {
+			again = field()?.commit();
+		} finally {
+			// Also when `onchange` throws: the value has changed all the same.
+			sync();
+			if (again) check(e, owner);
+		}
+	};
+	/** The browser validated before the edit was taken over, and `onchange` may have rejected it or changed another field. */
+	const check = (e: Event, owner: HTMLFormElement) => {
 		// Through the prototype: a control with the name of the member would shadow it on the form.
 		const skips = (el: Element | null | undefined, name: string) => !!el && Element.prototype.hasAttribute.call(el, name);
 		if (skips(owner, 'novalidate') || skips((e as SubmitEvent).submitter, 'formnovalidate')) return;
-		// The browser validated before the edit was taken over, and `onchange` may have rejected it.
+		// The validity of the elements otherwise follows in a microtask.
+		const controls = Object.getOwnPropertyDescriptor(HTMLFormElement.prototype, 'elements')?.get?.call(owner) as Iterable<
+			Element & { kernSync?: () => void }
+		>;
+		for (const control of [...controls]) control.kernSync?.();
 		if (HTMLFormElement.prototype.reportValidity.call(owner)) return;
 		e.preventDefault();
 		e.stopImmediatePropagation();
@@ -104,7 +116,8 @@ export function watchForm(
 		root = undefined;
 	}
 	function update() {
-		const now = node.getRootNode();
+		// Built outside the document and put into it later: the events of its form pass there.
+		const now = node.isConnected ? node.getRootNode() : node.ownerDocument;
 		if (now === root) return;
 		destroy();
 		root = now;
@@ -127,27 +140,29 @@ export function typedText(
 ): () => void {
 	const host = getContext<TypedTextHost | undefined>(KEY);
 	if (host) host.field = field;
-	/** The message set here, and one the page set on the input itself: that one comes back when ours is gone. */
-	let own = '';
+	/** The message the input was left with, and the part of it the page set itself: that one comes back when ours is gone. */
+	let written = '';
 	let foreign = '';
 	let on: HTMLInputElement | undefined;
+	let form: ReturnType<typeof watchForm> | undefined;
 	function mark(): void {
 		untrack(() => {
 			if (host) {
 				host.changed();
 				return;
 			}
+			form?.update();
 			const el = input();
 			if (!el) return;
-			if (el !== on) own = foreign = '';
+			if (el !== on) written = foreign = '';
 			on = el;
-			// A disabled input does not tell its message.
-			const current = el.willValidate ? (el.validity.customError ? el.validationMessage : '') : undefined;
-			if (current !== undefined && current !== own) foreign = current;
+			// A disabled input tells that it has a message, but not which one.
+			const current = !el.validity.customError ? '' : el.willValidate ? el.validationMessage : undefined;
+			// The page set or removed a message since.
+			if (current !== undefined && current !== written) foreign = current;
 			// As the browser normalises it, for the comparison above.
-			own = (field.problem?.message ?? '').replace(/\r\n?/g, '\n');
-			const next = own || foreign;
-			if (next !== current) el.setCustomValidity(next);
+			written = (field.problem?.message ?? '').replace(/\r\n?/g, '\n') || foreign;
+			if (written !== current) el.setCustomValidity(written);
 		});
 	}
 	// What no handler sees: a new value, limit or language from outside.
@@ -166,7 +181,7 @@ export function typedText(
 		const el = input();
 		if (!el) return;
 		return untrack(() => {
-			const form = host
+			form = host
 				? undefined
 				: watchForm(
 						el,
@@ -182,7 +197,6 @@ export function typedText(
 					);
 			// Directly on the input, not delegated: a listener of the page further up already sees the new state.
 			const onedit = () => {
-				form?.update();
 				field.edit();
 				mark();
 			};

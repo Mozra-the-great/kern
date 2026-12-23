@@ -337,6 +337,128 @@ describe.each(CASES)('$name with invalid text in a native form', ({ name, compon
 	});
 });
 
+describe.each([
+	{ name: 'DatePicker', component: DatePicker, texts: ['1/2/2026', '1/3/2026', '1/4/2026'], taken: '2026-01-02', last: '2026-01-04' },
+	{ name: 'ColorPicker', component: ColorPicker, texts: ['#111111', '#222222', '#333333'], taken: '#111111', last: '#333333' },
+	{ name: 'NumberInput', component: NumberInput, texts: ['2', '3', '4'], taken: 2, last: '4' }
+])('$name and a message of the page', ({ component, texts, taken, last }) => {
+	it('set and removed while valid text is typed, it does not come back', () => {
+		mount(component, {});
+		typeNow(texts[0]);
+		input().setCustomValidity('Taken');
+		typeNow(texts[1]);
+		expect(input().validationMessage).toBe('Taken');
+		form.requestSubmit();
+		expect(submits).toEqual([]);
+		input().setCustomValidity('');
+		typeNow(texts[2]);
+		expect(input().validationMessage).toBe('');
+		form.requestSubmit();
+		expect(submits).toEqual([`n=${last}`]);
+	});
+
+	it('removed while the field is disabled, it does not come back', () => {
+		const props = mount(component, {});
+		input().setCustomValidity('Taken');
+		typeNow(texts[0]);
+		for (const disabled of [true, false]) {
+			props.disabled = disabled;
+			flushSync();
+			// kept as long as the page keeps it
+			expect(input().validity.customError).toBe(true);
+		}
+		props.disabled = true;
+		flushSync();
+		input().setCustomValidity('');
+		props.disabled = false;
+		flushSync();
+		typeNow(texts[2]);
+		form.requestSubmit();
+		expect(submits).toEqual([`n=${last}`]);
+	});
+
+	it('set and removed by onchange, the form can be submitted again', async () => {
+		const user = userEvent.setup();
+		mount(component, { onchange: (v: unknown) => input().setCustomValidity(v === taken ? 'Taken' : '') });
+		await user.type(input(), texts[0]);
+		await user.click(send());
+		expect(submits).toEqual([]);
+		await user.clear(input());
+		await user.type(input(), texts[2]);
+		await user.click(send());
+		await user.click(send());
+		expect(submits).toEqual([`n=${last}`, `n=${last}`]);
+	});
+});
+
+describe('the submit takes over an edit', () => {
+	it('also when onchange throws', () => {
+		const report = vi.fn((e: ErrorEvent) => e.preventDefault());
+		window.addEventListener('error', report);
+		try {
+			mount(DatePicker, {
+				value: '2026-01-01',
+				onchange: () => {
+					throw new Error('app');
+				}
+			});
+			typeNow('3/4/2026');
+			form.requestSubmit();
+			expect(submits).toEqual(['n=2026-03-04']);
+			expect(report).toHaveBeenCalledTimes(1);
+		} finally {
+			window.removeEventListener('error', report);
+		}
+	});
+
+	it('and brings the elements of the form up to date before it is checked again', () => {
+		const props = mount(DatePicker, { value: '', onchange: () => (rejected = true) });
+		let rejected = false;
+		// a form-associated element: its validity follows its state only when it is asked to
+		const other = document.createElement('input');
+		Object.assign(other, { kernSync: () => other.setCustomValidity(rejected ? 'no' : '') });
+		form.append(other);
+		typeNow('3/4/2026');
+		form.requestSubmit();
+		expect(props.value).toBe('2026-03-04');
+		expect(submits).toEqual([]);
+	});
+});
+
+describe('built outside the document', () => {
+	const build = (value: string) => {
+		const box = document.createElement('div');
+		const props = reactive<Props>({ name: 'n', value, locale: 'en-US' });
+		render(DatePicker as unknown as Component<Props>, { target: box, props });
+		flushSync();
+		return { box, props };
+	};
+	it('a form reset without any use before shows the value', () => {
+		const { box } = build('2026-03-04');
+		fieldset.append(box);
+		form.reset();
+		expect(input().value).toBe('03/04/2026');
+	});
+
+	it('used only through the calendar in a shadow root, the reset is heard', async () => {
+		const { box, props } = build('');
+		const root = document.body.appendChild(document.createElement('div')).attachShadow({ mode: 'open' });
+		const own = root.appendChild(document.createElement('form'));
+		own.append(box);
+		box.querySelector<HTMLElement>('button.cal')?.click();
+		await flush();
+		box.querySelector<HTMLElement>('td[tabindex="0"]')?.click();
+		await flush();
+		const field = box.querySelector('input[type="text"]') as HTMLInputElement;
+		const shown = field.value;
+		expect(shown).not.toBe('');
+		own.reset();
+		await flush();
+		expect(field.value).toBe(shown);
+		expect(props.value).not.toBe('');
+	});
+});
+
 describe('what the text means can change', () => {
 	it('DatePicker: limits and locale apply to the typed text', () => {
 		const props = mount(DatePicker, { value: '', locale: 'en-US' });
@@ -479,6 +601,24 @@ describe('NumberInput in a native form', () => {
 		expect(form.checkValidity()).toBe(false);
 		send().click();
 		expect(submits).toEqual(['n=10']);
+	});
+
+	it.each([
+		['disabled', (props: Props) => Object.assign(props, { disabled: true })],
+		['a new value', (props: Props) => Object.assign(props, { value: 3 })]
+	])('the click that is held back is forgotten with %s', async (_, act) => {
+		const user = userEvent.setup();
+		const props = mount(NumberInput, { value: 7, max: 10 });
+		await type(user, '500');
+		await user.click(send());
+		await flush();
+		expect(form.checkValidity()).toBe(false);
+		act(props);
+		flushSync();
+		props.disabled = false;
+		flushSync();
+		form.requestSubmit();
+		expect(submits).toEqual([`n=${String(props.value)}`]);
 	});
 
 	it('step keys and a value from outside end it', async () => {

@@ -50,36 +50,44 @@ describe('disabled while the popup is open', () => {
 	});
 });
 
-it.each(['#ff0000', undefined])('ColorPicker: a drag from %s is taken back when the picker is disabled', async (start) => {
-	const onchange = vi.fn();
-	const props = reactive<{ label: string; name: string; value: string | undefined; disabled: boolean; onchange: typeof onchange }>({
-		label: 'Colour',
-		name: 'c',
-		value: start,
-		disabled: false,
-		onchange
-	});
-	render(ColorPicker, { props });
-	const trigger = screen.getByRole('button');
-	await fireEvent.click(trigger);
-	const area = () => document.querySelector<HTMLElement>('.area') as HTMLElement;
-	area().getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
-	await fireEvent(area(), new MouseEvent('pointerdown', { bubbles: true, button: 0, clientX: 50, clientY: 50 }));
-	expect(props.value).toMatch(/^#/);
-	expect(props.value).not.toBe(start);
-	props.disabled = true;
-	await flush();
-	// never reported by `onchange`, so it must not be submitted later either
-	expect(props.value).toBe(start ?? '');
-	props.disabled = false;
-	await flush();
-	expect(document.querySelector<HTMLInputElement>('input[type="hidden"]')?.value).toBe(start ?? '');
-	await fireEvent.click(trigger);
-	area().getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
-	await fireEvent(area(), new MouseEvent('pointermove', { bubbles: true, clientX: 90, clientY: 10 }));
-	expect(props.value).toBe(start ?? '');
-	expect(onchange).not.toHaveBeenCalled();
-});
+it.each(['#ff0000', undefined])(
+	'ColorPicker: a drag from %s ends where it is when the picker is disabled, as in a native range input',
+	async (start) => {
+		const onchange = vi.fn();
+		const props = reactive<{ label: string; name: string; value: string | undefined; disabled: boolean; onchange: typeof onchange }>({
+			label: 'Colour',
+			name: 'c',
+			value: start,
+			disabled: false,
+			onchange
+		});
+		render(ColorPicker, { props });
+		const trigger = screen.getByRole('button');
+		await fireEvent.click(trigger);
+		const area = () => document.querySelector<HTMLElement>('.area') as HTMLElement;
+		area().getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
+		await fireEvent(area(), new MouseEvent('pointerdown', { bubbles: true, button: 0, clientX: 50, clientY: 50 }));
+		const dragged = props.value;
+		expect(dragged).toMatch(/^#/);
+		expect(dragged).not.toBe(start);
+		props.disabled = true;
+		await flush();
+		// the app has it through `bind:value` already, so shown, bound and submitted value agree
+		expect(props.value).toBe(dragged);
+		props.disabled = false;
+		await flush();
+		expect(document.querySelector<HTMLInputElement>('input[type="hidden"]')?.value).toBe(dragged);
+		expect(document.querySelector<HTMLInputElement>('input[type="text"]')?.value).toBe(dragged);
+		await fireEvent.click(trigger);
+		area().getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
+		await fireEvent(area(), new MouseEvent('pointermove', { bubbles: true, clientX: 90, clientY: 10 }));
+		expect(props.value).toBe(dragged);
+		expect(onchange).not.toHaveBeenCalled();
+		// the next commit reports it
+		await fireEvent.click(trigger);
+		expect(onchange.mock.calls).toEqual([[dragged]]);
+	}
+);
 
 it('FileDrop: the drag highlight ends', async () => {
 	const props = reactive({ disabled: false });

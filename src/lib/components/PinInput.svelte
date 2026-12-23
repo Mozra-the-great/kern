@@ -77,12 +77,13 @@
 		syncedKey = key;
 		if (chars.join('') === (value ?? '') && chars.length === count) return;
 		const next = clean(value ?? '').slice(0, count);
+		const before = untrack(() => chars);
 		chars = Array.from({ length: count }, (_, i) => next[i] ?? '');
 		// `oninput` writes the typed character into its box. When `onchange` clears the value at once, the attribute of that box
-		// never changes for Svelte, and the character would stay. Only here: after user input, a box may hold a character whose
-		// `input` event is still to come (a password manager fills all boxes first).
+		// never changes for Svelte, and the character would stay. A box whose content is not in `chars` is left alone: its `input`
+		// event is still to come (a password manager fills all boxes first).
 		untrack(() => {
-			for (const [i, box] of boxes.entries()) if (box) box.value = next[i] ?? '';
+			for (const [i, box] of boxes.entries()) if (box && box.value === (before[i] ?? '')) box.value = next[i] ?? '';
 		});
 	});
 

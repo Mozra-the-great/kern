@@ -268,17 +268,12 @@
 		commit();
 		if (refocus) btn?.focus();
 	}
-	// Disabled while open: the panel must not stay usable. A drag that did not end was never reported: back to the last
-	// committed value, without `onchange`, which is for user input only.
+	// Disabled while open: the panel must not stay usable. A drag ends where it is, like that of a native range input: the
+	// app has the value already. `onchange` is for user input only, so `committed` stays and the next commit reports it.
 	$effect.pre(() => {
 		if (!disabled) return;
 		expanded = false;
 		dragging = false;
-		untrack(() => {
-			if ((current ?? '') === committed) return;
-			load(committed);
-			setValue(committed);
-		});
 	});
 	function onPanelKey(e: KeyboardEvent) {
 		if (e.key === 'Escape') {

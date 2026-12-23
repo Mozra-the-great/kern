@@ -479,6 +479,8 @@ und schon beim Tippen. Ein leeres optionales Feld ist gültig. Das gilt für die
   nicht im selben Zug abgeschickt: Enter zeigt die neue Zahl, erst das nächste Enter sendet. Beim Klick auf den Absende-Button genauso:
   Das Verlassen des Feldes setzt die neue Zahl noch vor dem Klick ein (`onchange` läuft), der Klick selbst wird mit der
   Begründung blockiert, der nächste sendet. Wer das Feld mit Tab verlässt, hat die Zahl gesehen; danach wird normal gesendet.
+  Die Sperre nach dem blockierten Klick bleibt bis zur nächsten Taste oder zum nächsten Mausdruck, einem neuen Wert oder `disabled`, auch für
+  ein `requestSubmit()` aus einem Timer: Ohne sie würde der Browser die Meldung sofort schließen.
 - **Die Sperre endet**, wenn der Text korrigiert oder geleert wird, ein anderer Wert von außen kommt, im Popup gewählt wird oder das Formular
   zurückgesetzt wird. Denselben Wert noch einmal zu setzen (`''`, wenn er schon leer ist) ändert nichts, der Text bleibt stehen; sonst
   würde ein Framework, das den gemeldeten Wert zurückschreibt, ihn löschen. Zum Leeren dient dann `form.reset()`.

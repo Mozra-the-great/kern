@@ -127,6 +127,24 @@ describe('PinInput', () => {
 		expect(oncomplete.mock.calls).toEqual([['1234']]);
 	});
 
+	it('keeps the boxes that are still to be reported when onchange rewrites the value', async () => {
+		const props = reactive({
+			label: 'Code',
+			length: 4,
+			type: 'alphanumeric' as const,
+			value: '',
+			onchange: (v: string) => void (props.value = v.toUpperCase())
+		});
+		render(PinInput, { props });
+		for (const [i, box] of boxes().entries()) box.value = 'abcd'[i];
+		for (const box of boxes()) {
+			box.dispatchEvent(new InputEvent('input', { bubbles: true }));
+			await flush();
+		}
+		expect(props.value).toBe('ABCD');
+		expect(values()).toEqual(['A', 'B', 'C', 'D']);
+	});
+
 	it('blocks characters that are not allowed, but lets shortcuts through', async () => {
 		const user = userEvent.setup();
 		const onchange = vi.fn();

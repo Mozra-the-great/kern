@@ -61,8 +61,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   look, which in Firefox was none.
 - `PinInput`, `Combobox`, `DatePicker`, `NumberInput`, `TagInput` and `ColorPicker` with `name` no longer submit their value while
   `disabled`: the hidden input that carries it is disabled as well.
-- `ColorPicker` disabled during a drag goes back to the last value that `onchange` reported.
-- `PinInput`: the last typed character no longer stays in its box when `onchange` clears the value at once.
+- `ColorPicker` disabled during a drag ends the drag and keeps the value reached, which `bind:value` already holds; `onchange` reports it
+  with the next change.
+- `PinInput`: the last typed character no longer stays in its box when `onchange` clears the value at once. Boxes that a password
+  manager filled and that are still to be reported keep their content when `onchange` rewrites the value.
 
 ## [0.19.0] - 2026-12-23
 

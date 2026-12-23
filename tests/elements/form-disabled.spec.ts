@@ -342,7 +342,7 @@ test.describe('enabled and submitted in the same task', () => {
 	});
 });
 
-test('<k-color-picker>: a drag that the fieldset interrupts is taken back', async ({ page }) => {
+test('<k-color-picker>: a drag that the fieldset interrupts ends where it is', async ({ page }) => {
 	await mount(page, `<fieldset id="fs">${make('k-color-picker', 'a')}</fieldset>`);
 	await page.locator('#a .swatch-btn').click();
 	const box = await page.locator('#a .area').boundingBox();
@@ -351,12 +351,13 @@ test('<k-color-picker>: a drag that the fieldset interrupts is taken back', asyn
 	await page.mouse.down();
 	await page.mouse.move(box.x + 40, box.y + 40);
 	const value = () => page.locator('#a').evaluate((el) => (el as HTMLInputElement).value);
-	expect(await value()).not.toBe('#ff0000');
+	const dragged = await value();
+	expect(dragged).not.toBe('#ff0000');
 	await setDisabled(page, 'fs', true);
 	await page.mouse.up();
 	await setDisabled(page, 'fs', false);
-	expect(await value()).toBe('#ff0000');
-	expect(await page.evaluate(() => new FormData(document.getElementById('t') as HTMLFormElement).get('n'))).toBe('#ff0000');
+	expect(await value()).toBe(dragged);
+	expect(await page.evaluate(() => new FormData(document.getElementById('t') as HTMLFormElement).get('n'))).toBe(dragged);
 	expect(await fired(page)).toEqual([]);
 });
 
