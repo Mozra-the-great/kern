@@ -481,6 +481,16 @@ und schon beim Tippen. Ein leeres optionales Feld ist gültig. Das gilt für die
   Begründung blockiert, der nächste sendet. Wer das Feld mit Tab verlässt, hat die Zahl gesehen; danach wird normal gesendet.
   Die Sperre nach dem blockierten Klick bleibt bis zur nächsten Taste oder zum nächsten Mausdruck, einem neuen Wert oder `disabled`, auch für
   ein `requestSubmit()` aus einem Timer: Ohne sie würde der Browser die Meldung sofort schließen.
+  - **Trennzeichen** gelten nur dort, wo die Sprache sie setzt ([#260](https://github.com/Mozra-the-great/kern/issues/260)). Gruppiert „,“
+    (Englisch) oder „.“ (Deutsch) die Tausender, ist ein einzelnes davon das Dezimalzeichen, außer es folgen genau drei Ziffern:
+    `1,5` ist 1,5 und `1,000` ist 1000 in `en`, `1.5` ist 1,5 und `1.000` ist 1000 in `de`. Gruppen an unmöglichen Stellen
+    (`1,00,5`, auch `0,123` in `en`) sind keine Zahl statt einer anderen. Leerzeichen gruppieren in jeder Sprache, indische
+    Gruppen (`1,00,000`) in `en-IN` und ähnlichen, beide Apostrophe in `de-CH`. Ein eingefügter Text im `format` des Feldes
+    (`1.234,50 €`, `12,5 %`) wird gelesen.
+  - **Setzt die App während der Eingabe einen anderen Wert**, gewinnt er: Das Feld zeigt ihn sofort, der getippte Text ist weg, und das
+    Verlassen des Feldes überschreibt ihn nicht (kein `onchange`). Den gerade gemeldeten Wert zurückzuschreiben ändert
+    nichts, Text (`1.`, `1.50`) und Cursor bleiben. Wer den Wert bei jeder Taste rundet oder begrenzt, ersetzt also den Text.
+  - **`readonly` während der Eingabe:** Das Feld zeigt seinen Wert (bei `12abc` die 12, auf `min`/`max` begrenzt), ohne `onchange`.
 - **Die Sperre endet**, wenn der Text korrigiert oder geleert wird, ein anderer Wert von außen kommt, im Popup gewählt wird oder das Formular
   zurückgesetzt wird. Denselben Wert noch einmal zu setzen (`''`, wenn er schon leer ist) ändert nichts, der Text bleibt stehen; sonst
   würde ein Framework, das den gemeldeten Wert zurückschreibt, ihn löschen. Zum Leeren dient dann `form.reset()`.

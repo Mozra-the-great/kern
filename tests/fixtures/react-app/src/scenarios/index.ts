@@ -6,6 +6,7 @@ import { Forms } from './Forms';
 import { Keyed } from './Keyed';
 import { Lists } from './Lists';
 import { Nav } from './Nav';
+import { Numbers } from './Numbers';
 import { Overlays } from './Overlays';
 import { Toasts } from './Toasts';
 
@@ -19,5 +20,6 @@ export const scenarios: Record<string, ComponentType<{ rid: string }>> = {
 	lists: Lists,
 	keyed: Keyed,
 	example: Example,
-	codes: Codes
+	codes: Codes,
+	numbers: Numbers
 };
