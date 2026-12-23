@@ -45,6 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   the full code in `onchange` instead.
 
 ### Fixed
+- `Table`, `DataTable` and their elements: in a stacked card the label next to a long value no longer breaks inside a word when the page
+  sets `overflow-wrap: anywhere`; the value takes the wrapping (#261). Only a word wider than three quarters of the line still breaks.
 - `NumberInput` and `<k-number-input>`: text is read as the number it shows, or as none, never as another one (#260). With an English
   locale `1,5` was read as 15; a single "," is now the decimal point there unless exactly three digits follow it (`1,000` stays 1000),
   as "." already was in German. Group separators in impossible places (`1,00,5`, in German `1.00.5` and `0.123`) are not a number. The

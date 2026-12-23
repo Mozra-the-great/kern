@@ -358,8 +358,13 @@
 			gap: var(--k-space-4);
 			text-align: right;
 		}
+		/* Next to a long value the label wraps between words only, also where the page sets `overflow-wrap: anywhere` (#261): with
+		 * `break-word` the longest word is its minimum width. Only a word wider than the cap still breaks, and leaves the value room. */
 		.stack td::before {
 			content: attr(data-label);
+			max-width: 75%;
+			overflow-wrap: break-word;
+			word-break: normal;
 			color: var(--k-fg-muted);
 			font-family: var(--k-label-font);
 			font-size: var(--k-text-xs);
