@@ -28,6 +28,7 @@
 <script lang="ts">
 	/**
 	 * Colour field with a picker popup. `swatches`: JSON list of hex strings or {"value","label"} objects.
+	 * Text that is not a colour makes the field invalid (`badInput`).
 	 * @prop swatches {readonly (string | ColorSwatch)[]}
 	 * @event change {string} The chosen colour as hex, or "" when cleared.
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.

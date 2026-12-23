@@ -3,10 +3,11 @@
  * validation into ElementInternals, and `autofocus`. Call during component init (the
  * functions create effects).
  */
-import { flushSync, untrack } from 'svelte';
+import { untrack } from 'svelte';
 import { BOOLEAN_ATTRS, type NativeAttr } from './native.js';
 import { setFormValue, type FormHost } from './form.js';
 import { submitOnEnter } from './implicit-submit.js';
+import { flushNow, provideTypedTextHost, watchForm, type TypedTextHost } from '../lib/components/typed-text.svelte.js';
 
 export type ForwardedAttrs<N extends NativeAttr> = { [K in N]: string | true | undefined };
 
@@ -123,12 +124,23 @@ function probeControl({ attrs, value }: { attrs: ProbeAttrs; value: string }): H
  * `pattern`, `minlength`, `maxlength`, `min`, `max`, `step` …), so `form.checkValidity()`,
  * `form.reportValidity()`, `:invalid`/`:user-invalid` and the submit-time check work like
  * on native fields. Also keeps the submitted value current, honours `autofocus` on the host and
- * `setCustomValidity()`, and submits the form on Enter in a one-line text field (implicit-submit.ts).
+ * `setCustomValidity()`, takes over what the inner field says about text that is no date, colour or number (`badInput`, see
+ * typed-text.svelte.ts), and submits the form on Enter in a one-line text field (implicit-submit.ts).
  * Returns the state for the `disabled` prop of the inner control (see `disabledState()`).
  */
 export function formControl(host: HTMLElement, config: FormControlConfig): { readonly disabled: boolean } {
 	const internals = (host as FormHost).internals;
 	const disabled = disabledState(host, config.disabled);
+	let form: ReturnType<typeof watchForm> | undefined;
+	const typed: TypedTextHost = {
+		changed() {
+			form?.update();
+			submitValue();
+			update();
+		}
+	};
+	(host as FormHost).kernTyped = typed;
+	provideTypedTextHost(typed);
 	let queued = false;
 
 	function update() {
@@ -141,9 +153,14 @@ export function formControl(host: HTMLElement, config: FormControlConfig): { rea
 		const { flags, message: native } = config.control
 			? readValidity(config.control())
 			: config.probe
-				? readValidity(probeControl(config.probe()))
+				? readValidity(probeControl(probe(config.probe)))
 				: { flags: {}, message: '' };
 		let message = native;
+		const problem = typed.field?.problem;
+		if (problem) {
+			flags[problem.flag] = true;
+			message = problem.message;
+		}
 		const custom = (host as FormHost).kernCustomValidity ?? '';
 		if (custom) {
 			flags.customError = true;
@@ -161,6 +178,11 @@ export function formControl(host: HTMLElement, config: FormControlConfig): { rea
 		} catch {
 			internals.setValidity(flags, text);
 		}
+	}
+	/** The constraints apply to what the field shows, also before the edit is committed. */
+	function probe(read: NonNullable<FormControlConfig['probe']>): { attrs: ProbeAttrs; value: string } {
+		const { attrs, value } = read();
+		return { attrs, value: typed.field?.value ?? value };
 	}
 	function schedule() {
 		if (queued) return;
@@ -201,13 +223,7 @@ export function formControl(host: HTMLElement, config: FormControlConfig): { rea
 	});
 	const submitValue = () => setFormValue(host, config.value());
 	(host as FormHost).kernSync = () => {
-		try {
-			flushSync();
-		} catch (error) {
-			// Called from an effect: the state is current anyway. Svelte names the case in the message, also in production.
-			// Any other error comes from an effect that ran just now; it must not stop the event.
-			if (!String(error).includes('flush_sync_in_effect')) reportError(error);
-		}
+		flushNow();
 		submitValue();
 		update();
 	};
@@ -217,8 +233,35 @@ export function formControl(host: HTMLElement, config: FormControlConfig): { rea
 		config.watch?.();
 		void disabled.current;
 		config.probe?.();
+		void typed.field?.problem;
+		void typed.field?.value;
 		schedule();
 	});
+	$effect(() =>
+		untrack(() => {
+			// The element was removed and inserted again, see `disconnectedCallback()`. A value set in between wins.
+			const kept = (host as FormHost).kernKept;
+			(host as FormHost).kernKept = undefined;
+			if (kept && kept.value === (host as { value?: unknown }).value) typed.field?.restore?.(kept.text);
+		})
+	);
+	$effect(() =>
+		untrack(() => {
+			// Submitted without leaving the field (`requestSubmit()`): the edit counts, and `change` comes before the page's `submit`.
+			if (typed.field)
+				form = watchForm(
+					host,
+					() => internals?.form,
+					() => typed.field,
+					() => (host as FormHost).kernSync?.()
+				);
+			return () => {
+				form?.destroy();
+				// From here on there is no text to keep, see `disconnectedCallback()`.
+				(host as FormHost).kernTyped = undefined;
+			};
+		})
+	);
 	$effect(() => {
 		const root = host.shadowRoot;
 		const onkeypress = (e: Event) => submitOnEnter(host, e as KeyboardEvent);
@@ -260,7 +303,13 @@ export function formControl(host: HTMLElement, config: FormControlConfig): { rea
 export function resetWithForm<T>(host: HTMLElement, current: T, restore: (initial: T) => void): void {
 	const kept = ((host as FormHost).kernInitial ??= { value: current }) as { value: T };
 	$effect(() => {
-		const onreset = () => restore(kept.value);
+		const onreset = () => {
+			const typed = (host as FormHost).kernTyped?.field;
+			typed?.discard();
+			restore(kept.value);
+			// Once more for the initial value: a focused field does not follow a new value by itself.
+			typed?.discard();
+		};
 		host.addEventListener('k-reset', onreset);
 		return () => host.removeEventListener('k-reset', onreset);
 	});

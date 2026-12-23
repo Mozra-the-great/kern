@@ -148,7 +148,14 @@ const catalogue = {
 	marquee: { pauseLabel: 'Pause', playLabel: 'Play' },
 	modal: { closeLabel: 'Close', bodyLabel: 'Scrollable content' },
 	navbar: { label: 'Main', menuLabel: 'Menu' },
-	numberInput: { decrementLabel: 'Decrease', incrementLabel: 'Increase' },
+	numberInput: {
+		decrementLabel: 'Decrease',
+		incrementLabel: 'Increase',
+		/** The browser's message when a form is submitted while the text is not a number. */
+		invalidText: 'Enter a number.',
+		minText: 'Enter a number of at least {min}.',
+		maxText: 'Enter a number of at most {max}.'
+	},
 	onlineStatus: {
 		/** Heading of the notice and the text announced when the connection is lost. */
 		offlineTitle: 'You are offline',

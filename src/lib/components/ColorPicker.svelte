@@ -3,6 +3,7 @@
 	import { tick, untrack } from 'svelte';
 	import Field from './Field.svelte';
 	import { anchorTo, composedContains, eventWithin } from './anchor.js';
+	import { leftField, typedText, type TextProblem } from './typed-text.svelte.js';
 	import { describeColor, hsvToRgb, normalizeHex, parseHex, prefersDarkInk, rgbToHsv, toHex, type Hsv } from './color.js';
 
 	export interface ColorSwatch {
@@ -44,7 +45,7 @@
 		hueLabel?: string | undefined;
 		alphaLabel?: string | undefined;
 		swatchesLabel?: string | undefined;
-		/** Shown when the typed text is not a hex colour. */
+		/** Shown when the typed text is not a hex colour; also the browser's message when the form is submitted with it. */
 		invalidText?: string | undefined;
 		/** Names a colour for screen readers; default: short English names ("dark blue"). */
 		describe?: ((hsv: Hsv) => string) | undefined;
@@ -92,11 +93,15 @@
 	let hsv = $state<Hsv>({ h: 0, s: 0, v: 0 });
 	let a = $state(1);
 	let text = $state('');
+	/** The user edited the text and the value does not hold it: not committed yet, or not a colour. */
+	let typed = $state(false);
 	let invalidInput = $state(false);
 	let expanded = $state(false);
 	let dragging = false;
 	let committed = '';
 	let box: HTMLElement | undefined = $state();
+	let input: HTMLInputElement | undefined = $state();
+	let hidden: HTMLInputElement | undefined = $state();
 	let btn: HTMLButtonElement | undefined = $state();
 	let panel: HTMLElement | undefined = $state();
 	let area: HTMLElement | undefined = $state();
@@ -131,23 +136,79 @@
 	}
 
 	// Follow the value when it changes from outside.
-	let syncedKey: string | undefined;
-	$effect.pre(() => {
-		const key = `${value ?? ''}\u0000${alpha}`;
-		if (key === syncedKey) return;
-		syncedKey = key;
-		const hex = normalizeHex(value ?? '', alpha);
-		if (hex) load(hex);
-		text = hex ?? value ?? '';
+	let syncedValue: string | undefined;
+	let syncedAlpha: boolean | undefined;
+	/** True when the text was replaced. */
+	function follow(): boolean {
+		const v = value ?? '';
+		if (v === syncedValue && alpha === syncedAlpha) return false;
+		// `alpha` alone does not drop what the user typed.
+		const keep = v === syncedValue && untrack(() => typed);
+		syncedValue = v;
+		syncedAlpha = alpha;
+		if (keep) return false;
+		if (current) load(current);
+		show();
+		committed = current ?? '';
+		return true;
+	}
+	/** The text of the value, in place of whatever was typed. */
+	function show() {
+		typed = false;
 		invalidInput = false;
-		committed = hex ?? '';
-	});
+		text = current ?? value ?? '';
+	}
+	$effect.pre(() => void follow());
+
+	const textHex = $derived(normalizeHex(text.trim(), alpha));
+	const mark = typedText(
+		{
+			// Also for a value from the page that is no colour: it is shown, but the form would not send it.
+			get problem(): TextProblem | undefined {
+				if (!field || textHex || !text.trim()) return undefined;
+				return { flag: 'badInput', message: invalidText || strings().colorPicker.invalidText };
+			},
+			get value() {
+				return typed ? (textHex ?? '') : undefined;
+			},
+			get text() {
+				// Not next to a value that came from outside and is not shown yet.
+				return typed && (value ?? '') === syncedValue ? text : undefined;
+			},
+			get sent() {
+				return current ?? '';
+			},
+			edit() {
+				typed = true;
+			},
+			commit() {
+				if (!typed) return false;
+				commitText();
+				return true;
+			},
+			discard() {
+				show();
+				mark();
+				return text;
+			},
+			restore(kept) {
+				text = kept;
+				typed = true;
+				invalidInput = !!text.trim() && !textHex;
+				mark();
+			}
+		},
+		() => input,
+		() => hidden
+	);
 
 	function setValue(hex: string) {
-		syncedKey = `${hex}\u0000${alpha}`;
+		syncedValue = hex;
 		value = hex;
 		text = hex;
+		typed = false;
 		invalidInput = false;
+		mark();
 	}
 	function commit() {
 		const v = current ?? '';
@@ -163,6 +224,11 @@
 
 	/** Takes over the typed text; false when it is not a colour. */
 	function commitText(): boolean {
+		// A value the page set in this very task wins over the text.
+		if (follow()) {
+			mark();
+			return true;
+		}
 		const t = text.trim();
 		if (!t) {
 			setValue('');
@@ -174,9 +240,11 @@
 			load(hex);
 			setValue(hex);
 		} else {
-			syncedKey = `\u0000${alpha}`;
+			syncedValue = '';
 			value = '';
+			typed = true;
 			invalidInput = true;
+			mark();
 		}
 		commit();
 		return !!hex;
@@ -200,17 +268,12 @@
 		commit();
 		if (refocus) btn?.focus();
 	}
-	// Disabled while open: the panel must not stay usable. A drag that did not end was never reported: back to the last
-	// committed value, without `onchange`, which is for user input only.
+	// Disabled while open: the panel must not stay usable. A drag ends where it is, like that of a native range input: the
+	// app has the value already. `onchange` is for user input only, so `committed` stays and the next commit reports it.
 	$effect.pre(() => {
 		if (!disabled) return;
 		expanded = false;
 		dragging = false;
-		untrack(() => {
-			if ((current ?? '') === committed) return;
-			load(committed);
-			setValue(committed);
-		});
 	});
 	function onPanelKey(e: KeyboardEvent) {
 		if (e.key === 'Escape') {
@@ -428,6 +491,7 @@
 			<div class="k-color" class:invalid class:disabled bind:this={box}>
 				{@render trigger()}
 				<input
+					bind:this={input}
 					id={inputId}
 					type="text"
 					bind:value={text}
@@ -441,12 +505,16 @@
 					{required}
 					{disabled}
 					onchange={commitText}
+					onblur={(e) => {
+						// The browser fires no `change` when the text is the one before the edit again.
+						if (typed && leftField(e)) commitText();
+					}}
 					onkeydown={(e) => {
 						// Text that is not a colour clears the value: show the error, do not submit the form without it.
 						if (e.key === 'Enter' && !commitText()) e.preventDefault();
 					}}
 				/>
-				{#if name}<input type="hidden" {name} {disabled} value={current ?? ''} />{/if}
+				{#if name}<input bind:this={hidden} type="hidden" {name} {disabled} value={current ?? ''} />{/if}
 			</div>
 			{@render popup()}
 		{/snippet}
