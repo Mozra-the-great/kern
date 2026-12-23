@@ -58,7 +58,7 @@ describe('CodeField: the input', () => {
 		expect(el.hasAttribute('aria-invalid')).toBe(false);
 		expect(el.hasAttribute('aria-describedby')).toBe(false);
 		expect(cells()).toHaveLength(6);
-		expect(document.querySelector('.cells')?.getAttribute('aria-hidden')).toBe('true');
+		expect(cells().every((c) => c.getAttribute('aria-hidden') === 'true')).toBe(true);
 		expect(document.querySelector('.sep')).toBeNull();
 	});
 
@@ -124,7 +124,7 @@ describe('CodeField: the input', () => {
 	it('draws a separator between groups that fit, and one group otherwise', async () => {
 		const props = reactive<{ length?: number; groups?: readonly number[] }>({ length: undefined as unknown as number, groups: [3, 3] });
 		render(CodeField, { props });
-		expect(document.querySelector('.cells')?.textContent?.replace(/\s/g, '')).toBe('-');
+		expect(document.querySelector('.k-code-field')?.textContent?.replace(/\s/g, '')).toBe('-');
 		expect(cells()[3].previousElementSibling?.className).toContain('sep');
 		props.groups = [3, 4];
 		await flush();

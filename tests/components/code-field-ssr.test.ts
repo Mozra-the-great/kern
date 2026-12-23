@@ -18,8 +18,9 @@ describe('CodeField on the server', () => {
 		});
 		expect(input.attrs['maxlength']).toBeUndefined();
 		expect(one(markup, 'label').attrs['for']).toBe(input.attrs['id']);
-		expect(tags(markup).filter((t) => t.attrs['class']?.split(' ').includes('cell'))).toHaveLength(6);
-		expect(tags(markup).find((t) => t.attrs['class']?.split(' ').includes('cells'))?.attrs['aria-hidden']).toBe('true');
+		const cells = tags(markup).filter((t) => t.attrs['class']?.split(' ').includes('cell'));
+		expect(cells).toHaveLength(6);
+		expect(cells.every((c) => c.attrs['aria-hidden'] === 'true')).toBe(true);
 		expect(text(markup).replace(/\s/g, '')).toContain('123-4');
 	});
 
