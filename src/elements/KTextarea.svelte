@@ -25,8 +25,8 @@
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */
 	import Textarea from '../lib/components/Textarea.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
-	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
+	import { formAssociated, emit } from './form.js';
+	import { forwardAttributes, formControl, inShadow, resetWithForm } from './control.svelte.js';
 	import { TEXTAREA_ATTRS } from './native.js';
 	let {
 		label,
@@ -43,16 +43,10 @@
 		autosize = false
 	} = $props();
 	const host = $host();
-	const initial = value;
 	const native = forwardAttributes(host, TEXTAREA_ATTRS);
 	const control = () => inShadow<HTMLTextAreaElement>(host, 'textarea');
-	formControl(host, { anchor: control, control, watch: () => [value, required], disabled: () => disabled });
-	$effect(() => setFormValue(host, value ?? ''));
-	$effect(() => {
-		const r = () => (value = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	formControl(host, { value: () => value ?? '', anchor: control, control, watch: () => [value, required], disabled: () => disabled });
+	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
 <Textarea

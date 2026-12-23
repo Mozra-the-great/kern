@@ -20,8 +20,8 @@
 	 * @event change {boolean} The new checked state.
 	 */
 	import Checkbox from '../lib/components/Checkbox.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
-	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
+	import { formAssociated, emit } from './form.js';
+	import { forwardAttributes, formControl, inShadow, resetWithForm } from './control.svelte.js';
 	import { CHECK_ATTRS } from './native.js';
 	let {
 		checked = $bindable(false),
@@ -36,14 +36,14 @@
 	const host = $host();
 	const native = forwardAttributes(host, CHECK_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input');
-	formControl(host, { anchor: control, control, watch: () => [checked, required], disabled: () => disabled });
-	const initial = checked;
-	$effect(() => setFormValue(host, checked ? value : null));
-	$effect(() => {
-		const r = () => (checked = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
+	formControl(host, {
+		value: () => (checked ? value : null),
+		anchor: control,
+		control,
+		watch: () => [checked, required],
+		disabled: () => disabled
 	});
+	resetWithForm(host, checked, (initial) => (checked = initial));
 </script>
 
 <Checkbox

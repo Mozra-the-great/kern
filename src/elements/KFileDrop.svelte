@@ -40,7 +40,7 @@
 	 * @prop noAnnounce The error given as `error` is not announced (no `role="alert"`); the page announces it itself. Messages for refused files are never announced.
 	 */
 	import FileDrop from '../lib/components/FileDrop.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
+	import { formAssociated, emit } from './form.js';
 	import { formControl, inShadow } from './control.svelte.js';
 	let {
 		label,
@@ -65,15 +65,16 @@
 		noRejectMessages = false
 	} = $props();
 	const host = $host();
-	let files = $state<File[]>([]);
+	/** The files of the property `files`: a FileList or an array; anything else in it is dropped. */
+	const toFiles = (next: unknown): File[] =>
+		(next instanceof FileList ? Array.from(next) : Array.isArray(next) ? next : []).filter((f): f is File => f instanceof File);
+	// Taken from the host: after a removal the component is built anew and finds the files of the last one there.
+	let files = $state<File[]>(toFiles((host as { files?: unknown }).files));
 	let drop: ReturnType<typeof FileDrop> | undefined = $state();
 	const dispatch = $derived(mode === 'dispatch');
 	Object.defineProperty(host, 'files', {
 		get: () => files,
-		set: (next: unknown) => {
-			const list = next instanceof FileList ? Array.from(next) : Array.isArray(next) ? next : [];
-			files = list.filter((f): f is File => f instanceof File);
-		},
+		set: (next: unknown) => (files = toFiles(next)),
 		configurable: true
 	});
 	Object.defineProperty(host, 'reset', {
@@ -84,15 +85,17 @@
 		configurable: true,
 		writable: true
 	});
+	/** One entry per file. */
+	function formValue(): FormData | null {
+		const data = new FormData();
+		if (name) for (const f of files) data.append(name, f);
+		return name && files.length && !dispatch ? data : null;
+	}
 	formControl(host, {
+		value: formValue,
 		anchor: () => inShadow<HTMLButtonElement>(host, 'button'),
 		probe: () => ({ attrs: { type: 'file', required: required && !dispatch }, value: files.length > 0 ? 'x' : '' }),
 		disabled: () => disabled
-	});
-	$effect(() => {
-		const data = new FormData();
-		if (name) for (const f of files) data.append(name, f);
-		setFormValue(host, name && files.length && !dispatch ? data : null);
 	});
 	$effect(() => {
 		const r = () => {

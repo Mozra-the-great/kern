@@ -27,8 +27,8 @@
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */
 	import Combobox from '../lib/components/Combobox.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
-	import { formControl, inShadow } from './control.svelte.js';
+	import { formAssociated, emit } from './form.js';
+	import { formControl, inShadow, resetWithForm } from './control.svelte.js';
 	let {
 		label,
 		hint,
@@ -45,18 +45,13 @@
 		toggleLabel
 	} = $props();
 	const host = $host();
-	const initial = value;
 	formControl(host, {
+		value: () => value ?? '',
 		anchor: () => inShadow<HTMLInputElement>(host, 'input[role="combobox"]'),
 		probe: () => ({ attrs: { required }, value: value ?? '' }),
 		disabled: () => disabled
 	});
-	$effect(() => setFormValue(host, value ?? ''));
-	$effect(() => {
-		const r = () => (value = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
 <Combobox

@@ -5,7 +5,8 @@
  */
 import { flushSync } from 'svelte';
 import { BOOLEAN_ATTRS, type NativeAttr } from './native.js';
-import type { FormHost } from './form.js';
+import { setFormValue, type FormHost } from './form.js';
+import { submitOnEnter } from './implicit-submit.js';
 
 export type ForwardedAttrs<N extends NativeAttr> = { [K in N]: string | true | undefined };
 
@@ -46,6 +47,8 @@ type ConstraintControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElem
 export type ProbeAttrs = Record<string, string | number | boolean | null | undefined>;
 
 export interface FormControlConfig {
+	/** What the form submits for this element; `null` = no entry. */
+	value: () => string | FormData | null;
 	/** Element the browser's message bubble points at and `reportValidity()` focuses; also gets `autofocus`. */
 	anchor: () => HTMLElement | null | undefined;
 	/** Mirror this native control's ValidityState as it is (it carries the constraints itself). */
@@ -100,7 +103,8 @@ function probeControl({ attrs, value }: { attrs: ProbeAttrs; value: string }): H
  * Keeps the host's ElementInternals validity in step with the inner control (`required`,
  * `pattern`, `minlength`, `maxlength`, `min`, `max`, `step` …), so `form.checkValidity()`,
  * `form.reportValidity()`, `:invalid`/`:user-invalid` and the submit-time check work like
- * on native fields. Also honours `autofocus` on the host and `setCustomValidity()`.
+ * on native fields. Also keeps the submitted value current, honours `autofocus` on the host and
+ * `setCustomValidity()`, and submits the form on Enter in a one-line text field (implicit-submit.ts).
  */
 export function formControl(host: HTMLElement, config: FormControlConfig): void {
 	const internals = (host as FormHost).internals;
@@ -144,14 +148,19 @@ export function formControl(host: HTMLElement, config: FormControlConfig): void 
 			if (queued) update();
 		});
 	}
-	(host as FormHost).kernSyncValidity = () => {
+	const submitValue = () => setFormValue(host, config.value());
+	(host as FormHost).kernSync = () => {
 		try {
 			flushSync();
-		} catch {
-			// Called while Svelte is flushing (e.g. from an effect): the state is current anyway.
+		} catch (error) {
+			// Called from an effect: the state is current anyway. Svelte names the case in the message, also in production.
+			// Any other error comes from an effect that ran just now; it must not stop the event.
+			if (!String(error).includes('flush_sync_in_effect')) reportError(error);
 		}
+		submitValue();
 		update();
 	};
+	$effect(submitValue);
 
 	$effect(() => {
 		config.watch?.();
@@ -161,9 +170,11 @@ export function formControl(host: HTMLElement, config: FormControlConfig): void 
 	});
 	$effect(() => {
 		const root = host.shadowRoot;
+		const onkeypress = (e: Event) => submitOnEnter(host, e as KeyboardEvent);
 		// Typing, and attribute changes on the inner control (forwarded `pattern`, `required` …).
 		root?.addEventListener('input', schedule);
 		root?.addEventListener('change', schedule);
+		root?.addEventListener('keypress', onkeypress);
 		host.addEventListener('k-validate', schedule);
 		const observer = new MutationObserver(schedule);
 		if (root)
@@ -175,6 +186,7 @@ export function formControl(host: HTMLElement, config: FormControlConfig): void 
 		return () => {
 			root?.removeEventListener('input', schedule);
 			root?.removeEventListener('change', schedule);
+			root?.removeEventListener('keypress', onkeypress);
 			host.removeEventListener('k-validate', schedule);
 			observer.disconnect();
 		};
@@ -182,6 +194,19 @@ export function formControl(host: HTMLElement, config: FormControlConfig): void 
 	$effect(() => {
 		if (!host.hasAttribute('autofocus')) return;
 		queueMicrotask(() => config.anchor()?.focus());
+	});
+}
+
+/**
+ * Puts the value back when the form is reset. The initial value is kept on the host: Svelte builds the component anew
+ * when the element is removed and inserted again later, and by then the value is what the user typed.
+ */
+export function resetWithForm<T>(host: HTMLElement, current: T, restore: (initial: T) => void): void {
+	const kept = ((host as FormHost).kernInitial ??= { value: current }) as { value: T };
+	$effect(() => {
+		const onreset = () => restore(kept.value);
+		host.addEventListener('k-reset', onreset);
+		return () => host.removeEventListener('k-reset', onreset);
 	});
 }
 

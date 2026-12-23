@@ -7,6 +7,7 @@
  * both ways, onchange, the hidden input and disabled/invalid states. "Today" is fixed with fake Date.
  */
 import { render, screen } from '@testing-library/svelte';
+import { fireEvent as fireEventSync } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import DatePicker from '../../src/lib/components/DatePicker.svelte';
@@ -150,6 +151,18 @@ describe('DatePicker field', () => {
 		await user.type(input(), '15.03.2024{Enter}');
 		expect(props.value).toBe('2024-03-15');
 		expect(screen.queryByRole('alert')).toBeNull();
+	});
+
+	it('Enter is cancelled for text that is not a date, so a form is not submitted without the value', async () => {
+		const user = userEvent.setup();
+		render(DatePicker, { label: 'Date', locale: 'de-DE' });
+		const enter = () => fireEventSync.keyDown(input(), { key: 'Enter' });
+		expect(enter()).toBe(true);
+		await user.type(input(), '31.02.2024');
+		expect(enter()).toBe(false);
+		await user.clear(input());
+		await user.type(input(), '15.03.2024');
+		expect(enter()).toBe(true);
 	});
 
 	it('a custom invalid text and an error prop', async () => {

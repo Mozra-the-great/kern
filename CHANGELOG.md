@@ -35,6 +35,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   does not reflect `value` to its attribute: a one-time code does not belong there. `PinInput` is unchanged and stays the choice for
   letters, hidden characters or a field per character.
 
+### Changed
+- **BREAKING:** `<k-input>` and `<k-pin-input>` no longer reflect `value` to the attribute, so typed text such as a password does not
+  end up in the markup (native fields do not reflect typing either). Setting the attribute still sets the value, and a form reset still
+  restores the initial one. Migration: read the property `el.value` or the event detail instead of the attribute, and use no CSS
+  selectors on `[value]` for these elements.
+- **BREAKING:** Enter in a one-line text field of a custom element now submits the form (#249, see Fixed). Migration: remove a handler
+  of your own that submits on Enter, or call `preventDefault()` in it for `keydown`; the same call keeps Enter from submitting.
+  An app that calls `requestSubmit()` in its own `change` handler now submits twice on Enter, as with native fields: submit in one
+  place only.
+- The form elements no longer hand their value to the browser as form state for the session history, so a password or code is not
+  stored there. Nothing is lost: kern never restored that state.
+- `DatePicker` and `ColorPicker`: Enter with text that is not a date in range or not a colour shows the error and no longer submits
+  the form (the value is cleared, so the form would have been sent without it). `NumberInput`: Enter with text that is not a number
+  puts the last number back and does not submit. This also holds for the Svelte components in a native form.
+
+### Fixed
+- Enter in a one-line text field of a custom element submits the form, by the rules of a native field (#249): it clicks the
+  first submit button of the form (`<k-button type="submit">` counts, a disabled or loading one blocks), without one it submits only a
+  form with a single text field; validation and `submitter` work as with a click, and the `change` of a pending edit comes first. This
+  covers `<k-input>`, `<k-pin-input>`, `<k-code-field>`, `<k-number-input>`, `<k-date-picker>` and `<k-color-picker>`, and
+  `<k-combobox>` and `<k-tag-input>` when Enter has nothing to choose or add there. Not during an IME composition and not when the
+  `keydown` was cancelled. Stricter than a native field: the key repeat of a held Enter submits nothing, so the press that chooses an
+  option or adds a tag does not go on to submit.
+- Form elements keep what the user entered when they are removed from the page and inserted again later, also `value` of
+  `<k-input>`, `<k-pin-input>`, `<k-code-field>` and `<k-tag-input>` and the files of `<k-file-drop>`; a form reset afterwards restores
+  the initial value of the first insertion, not the entered one.
+- `form.reset()` followed by `requestSubmit()` in the same task sends the initial values of the form elements.
+- Form elements: in `change`, `input`, `complete` and `files` the form value and the validity are current, so a listener can read
+  `FormData` or call `requestSubmit()` (#248). `<k-pin-input>`, `<k-number-input>`, `<k-date-picker>`, `<k-color-picker>`,
+  `<k-combobox>`, `<k-tag-input>`, `<k-segmented-control>`, `<k-rating>` and `<k-file-drop>` were a step behind on every user input,
+  the others (except the new `<k-code-field>`) only when a script or a password manager fired `input` and `change` in one task.
+
 ## [0.18.0] - 2026-12-09
 
 ### Added

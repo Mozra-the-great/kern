@@ -6,6 +6,7 @@
  * form input, disabled/readonly/invalid, invalid locale and format options.
  */
 import { render, screen } from '@testing-library/svelte';
+import { fireEvent as fireEventSync } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import NumberInput from '../../src/lib/components/NumberInput.svelte';
@@ -289,6 +290,16 @@ describe('NumberInput', () => {
 			await user.type(field(), typed);
 			expect(props.value).toBe(expected);
 		}
+	});
+
+	it('Enter is cancelled for text that is not a number: the last one comes back first', async () => {
+		const user = userEvent.setup();
+		render(NumberInput, { label: 'Amount', value: 7 });
+		const enter = () => fireEventSync.keyDown(field(), { key: 'Enter' });
+		await user.type(field(), 'x');
+		expect(enter()).toBe(false);
+		await vi.waitFor(() => expect(field().value).toBe('7'));
+		expect(enter()).toBe(true);
 	});
 
 	it('ignores text that is not a number or overflows while typing', async () => {

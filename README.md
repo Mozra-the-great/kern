@@ -451,7 +451,32 @@ NumberInput und DatePicker prüfen `min`/`max`, RadioGroup (neu: `required`), Ra
 ColorPicker, TagInput (mindestens ein Schlagwort) und FileDrop `required`; ein halb gefüllter
 PinInput oder CodeField ist ungültig. Nach `el.value = …` sind `el.validity` und `el.checkValidity()` sofort aktuell;
 `form.checkValidity()` im selben Task sieht die Änderung erst nach einem Mikrotask.
-`form.reset()` setzt alle Felder auf ihren Anfangswert zurück.
+`form.reset()` setzt alle Felder auf ihren Anfangswert zurück. Wird ein Element entfernt und später wieder eingefügt, behält es
+die Eingabe; der Anfangswert bleibt der vom ersten Einfügen.
+
+In den Ereignissen der Formular-Elemente (`change`, `input`, `complete`, `files`) sind Formularwert und Gültigkeit schon
+aktuell: `new FormData(form)`, `form.checkValidity()` und `form.requestSubmit()` sehen im Handler den gemeldeten Wert.
+
+**Enter schickt das Formular ab**, nach denselben Regeln wie bei nativen Feldern: Enter klickt den ersten Absende-Button des
+Formulars (`<button>`, `<input type="submit">` oder `<k-button type="submit">`, auch über `form="id"` verbunden). Ist der
+gesperrt oder lädt er, passiert nichts. Ohne Absende-Button wird nur ein Formular mit einem einzigen Textfeld abgeschickt.
+Validierung, `novalidate` und `submitter` (bei nativen Buttons) wirken wie bei einem Klick, das `change` einer offenen Eingabe
+kommt vorher. `preventDefault()` auf `keydown` verhindert das Absenden, ein Enter der Zeicheneingabe (IME) löst es nicht aus.
+Bewusst strenger als nativ: Die Tastenwiederholung eines gehaltenen Enter schickt nichts ab, sonst würde der Druck, der eine
+Option wählt oder ein Schlagwort hinzufügt, gleich das halb ausgefüllte Formular absenden. Wer im eigenen `change`-Handler
+`requestSubmit()` aufruft, sendet bei Enter doppelt, wie bei nativen Feldern.
+
+| Element | Enter im Textfeld |
+|---|---|
+| `k-input`, `k-pin-input`, `k-code-field` | schickt ab |
+| `k-number-input`, `k-date-picker`, `k-color-picker` | übernimmt den getippten Text und schickt ab; ist er kein Datum, keine Farbe oder keine Zahl, erscheint der Fehler (bei der Zahl der letzte Wert) und nichts wird gesendet; im Kalender und im Farbfeld-Panel bleibt Enter Auswahl oder Klick |
+| `k-combobox` | bei offener Liste oder getipptem Text: übernimmt die Option oder den Text; sonst schickt es ab |
+| `k-tag-input` | mit Text oder markiertem Vorschlag: fügt das Schlagwort hinzu; im leeren Feld schickt es ab |
+| `k-textarea` | neue Zeile |
+
+`k-input`, `k-pin-input` und `k-code-field` spiegeln `value` nicht ins Attribut: Getippter Text steht nicht im Markup, wie bei nativen
+Feldern. Das Attribut setzt weiterhin den Wert; lesen über die Property `el.value` oder `event.detail`, nicht über
+`getAttribute('value')` oder CSS-Selektoren auf `[value]`.
 
 ### Autofill und Passwort-Manager
 
@@ -503,7 +528,7 @@ import type {} from '@mozra-the-great/kern/elements/react';
   den Wert aus `e.currentTarget.value` lesen.
 - **Formulare:** die Elemente sind echte Formularfelder (`name`, `FormData`, Reset, Validierung,
   `form`-Attribut); ein `<form onSubmit>` sieht sie wie native Felder. Absenden mit
-  `<k-button type="submit">`.
+  `<k-button type="submit">` oder Enter in einem Textfeld.
 
 ### React 19: ein getestetes Beispiel
 

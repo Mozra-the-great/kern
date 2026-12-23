@@ -85,7 +85,9 @@ State → Element → Eingabe → `onchange` → State: ein Commit pro Eingabe, 
 Die Formular-Elemente sind echte Formularfelder über `ElementInternals`:
 
 - `name` bringt den Wert in `FormData`; `<form onSubmit>` sieht sie wie native Felder. Abschicken mit
-  `<k-button type="submit">`.
+  `<k-button type="submit">` oder Enter in einem Textfeld (Regeln wie nativ, README „Formulare: native Attribute und
+  Validierung“); `preventDefault()` in `onKeyDown` verhindert das.
+- In `onchange` und `oncomplete` sind Formularwert und Gültigkeit schon aktuell, `form.requestSubmit()` geht also direkt.
 - `required`, `pattern`, `minlength`, `min`/`max` blockieren das Absenden; `onSubmit` läuft nur, wenn alles gültig ist.
 - `disabled` nimmt ein Feld aus Validierung und Versand; `form="id"` verbindet ein Feld außerhalb des `<form>`.
 - Reset: `<k-button type="reset">` oder `form.reset()` setzt jedes Element auf seinen Anfangswert, ohne Ereignis;

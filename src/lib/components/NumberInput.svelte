@@ -228,6 +228,8 @@
 				break;
 			case 'Enter': {
 				const n = parse(text);
+				// Not a number: the last one comes back, and the user sees it before the form is submitted.
+				if (n === undefined) e.preventDefault();
 				const next = n === undefined ? current : n === null ? null : clamp(n);
 				set(next);
 				text = plain(next);

@@ -7,6 +7,7 @@
  * value texts, the bound value both ways, onchange, the hidden input and disabled/invalid states.
  */
 import { fireEvent, render, screen } from '@testing-library/svelte';
+import { fireEvent as fireEventSync } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ColorPicker, { type ColorSwatch } from '../../src/lib/components/ColorPicker.svelte';
@@ -125,6 +126,18 @@ describe('ColorPicker field', () => {
 		expect(props.value).toBe('');
 		expect(screen.queryByRole('alert')).toBeNull();
 		expect(onchange).toHaveBeenCalledTimes(1);
+	});
+
+	it('Enter is cancelled for text that is not a colour, so a form is not submitted without the value', async () => {
+		const user = userEvent.setup();
+		render(ColorPicker, { label: 'Colour' });
+		const enter = () => fireEventSync.keyDown(input(), { key: 'Enter' });
+		expect(enter()).toBe(true);
+		await user.type(input(), 'nope');
+		expect(enter()).toBe(false);
+		await user.clear(input());
+		await user.type(input(), '#00ff00');
+		expect(enter()).toBe(true);
 	});
 
 	it('without alpha the value drops the alpha part; with alpha it keeps it when not opaque', async () => {

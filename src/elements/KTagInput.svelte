@@ -35,8 +35,8 @@
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */
 	import TagInput from '../lib/components/TagInput.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
-	import { formControl, inShadow } from './control.svelte.js';
+	import { formAssociated, emit } from './form.js';
+	import { formControl, inShadow, resetWithForm } from './control.svelte.js';
 	let {
 		label,
 		hint,
@@ -59,23 +59,20 @@
 		listLabel
 	} = $props();
 	const host = $host();
-	const initial: string[] = Array.isArray(value) ? [...value] : [];
+	/** One entry per tag. */
+	function formValue(): FormData | null {
+		const tags: string[] = Array.isArray(value) ? value : [];
+		const data = new FormData();
+		if (name) for (const t of tags) data.append(name, t);
+		return name && tags.length ? data : null;
+	}
 	formControl(host, {
+		value: formValue,
 		anchor: () => inShadow<HTMLInputElement>(host, 'input[type="text"]'),
 		probe: () => ({ attrs: { required }, value: Array.isArray(value) && value.length > 0 ? 'x' : '' }),
 		disabled: () => disabled
 	});
-	$effect(() => {
-		const tags: string[] = Array.isArray(value) ? value : [];
-		const data = new FormData();
-		if (name) for (const t of tags) data.append(name, t);
-		setFormValue(host, name && tags.length ? data : null);
-	});
-	$effect(() => {
-		const r = () => (value = [...initial]);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm<string[]>(host, Array.isArray(value) ? [...value] : [], (initial) => (value = [...initial]));
 </script>
 
 <TagInput

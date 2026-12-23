@@ -19,21 +19,15 @@
 	 * @event change {boolean} The new checked state.
 	 */
 	import Switch from '../lib/components/Switch.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
-	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
+	import { formAssociated, emit } from './form.js';
+	import { forwardAttributes, formControl, inShadow, resetWithForm } from './control.svelte.js';
 	import { SWITCH_ATTRS } from './native.js';
 	let { checked = $bindable(false), label = '', hint, name, value = 'on', disabled = false, labelFirst = false } = $props();
 	const host = $host();
 	const native = forwardAttributes(host, SWITCH_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input');
-	formControl(host, { anchor: control, control, watch: () => [checked], disabled: () => disabled });
-	const initial = checked;
-	$effect(() => setFormValue(host, checked ? value : null));
-	$effect(() => {
-		const r = () => (checked = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	formControl(host, { value: () => (checked ? value : null), anchor: control, control, watch: () => [checked], disabled: () => disabled });
+	resetWithForm(host, checked, (initial) => (checked = initial));
 </script>
 
 <Switch

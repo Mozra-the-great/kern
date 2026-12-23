@@ -6,7 +6,7 @@
 			error: { type: 'String' },
 			noAnnounce: { type: 'Boolean', attribute: 'no-announce' },
 			keepHint: { type: 'Boolean', attribute: 'keep-hint' },
-			value: { type: 'String', reflect: true },
+			value: { type: 'String' },
 			name: { type: 'String', reflect: true },
 			type: { type: 'String' },
 			placeholder: { type: 'String' },
@@ -22,12 +22,13 @@
 <script lang="ts">
 	/**
 	 * Text field (any native `type` except checkbox, radio and file).
+	 * `value` is deliberately not reflected: like in a native field, typed text stays out of the attributes.
 	 * @event change {string} The value, when the user commits it (blur or Enter).
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */
 	import Input from '../lib/components/Input.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
-	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
+	import { formAssociated, emit } from './form.js';
+	import { forwardAttributes, formControl, inShadow, resetWithForm } from './control.svelte.js';
 	import { INPUT_ATTRS } from './native.js';
 	let {
 		label,
@@ -45,16 +46,10 @@
 		inputmode
 	} = $props();
 	const host = $host();
-	const initial = value;
 	const native = forwardAttributes(host, INPUT_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input');
-	formControl(host, { anchor: control, control, watch: () => [value, required, type], disabled: () => disabled });
-	$effect(() => setFormValue(host, value ?? ''));
-	$effect(() => {
-		const r = () => (value = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	formControl(host, { value: () => value ?? '', anchor: control, control, watch: () => [value, required, type], disabled: () => disabled });
+	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
 <Input
