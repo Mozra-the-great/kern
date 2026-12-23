@@ -57,7 +57,7 @@ npm run test:types    # tsc on the React 19 typing fixture
 npm run test:consumer # svelte-check --fail-on-warnings on tests/fixtures/strict-consumer (after build)
 npm run check:dts     # published .d.ts: no `any`, no mutable input array (readonly-arrays-dts.mjs; after build)
 npm run check:html    # no {@html}/innerHTML & co. in src/lib and src/elements (also a CI step)
-npm run size          # size budget of the elements bundles, bundled Sticker, ThemeToggle and Mascot, and Sticker on top of a Mascot shell; ThemeToggle without setSeason must hold no season code (needs dist/; +10 % over baseline fails)
+npm run size          # size budget of the elements bundles, a bundled Sticker and Sticker on top of a Mascot shell (needs dist/; +10 % over baseline fails)
 ```
 
 Release: bump `version`, move `[Unreleased]` in CHANGELOG.md to a dated section, merge, then
@@ -117,10 +117,7 @@ CI builds on Node 22 + 24 and on the lowest/newest Svelte inside the `build` job
   `season.ts` (the page state on `globalThis[Symbol.for('kern.season')]`: off until `setSeason`, art source, the visitor's
   decorations switch), `season.svelte.ts` (reactive `season()`). `SeasonDecor` (backdrop or `edge` strip), the season button of
   `ThemeToggle` (set names in `strings.ts` under `themeToggle.seasons`) and the accessory of `Mascot` read it; nothing shows
-  before `setSeason`. An app with a ThemeToggle and no `setSeason` must not load the season code (#257, checked by `npm run size`):
-  ThemeToggle imports only `season-state.ts` (the store), `season-sets.ts` (the ids) and `season-kit-slot.svelte.ts`, never `season.ts`,
-  `seasons.ts` or `SeasonButton.svelte`. `setSeason` puts `season-kit.ts` (the season button) into the slot of its own copy (module state: a
-  component never goes on `globalThis`); for a season another copy set, the slot loads it with `import()`. Decoration is `aria-hidden`, never takes focus or pointer input, never covers content (strips are in
+  before `setSeason`. Decoration is `aria-hidden`, never takes focus or pointer input, never covers content (strips are in
   the flow), stands still under reduced motion and is hidden under forced colours. kern draws no new art (`assets/README.md`).
 - Input-only list props and the array fields of exported item types are `readonly X[]` (like SortableList/SelectGrid),
   so a consumer's `readonly` or `as const` data is accepted (#142); copy before `sort`/`splice`/`reverse`. Only bindable
