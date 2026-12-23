@@ -370,9 +370,12 @@ describe.each([
 		props.disabled = true;
 		flushSync();
 		input().setCustomValidity('');
+		// a new value checks the field again while it is disabled
+		props.value = typeof taken === 'number' ? Number(last) : last;
+		flushSync();
+		expect(input().validity.customError).toBe(false);
 		props.disabled = false;
 		flushSync();
-		typeNow(texts[2]);
 		form.requestSubmit();
 		expect(submits).toEqual([`n=${last}`]);
 	});
