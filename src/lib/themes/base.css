@@ -99,6 +99,11 @@
 	--k-space-3-5: 14px;
 	--k-space-6-5: 28px;
 
+	/* how wide a block of the page gets, as max-width (docs/themes.md); no component reads them */
+	--k-width-form: 420px;
+	--k-width-content: 760px;
+	--k-width-page: 1240px;
+
 	/* focus and motion */
 	--k-focus-w: 2px;
 	--k-focus-offset: 2px;

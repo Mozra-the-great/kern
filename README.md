@@ -104,6 +104,11 @@ Statusflächen), `--k-bg-code`/`--k-fg-code`, `--k-bg-stage` (die Fläche, auf d
 `--k-shadow-sm` und die Zwischenabstände `--k-space-2-5|3-5|6-5` (10/14/28 px). Welche
 Stuffcloud-Variable welchem Token entspricht, steht in [`docs/themes.md`](docs/themes.md).
 
+**Breiten für Seiten.** `--k-width-form` (420 px, eine Spalte Felder), `--k-width-content` (760 px, Einstellungen,
+Werkzeuge, Formular mit Text daneben) und `--k-width-page` (1240 px, Seitenrahmen) gelten in jedem Theme und sind für die
+App gedacht: als `max-width` gesetzt, nie als `width`. Keine Komponente liest sie. Für Texte gilt weiter die Zeilenlänge
+`--k-prose-measure` ([Layout widths](docs/themes.md#layout-widths-250)).
+
 **Quelle des Code-Themes (#37, #181).** kern besitzt das Theme `code` und ist die Designquelle dafür. Es
 orientiert sich an stuffclouds `docs/design` (`stuff.css`, Mockups, Design-PDF), aber das ist seit #181 nur noch eine
 **eingefrorene Referenz**: eine Quelle für Ideen, keine Vorgabe. kern darf das Theme verbessern (Barrierefreiheit,
