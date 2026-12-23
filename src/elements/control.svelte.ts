@@ -307,7 +307,7 @@ export function resetWithForm<T>(host: HTMLElement, current: T, restore: (initia
 			const typed = (host as FormHost).kernTyped?.field;
 			typed?.discard();
 			restore(kept.value);
-			// Once more for the initial value: a focused field does not follow a new value by itself.
+			// Once more for the initial value: the field follows a new value only with the next flush.
 			typed?.discard();
 		};
 		host.addEventListener('k-reset', onreset);

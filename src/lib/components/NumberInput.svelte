@@ -2,6 +2,7 @@
 	import { formatLocale, strings } from './strings.svelte.js';
 	import { untrack } from 'svelte';
 	import Field from './Field.svelte';
+	import { numberText } from './number-text.js';
 	import { typedText, type TextProblem } from './typed-text.svelte.js';
 
 	interface Props {
@@ -105,14 +106,6 @@
 			return new Intl.NumberFormat().resolvedOptions().locale;
 		}
 	});
-	/** Decimal and group separators of the locale. */
-	const seps = $derived.by(() => {
-		const parts = new Intl.NumberFormat(loc).formatToParts(12345.6);
-		return {
-			decimal: parts.find((p) => p.type === 'decimal')?.value ?? '.',
-			group: parts.find((p) => p.type === 'group')?.value ?? ','
-		};
-	});
 	const display = $derived.by(() => {
 		if (!format) return null;
 		try {
@@ -121,6 +114,8 @@
 			return null;
 		}
 	});
+
+	const reader = $derived(numberText(loc, format, display));
 
 	function decimals(n: number): number {
 		if (!Number.isFinite(n)) return 0;
@@ -140,49 +135,60 @@
 	function plain(n: number | null): string {
 		if (n === null) return '';
 		const s = String(n);
-		return /e/i.test(s) ? s : s.replace('.', seps.decimal);
+		return /e/i.test(s) ? s : s.replace('.', reader.decimal);
 	}
 	function pretty(n: number | null): string {
 		if (n === null) return '';
 		return display ? display.format(n) : plain(n);
 	}
-	/**
-	 * Reads the typed text: null for empty, undefined for not a number. Accepts the locale's
-	 * decimal separator, drops group separators, spaces and a leading "+". Where "." groups
-	 * thousands (de-DE), a single "." is still read as decimal point unless exactly three
-	 * digits follow it ("3.5" = 3,5 but "1.000" = 1000).
-	 */
+	/** null for empty text, undefined for text that is not a number, see number-text.ts. */
 	function parse(raw: string): number | null | undefined {
-		let s = raw.trim().replace(/[\s  ]/g, '');
-		if (!s) return null;
-		s = s.replace(/^\+/, '').replace(/[−‒–]/g, '-');
-		const { decimal, group } = seps;
-		const dotIsDecimal = group === '.' && !s.includes(decimal) && /^-?\d*\.\d*$/.test(s) && !/\.\d{3}$/.test(s);
-		if (dotIsDecimal) s = s.replace('.', decimal);
-		if (group && group !== decimal) s = s.split(group).join('');
-		if (decimal !== '.') s = s.split(decimal).join('.');
-		if (!/^-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)) return undefined;
-		const n = Number(s);
-		return Number.isFinite(n) ? n : undefined;
+		return reader.parse(raw);
 	}
 
-	// Show the formatted value whenever it changes from outside (and while not editing).
 	let syncedValue: number | null | undefined;
 	let syncedStyle: string | undefined;
+	/** The last edit was a number, and `value` holds it. */
+	let taken = false;
+	/** The app set the value while the field had the focus: leaving the field or Enter does not touch it, also out of range. */
+	let given = false;
 	$effect.pre(() => {
 		const style = `${loc}\u0000${JSON.stringify(format ?? null)}`;
-		const outside = current !== syncedValue;
-		if (!outside && style === syncedStyle) return;
-		syncedValue = current;
-		syncedStyle = style;
-		if (outside) committed = current;
-		// Not while the user edits a number; text that cannot be submitted gives way to a new value, not to another language.
-		if (untrack(() => (focused ? outside && problem : outside || !typed))) show();
+		void current;
+		void readonly;
+		untrack(() => {
+			follow();
+			if (style === syncedStyle) return;
+			syncedStyle = style;
+			// Another language or format: typed text stays, unless it now says another number than the value.
+			const n = typed ? parse(text) : undefined;
+			if (!typed || (n !== undefined && n !== current)) write();
+		});
 	});
+	/**
+	 * Takes over what the app changed. Its value wins over the typed text, as in a native field; the number the field itself
+	 * reported, written back, is no change. A field that becomes read-only shows its value. Event handlers call it first: the
+	 * app may have changed something in the same task, before the flush.
+	 */
+	function follow() {
+		if (current !== syncedValue) {
+			syncedValue = committed = current;
+			given = focused;
+			show();
+		} else if (readonly && typed) {
+			// The number typed so far is the value already. The user can no longer correct it, so it has to be in range.
+			if (current !== null) set(clamp(current));
+			syncedValue = committed = current;
+			show();
+		}
+	}
 	/** The text of the value, in place of whatever was typed. */
 	function show() {
 		typed = false;
 		held = undefined;
+		write();
+	}
+	function write() {
 		text = focused ? plain(current) : pretty(current);
 	}
 
@@ -211,9 +217,16 @@
 				return String(current ?? '');
 			},
 			edit() {
+				// The edit is newer than a value the app set just now.
+				if (current !== syncedValue) syncedValue = committed = current;
 				const n = parse(text);
 				typed = true;
-				if (n !== undefined) set(n);
+				given = false;
+				taken = n !== undefined;
+				if (n === undefined) return;
+				set(n);
+				// A function binding refused or changed it.
+				if (current !== n) show();
 			},
 			// The value follows every keystroke, there is nothing to take over.
 			commit() {
@@ -235,7 +248,7 @@
 		() => hidden
 	);
 	$effect.pre(() => {
-		if (disabled) held = undefined;
+		if (disabled || readonly) held = undefined;
 	});
 	function release() {
 		if (!held) return;
@@ -265,6 +278,8 @@
 	function set(n: number | null) {
 		syncedValue = n;
 		value = n;
+		// A function binding may keep another number, or take this one only later: then it arrives like a value of the app.
+		syncedValue = current;
 	}
 	function commit() {
 		typed = false;
@@ -276,17 +291,21 @@
 	}
 	function stepBy(count: number) {
 		if (disabled || readonly) return;
+		follow();
+		given = false;
 		const base = current ?? clamp(0);
 		const places = Math.max(decimals(stepSize), decimals(base));
 		const next = clamp(Number((base + count * stepSize).toFixed(Math.min(places, 20))));
 		set(next);
-		text = focused ? plain(next) : pretty(next);
+		write();
 		commit();
 	}
 	function toEdge(edge: number | undefined) {
 		if (edge === undefined || disabled || readonly) return;
+		follow();
+		given = false;
 		set(edge);
-		text = focused ? plain(edge) : pretty(edge);
+		write();
 		commit();
 	}
 
@@ -296,14 +315,27 @@
 		if (!typed) text = plain(current);
 	}
 	function onblur() {
+		follow();
 		focused = false;
-		const n = parse(text);
-		if (pressing) replaced = check(n);
-		// Invalid text falls back to the last valid number; valid numbers are clamped.
-		const next = n === undefined ? current : n === null ? null : clamp(n);
-		set(next);
-		text = pretty(next);
+		const why = settle();
+		if (pressing) replaced = why;
+		given = false;
 		commit();
+	}
+	/**
+	 * The field is left or Enter was pressed: invalid text falls back to the last valid number, valid numbers are clamped.
+	 * Returns why another number took the place of the text.
+	 */
+	function settle(): TextProblem | undefined {
+		let why: TextProblem | undefined;
+		if (!readonly && !given) {
+			// The value followed every key. The text is not read again: the language may have changed since, before the flush.
+			const n = typed && !taken ? undefined : current;
+			why = check(n);
+			set(n === undefined ? current : n === null ? null : clamp(n));
+		}
+		write();
+		return why;
 	}
 	function onkeydown(e: KeyboardEvent) {
 		switch (e.key) {
@@ -336,13 +368,10 @@
 				}
 				break;
 			case 'Enter': {
-				const n = parse(text);
+				follow();
 				// Another number takes the place of the text: the user sees it before the next Enter submits the form. The repeat of
 				// a held Enter is not the next one.
-				if (check(n) || e.repeat) e.preventDefault();
-				const next = n === undefined ? current : n === null ? null : clamp(n);
-				set(next);
-				text = plain(next);
+				if (settle() || e.repeat) e.preventDefault();
 				commit();
 				break;
 			}

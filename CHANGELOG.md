@@ -45,6 +45,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   the full code in `onchange` instead.
 
 ### Fixed
+- `NumberInput` and `<k-number-input>`: text is read as the number it shows, or as none, never as another one (#260). With an English
+  locale `1,5` was read as 15; a single "," is now the decimal point there unless exactly three digits follow it (`1,000` stays 1000),
+  as "." already was in German. Group separators in impossible places (`1,00,5`, in German `1.00.5` and `0.123`) are not a number. The
+  groups of India, spaces and both Swiss apostrophes are read, and so is pasted text in the `format` of the field (`1.234,50 €`,
+  `12.5%`) and in other digits. A small number shown with an exponent (`1.5e-7`) was read wrongly in German.
+- `NumberInput` and `<k-number-input>`: a value the app sets while the field is edited is shown at once and replaces the typed text; the
+  field kept showing the typed number, submitted the other one and overwrote it on blur (#260). Writing back the value the field just
+  reported still changes neither the text nor the caret.
+- `NumberInput` and `<k-number-input>`: `readonly` set during an edit shows the value, without `onchange` (`change`), instead of the
+  typed text (#260). Leaving a read-only field no longer changes a value out of range.
 - `DatePicker`, `ColorPicker` and `NumberInput` after `form.reset()`: a Svelte component in a native form shows its bound value again (the
   field looked empty while the value was still submitted), an element drops typed text also when its value did not change (#252).
 - `DatePicker` and `ColorPicker`: retyping the text from before the edit after an error takes the value over on blur and clears the error;
