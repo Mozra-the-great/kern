@@ -27,7 +27,7 @@
 	 */
 	import Slider from '../lib/components/Slider.svelte';
 	import { formAssociated, emit } from './form.js';
-	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
+	import { forwardAttributes, formControl, inShadow, resetWithForm } from './control.svelte.js';
 	import { SLIDER_ATTRS } from './native.js';
 	let {
 		label,
@@ -44,7 +44,6 @@
 		disabled = false
 	} = $props();
 	const host = $host();
-	const initial = value;
 	const native = forwardAttributes(host, SLIDER_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input[type="range"]');
 	formControl(host, {
@@ -55,11 +54,7 @@
 		disabled: () => disabled
 	});
 	const format = $derived(unit ? (v: number) => `${v}${unit}` : undefined);
-	$effect(() => {
-		const r = () => (value = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
 <Slider

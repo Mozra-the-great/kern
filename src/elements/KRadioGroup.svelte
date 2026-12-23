@@ -21,7 +21,7 @@
 	 */
 	import RadioGroup from '../lib/components/RadioGroup.svelte';
 	import { formAssociated, emit } from './form.js';
-	import { formControl, inShadow } from './control.svelte.js';
+	import { formControl, inShadow, resetWithForm } from './control.svelte.js';
 	let { label = '', options = [], value = $bindable(''), name, inline = false, error, required = false } = $props();
 	const host = $host();
 	formControl(host, {
@@ -31,12 +31,7 @@
 			inShadow<HTMLInputElement>(host, 'input[type="radio"]:not(:disabled)'),
 		probe: () => ({ attrs: { type: 'radio', required }, value: value ? 'on' : '' })
 	});
-	const initial = value;
-	$effect(() => {
-		const r = () => (value = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
 <RadioGroup {label} {options} bind:value {name} {inline} {error} onchange={(v: string) => emit(host, 'change', v)} />

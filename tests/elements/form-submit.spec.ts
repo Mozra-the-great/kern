@@ -429,6 +429,71 @@ test.describe('Enter submits (#249)', () => {
 		expect(await submits(page)).toEqual([]);
 	});
 
+	test('a held Enter chooses or adds once; its key repeat submits nothing', async ({ page }) => {
+		for (const [html, text, entry] of [
+			[`<k-combobox id="a" name="n" ${options}></k-combobox>`, 'yam', 'n=y'],
+			['<k-tag-input id="a" name="n"></k-tag-input>', 'red', 'n=red']
+		]) {
+			await mount(page, html + send);
+			await field(page).focus();
+			await page.keyboard.type(text);
+			for (let i = 0; i < 3; i++) await page.keyboard.down('Enter');
+			await page.keyboard.up('Enter');
+			expect(await submits(page)).toEqual([]);
+			await page.keyboard.press('Enter');
+			expect((await submits(page)).map((s) => s.data)).toEqual([[entry]]);
+		}
+		// a plain field: the first press submits, the repeats do not submit again
+		await mount(page, `<k-input id="a" name="n"></k-input>${send}`);
+		await field(page).focus();
+		for (let i = 0; i < 3; i++) await page.keyboard.down('Enter');
+		await page.keyboard.up('Enter');
+		expect(await submits(page)).toHaveLength(1);
+	});
+
+	test('a field in a disabled fieldset submits nothing, an enabled one next to it does', async ({ page }) => {
+		await mount(
+			page,
+			`<fieldset disabled><k-input id="a" name="n"></k-input></fieldset><k-input id="b" name="m" value="1"></k-input>${send}`
+		);
+		await enter(page);
+		expect(await submits(page)).toEqual([]);
+		await enter(page, 'b');
+		expect((await submits(page)).map((s) => s.data)).toEqual([['m=1']]);
+	});
+
+	test('text that is no date, colour or number is not submitted; the error or the old number shows', async ({ page }) => {
+		for (const [tag, stored, bad] of [
+			['k-date-picker', '2026-03-04', '99.99.2026'],
+			['k-color-picker', '#112233', 'nope']
+		]) {
+			await mount(page, `<${tag} id="a" name="n" value="${stored}"></${tag}>${send}`);
+			await field(page).fill(bad);
+			await page.keyboard.press('Enter');
+			await expect(page.locator('#a [role="alert"]')).toBeVisible();
+			// also when the text was committed before
+			await page.keyboard.press('Enter');
+			expect(await submits(page), tag).toEqual([]);
+			await expect(field(page)).toHaveValue(bad);
+		}
+		await mount(page, `<k-number-input id="a" name="n" value="7"></k-number-input>${send}`);
+		await field(page).fill('7x');
+		await page.keyboard.press('Enter');
+		expect(await submits(page)).toEqual([]);
+		await expect(field(page)).toHaveValue('7');
+		await page.keyboard.press('Enter');
+		expect((await submits(page)).map((s) => s.data)).toEqual([['n=7']]);
+	});
+
+	test('form controls named like the methods used do not get in the way', async ({ page }) => {
+		await mount(
+			page,
+			'<k-input id="a" name="n"></k-input><input type="hidden" name="getRootNode"><input type="hidden" name="requestSubmit"><input type="hidden" name="elements">'
+		);
+		await enter(page);
+		expect(await submits(page)).toHaveLength(1);
+	});
+
 	test('a <k-textarea>, a field without a form and Ctrl+Enter submit nothing; a slotted field only once', async ({ page }) => {
 		await mount(page, `<k-textarea id="a" name="n"></k-textarea><k-input id="b" name="m"></k-input>${send}`);
 		await page.locator('#a textarea').press('Enter');
@@ -440,6 +505,163 @@ test.describe('Enter submits (#249)', () => {
 		await mount(page, `<k-checkbox>Other: <input id="slotted"></k-checkbox><button id="go">Go</button>`);
 		await page.locator('#slotted').press('Enter');
 		expect(await submits(page)).toHaveLength(1);
+	});
+});
+
+test.describe('removed and inserted again', () => {
+	const options = `options='[{"value":"x","label":"Xylo"},{"value":"y","label":"Yam"}]'`;
+	/** Per element: markup with an initial value, what it submits at first, a user action, what it submits then. */
+	const cases: Record<string, [html: string, before: string[], act: (page: Page) => Promise<void>, after: string[]]> = {
+		'k-input': ['value="ab"', ['n=ab'], (page) => field(page).fill('typed'), ['n=typed']],
+		'k-pin-input': ['value="12" length="3"', ['n=12'], (page) => page.locator('#a input.box').nth(2).press('3'), ['n=123']],
+		'k-code-field': ['value="12" length="3"', ['n=12'], (page) => field(page).fill('123'), ['n=123']],
+		'k-textarea': ['value="ab"', ['n=ab'], (page) => page.locator('#a textarea').fill('typed'), ['n=typed']],
+		'k-number-input': ['value="1"', ['n=1'], (page) => field(page).press('ArrowUp'), ['n=2']],
+		'k-date-picker': [
+			'value="2026-01-01"',
+			['n=2026-01-01'],
+			async (page) => {
+				await field(page).fill('2026-03-04');
+				await field(page).press('Tab');
+			},
+			['n=2026-03-04']
+		],
+		'k-color-picker': [
+			'value="#000000"',
+			['n=#000000'],
+			async (page) => {
+				await field(page).fill('#ff0000');
+				await field(page).press('Tab');
+			},
+			['n=#ff0000']
+		],
+		'k-combobox': [
+			`value="x" ${options}`,
+			['n=x'],
+			async (page) => {
+				await field(page).fill('yam');
+				await field(page).press('Enter');
+			},
+			['n=y']
+		],
+		'k-tag-input': [
+			`value='["a"]'`,
+			['n=a'],
+			async (page) => {
+				await field(page).fill('b');
+				await field(page).press('Enter');
+			},
+			['n=a', 'n=b']
+		],
+		'k-select': [`value="x" ${options}`, ['n=x'], async (page) => void (await page.locator('#a select').selectOption('y')), ['n=y']],
+		'k-radio-group': [`value="x" ${options}`, ['n=x'], (page) => page.locator('#a input').first().press('ArrowDown'), ['n=y']],
+		'k-segmented-control': [`value="x" ${options}`, ['n=x'], (page) => page.locator('#a input').first().press('ArrowRight'), ['n=y']],
+		'k-slider': ['value="40"', ['n=40'], (page) => field(page).press('ArrowRight'), ['n=41']],
+		'k-rating': ['value="1"', ['n=1'], (page) => page.locator('#a input').first().press('ArrowRight'), ['n=2']],
+		'k-checkbox': ['label="L"', [], (page) => field(page).press('Space'), ['n=on']],
+		'k-switch': ['label="L"', [], (page) => field(page).press('Space'), ['n=on']],
+		'k-file-drop': [
+			'',
+			[],
+			(page) => page.locator('#a input[type="file"]').setInputFiles({ name: 'f.txt', mimeType: 'text/plain', buffer: Buffer.from('x') }),
+			['n=f.txt']
+		]
+	};
+	const entries = (page: Page) =>
+		page.evaluate(() =>
+			[...new FormData(document.getElementById('t') as HTMLFormElement)].map(([k, v]) => `${k}=${typeof v === 'string' ? v : v.name}`)
+		);
+	/** Takes `#a` out and puts it back, `later` in a task of its own (then Svelte builds the component anew). */
+	const reinsert = (page: Page, later: boolean) =>
+		page.evaluate(async (later) => {
+			const el = document.getElementById('a') as HTMLElement;
+			const tick = () => new Promise((r) => setTimeout(r, 20));
+			el.remove();
+			if (later) await tick();
+			document.getElementById('t')?.append(el);
+			await tick();
+		}, later);
+
+	for (const [tag, [attrs, before, act, after]] of Object.entries(cases)) {
+		test(`${tag} keeps what the user entered, a reset restores the first value`, async ({ page }) => {
+			await mount(page, `<${tag} id="a" name="n" ${attrs}></${tag}>`);
+			const markup = await page.locator('#a').getAttribute('value');
+			await act(page);
+			expect(await entries(page)).toEqual(after);
+			for (const later of [false, true, true]) {
+				await reinsert(page, later);
+				expect(await entries(page), later ? 'later' : 'same task').toEqual(after);
+			}
+			if (['k-input', 'k-pin-input', 'k-code-field', 'k-tag-input'].includes(tag))
+				expect(await page.locator('#a').getAttribute('value')).toBe(markup);
+			await page.evaluate(() => (document.getElementById('t') as HTMLFormElement).reset());
+			await expect.poll(() => entries(page)).toEqual(before);
+			expect(await read(page, 'order')).not.toContain('submit');
+		});
+	}
+
+	test('the field shows the text again, and a value set while it is out wins', async ({ page }) => {
+		await mount(page, '<k-input id="a" name="n"></k-input>');
+		await field(page).fill('typed');
+		await reinsert(page, true);
+		await expect(field(page)).toHaveValue('typed');
+		await page.evaluate(async () => {
+			const el = document.getElementById('a') as HTMLElement & { value: string };
+			el.remove();
+			await new Promise((r) => setTimeout(r, 20));
+			el.value = 'set';
+			document.getElementById('t')?.append(el);
+		});
+		await expect(field(page)).toHaveValue('set');
+	});
+});
+
+test.describe('form value', () => {
+	test('reset and submit in one task send the initial value', async ({ page }) => {
+		await mount(page, '<k-input id="a" name="n" value="old"></k-input><k-tag-input id="b" name="m" value=\'["x"]\'></k-tag-input>');
+		await field(page).fill('typed');
+		await field(page, 'b').fill('y');
+		await field(page, 'b').press('Enter');
+		await page.evaluate(() => {
+			const form = document.getElementById('t') as HTMLFormElement;
+			form.reset();
+			form.requestSubmit();
+		});
+		expect((await submits(page)).map((s) => s.data)).toEqual([['n=old', 'm=x']]);
+	});
+
+	test('the browser gets no state to keep for a field', async ({ page }) => {
+		const states = await page.evaluate(async () => {
+			const seen: unknown[] = [];
+			const proto = ElementInternals.prototype;
+
+			const real = proto.setFormValue;
+			proto.setFormValue = function (...args) {
+				seen.push(args.length > 1 ? args[1] : 'missing');
+				real.apply(this, args);
+			};
+			document.body.insertAdjacentHTML('beforeend', '<k-input value="x"></k-input><k-pin-input value="1"></k-pin-input>');
+			await new Promise((r) => setTimeout(r, 50));
+			return seen;
+		});
+		expect(states.length).toBeGreaterThan(1);
+		expect([...new Set(states)]).toEqual([null]);
+	});
+
+	test('an error in an effect that an event flushes is reported, and the event still fires', async ({ page }) => {
+		await mount(page, '<k-pin-input id="a" name="n"></k-pin-input>');
+		const reported = page.waitForEvent('pageerror');
+		await page.evaluate(() => {
+			const { internals } = document.getElementById('a') as HTMLElement & { internals: ElementInternals };
+			const real = internals.setFormValue.bind(internals);
+			internals.setFormValue = () => {
+				internals.setFormValue = real;
+				throw new Error('effect failed');
+			};
+		});
+		await field(page).press('1');
+		expect((await reported).message).toContain('effect failed');
+		expect(await read(page, 'seen')).toEqual([{ type: 'change', data: ['n=1'], valid: false }]);
 	});
 });
 

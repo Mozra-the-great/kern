@@ -25,7 +25,7 @@
 	 */
 	import Rating from '../lib/components/Rating.svelte';
 	import { formAssociated, emit } from './form.js';
-	import { formControl, inShadow } from './control.svelte.js';
+	import { formControl, inShadow, resetWithForm } from './control.svelte.js';
 	let {
 		label,
 		hint,
@@ -40,7 +40,6 @@
 		starLabel
 	} = $props();
 	const host = $host();
-	const initial = value;
 	formControl(host, {
 		value: () => (!readonly && value > 0 ? String(value) : null),
 		anchor: () =>
@@ -48,11 +47,7 @@
 		probe: () => ({ attrs: { type: 'radio', required: required && !readonly }, value: value > 0 ? 'on' : '' }),
 		disabled: () => disabled
 	});
-	$effect(() => {
-		const r = () => (value = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
 <Rating

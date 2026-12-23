@@ -26,7 +26,7 @@
 	 */
 	import Select from '../lib/components/Select.svelte';
 	import { formAssociated, emit } from './form.js';
-	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
+	import { forwardAttributes, formControl, inShadow, resetWithForm } from './control.svelte.js';
 	import { SELECT_ATTRS } from './native.js';
 	let {
 		label,
@@ -51,12 +51,7 @@
 		watch: () => [value, options, required],
 		disabled: () => disabled
 	});
-	const initial = value;
-	$effect(() => {
-		const r = () => (value = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
 <Select

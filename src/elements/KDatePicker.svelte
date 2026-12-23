@@ -32,7 +32,7 @@
 	 */
 	import DatePicker from '../lib/components/DatePicker.svelte';
 	import { formAssociated, emit } from './form.js';
-	import { formControl, inShadow } from './control.svelte.js';
+	import { formControl, inShadow, resetWithForm } from './control.svelte.js';
 	let {
 		label,
 		hint,
@@ -53,18 +53,13 @@
 		invalidText
 	} = $props();
 	const host = $host();
-	const initial = value;
 	formControl(host, {
 		value: () => value ?? '',
 		anchor: () => inShadow<HTMLInputElement>(host, 'input[type="text"]'),
 		probe: () => ({ attrs: { type: 'date', min, max, required }, value: value ?? '' }),
 		disabled: () => disabled
 	});
-	$effect(() => {
-		const r = () => (value = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
 <DatePicker

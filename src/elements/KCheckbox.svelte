@@ -21,7 +21,7 @@
 	 */
 	import Checkbox from '../lib/components/Checkbox.svelte';
 	import { formAssociated, emit } from './form.js';
-	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
+	import { forwardAttributes, formControl, inShadow, resetWithForm } from './control.svelte.js';
 	import { CHECK_ATTRS } from './native.js';
 	let {
 		checked = $bindable(false),
@@ -43,12 +43,7 @@
 		watch: () => [checked, required],
 		disabled: () => disabled
 	});
-	const initial = checked;
-	$effect(() => {
-		const r = () => (checked = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm(host, checked, (initial) => (checked = initial));
 </script>
 
 <Checkbox

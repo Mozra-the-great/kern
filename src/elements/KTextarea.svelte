@@ -26,7 +26,7 @@
 	 */
 	import Textarea from '../lib/components/Textarea.svelte';
 	import { formAssociated, emit } from './form.js';
-	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
+	import { forwardAttributes, formControl, inShadow, resetWithForm } from './control.svelte.js';
 	import { TEXTAREA_ATTRS } from './native.js';
 	let {
 		label,
@@ -43,15 +43,10 @@
 		autosize = false
 	} = $props();
 	const host = $host();
-	const initial = value;
 	const native = forwardAttributes(host, TEXTAREA_ATTRS);
 	const control = () => inShadow<HTMLTextAreaElement>(host, 'textarea');
 	formControl(host, { value: () => value ?? '', anchor: control, control, watch: () => [value, required], disabled: () => disabled });
-	$effect(() => {
-		const r = () => (value = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
 <Textarea

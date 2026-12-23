@@ -65,15 +65,16 @@
 		noRejectMessages = false
 	} = $props();
 	const host = $host();
-	let files = $state<File[]>([]);
+	/** The files of the property `files`: a FileList or an array; anything else in it is dropped. */
+	const toFiles = (next: unknown): File[] =>
+		(next instanceof FileList ? Array.from(next) : Array.isArray(next) ? next : []).filter((f): f is File => f instanceof File);
+	// Taken from the host: after a removal the component is built anew and finds the files of the last one there.
+	let files = $state<File[]>(toFiles((host as { files?: unknown }).files));
 	let drop: ReturnType<typeof FileDrop> | undefined = $state();
 	const dispatch = $derived(mode === 'dispatch');
 	Object.defineProperty(host, 'files', {
 		get: () => files,
-		set: (next: unknown) => {
-			const list = next instanceof FileList ? Array.from(next) : Array.isArray(next) ? next : [];
-			files = list.filter((f): f is File => f instanceof File);
-		},
+		set: (next: unknown) => (files = toFiles(next)),
 		configurable: true
 	});
 	Object.defineProperty(host, 'reset', {

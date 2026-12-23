@@ -25,7 +25,7 @@
 	 */
 	import SegmentedControl from '../lib/components/SegmentedControl.svelte';
 	import { formAssociated, emit } from './form.js';
-	import { formControl, inShadow } from './control.svelte.js';
+	import { formControl, inShadow, resetWithForm } from './control.svelte.js';
 	let {
 		label,
 		groupLabel,
@@ -39,18 +39,13 @@
 		block = false
 	} = $props();
 	const host = $host();
-	const initial = value;
 	// No constraints of its own; this adds autofocus and setCustomValidity().
 	formControl(host, {
 		value: () => value || null,
 		anchor: () => inShadow<HTMLInputElement>(host, 'input:checked') ?? inShadow<HTMLInputElement>(host, 'input'),
 		disabled: () => disabled
 	});
-	$effect(() => {
-		const r = () => (value = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
 <SegmentedControl

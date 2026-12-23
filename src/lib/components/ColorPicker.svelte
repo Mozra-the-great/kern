@@ -161,12 +161,13 @@
 		setValue(toHex({ ...rgb, a }, alpha));
 	}
 
-	function commitText() {
+	/** Takes over the typed text; false when it is not a colour. */
+	function commitText(): boolean {
 		const t = text.trim();
 		if (!t) {
 			setValue('');
 			commit();
-			return;
+			return true;
 		}
 		const hex = normalizeHex(t, alpha);
 		if (hex) {
@@ -178,6 +179,7 @@
 			invalidInput = true;
 		}
 		commit();
+		return !!hex;
 	}
 
 	/* ---------- panel ---------- */
@@ -428,7 +430,8 @@
 					{disabled}
 					onchange={commitText}
 					onkeydown={(e) => {
-						if (e.key === 'Enter') commitText();
+						// Text that is not a colour clears the value: show the error, do not submit the form without it.
+						if (e.key === 'Enter' && !commitText()) e.preventDefault();
 					}}
 				/>
 				{#if name}<input type="hidden" {name} value={current ?? ''} />{/if}

@@ -20,19 +20,14 @@
 	 */
 	import Switch from '../lib/components/Switch.svelte';
 	import { formAssociated, emit } from './form.js';
-	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
+	import { forwardAttributes, formControl, inShadow, resetWithForm } from './control.svelte.js';
 	import { SWITCH_ATTRS } from './native.js';
 	let { checked = $bindable(false), label = '', hint, name, value = 'on', disabled = false, labelFirst = false } = $props();
 	const host = $host();
 	const native = forwardAttributes(host, SWITCH_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input');
 	formControl(host, { value: () => (checked ? value : null), anchor: control, control, watch: () => [checked], disabled: () => disabled });
-	const initial = checked;
-	$effect(() => {
-		const r = () => (checked = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm(host, checked, (initial) => (checked = initial));
 </script>
 
 <Switch

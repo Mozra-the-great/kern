@@ -152,8 +152,10 @@ export function formControl(host: HTMLElement, config: FormControlConfig): void 
 	(host as FormHost).kernSync = () => {
 		try {
 			flushSync();
-		} catch {
-			// Called while Svelte is flushing (e.g. from an effect): the state is current anyway.
+		} catch (error) {
+			// Called from an effect: the state is current anyway. Svelte names the case in the message, also in production.
+			// Any other error comes from an effect that ran just now; it must not stop the event.
+			if (!String(error).includes('flush_sync_in_effect')) reportError(error);
 		}
 		submitValue();
 		update();
@@ -192,6 +194,19 @@ export function formControl(host: HTMLElement, config: FormControlConfig): void 
 	$effect(() => {
 		if (!host.hasAttribute('autofocus')) return;
 		queueMicrotask(() => config.anchor()?.focus());
+	});
+}
+
+/**
+ * Puts the value back when the form is reset. The initial value is kept on the host: Svelte builds the component anew
+ * when the element is removed and inserted again later, and by then the value is what the user typed.
+ */
+export function resetWithForm<T>(host: HTMLElement, current: T, restore: (initial: T) => void): void {
+	const kept = ((host as FormHost).kernInitial ??= { value: current }) as { value: T };
+	$effect(() => {
+		const onreset = () => restore(kept.value);
+		host.addEventListener('k-reset', onreset);
+		return () => host.removeEventListener('k-reset', onreset);
 	});
 }
 

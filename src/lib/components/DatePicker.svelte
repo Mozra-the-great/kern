@@ -259,11 +259,12 @@
 		value = v;
 		onchange?.(v);
 	}
-	function commitText() {
+	/** Takes over the typed text; false when it is not a date in range. */
+	function commitText(): boolean {
 		if (!text.trim()) {
 			invalidInput = false;
 			setValue('');
-			return;
+			return true;
 		}
 		const d = parseText(text);
 		if (d && inRange(d)) {
@@ -274,6 +275,7 @@
 			invalidInput = true;
 			setValue('');
 		}
+		return !invalidInput;
 	}
 	async function focusCell() {
 		await tick();
@@ -364,8 +366,10 @@
 		}
 	}
 	function onInputKey(e: KeyboardEvent) {
-		if (e.key === 'Enter') commitText();
-		else if (e.key === 'ArrowDown' && e.altKey) {
+		if (e.key === 'Enter') {
+			// Text that is not a date clears the value: show the error, do not submit the form without it.
+			if (!commitText()) e.preventDefault();
+		} else if (e.key === 'ArrowDown' && e.altKey) {
 			e.preventDefault();
 			openCalendar();
 		}

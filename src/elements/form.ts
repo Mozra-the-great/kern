@@ -5,7 +5,12 @@ export interface FormHost extends HTMLElement {
 	kernCustomValidity?: string | undefined;
 	/** Set by `formControl()`: applies pending prop changes and updates the form value and the validity now. */
 	kernSync?: (() => void) | undefined;
+	/** Set by `resetWithForm()`: the value of the first mount, which a form reset restores. */
+	kernInitial?: { value: unknown } | undefined;
 }
+
+/** Props the user changes. Those that are not reflected would be lost when the element is removed and inserted again. */
+const USER_PROPS = ['value', 'checked', 'indeterminate'] as const;
 
 /**
  * Makes a Svelte custom element take part in <form>: value, reset, validity. The host gets the
@@ -19,12 +24,27 @@ export function formAssociated(Base: typeof HTMLElement) {
 		kernCustomValidity = '';
 		// Assigned later by `formControl()`; `declare` emits no field, so nothing resets it.
 		declare kernSync?: (() => void) | undefined;
+		declare kernInitial?: { value: unknown } | undefined;
 		constructor() {
 			super();
 			this.internals = this.attachInternals();
 		}
 		formResetCallback() {
 			this.dispatchEvent(new CustomEvent('k-reset'));
+			// `form.reset()` may be followed by a submit in the same task.
+			this.kernSync?.();
+		}
+		/**
+		 * Svelte destroys the component of a removed element and builds it from the props the page set, not from what the
+		 * user entered since. Setting a prop to its current value hands the entry over.
+		 */
+		disconnectedCallback() {
+			const props = this as Partial<Record<(typeof USER_PROPS)[number], unknown>>;
+			for (const prop of USER_PROPS) {
+				const current = props[prop];
+				if (current !== undefined) props[prop] = current;
+			}
+			(Base.prototype as { disconnectedCallback?: () => void }).disconnectedCallback?.call(this);
 		}
 		get form(): HTMLFormElement | null {
 			return this.internals.form;
@@ -70,9 +90,12 @@ export function formAssociated(Base: typeof HTMLElement) {
 	};
 }
 
-/** Sets the form value of the host element, if it is form-associated. */
+/**
+ * Sets the form value of the host element, if it is form-associated. The state (what the browser stores to restore the
+ * field after a navigation) is `null`: kern does not restore it, and a password or code should not be stored.
+ */
 export function setFormValue(host: HTMLElement, value: string | FormData | null) {
-	(host as FormHost).internals?.setFormValue(value);
+	(host as FormHost).internals?.setFormValue(value, null);
 }
 
 /**

@@ -33,7 +33,7 @@
 	import CodeField from '../lib/components/CodeField.svelte';
 	import { codeDigits, codeLength, parseCodeGroups } from '../lib/components/code-field.js';
 	import { formAssociated, emit } from './form.js';
-	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
+	import { forwardAttributes, formControl, inShadow, resetWithForm } from './control.svelte.js';
 	import { CODE_ATTRS } from './native.js';
 	let {
 		label,
@@ -51,7 +51,6 @@
 		inputmode
 	} = $props();
 	const host = $host();
-	const initial = value;
 	const native = forwardAttributes(host, CODE_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input');
 
@@ -62,11 +61,7 @@
 		watch: () => [value, required, length],
 		disabled: () => disabled
 	});
-	$effect(() => {
-		const r = () => (value = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
 <CodeField

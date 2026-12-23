@@ -28,7 +28,7 @@
 	 */
 	import Input from '../lib/components/Input.svelte';
 	import { formAssociated, emit } from './form.js';
-	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
+	import { forwardAttributes, formControl, inShadow, resetWithForm } from './control.svelte.js';
 	import { INPUT_ATTRS } from './native.js';
 	let {
 		label,
@@ -46,15 +46,10 @@
 		inputmode
 	} = $props();
 	const host = $host();
-	const initial = value;
 	const native = forwardAttributes(host, INPUT_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input');
 	formControl(host, { value: () => value ?? '', anchor: control, control, watch: () => [value, required, type], disabled: () => disabled });
-	$effect(() => {
-		const r = () => (value = initial);
-		host.addEventListener('k-reset', r);
-		return () => host.removeEventListener('k-reset', r);
-	});
+	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
 <Input
