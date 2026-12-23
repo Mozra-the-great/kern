@@ -26,7 +26,7 @@
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */
 	import Slider from '../lib/components/Slider.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
+	import { formAssociated, emit } from './form.js';
 	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
 	import { SLIDER_ATTRS } from './native.js';
 	let {
@@ -47,9 +47,14 @@
 	const initial = value;
 	const native = forwardAttributes(host, SLIDER_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input[type="range"]');
-	formControl(host, { anchor: control, control, watch: () => [value, min, max, step], disabled: () => disabled });
+	formControl(host, {
+		value: () => (value === undefined ? null : String(value)),
+		anchor: control,
+		control,
+		watch: () => [value, min, max, step],
+		disabled: () => disabled
+	});
 	const format = $derived(unit ? (v: number) => `${v}${unit}` : undefined);
-	$effect(() => setFormValue(host, value === undefined ? null : String(value)));
 	$effect(() => {
 		const r = () => (value = initial);
 		host.addEventListener('k-reset', r);

@@ -35,7 +35,7 @@
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */
 	import TagInput from '../lib/components/TagInput.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
+	import { formAssociated, emit } from './form.js';
 	import { formControl, inShadow } from './control.svelte.js';
 	let {
 		label,
@@ -60,16 +60,18 @@
 	} = $props();
 	const host = $host();
 	const initial: string[] = Array.isArray(value) ? [...value] : [];
-	formControl(host, {
-		anchor: () => inShadow<HTMLInputElement>(host, 'input[type="text"]'),
-		probe: () => ({ attrs: { required }, value: Array.isArray(value) && value.length > 0 ? 'x' : '' }),
-		disabled: () => disabled
-	});
-	$effect(() => {
+	/** One entry per tag. */
+	function formValue(): FormData | null {
 		const tags: string[] = Array.isArray(value) ? value : [];
 		const data = new FormData();
 		if (name) for (const t of tags) data.append(name, t);
-		setFormValue(host, name && tags.length ? data : null);
+		return name && tags.length ? data : null;
+	}
+	formControl(host, {
+		value: formValue,
+		anchor: () => inShadow<HTMLInputElement>(host, 'input[type="text"]'),
+		probe: () => ({ attrs: { required }, value: Array.isArray(value) && value.length > 0 ? 'x' : '' }),
+		disabled: () => disabled
 	});
 	$effect(() => {
 		const r = () => (value = [...initial]);

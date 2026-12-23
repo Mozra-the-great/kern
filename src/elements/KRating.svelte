@@ -24,7 +24,7 @@
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */
 	import Rating from '../lib/components/Rating.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
+	import { formAssociated, emit } from './form.js';
 	import { formControl, inShadow } from './control.svelte.js';
 	let {
 		label,
@@ -42,12 +42,12 @@
 	const host = $host();
 	const initial = value;
 	formControl(host, {
+		value: () => (!readonly && value > 0 ? String(value) : null),
 		anchor: () =>
 			inShadow<HTMLInputElement>(host, 'input[type="radio"]:checked') ?? inShadow<HTMLInputElement>(host, 'input[type="radio"]'),
 		probe: () => ({ attrs: { type: 'radio', required: required && !readonly }, value: value > 0 ? 'on' : '' }),
 		disabled: () => disabled
 	});
-	$effect(() => setFormValue(host, !readonly && value > 0 ? String(value) : null));
 	$effect(() => {
 		const r = () => (value = initial);
 		host.addEventListener('k-reset', r);

@@ -32,7 +32,7 @@
 	 */
 	import CodeField from '../lib/components/CodeField.svelte';
 	import { codeDigits, codeLength, parseCodeGroups } from '../lib/components/code-field.js';
-	import { formAssociated, setFormValue, emit, type FormHost } from './form.js';
+	import { formAssociated, emit } from './form.js';
 	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
 	import { CODE_ATTRS } from './native.js';
 	let {
@@ -55,14 +55,13 @@
 	const native = forwardAttributes(host, CODE_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input');
 
-	formControl(host, { anchor: control, control, watch: () => [value, required, length], disabled: () => disabled });
-	const submitValue = () => setFormValue(host, codeDigits(value, codeLength(length)));
-	$effect(submitValue);
-	/** A listener may submit the form at once, so the form value and the validity must not wait for the next flush. */
-	function syncForm() {
-		submitValue();
-		(host as FormHost).kernSyncValidity?.();
-	}
+	formControl(host, {
+		value: () => codeDigits(value, codeLength(length)),
+		anchor: control,
+		control,
+		watch: () => [value, required, length],
+		disabled: () => disabled
+	});
 	$effect(() => {
 		const r = () => (value = initial);
 		host.addEventListener('k-reset', r);
@@ -85,12 +84,6 @@
 	{autocomplete}
 	{inputmode}
 	{...native.current}
-	onchange={(v) => {
-		syncForm();
-		emit(host, 'change', v);
-	}}
-	oncomplete={(v) => {
-		syncForm();
-		emit(host, 'complete', v);
-	}}
+	onchange={(v) => emit(host, 'change', v)}
+	oncomplete={(v) => emit(host, 'complete', v)}
 />

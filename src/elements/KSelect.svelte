@@ -25,7 +25,7 @@
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */
 	import Select from '../lib/components/Select.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
+	import { formAssociated, emit } from './form.js';
 	import { forwardAttributes, formControl, inShadow } from './control.svelte.js';
 	import { SELECT_ATTRS } from './native.js';
 	let {
@@ -44,9 +44,14 @@
 	const host = $host();
 	const native = forwardAttributes(host, SELECT_ATTRS);
 	const control = () => inShadow<HTMLSelectElement>(host, 'select');
-	formControl(host, { anchor: control, control, watch: () => [value, options, required], disabled: () => disabled });
+	formControl(host, {
+		value: () => value ?? '',
+		anchor: control,
+		control,
+		watch: () => [value, options, required],
+		disabled: () => disabled
+	});
 	const initial = value;
-	$effect(() => setFormValue(host, value ?? ''));
 	$effect(() => {
 		const r = () => (value = initial);
 		host.addEventListener('k-reset', r);

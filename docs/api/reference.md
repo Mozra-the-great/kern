@@ -1911,7 +1911,7 @@ Svelte: `import { Input } from '@mozra-the-great/kern'` · Element: `<k-input>` 
 
 Quelle: [`Input.svelte`](../../src/lib/components/Input.svelte), [`KInput.svelte`](../../src/elements/KInput.svelte)
 
-Text field (any native `type` except checkbox, radio and file).
+Text field (any native `type` except checkbox, radio and file). `value` is deliberately not reflected: like in a native field, typed text stays out of the attributes.
 
 ### Svelte: Props
 
@@ -1943,7 +1943,7 @@ Weitere Attribute aus `Omit<HTMLInputAttributes, 'value'>` gehen an das Wurzelel
 | `error` | `error` | `string` |  |  |
 | `no-announce` | `noAnnounce` | `boolean` | `false` | The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control. |
 | `keep-hint` | `keepHint` | `boolean` | `false` | Show the hint under the error instead of hiding it (both are referenced, the error first). |
-| `value` | `value` (gespiegelt) | `string` | `''` |  |
+| `value` | `value` | `string` | `''` |  |
 | `name` | `name` (gespiegelt) | `string` |  |  |
 | `type` | `type` | `string` | `'text'` |  |
 | `placeholder` | `placeholder` | `string` |  |  |
@@ -2565,7 +2565,7 @@ Svelte: `import { PinInput } from '@mozra-the-great/kern'` · Element: `<k-pin-i
 
 Quelle: [`PinInput.svelte`](../../src/lib/components/PinInput.svelte), [`KPinInput.svelte`](../../src/elements/KPinInput.svelte)
 
-One-time code: `length` boxes, `type` numeric or alphanumeric. The first box has autocomplete="one-time-code". A partly filled code is invalid; `required` rejects an empty one.
+One-time code: `length` boxes, `type` numeric or alphanumeric. The first box has autocomplete="one-time-code". A partly filled code is invalid; `required` rejects an empty one. `value` is deliberately not reflected: a typed code has no place in an attribute of the page.
 
 ### Svelte: Props
 
@@ -2601,7 +2601,7 @@ One-time code: `length` boxes, `type` numeric or alphanumeric. The first box has
 | `hint` | `hint` | `string` |  |  |
 | `error` | `error` | `string` |  |  |
 | `no-announce` | `noAnnounce` | `boolean` | `false` | The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control. |
-| `value` | `value` (gespiegelt) | `string` | `''` | The entered characters (gaps are left out). |
+| `value` | `value` | `string` | `''` | The entered characters (gaps are left out). |
 | `length` | `length` | `number` | `6` | Number of boxes. |
 | `type` | `type` | `string` | `'numeric'` | `numeric` = digits only (numeric keyboard), `alphanumeric` = letters and digits. |
 | `mask` | `mask` | `boolean` | `false` | Hide the characters like a password. |

@@ -34,7 +34,7 @@
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */
 	import NumberInput from '../lib/components/NumberInput.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
+	import { formAssociated, emit } from './form.js';
 	import { formControl, inShadow } from './control.svelte.js';
 	let {
 		label,
@@ -58,6 +58,7 @@
 	const host = $host();
 	const initial = value;
 	formControl(host, {
+		value: () => (typeof value === 'number' && Number.isFinite(value) ? String(value) : null),
 		anchor: () => inShadow<HTMLInputElement>(host, 'input[role="spinbutton"]'),
 		probe: () => ({
 			attrs: { type: 'number', step: 'any', min, max, required: required && !readonly },
@@ -65,7 +66,6 @@
 		}),
 		disabled: () => disabled
 	});
-	$effect(() => setFormValue(host, typeof value === 'number' && Number.isFinite(value) ? String(value) : null));
 	$effect(() => {
 		const r = () => (value = initial);
 		host.addEventListener('k-reset', r);

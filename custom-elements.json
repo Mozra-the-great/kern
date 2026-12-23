@@ -6747,7 +6747,7 @@
 					"customElement": true,
 					"tagName": "k-input",
 					"name": "KInputElement",
-					"description": "Text field (any native `type` except checkbox, radio and file).",
+					"description": "Text field (any native `type` except checkbox, radio and file). `value` is deliberately not reflected: like in a native field, typed text stays out of the attributes.",
 					"superclass": {
 						"name": "HTMLElement"
 					},
@@ -6802,8 +6802,7 @@
 								"text": "string"
 							},
 							"default": "''",
-							"attribute": "value",
-							"reflects": true
+							"attribute": "value"
 						},
 						{
 							"kind": "field",
@@ -8993,7 +8992,7 @@
 					"customElement": true,
 					"tagName": "k-pin-input",
 					"name": "KPinInputElement",
-					"description": "One-time code: `length` boxes, `type` numeric or alphanumeric. The first box has autocomplete=\"one-time-code\". A partly filled code is invalid; `required` rejects an empty one.",
+					"description": "One-time code: `length` boxes, `type` numeric or alphanumeric. The first box has autocomplete=\"one-time-code\". A partly filled code is invalid; `required` rejects an empty one. `value` is deliberately not reflected: a typed code has no place in an attribute of the page.",
 					"superclass": {
 						"name": "HTMLElement"
 					},
@@ -9039,8 +9038,7 @@
 								"text": "string"
 							},
 							"default": "''",
-							"attribute": "value",
-							"reflects": true
+							"attribute": "value"
 						},
 						{
 							"kind": "field",

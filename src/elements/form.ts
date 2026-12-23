@@ -3,8 +3,8 @@ export interface FormHost extends HTMLElement {
 	internals?: ElementInternals | undefined;
 	/** Message set with `setCustomValidity()`; '' when none. */
 	kernCustomValidity?: string | undefined;
-	/** Set by `formControl()`: applies pending prop changes and recomputes the validity now. */
-	kernSyncValidity?: (() => void) | undefined;
+	/** Set by `formControl()`: applies pending prop changes and updates the form value and the validity now. */
+	kernSync?: (() => void) | undefined;
 }
 
 /**
@@ -18,7 +18,7 @@ export function formAssociated(Base: typeof HTMLElement) {
 		internals: ElementInternals;
 		kernCustomValidity = '';
 		// Assigned later by `formControl()`; `declare` emits no field, so nothing resets it.
-		declare kernSyncValidity?: (() => void) | undefined;
+		declare kernSync?: (() => void) | undefined;
 		constructor() {
 			super();
 			this.internals = this.attachInternals();
@@ -43,22 +43,22 @@ export function formAssociated(Base: typeof HTMLElement) {
 		}
 		// Reads through the element are current even right after `el.value = …` in the same task.
 		get validity(): ValidityState {
-			this.kernSyncValidity?.();
+			this.kernSync?.();
 			return this.internals.validity;
 		}
 		get validationMessage(): string {
-			this.kernSyncValidity?.();
+			this.kernSync?.();
 			return this.internals.validationMessage;
 		}
 		get willValidate(): boolean {
 			return this.internals.willValidate;
 		}
 		checkValidity(): boolean {
-			this.kernSyncValidity?.();
+			this.kernSync?.();
 			return this.internals.checkValidity();
 		}
 		reportValidity(): boolean {
-			this.kernSyncValidity?.();
+			this.kernSync?.();
 			return this.internals.reportValidity();
 		}
 		/** Like the native method: a non-empty message makes the element invalid (`customError`). */
@@ -77,9 +77,11 @@ export function setFormValue(host: HTMLElement, value: string | FormData | null)
 
 /**
  * Dispatches a bubbling, composed event from the host element. With `cancelable`, returns false
- * when a listener called `preventDefault()`.
+ * when a listener called `preventDefault()`. A form element updates its form value and validity first (they
+ * otherwise follow with the next flush): a listener may read `FormData` or submit the form at once (#248).
  */
 export function emit(host: HTMLElement, type: string, detail?: unknown, cancelable = false): boolean {
+	(host as FormHost).kernSync?.();
 	return host.dispatchEvent(new CustomEvent(type, { detail, bubbles: true, composed: true, cancelable }));
 }
 

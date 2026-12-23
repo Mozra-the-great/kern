@@ -40,7 +40,7 @@
 	 * @prop noAnnounce The error given as `error` is not announced (no `role="alert"`); the page announces it itself. Messages for refused files are never announced.
 	 */
 	import FileDrop from '../lib/components/FileDrop.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
+	import { formAssociated, emit } from './form.js';
 	import { formControl, inShadow } from './control.svelte.js';
 	let {
 		label,
@@ -84,15 +84,17 @@
 		configurable: true,
 		writable: true
 	});
+	/** One entry per file. */
+	function formValue(): FormData | null {
+		const data = new FormData();
+		if (name) for (const f of files) data.append(name, f);
+		return name && files.length && !dispatch ? data : null;
+	}
 	formControl(host, {
+		value: formValue,
 		anchor: () => inShadow<HTMLButtonElement>(host, 'button'),
 		probe: () => ({ attrs: { type: 'file', required: required && !dispatch }, value: files.length > 0 ? 'x' : '' }),
 		disabled: () => disabled
-	});
-	$effect(() => {
-		const data = new FormData();
-		if (name) for (const f of files) data.append(name, f);
-		setFormValue(host, name && files.length && !dispatch ? data : null);
 	});
 	$effect(() => {
 		const r = () => {

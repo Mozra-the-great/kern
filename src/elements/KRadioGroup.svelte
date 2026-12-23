@@ -20,18 +20,18 @@
 	 * @event change {string} The picked value (user input only, not when value/options are set).
 	 */
 	import RadioGroup from '../lib/components/RadioGroup.svelte';
-	import { formAssociated, setFormValue, emit } from './form.js';
+	import { formAssociated, emit } from './form.js';
 	import { formControl, inShadow } from './control.svelte.js';
 	let { label = '', options = [], value = $bindable(''), name, inline = false, error, required = false } = $props();
 	const host = $host();
 	formControl(host, {
+		value: () => value || null,
 		anchor: () =>
 			inShadow<HTMLInputElement>(host, 'input[type="radio"]:checked') ??
 			inShadow<HTMLInputElement>(host, 'input[type="radio"]:not(:disabled)'),
 		probe: () => ({ attrs: { type: 'radio', required }, value: value ? 'on' : '' })
 	});
 	const initial = value;
-	$effect(() => setFormValue(host, value || null));
 	$effect(() => {
 		const r = () => (value = initial);
 		host.addEventListener('k-reset', r);
