@@ -48,7 +48,13 @@
 	const host = $host();
 	const native = forwardAttributes(host, INPUT_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input');
-	formControl(host, { value: () => value ?? '', anchor: control, control, watch: () => [value, required, type], disabled: () => disabled });
+	const field = formControl(host, {
+		value: () => value ?? '',
+		anchor: control,
+		control,
+		watch: () => [value, required, type],
+		disabled: () => disabled
+	});
 	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
@@ -63,7 +69,7 @@
 	{type}
 	{placeholder}
 	{required}
-	{disabled}
+	disabled={field.disabled}
 	{autocomplete}
 	{inputmode}
 	{...native.current}

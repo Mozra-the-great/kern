@@ -293,6 +293,10 @@
 		expanded = false;
 		if (refocus) calBtn?.focus();
 	}
+	// Disabled while open: the calendar must not stay usable.
+	$effect.pre(() => {
+		if (disabled) expanded = false;
+	});
 	function pick(d: Date) {
 		if (!inRange(d)) return;
 		invalidInput = false;

@@ -44,7 +44,7 @@
 	const host = $host();
 	const native = forwardAttributes(host, SELECT_ATTRS);
 	const control = () => inShadow<HTMLSelectElement>(host, 'select');
-	formControl(host, {
+	const field = formControl(host, {
 		value: () => value ?? '',
 		anchor: control,
 		control,
@@ -65,7 +65,7 @@
 	{placeholder}
 	{name}
 	{required}
-	{disabled}
+	disabled={field.disabled}
 	{...native.current}
 	onchange={() => emit(host, 'change', value)}
 />

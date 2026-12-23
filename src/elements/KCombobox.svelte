@@ -45,7 +45,7 @@
 		toggleLabel
 	} = $props();
 	const host = $host();
-	formControl(host, {
+	const field = formControl(host, {
 		value: () => value ?? '',
 		anchor: () => inShadow<HTMLInputElement>(host, 'input[role="combobox"]'),
 		probe: () => ({ attrs: { required }, value: value ?? '' }),
@@ -64,7 +64,7 @@
 	{placeholder}
 	{name}
 	{required}
-	{disabled}
+	disabled={field.disabled}
 	{allowCustom}
 	{noResults}
 	{toggleLabel}

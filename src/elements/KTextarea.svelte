@@ -45,7 +45,13 @@
 	const host = $host();
 	const native = forwardAttributes(host, TEXTAREA_ATTRS);
 	const control = () => inShadow<HTMLTextAreaElement>(host, 'textarea');
-	formControl(host, { value: () => value ?? '', anchor: control, control, watch: () => [value, required], disabled: () => disabled });
+	const field = formControl(host, {
+		value: () => value ?? '',
+		anchor: control,
+		control,
+		watch: () => [value, required],
+		disabled: () => disabled
+	});
 	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
@@ -60,7 +66,7 @@
 	{placeholder}
 	{rows}
 	{required}
-	{disabled}
+	disabled={field.disabled}
 	{autosize}
 	{...native.current}
 	onchange={() => emit(host, 'change', value)}

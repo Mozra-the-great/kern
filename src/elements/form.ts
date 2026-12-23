@@ -5,6 +5,8 @@ export interface FormHost extends HTMLElement {
 	kernCustomValidity?: string | undefined;
 	/** Set by `formControl()`: applies pending prop changes and updates the form value and the validity now. */
 	kernSync?: (() => void) | undefined;
+	/** Set by `disabledState()`: takes the new state of `:disabled` (own attribute or a disabled <fieldset> around the element). */
+	kernDisabled?: ((disabled: boolean) => void) | undefined;
 	/** Set by `resetWithForm()`: the value of the first mount, which a form reset restores. */
 	kernInitial?: { value: unknown } | undefined;
 }
@@ -24,10 +26,15 @@ export function formAssociated(Base: typeof HTMLElement) {
 		kernCustomValidity = '';
 		// Assigned later by `formControl()`; `declare` emits no field, so nothing resets it.
 		declare kernSync?: (() => void) | undefined;
+		declare kernDisabled?: ((disabled: boolean) => void) | undefined;
 		declare kernInitial?: { value: unknown } | undefined;
 		constructor() {
 			super();
 			this.internals = this.attachInternals();
+		}
+		/** The browser calls it whenever `:disabled` changes for the element, whatever the cause (#253). */
+		formDisabledCallback(disabled: boolean) {
+			this.kernDisabled?.(disabled);
 		}
 		formResetCallback() {
 			this.dispatchEvent(new CustomEvent('k-reset'));

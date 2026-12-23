@@ -91,7 +91,7 @@
 		if (name) for (const f of files) data.append(name, f);
 		return name && files.length && !dispatch ? data : null;
 	}
-	formControl(host, {
+	const field = formControl(host, {
 		value: formValue,
 		anchor: () => inShadow<HTMLButtonElement>(host, 'button'),
 		probe: () => ({ attrs: { type: 'file', required: required && !dispatch }, value: files.length > 0 ? 'x' : '' }),
@@ -118,7 +118,7 @@
 	{maxSize}
 	{mode}
 	{required}
-	{disabled}
+	disabled={field.disabled}
 	{dropLabel}
 	{buttonLabel}
 	{removeLabel}

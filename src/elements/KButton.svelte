@@ -24,10 +24,12 @@
 	 * Button, or a link with `href` (also `target`, `rel`, `download`). A disabled or loading link stays
 	 * a link without href and with `aria-disabled="true"`. `size="icon"` is a square for an icon: give
 	 * it a `label`. While `loading`, a polite status text is announced (`loading-label`, default "Loading").
+	 * A disabled `<fieldset>` disables the button, but not a link, as with native ones.
 	 * @prop label Accessible name of the inner button or link, for content that is only an icon.
 	 */
 	import Button from '../lib/components/Button.svelte';
 	import { formAssociated, type FormHost } from './form.js';
+	import { disabledState } from './control.svelte.js';
 	let {
 		variant,
 		size,
@@ -44,6 +46,7 @@
 		label
 	} = $props();
 	const host = $host();
+	const state = disabledState(host, () => disabled);
 	// The inner <button> lives in the shadow root, so it cannot submit the page's form itself.
 	function onclick() {
 		const form = (host as FormHost).internals?.form ?? null;
@@ -61,7 +64,7 @@
 	{wide}
 	{loading}
 	{loadingLabel}
-	{disabled}
+	disabled={href ? disabled : state.current}
 	{href}
 	{target}
 	{rel}

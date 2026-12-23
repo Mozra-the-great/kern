@@ -193,6 +193,10 @@
 		expanded = false;
 		active = -1;
 	}
+	// Disabled while open: the suggestions must not stay usable.
+	$effect.pre(() => {
+		if (disabled) closeList();
+	});
 	function move(stepBy: 1 | -1) {
 		const n = filtered.length;
 		if (!n) return;

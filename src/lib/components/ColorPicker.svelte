@@ -200,6 +200,12 @@
 		commit();
 		if (refocus) btn?.focus();
 	}
+	// Disabled while open: the panel must not stay usable. No `commit()` here: `onchange` is for user input only.
+	$effect.pre(() => {
+		if (!disabled) return;
+		expanded = false;
+		dragging = false;
+	});
 	function onPanelKey(e: KeyboardEvent) {
 		if (e.key === 'Escape') {
 			e.preventDefault();

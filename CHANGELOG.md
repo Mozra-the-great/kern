@@ -23,6 +23,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `RadioGroup` and `<k-radio-group>`: `disabled` turns the whole group off (#253). Until now the attribute on the element only took
+  it out of the form, the options stayed usable.
+
+### Changed
+- `PinInput`, `CodeField`, `<k-pin-input>` and `<k-code-field>`: a code that `onchange` (`change`) rewrites is no longer reported by
+  `oncomplete` (`complete`), see Fixed. An app that normalises the value there (e.g. to upper case) and waits for `oncomplete` handles
+  the full code in `onchange` instead.
+
+### Fixed
+- A `<fieldset disabled>` disables the inner controls of every form element and of `<k-button>`, as with native controls (#253): on
+  the first render, after a move, in nested fieldsets, not in the first `<legend>`. The element's own `disabled` stays as the page set
+  it and applies again once the fieldset is enabled. A `<k-button href>` is a link and stays usable there, like a native one.
+- `DatePicker`, `ColorPicker`, `Combobox` and `TagInput` (and their elements) close an open popup when they become disabled; it stayed
+  usable before. The drag highlight of `FileDrop` and the hover preview of `Rating` end as well.
+- `oncomplete` of `PinInput` and `CodeField` (elements: `complete`) fires only if the value is still the entered code after `onchange`
+  (`change`); it reported the old code when the handler had cleared or replaced the value (#254).
+- `PinInput`: the last typed character no longer stays in its box when `onchange` clears the value at once.
+
 ## [0.19.0] - 2026-12-23
 
 ### Added

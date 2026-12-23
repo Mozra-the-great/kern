@@ -24,7 +24,7 @@
 	 * autocomplete="one-time-code". A partly filled code is invalid; `required` rejects an empty one.
 	 * `value` is deliberately not reflected: a typed code has no place in an attribute of the page.
 	 * @event change {string} The code so far.
-	 * @event complete {string} The code, once every box is filled.
+	 * @event complete {string} The code, once every box is filled; not when a `change` listener cleared or replaced it.
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */
 	import PinInput from '../lib/components/PinInput.svelte';
@@ -47,7 +47,7 @@
 	// `name` is declared for the property and its attribute only. The inner component would keep the code in a hidden input
 	// (whose value is an attribute) for it; the element itself submits the value.
 	const host = $host();
-	formControl(host, {
+	const field = formControl(host, {
 		value: () => value ?? '',
 		anchor: () => inShadow<HTMLInputElement>(host, 'input.box:not(.filled)') ?? inShadow<HTMLInputElement>(host, 'input.box'),
 		probe: () => ({ attrs: { required, pattern: `.{${Math.max(1, Math.floor(Number(length) || 6))}}` }, value: value ?? '' }),
@@ -66,7 +66,7 @@
 	{type}
 	{mask}
 	{required}
-	{disabled}
+	disabled={field.disabled}
 	{digitLabel}
 	onchange={(v) => emit(host, 'change', v)}
 	oncomplete={(v) => emit(host, 'complete', v)}

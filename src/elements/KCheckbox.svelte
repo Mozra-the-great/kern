@@ -36,7 +36,7 @@
 	const host = $host();
 	const native = forwardAttributes(host, CHECK_ATTRS);
 	const control = () => inShadow<HTMLInputElement>(host, 'input');
-	formControl(host, {
+	const field = formControl(host, {
 		value: () => (checked ? value : null),
 		anchor: control,
 		control,
@@ -53,7 +53,7 @@
 	{hint}
 	{name}
 	{value}
-	{disabled}
+	disabled={field.disabled}
 	{required}
 	{...native.current}
 	onchange={() => emit(host, 'change', checked)}

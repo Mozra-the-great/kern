@@ -7,7 +7,8 @@
 			name: { type: 'String', reflect: true },
 			inline: { type: 'Boolean' },
 			error: { type: 'String' },
-			required: { type: 'Boolean' }
+			required: { type: 'Boolean' },
+			disabled: { type: 'Boolean', reflect: true }
 		},
 		extend: formAssociated
 	}}
@@ -22,16 +23,26 @@
 	import RadioGroup from '../lib/components/RadioGroup.svelte';
 	import { formAssociated, emit } from './form.js';
 	import { formControl, inShadow, resetWithForm } from './control.svelte.js';
-	let { label = '', options = [], value = $bindable(''), name, inline = false, error, required = false } = $props();
+	let { label = '', options = [], value = $bindable(''), name, inline = false, error, required = false, disabled = false } = $props();
 	const host = $host();
-	formControl(host, {
+	const field = formControl(host, {
 		value: () => value || null,
 		anchor: () =>
 			inShadow<HTMLInputElement>(host, 'input[type="radio"]:checked') ??
 			inShadow<HTMLInputElement>(host, 'input[type="radio"]:not(:disabled)'),
-		probe: () => ({ attrs: { type: 'radio', required }, value: value ? 'on' : '' })
+		probe: () => ({ attrs: { type: 'radio', required }, value: value ? 'on' : '' }),
+		disabled: () => disabled
 	});
 	resetWithForm(host, value, (initial) => (value = initial));
 </script>
 
-<RadioGroup {label} {options} bind:value {name} {inline} {error} onchange={(v: string) => emit(host, 'change', v)} />
+<RadioGroup
+	{label}
+	{options}
+	bind:value
+	{name}
+	{inline}
+	{error}
+	disabled={field.disabled}
+	onchange={(v: string) => emit(host, 'change', v)}
+/>

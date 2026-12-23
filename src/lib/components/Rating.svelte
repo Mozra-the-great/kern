@@ -57,7 +57,7 @@
 		el.addEventListener('pointerleave', leave);
 		return () => el.removeEventListener('pointerleave', leave);
 	});
-	const shown = $derived(hover || current);
+	const shown = $derived((!disabled && hover) || current);
 
 	function text(v: number): string {
 		const n = Math.round(v * 10) / 10;

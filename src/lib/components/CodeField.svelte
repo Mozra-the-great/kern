@@ -34,7 +34,7 @@
 		class?: string | undefined;
 		/** Called when the digits change by user input. */
 		onchange?: ((value: string) => void) | undefined;
-		/** Called when user input fills the last cell (again after a change of a full code). */
+		/** Called when user input fills the last cell (again after a change of a full code), after `onchange` and only if `value` is still that code. */
 		oncomplete?: ((value: string) => void) | undefined;
 	}
 	let {
@@ -109,7 +109,8 @@
 		if (next !== digits) {
 			value = next;
 			onchange?.(next);
-			if (next.length === count) oncomplete?.(next);
+			// `onchange` may have cleared or replaced the value.
+			if (next.length === count && digits === next) oncomplete?.(next);
 		}
 		// A bound value may refuse the change.
 		write(el, digits, caret);

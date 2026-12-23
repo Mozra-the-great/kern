@@ -40,7 +40,7 @@
 		starLabel
 	} = $props();
 	const host = $host();
-	formControl(host, {
+	const field = formControl(host, {
 		value: () => (!readonly && value > 0 ? String(value) : null),
 		anchor: () =>
 			inShadow<HTMLInputElement>(host, 'input[type="radio"]:checked') ?? inShadow<HTMLInputElement>(host, 'input[type="radio"]'),
@@ -58,7 +58,7 @@
 	bind:value
 	{max}
 	{readonly}
-	{disabled}
+	disabled={field.disabled}
 	{name}
 	{required}
 	{starLabel}

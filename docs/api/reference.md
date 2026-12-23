@@ -245,7 +245,7 @@ Svelte: `import { Button } from '@mozra-the-great/kern'` · Element: `<k-button>
 
 Quelle: [`Button.svelte`](../../src/lib/components/Button.svelte), [`KButton.svelte`](../../src/elements/KButton.svelte)
 
-Button, or a link with `href` (also `target`, `rel`, `download`). A disabled or loading link stays a link without href and with `aria-disabled="true"`. `size="icon"` is a square for an icon: give it a `label`. While `loading`, a polite status text is announced (`loading-label`, default "Loading").
+Button, or a link with `href` (also `target`, `rel`, `download`). A disabled or loading link stays a link without href and with `aria-disabled="true"`. `size="icon"` is a square for an icon: give it a `label`. While `loading`, a polite status text is announced (`loading-label`, default "Loading"). A disabled `<fieldset>` disables the button, but not a link, as with native ones.
 
 ### Svelte: Props
 
@@ -699,7 +699,7 @@ Weitere Attribute aus `Omit< HTMLInputAttributes, 'value' \| 'onchange' \| 'type
 | Prop | Typ | Beschreibung |
 | --- | --- | --- |
 | `onchange` | `(value: string) => void` | Called when the digits change by user input. |
-| `oncomplete` | `(value: string) => void` | Called when user input fills the last cell (again after a change of a full code). |
+| `oncomplete` | `(value: string) => void` | Called when user input fills the last cell (again after a change of a full code), after `onchange` and only if `value` is still that code. |
 
 ### Element: Attribute und Properties
 
@@ -728,7 +728,7 @@ Formular-assoziiert (`ElementInternals`), wie ein natives Feld: `form`, `validit
 | Ereignis | `detail` | Beschreibung |
 | --- | --- | --- |
 | `change` | `string` | The digits so far, after user input. |
-| `complete` | `string` | The code, once user input fills the last cell. |
+| `complete` | `string` | The code, once user input fills the last cell; not when a `change` listener cleared or replaced it. |
 
 ### Element: Slots
 
@@ -2591,7 +2591,7 @@ One-time code: `length` boxes, `type` numeric or alphanumeric. The first box has
 | Prop | Typ | Beschreibung |
 | --- | --- | --- |
 | `onchange` | `(value: string) => void` | Called when the value changes by user input. |
-| `oncomplete` | `(value: string) => void` | Called when every box is filled. |
+| `oncomplete` | `(value: string) => void` | Called when every box is filled, after `onchange` and only if `value` is still that code. |
 
 ### Element: Attribute und Properties
 
@@ -2617,7 +2617,7 @@ Formular-assoziiert (`ElementInternals`), wie ein natives Feld: `form`, `validit
 | Ereignis | `detail` | Beschreibung |
 | --- | --- | --- |
 | `change` | `string` | The code so far. |
-| `complete` | `string` | The code, once every box is filled. |
+| `complete` | `string` | The code, once every box is filled; not when a `change` listener cleared or replaced it. |
 
 ### Element: Slots
 
@@ -2834,6 +2834,7 @@ Group of radio buttons in a fieldset. `required` needs a choice.
 | `value` (`bind:`) | `string` |  |  |
 | `name` | `string` |  |  |
 | `inline` | `boolean` | `false` | Lay options out in a row. |
+| `disabled` | `boolean` | `false` | Disables every option. |
 | `error` | `string` |  |  |
 | `class` | `string` | `''` |  |
 
@@ -2854,6 +2855,7 @@ Group of radio buttons in a fieldset. `required` needs a choice.
 | `inline` | `inline` | `boolean` | `false` | Lay options out in a row. |
 | `error` | `error` | `string` |  |  |
 | `required` | `required` | `boolean` | `false` |  |
+| `disabled` | `disabled` (gespiegelt) | `boolean` | `false` | Disables every option. |
 
 Formular-assoziiert (`ElementInternals`), wie ein natives Feld: `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()`, `setCustomValidity()` und die Attribute `form` (Id des Formulars) und `autofocus`.
 

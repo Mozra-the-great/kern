@@ -474,7 +474,7 @@
 					"customElement": true,
 					"tagName": "k-button",
 					"name": "KButtonElement",
-					"description": "Button, or a link with `href` (also `target`, `rel`, `download`). A disabled or loading link stays a link without href and with `aria-disabled=\"true\"`. `size=\"icon\"` is a square for an icon: give it a `label`. While `loading`, a polite status text is announced (`loading-label`, default \"Loading\").",
+					"description": "Button, or a link with `href` (also `target`, `rel`, `download`). A disabled or loading link stays a link without href and with `aria-disabled=\"true\"`. `size=\"icon\"` is a square for an icon: give it a `label`. While `loading`, a polite status text is announced (`loading-label`, default \"Loading\"). A disabled `<fieldset>` disables the button, but not a link, as with native ones.",
 					"superclass": {
 						"name": "HTMLElement"
 					},
@@ -2374,7 +2374,7 @@
 							"type": {
 								"text": "CustomEvent<string>"
 							},
-							"description": "The code, once user input fills the last cell."
+							"description": "The code, once user input fills the last cell; not when a `change` listener cleared or replaced it."
 						}
 					],
 					"slots": []
@@ -9298,7 +9298,7 @@
 							"type": {
 								"text": "CustomEvent<string>"
 							},
-							"description": "The code, once every box is filled."
+							"description": "The code, once every box is filled; not when a `change` listener cleared or replaced it."
 						}
 					],
 					"slots": []
@@ -9884,6 +9884,16 @@
 						},
 						{
 							"kind": "field",
+							"name": "disabled",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "disabled",
+							"reflects": true
+						},
+						{
+							"kind": "field",
 							"name": "form",
 							"type": {
 								"text": "HTMLFormElement | null"
@@ -10011,6 +10021,14 @@
 							},
 							"default": "false",
 							"fieldName": "required"
+						},
+						{
+							"name": "disabled",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "disabled"
 						},
 						{
 							"name": "autofocus",

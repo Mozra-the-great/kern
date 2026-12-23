@@ -43,6 +43,22 @@ export function forwardAttributes<const N extends NativeAttr>(
 	};
 }
 
+/**
+ * Whether the element is disabled: by its own `disabled` or by a <fieldset disabled> around it (#253). The browser knows the
+ * second part (nested fieldsets, the first <legend>, moves in the document) and reports it to `formDisabledCallback()`. The
+ * own property is only read, so it stays as the page set it. For the inner control; `formControl()` returns the same.
+ */
+export function disabledState(host: HTMLElement, own: () => boolean): { readonly current: boolean } {
+	// Includes the own attribute, which follows the property only with the next flush: hence the `||`.
+	let matched = $state(host.matches(':disabled'));
+	(host as FormHost).kernDisabled = (disabled) => (matched = disabled);
+	return {
+		get current() {
+			return own() || matched;
+		}
+	};
+}
+
 type ConstraintControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 export type ProbeAttrs = Record<string, string | number | boolean | null | undefined>;
 
@@ -61,8 +77,8 @@ export interface FormControlConfig {
 	probe?: () => { attrs: ProbeAttrs; value: string };
 	/** Reactive reads that should re-check validity when they change (value, required …). */
 	watch?: () => unknown;
-	/** A disabled control is barred from constraint validation. */
-	disabled?: () => boolean;
+	/** The element's own `disabled`. A disabled control, also one in a disabled <fieldset>, is barred from constraint validation. */
+	disabled: () => boolean;
 }
 
 const FLAGS = [
@@ -105,15 +121,17 @@ function probeControl({ attrs, value }: { attrs: ProbeAttrs; value: string }): H
  * `form.reportValidity()`, `:invalid`/`:user-invalid` and the submit-time check work like
  * on native fields. Also keeps the submitted value current, honours `autofocus` on the host and
  * `setCustomValidity()`, and submits the form on Enter in a one-line text field (implicit-submit.ts).
+ * Returns the state for the `disabled` prop of the inner control (see `disabledState()`).
  */
-export function formControl(host: HTMLElement, config: FormControlConfig): void {
+export function formControl(host: HTMLElement, config: FormControlConfig): { readonly disabled: boolean } {
 	const internals = (host as FormHost).internals;
+	const disabled = disabledState(host, config.disabled);
 	let queued = false;
 
 	function update() {
 		queued = false;
 		if (!internals) return;
-		if (config.disabled?.()) {
+		if (disabled.current) {
 			internals.setValidity({});
 			return;
 		}
@@ -164,7 +182,7 @@ export function formControl(host: HTMLElement, config: FormControlConfig): void 
 
 	$effect(() => {
 		config.watch?.();
-		config.disabled?.();
+		void disabled.current;
 		config.probe?.();
 		schedule();
 	});
@@ -195,6 +213,11 @@ export function formControl(host: HTMLElement, config: FormControlConfig): void 
 		if (!host.hasAttribute('autofocus')) return;
 		queueMicrotask(() => config.anchor()?.focus());
 	});
+	return {
+		get disabled() {
+			return disabled.current;
+		}
+	};
 }
 
 /**

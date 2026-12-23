@@ -173,6 +173,43 @@ describe('CodeField: typing and pasting', () => {
 		expect(marked('active')).toEqual([]);
 	});
 
+	// #254
+	it.each([
+		['keeps', undefined, [['1234']], '1234'],
+		['reformats', '12-34', [['1234']], '1234'],
+		['clears', '', [], ''],
+		['replaces', '9876', [], '9876']
+	])('oncomplete sees the value after onchange: a parent that %s the code', async (_, next, completed, shown) => {
+		const user = userEvent.setup();
+		const oncomplete = vi.fn();
+		const props = reactive<{
+			label: string;
+			length: number;
+			value: string | undefined;
+			onchange: (v: string) => void;
+			oncomplete: typeof oncomplete;
+		}>({
+			label: 'Code',
+			length: 4,
+			value: undefined,
+			onchange: (v) => {
+				if (next !== undefined && v === '1234') props.value = next;
+			},
+			oncomplete
+		});
+		render(CodeField, { props });
+		await user.tab();
+		await user.keyboard('1234');
+		await flush();
+		expect(oncomplete.mock.calls).toEqual(completed);
+		expect(props.value).toBe(next ?? '1234');
+		expect(digits()).toBe(shown);
+		expect(input().value).toBe(shown);
+		// the next code completes again
+		await user.paste('5555');
+		expect(oncomplete).toHaveBeenLastCalledWith('5555');
+	});
+
 	it.each(['123 456', '123-456', '１２３４５６', 'Code: 123456!', '12345678'])('pasting %j fills the code', async (text) => {
 		const user = userEvent.setup();
 		const oncomplete = vi.fn();

@@ -58,7 +58,7 @@
 		invalidText
 	} = $props();
 	const host = $host();
-	formControl(host, {
+	const field = formControl(host, {
 		value: () => value || null,
 		anchor: () => inShadow<HTMLElement>(host, noField ? '.swatch-btn' : 'input[type="text"]'),
 		probe: () => ({ attrs: { required: required && !noField }, value: value ?? '' }),
@@ -78,7 +78,7 @@
 	{swatches}
 	{name}
 	{required}
-	{disabled}
+	disabled={field.disabled}
 	{placeholder}
 	{pickerLabel}
 	{areaLabel}

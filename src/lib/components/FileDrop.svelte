@@ -228,6 +228,9 @@
 		(buttons && buttons.length ? buttons[Math.min(i, buttons.length - 1)] : pickControl())?.focus();
 	}
 
+	$effect.pre(() => {
+		if (disabled) dragging = false;
+	});
 	function dragenter(e: DragEvent) {
 		e.preventDefault();
 		dragDepth++;

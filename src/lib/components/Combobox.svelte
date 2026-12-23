@@ -124,6 +124,10 @@
 		expanded = false;
 		active = -1;
 	}
+	// Disabled while open: the list must not stay usable.
+	$effect.pre(() => {
+		if (disabled) closeList();
+	});
 	function choose(o: ComboboxOption) {
 		if (o.disabled) return;
 		setValue(o.value);

@@ -66,7 +66,7 @@
 		if (name) for (const t of tags) data.append(name, t);
 		return name && tags.length ? data : null;
 	}
-	formControl(host, {
+	const field = formControl(host, {
 		value: formValue,
 		anchor: () => inShadow<HTMLInputElement>(host, 'input[type="text"]'),
 		probe: () => ({ attrs: { required }, value: Array.isArray(value) && value.length > 0 ? 'x' : '' }),
@@ -84,7 +84,7 @@
 	{placeholder}
 	{name}
 	{required}
-	{disabled}
+	disabled={field.disabled}
 	{max}
 	{caseSensitive}
 	{suggestions}
