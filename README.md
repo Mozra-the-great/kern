@@ -456,13 +456,36 @@ Browsers am inneren Feld. Jedes Formular-Element hat `validity`, `validationMess
 `checkValidity()`, `reportValidity()` und `setCustomValidity()` wie ein natives Feld.
 NumberInput und DatePicker prüfen `min`/`max`, RadioGroup (neu: `required`), Rating, Combobox,
 ColorPicker, TagInput (mindestens ein Schlagwort) und FileDrop `required`; ein halb gefüllter
-PinInput oder CodeField ist ungültig. Nach `el.value = …` sind `el.validity` und `el.checkValidity()` sofort aktuell;
+PinInput oder CodeField ist ungültig, ebenso Text, der kein Datum, keine Farbe oder keine Zahl ist (nächster Abschnitt). Nach `el.value = …` sind `el.validity` und `el.checkValidity()` sofort aktuell;
 `form.checkValidity()` im selben Task sieht die Änderung erst nach einem Mikrotask.
 `form.reset()` setzt alle Felder auf ihren Anfangswert zurück. Wird ein Element entfernt und später wieder eingefügt, behält es
 die Eingabe; der Anfangswert bleibt der vom ersten Einfügen.
 
 In den Ereignissen der Formular-Elemente (`change`, `input`, `complete`, `files`) sind Formularwert und Gültigkeit schon
 aktuell: `new FormData(form)`, `form.checkValidity()` und `form.requestSubmit()` sehen im Handler den gemeldeten Wert.
+
+**Ungültiger Text macht das Feld ungültig** ([#252](https://github.com/Mozra-the-great/kern/issues/252)), wie das native `badInput`:
+Solange in DatePicker, ColorPicker oder NumberInput etwas steht, das kein Datum (oder eins außerhalb von `min`/`max`), keine Farbe
+oder keine Zahl ist, blockiert der Browser das Absenden, egal ob per Button, Enter oder `requestSubmit()`, auch bei optionalen Feldern
+und schon beim Tippen. Ein leeres optionales Feld ist gültig. Das gilt für die Svelte-Komponenten in einem nativen `<form>`
+(`setCustomValidity` am sichtbaren Textfeld) und für die Elemente (`validity.badInput`). Die Meldung kommt aus dem Katalog
+(`invalidText`, bei der Zahl auch `minText` und `maxText`) und lässt sich per Prop ersetzen.
+
+- **DatePicker, ColorPicker:** Beim Übernehmen (Verlassen des Feldes, Enter) wird der Wert bei ungültigem Text wie bisher leer und der
+  Fehler sichtbar. Gültiger Text, der beim Absenden noch nicht übernommen ist, wird vorher übernommen: `onchange` (`change`) kommt
+  vor `submit`; lehnt der Handler den Wert ab, prüft der Browser noch einmal. Eine Farbe, die die App setzt und die keine ist (`value="red"`), wird angezeigt und ist ebenfalls ungültig.
+- **NumberInput:** Der Wert bleibt bei Text, der keine Zahl ist, die letzte gültige Zahl. Verlassen des Feldes und Enter zeigen sie wieder an und
+  ziehen eine Zahl außerhalb von `min`/`max` auf die Grenze (Maximum 10: aus 500 wird 10). Ersetzt das den getippten Text, wird
+  nicht im selben Zug abgeschickt: Enter zeigt die neue Zahl, erst das nächste Enter sendet. Beim Klick auf den Absende-Button genauso:
+  Das Verlassen des Feldes setzt die neue Zahl noch vor dem Klick ein (`onchange` läuft), der Klick selbst wird mit der
+  Begründung blockiert, der nächste sendet. Wer das Feld mit Tab verlässt, hat die Zahl gesehen; danach wird normal gesendet.
+- **Die Sperre endet**, wenn der Text korrigiert oder geleert wird, ein anderer Wert von außen kommt, im Popup gewählt wird oder das Formular
+  zurückgesetzt wird. Denselben Wert noch einmal zu setzen (`''`, wenn er schon leer ist) ändert nichts, der Text bleibt stehen; sonst
+  würde ein Framework, das den gemeldeten Wert zurückschreibt, ihn löschen. Zum Leeren dient dann `form.reset()`.
+- **`form.reset()`** verwirft die Eingabe: Die Svelte-Komponenten zeigen wieder den zuletzt übernommenen Wert (ihn selbst zurückzusetzen ist
+  Sache der App), die Elemente den Anfangswert.
+- **Werte der App** prüfen gegen `min`/`max` nur die Elemente; die Svelte-Komponenten prüfen, was der Nutzer tippt.
+- **Mit `novalidate`** prüft niemand: Datum und Farbe werden bei ungültigem Text leer gesendet, NumberInput sendet die letzte Zahl.
 
 **Enter schickt das Formular ab**, nach denselben Regeln wie bei nativen Feldern: Enter klickt den ersten Absende-Button des
 Formulars (`<button>`, `<input type="submit">` oder `<k-button type="submit">`, auch über `form="id"` verbunden). Ist der
@@ -476,7 +499,7 @@ Option wählt oder ein Schlagwort hinzufügt, gleich das halb ausgefüllte Formu
 | Element | Enter im Textfeld |
 |---|---|
 | `k-input`, `k-pin-input`, `k-code-field` | schickt ab |
-| `k-number-input`, `k-date-picker`, `k-color-picker` | übernimmt den getippten Text und schickt ab; ist er kein Datum, keine Farbe oder keine Zahl, erscheint der Fehler (bei der Zahl der letzte Wert) und nichts wird gesendet; im Kalender und im Farbfeld-Panel bleibt Enter Auswahl oder Klick |
+| `k-number-input`, `k-date-picker`, `k-color-picker` | übernimmt den getippten Text und schickt ab; ist er kein Datum, keine Farbe oder keine Zahl, erscheint der Fehler (bei der Zahl der letzte Wert) und nichts wird gesendet, ebenso wenn eine Zahl auf `min`/`max` gezogen wird; im Kalender und im Farbfeld-Panel bleibt Enter Auswahl oder Klick |
 | `k-combobox` | bei offener Liste oder getipptem Text: übernimmt die Option oder den Text; sonst schickt es ab |
 | `k-tag-input` | mit Text oder markiertem Vorschlag: fügt das Schlagwort hinzu; im leeren Feld schickt es ab |
 | `k-textarea` | neue Zeile |

@@ -793,7 +793,7 @@ Svelte: `import { ColorPicker } from '@mozra-the-great/kern'` · Element: `<k-co
 
 Quelle: [`ColorPicker.svelte`](../../src/lib/components/ColorPicker.svelte), [`KColorPicker.svelte`](../../src/elements/KColorPicker.svelte)
 
-Colour field with a picker popup. `swatches`: JSON list of hex strings or {"value","label"} objects.
+Colour field with a picker popup. `swatches`: JSON list of hex strings or {"value","label"} objects. Text that is not a colour makes the field invalid (`badInput`).
 
 ### Svelte: Props
 
@@ -817,7 +817,7 @@ Colour field with a picker popup. `swatches`: JSON list of hex strings or {"valu
 | `hueLabel` | `string` | Katalog `colorPicker.hueLabel` |  |
 | `alphaLabel` | `string` | Katalog `colorPicker.alphaLabel` |  |
 | `swatchesLabel` | `string` | Katalog `colorPicker.swatchesLabel` |  |
-| `invalidText` | `string` | Katalog `colorPicker.invalidText` | Shown when the typed text is not a hex colour. |
+| `invalidText` | `string` | Katalog `colorPicker.invalidText` | Shown when the typed text is not a hex colour; also the browser's message when the form is submitted with it. |
 | `describe` | `((hsv: Hsv) => string)` | `describeColor` | Names a colour for screen readers; default: short English names ("dark blue"). |
 | `id` | `string` |  |  |
 | `class` | `string` | `''` |  |
@@ -850,7 +850,7 @@ Colour field with a picker popup. `swatches`: JSON list of hex strings or {"valu
 | `hue-label` | `hueLabel` | `string` | Katalog `colorPicker.hueLabel` (wie ColorPicker) |  |
 | `alpha-label` | `alphaLabel` | `string` | Katalog `colorPicker.alphaLabel` (wie ColorPicker) |  |
 | `swatches-label` | `swatchesLabel` | `string` | Katalog `colorPicker.swatchesLabel` (wie ColorPicker) |  |
-| `invalid-text` | `invalidText` | `string` | Katalog `colorPicker.invalidText` (wie ColorPicker) | Shown when the typed text is not a hex colour. |
+| `invalid-text` | `invalidText` | `string` | Katalog `colorPicker.invalidText` (wie ColorPicker) | Shown when the typed text is not a hex colour; also the browser's message when the form is submitted with it. |
 
 Formular-assoziiert (`ElementInternals`), wie ein natives Feld: `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()`, `setCustomValidity()` und die Attribute `form` (Id des Formulars) und `autofocus`.
 
@@ -1256,7 +1256,7 @@ Svelte: `import { DatePicker } from '@mozra-the-great/kern'` · Element: `<k-dat
 
 Quelle: [`DatePicker.svelte`](../../src/lib/components/DatePicker.svelte), [`KDatePicker.svelte`](../../src/elements/KDatePicker.svelte)
 
-Date field with a calendar popup. `value`, `min` and `max` are ISO dates (yyyy-mm-dd); `min`/`max`/`required` are validated.
+Date field with a calendar popup. `value`, `min` and `max` are ISO dates (yyyy-mm-dd); `min`/`max`/`required` are validated; typed text that is not a date in range makes the field invalid (`badInput`).
 
 ### Svelte: Props
 
@@ -1278,7 +1278,7 @@ Date field with a calendar popup. `value`, `min` and `max` are ISO dates (yyyy-m
 | `calendarLabel` | `string` | Katalog `datePicker.calendarLabel` | Name of the calendar button and dialog. |
 | `prevMonthLabel` | `string` | Katalog `datePicker.prevMonthLabel` |  |
 | `nextMonthLabel` | `string` | Katalog `datePicker.nextMonthLabel` |  |
-| `invalidText` | `string` | Katalog `datePicker.invalidText` | Shown when the typed text is not a date or is out of range. |
+| `invalidText` | `string` | Katalog `datePicker.invalidText` | Shown when the typed text is not a date or is out of range; also the browser's message when the form is submitted with it. |
 | `id` | `string` |  |  |
 | `class` | `string` | `''` |  |
 
@@ -1308,7 +1308,7 @@ Date field with a calendar popup. `value`, `min` and `max` are ISO dates (yyyy-m
 | `calendar-label` | `calendarLabel` | `string` | Katalog `datePicker.calendarLabel` (wie DatePicker) | Name of the calendar button and dialog. |
 | `prev-month-label` | `prevMonthLabel` | `string` | Katalog `datePicker.prevMonthLabel` (wie DatePicker) |  |
 | `next-month-label` | `nextMonthLabel` | `string` | Katalog `datePicker.nextMonthLabel` (wie DatePicker) |  |
-| `invalid-text` | `invalidText` | `string` | Katalog `datePicker.invalidText` (wie DatePicker) | Shown when the typed text is not a date or is out of range. |
+| `invalid-text` | `invalidText` | `string` | Katalog `datePicker.invalidText` (wie DatePicker) | Shown when the typed text is not a date or is out of range; also the browser's message when the form is submitted with it. |
 
 Formular-assoziiert (`ElementInternals`), wie ein natives Feld: `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()`, `setCustomValidity()` und die Attribute `form` (Id des Formulars) und `autofocus`.
 
@@ -2362,7 +2362,7 @@ Svelte: `import { NumberInput } from '@mozra-the-great/kern'` · Element: `<k-nu
 
 Quelle: [`NumberInput.svelte`](../../src/lib/components/NumberInput.svelte), [`KNumberInput.svelte`](../../src/elements/KNumberInput.svelte)
 
-Number field with step buttons. `format`: Intl.NumberFormat options as JSON, e.g. format='{"style":"currency","currency":"EUR"}'. `min`/`max`/`required` are validated; `step` is the arrow increment, not a constraint.
+Number field with step buttons. `format`: Intl.NumberFormat options as JSON, e.g. format='{"style":"currency","currency":"EUR"}'. `min`/`max`/`required` are validated; `step` is the arrow increment, not a constraint. Text that is not a number makes the field invalid (`badInput`).
 
 ### Svelte: Props
 
@@ -2385,6 +2385,9 @@ Number field with step buttons. `format`: Intl.NumberFormat options as JSON, e.g
 | `placeholder` | `string` |  |  |
 | `decrementLabel` | `string` | Katalog `numberInput.decrementLabel` | Accessible names of the step buttons. |
 | `incrementLabel` | `string` | Katalog `numberInput.incrementLabel` |  |
+| `invalidText` | `string` |  | The browser's message when the form is submitted while the text is not a number. |
+| `minText` | `string` |  | The same for a typed number under `min`; `{min}` is replaced. |
+| `maxText` | `string` |  | The same for a typed number over `max`; `{max}` is replaced. |
 | `id` | `string` |  |  |
 | `class` | `string` | `''` |  |
 
@@ -2415,6 +2418,9 @@ Number field with step buttons. `format`: Intl.NumberFormat options as JSON, e.g
 | `placeholder` | `placeholder` | `string` |  |  |
 | `decrement-label` | `decrementLabel` | `string` | Katalog `numberInput.decrementLabel` (wie NumberInput) | Accessible names of the step buttons. |
 | `increment-label` | `incrementLabel` | `string` | Katalog `numberInput.incrementLabel` (wie NumberInput) |  |
+| `invalid-text` | `invalidText` | `string` |  | The browser's message when the form is submitted while the text is not a number. |
+| `min-text` | `minText` | `string` |  | The same for a typed number under `min`; `{min}` is replaced. |
+| `max-text` | `maxText` | `string` |  | The same for a typed number over `max`; `{max}` is replaced. |
 
 Formular-assoziiert (`ElementInternals`), wie ein natives Feld: `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()`, `setCustomValidity()` und die Attribute `form` (Id des Formulars) und `autofocus`.
 

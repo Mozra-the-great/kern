@@ -2512,7 +2512,7 @@
 					"customElement": true,
 					"tagName": "k-color-picker",
 					"name": "KColorPickerElement",
-					"description": "Colour field with a picker popup. `swatches`: JSON list of hex strings or {\"value\",\"label\"} objects.",
+					"description": "Colour field with a picker popup. `swatches`: JSON list of hex strings or {\"value\",\"label\"} objects. Text that is not a colour makes the field invalid (`badInput`).",
 					"superclass": {
 						"name": "HTMLElement"
 					},
@@ -4526,7 +4526,7 @@
 					"customElement": true,
 					"tagName": "k-date-picker",
 					"name": "KDatePickerElement",
-					"description": "Date field with a calendar popup. `value`, `min` and `max` are ISO dates (yyyy-mm-dd); `min`/`max`/`required` are validated.",
+					"description": "Date field with a calendar popup. `value`, `min` and `max` are ISO dates (yyyy-mm-dd); `min`/`max`/`required` are validated; typed text that is not a date in range makes the field invalid (`badInput`).",
 					"superclass": {
 						"name": "HTMLElement"
 					},
@@ -8217,7 +8217,7 @@
 					"customElement": true,
 					"tagName": "k-number-input",
 					"name": "KNumberInputElement",
-					"description": "Number field with step buttons. `format`: Intl.NumberFormat options as JSON, e.g. format='{\"style\":\"currency\",\"currency\":\"EUR\"}'. `min`/`max`/`required` are validated; `step` is the arrow increment, not a constraint.",
+					"description": "Number field with step buttons. `format`: Intl.NumberFormat options as JSON, e.g. format='{\"style\":\"currency\",\"currency\":\"EUR\"}'. `min`/`max`/`required` are validated; `step` is the arrow increment, not a constraint. Text that is not a number makes the field invalid (`badInput`).",
 					"superclass": {
 						"name": "HTMLElement"
 					},
@@ -8367,6 +8367,30 @@
 								"text": "string | undefined"
 							},
 							"attribute": "increment-label"
+						},
+						{
+							"kind": "field",
+							"name": "invalidText",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "invalid-text"
+						},
+						{
+							"kind": "field",
+							"name": "minText",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "min-text"
+						},
+						{
+							"kind": "field",
+							"name": "maxText",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "max-text"
 						},
 						{
 							"kind": "field",
@@ -8568,6 +8592,27 @@
 								"text": "string"
 							},
 							"fieldName": "incrementLabel"
+						},
+						{
+							"name": "invalid-text",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "invalidText"
+						},
+						{
+							"name": "min-text",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "minText"
+						},
+						{
+							"name": "max-text",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "maxText"
 						},
 						{
 							"name": "autofocus",

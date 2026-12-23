@@ -17,7 +17,10 @@
 			readonly: { type: 'Boolean' },
 			placeholder: { type: 'String' },
 			decrementLabel: { type: 'String', attribute: 'decrement-label' },
-			incrementLabel: { type: 'String', attribute: 'increment-label' }
+			incrementLabel: { type: 'String', attribute: 'increment-label' },
+			invalidText: { type: 'String', attribute: 'invalid-text' },
+			minText: { type: 'String', attribute: 'min-text' },
+			maxText: { type: 'String', attribute: 'max-text' }
 		},
 		extend: formAssociated
 	}}
@@ -27,7 +30,7 @@
 	/**
 	 * Number field with step buttons. `format`: Intl.NumberFormat options as JSON, e.g.
 	 * format='{"style":"currency","currency":"EUR"}'. `min`/`max`/`required` are validated;
-	 * `step` is the arrow increment, not a constraint.
+	 * `step` is the arrow increment, not a constraint. Text that is not a number makes the field invalid (`badInput`).
 	 * @prop format {Intl.NumberFormatOptions}
 	 * @prop value {number | null}
 	 * @event change {number | null} The committed number, or null when the field is empty.
@@ -53,7 +56,10 @@
 		readonly = false,
 		placeholder,
 		decrementLabel,
-		incrementLabel
+		incrementLabel,
+		invalidText,
+		minText,
+		maxText
 	} = $props();
 	const host = $host();
 	const field = formControl(host, {
@@ -86,5 +92,8 @@
 	{placeholder}
 	{decrementLabel}
 	{incrementLabel}
+	{invalidText}
+	{minText}
+	{maxText}
 	onchange={(v) => emit(host, 'change', v)}
 />

@@ -1,3 +1,5 @@
+import type { TypedTextHost } from '../lib/components/typed-text.svelte.js';
+
 /** A form-associated kern host: `formAssociated()` attaches the internals in its constructor. */
 export interface FormHost extends HTMLElement {
 	internals?: ElementInternals | undefined;
@@ -9,6 +11,10 @@ export interface FormHost extends HTMLElement {
 	kernDisabled?: ((disabled: boolean) => void) | undefined;
 	/** Set by `resetWithForm()`: the value of the first mount, which a form reset restores. */
 	kernInitial?: { value: unknown } | undefined;
+	/** Set by `formControl()`: the text field whose text the value may not hold (date, colour, number). */
+	kernTyped?: TypedTextHost | undefined;
+	/** Typed text of a removed element, and the value next to it; `formControl()` puts it back. */
+	kernKept?: { text: string; value: unknown } | undefined;
 }
 
 /** Props the user changes. Those that are not reflected would be lost when the element is removed and inserted again. */
@@ -28,6 +34,8 @@ export function formAssociated(Base: typeof HTMLElement) {
 		declare kernSync?: (() => void) | undefined;
 		declare kernDisabled?: ((disabled: boolean) => void) | undefined;
 		declare kernInitial?: { value: unknown } | undefined;
+		declare kernTyped?: TypedTextHost | undefined;
+		declare kernKept?: { text: string; value: unknown } | undefined;
 		constructor() {
 			super();
 			this.internals = this.attachInternals();
@@ -50,6 +58,11 @@ export function formAssociated(Base: typeof HTMLElement) {
 			for (const prop of USER_PROPS) {
 				const current = props[prop];
 				if (current !== undefined) props[prop] = current;
+			}
+			// Not mounted (inserted and moved on in one task): what was kept before still counts.
+			if (this.kernTyped) {
+				const text = this.kernTyped.field?.text;
+				this.kernKept = text === undefined ? undefined : { text, value: props.value };
 			}
 			(Base.prototype as { disconnectedCallback?: () => void }).disconnectedCallback?.call(this);
 		}

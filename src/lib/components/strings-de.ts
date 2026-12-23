@@ -114,7 +114,13 @@ export const de: KernBundle = {
 	marquee: { pauseLabel: 'Anhalten', playLabel: 'Fortsetzen' },
 	modal: { closeLabel: 'Schließen', bodyLabel: 'Scrollbarer Inhalt' },
 	navbar: { label: 'Hauptnavigation', menuLabel: 'Menü' },
-	numberInput: { decrementLabel: 'Verringern', incrementLabel: 'Erhöhen' },
+	numberInput: {
+		decrementLabel: 'Verringern',
+		incrementLabel: 'Erhöhen',
+		invalidText: 'Zahl eingeben.',
+		minText: 'Zahl ab {min} eingeben.',
+		maxText: 'Zahl bis höchstens {max} eingeben.'
+	},
 	onlineStatus: {
 		offlineTitle: 'Keine Verbindung',
 		offlineText: 'Einige Funktionen sind erst mit Verbindung wieder verfügbar.',

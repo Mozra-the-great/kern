@@ -26,13 +26,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 - `RadioGroup` and `<k-radio-group>`: `disabled` turns the whole group off (#253). Until now the attribute on the element only took
   it out of the form, the options stayed usable.
+- `NumberInput` and `<k-number-input>`: `invalidText`, `minText` and `maxText` (`invalid-text`, `min-text`, `max-text`; catalogue
+  `numberInput`), the browser's messages for text that is not a number or a number out of range (#252).
 
 ### Changed
+- **BREAKING:** `DatePicker`, `ColorPicker`, `NumberInput` and their elements: text that is not a date in range, a colour or a number makes
+  the field invalid, like the native `badInput` (#252). The form is no longer submitted with it, by the button, Enter or
+  `requestSubmit()`, also when the field is optional; before, the button sent an empty date or colour. This holds in a native `<form>`
+  and for the elements (`validity.badInput`), from the first key on. To submit anyway, use `novalidate`. A value from the app that
+  `ColorPicker` shows and that is no colour (`value="red"`) counts too.
+- `NumberInput`: a number that is replaced when it is committed (clamped to `min`/`max`, or the last number after invalid text) is shown
+  before it is submitted (#252). Enter shows it and the next Enter submits; a click on the submit button does the same.
+- `DatePicker` and `ColorPicker`: typed text that is not committed yet when the form is submitted (`requestSubmit()` without leaving the
+  field) is taken over first, with `onchange` (`change`) before `submit`. The old value was sent before. If the handler rejects it,
+  the browser checks the form again.
 - `PinInput`, `CodeField`, `<k-pin-input>` and `<k-code-field>`: a code that `onchange` (`change`) rewrites is no longer reported by
   `oncomplete` (`complete`), see Fixed. An app that normalises the value there (e.g. to upper case) and waits for `oncomplete` handles
   the full code in `onchange` instead.
 
 ### Fixed
+- `DatePicker`, `ColorPicker` and `NumberInput` after `form.reset()`: a Svelte component in a native form shows its bound value again (the
+  field looked empty while the value was still submitted), an element drops typed text also when its value did not change (#252).
+- `DatePicker` and `ColorPicker`: retyping the text from before the edit after an error takes the value over on blur and clears the error;
+  the browser fires no `change` there, so the value stayed empty (#252).
+- `<k-date-picker>` and `<k-color-picker>` that are removed and inserted again keep typed text that is not in the value (#252).
 - A `<fieldset disabled>` disables the inner controls of every form element and of `<k-button>`, as with native controls (#253): on
   the first render, after a move, in nested fieldsets, not in the first `<legend>`. The element's own `disabled` stays as the page set
   it and applies again once the fieldset is enabled. A `<k-button href>` is a link and stays usable there, like a native one.

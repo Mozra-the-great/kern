@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { formatLocale, strings } from './strings.svelte.js';
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import Field from './Field.svelte';
 	import { anchorTo, activeElementOf, eventWithin } from './anchor.js';
+	import { leftField, typedText, type TextProblem } from './typed-text.svelte.js';
 
 	interface Props {
 		label?: string | undefined;
@@ -30,7 +31,7 @@
 		calendarLabel?: string | undefined;
 		prevMonthLabel?: string | undefined;
 		nextMonthLabel?: string | undefined;
-		/** Shown when the typed text is not a date or is out of range. */
+		/** Shown when the typed text is not a date or is out of range; also the browser's message when the form is submitted with it. */
 		invalidText?: string | undefined;
 		id?: string | undefined;
 		/** Called when the user commits a new value. */
@@ -210,10 +211,14 @@
 	}
 
 	let text = $state('');
+	/** The user edited the text and the value does not hold it: not committed yet, or not a date. */
+	let typed = $state(false);
 	let invalidInput = $state(false);
 	let expanded = $state(false);
 	let focusDate = $state(today());
 	let box: HTMLElement | undefined = $state();
+	let input: HTMLInputElement | undefined = $state();
+	let hidden: HTMLInputElement | undefined = $state();
 	let calBtn: HTMLButtonElement | undefined = $state();
 	let dialog: HTMLElement | undefined = $state();
 	let grid: HTMLElement | undefined = $state();
@@ -221,14 +226,72 @@
 	let nextBtn: HTMLButtonElement | undefined = $state();
 
 	// Show the formatted value when the value or the locale changes.
-	let syncedKey: string | undefined;
-	$effect.pre(() => {
-		const key = `${value ?? ''}\u0000${loc}`;
-		if (key === syncedKey) return;
-		syncedKey = key;
-		text = format(parseIso(value));
+	let syncedValue: string | undefined;
+	let syncedLoc: string | undefined;
+	/** True when the text was replaced. */
+	function follow(): boolean {
+		const v = value ?? '';
+		if (v === syncedValue && loc === syncedLoc) return false;
+		// Another language alone does not drop what the user typed.
+		const keep = v === syncedValue && untrack(() => typed);
+		syncedValue = v;
+		syncedLoc = loc;
+		if (!keep) show();
+		return !keep;
+	}
+	/** The text of the value, in place of whatever was typed. */
+	function show() {
+		typed = false;
 		invalidInput = false;
+		text = format(parseIso(value));
+	}
+	$effect.pre(() => void follow());
+
+	/** The ISO date the edited text stands for, '' for none; undefined while nothing is edited. */
+	const typedIso = $derived.by(() => {
+		if (!typed) return undefined;
+		const d = parseText(text);
+		return d && inRange(d) ? toIso(d) : '';
 	});
+	const mark = typedText(
+		{
+			get problem(): TextProblem | undefined {
+				if (typedIso !== '' || !text.trim()) return undefined;
+				return { flag: 'badInput', message: invalidText || strings().datePicker.invalidText };
+			},
+			get value() {
+				return typedIso;
+			},
+			get text() {
+				// Not next to a value that came from outside and is not shown yet.
+				return typed && (value ?? '') === syncedValue ? text : undefined;
+			},
+			get sent() {
+				return value ?? '';
+			},
+			edit() {
+				typed = true;
+			},
+			commit() {
+				if (!typed) return false;
+				commitText();
+				return true;
+			},
+			discard() {
+				show();
+				mark();
+				return text;
+			},
+			restore(kept) {
+				text = kept;
+				typed = true;
+				invalidInput = !!text.trim() && !typedIso;
+				mark();
+			}
+		},
+		() => input,
+		() => hidden
+	);
 
 	const viewYear = $derived(focusDate.getUTCFullYear());
 	const viewMonth = $derived(focusDate.getUTCMonth());
@@ -255,26 +318,34 @@
 	function setValue(v: string) {
 		if (v === (value ?? '')) return;
 		// The text was set by the caller; keep the sync effect from overwriting it.
-		syncedKey = `${v}\u0000${loc}`;
+		syncedValue = v;
 		value = v;
+		mark();
 		onchange?.(v);
 	}
 	/** Takes over the typed text; false when it is not a date in range. */
 	function commitText(): boolean {
-		if (!text.trim()) {
-			invalidInput = false;
-			setValue('');
+		// A value the page set in this very task wins over the text.
+		if (follow()) {
+			mark();
 			return true;
 		}
 		const d = parseText(text);
-		if (d && inRange(d)) {
+		if (!text.trim()) {
+			typed = false;
+			invalidInput = false;
+			setValue('');
+		} else if (d && inRange(d)) {
+			typed = false;
 			invalidInput = false;
 			setValue(toIso(d));
 			text = format(d);
 		} else {
+			typed = true;
 			invalidInput = true;
 			setValue('');
 		}
+		mark();
 		return !invalidInput;
 	}
 	async function focusCell() {
@@ -299,9 +370,11 @@
 	});
 	function pick(d: Date) {
 		if (!inRange(d)) return;
+		typed = false;
 		invalidInput = false;
 		setValue(toIso(d));
 		text = format(d);
+		mark();
 		closeCalendar(true);
 	}
 	function moveFocus(d: Date) {
@@ -389,6 +462,7 @@
 	{#snippet children({ describedby, invalid })}
 		<div class="k-date" class:invalid class:disabled bind:this={box}>
 			<input
+				bind:this={input}
 				id={inputId}
 				type="text"
 				bind:value={text}
@@ -400,6 +474,10 @@
 				{required}
 				{disabled}
 				onchange={commitText}
+				onblur={(e) => {
+					// The browser fires no `change` when the text is the one before the edit again.
+					if (typed && leftField(e)) commitText();
+				}}
 				onkeydown={onInputKey}
 			/>
 			<button
@@ -417,7 +495,7 @@
 					<rect x="3" y="4.5" width="14" height="12.5" rx="1.5" /><path d="M3 8.5h14M7 2.5v4M13 2.5v4" />
 				</svg>
 			</button>
-			{#if name}<input type="hidden" {name} {disabled} value={value ?? ''} />{/if}
+			{#if name}<input bind:this={hidden} type="hidden" {name} {disabled} value={value ?? ''} />{/if}
 		</div>
 		{#if expanded}
 			<div

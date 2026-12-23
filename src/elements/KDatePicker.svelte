@@ -26,7 +26,7 @@
 <script lang="ts">
 	/**
 	 * Date field with a calendar popup. `value`, `min` and `max` are ISO dates (yyyy-mm-dd);
-	 * `min`/`max`/`required` are validated.
+	 * `min`/`max`/`required` are validated; typed text that is not a date in range makes the field invalid (`badInput`).
 	 * @event change {string} The chosen ISO date, or "" when cleared.
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */

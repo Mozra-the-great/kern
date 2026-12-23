@@ -89,7 +89,7 @@ Die Formular-Elemente sind echte Formularfelder über `ElementInternals`:
   Validierung“); `preventDefault()` in `onKeyDown` verhindert das.
 - In `onchange` und `oncomplete` sind Formularwert und Gültigkeit schon aktuell, `form.requestSubmit()` geht also direkt.
   Setzt der `onchange`-Handler eines Einmalcodes den State auf einen anderen Wert, kommt kein `complete`.
-- `required`, `pattern`, `minlength`, `min`/`max` blockieren das Absenden; `onSubmit` läuft nur, wenn alles gültig ist.
+- `required`, `pattern`, `minlength`, `min`/`max` und Text, der kein Datum, keine Farbe oder keine Zahl ist, blockieren das Absenden; `onSubmit` läuft nur, wenn alles gültig ist.
 - `disabled` nimmt ein Feld aus Validierung und Versand; `form="id"` verbindet ein Feld außerhalb des `<form>`.
   `<fieldset disabled={busy}>` sperrt alle Felder darin, ohne deren `disabled` zu ändern.
 - Reset: `<k-button type="reset">` oder `form.reset()` setzt jedes Element auf seinen Anfangswert, ohne Ereignis;
