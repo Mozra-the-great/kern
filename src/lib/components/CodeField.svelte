@@ -283,7 +283,7 @@
 
 <Field {label} {hint} {error} {announce} {keepHint} {required} for={inputId} class={cls}>
 	{#snippet children({ describedby, invalid })}
-		<div class="k-code-field" class:long={count > 10} bind:this={field}>
+		<div class="k-code-field" class:long={count > 10} translate="no" bind:this={field}>
 			<input
 				{...rest}
 				bind:this={input}

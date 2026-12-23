@@ -1028,10 +1028,15 @@ Einfügen, Rückgängig, Auswahl und Cursor sind die des Browsers, und Autofill 
   Regel, `novalidate` am Formular schaltet sie ab.
 - `inputmode="numeric"` und `autocomplete="one-time-code"` sind Vorgaben und überschreibbar. Weitere Attribute und Ereignisse gehen ans
   `<input>` wie bei `Input`; `maxlength`, `type` und `placeholder` nicht, weil sie das Einfügen oder die Zellen stören würden.
-- `onchange(digits)` und `oncomplete(digits)` laufen nur bei Nutzereingaben.
+- `onchange(digits)` und `oncomplete(digits)` laufen nur bei Nutzereingaben. Formularwert und Gültigkeit sind dann schon aktuell, das
+  Formular lässt sich also direkt aus `oncomplete` (Element: `complete`) mit `form.requestSubmit()` abschicken.
+- **Sicherheit:** Die Prüfung im Browser ist nur Komfort, der Server muss Länge und Format des Codes selbst prüfen. Der Code steht außer im
+  `<input>` auch als Text in den Zellen: Werkzeuge, die Sitzungen aufzeichnen (Session Replay), müssen die ganze Komponente
+  maskieren, nicht nur Eingabefelder.
 
 Element: `<k-code-field label="Einmalcode" name="otp" groups="3-3" required>`; `groups` auch als `"3 3"`, `"3,3"` oder als Property
-`[3, 3]`. Ereignisse `change` und `complete` mit den Ziffern als `detail`.
+`[3, 3]`. Ereignisse `change` und `complete` mit den Ziffern als `detail`. `value` wird bewusst nicht ins Attribut
+gespiegelt, der Code steht also nicht im Markup des Elements; lesen über die Property `el.value`.
 
 ## Navigation und Inhalt: Abgleich mit stuffcloud und nagellacke
 

@@ -31,7 +31,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `inputmode="numeric"` and `autocomplete="one-time-code"` are defaults that can be overridden; `label`, `hint`, `error`, `announce`,
   `keepHint` and further input attributes work as in `Input`. A partly filled code is invalid for the browser (a `pattern` for
   exactly `length` digits), an empty one with `required`. `onchange` and `oncomplete` (element: `change` and `complete`) for user input
-  only. `PinInput` is unchanged and stays the choice for letters, hidden characters or a field per character.
+  only; form value and validity are current by then, so a listener can submit the form. `<k-code-field>` deliberately
+  does not reflect `value` to its attribute: a one-time code does not belong there. `PinInput` is unchanged and stays the choice for
+  letters, hidden characters or a field per character.
 
 ## [0.18.0] - 2026-12-09
 

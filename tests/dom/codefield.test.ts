@@ -306,6 +306,16 @@ describe('CodeField: typing and pasting', () => {
 });
 
 describe('CodeField: the value from outside', () => {
+	it('a number does not throw', () => {
+		render(CodeField, { props: { label: 'Code', value: 123456 as unknown as string } });
+		expect(input().value).toBe('123456');
+	});
+
+	it('page translation leaves the field alone', () => {
+		render(CodeField, { label: 'Code', value: '12' });
+		expect(cells()[0].closest('[translate="no"]')).not.toBeNull();
+	});
+
 	it('shows its digits without a callback and without writing it back', async () => {
 		const onchange = vi.fn();
 		const props = reactive<{ label: string; value: string | undefined; onchange: typeof onchange }>({

@@ -274,6 +274,92 @@ test.describe('form', () => {
 		expect(await log(page)).toEqual([]);
 	});
 
+	/** Submits from the handler of the event and records what each submit carried. */
+	async function submitOn(page: Page, type: 'change' | 'complete', novalidate = false): Promise<() => Promise<string[]>> {
+		await page.evaluate(
+			([t, off]) => {
+				const form = document.getElementById('f') as HTMLFormElement;
+				form.noValidate = off;
+				const sent: string[] = [];
+				(window as unknown as { sent: string[] }).sent = sent;
+				form.addEventListener('submit', () => sent.push(String(new FormData(form).get('otp'))));
+				document.getElementById('otp')?.addEventListener(t, () => form.requestSubmit());
+			},
+			[type, novalidate] as const
+		);
+		return () => page.evaluate(() => (window as unknown as { sent: string[] }).sent);
+	}
+
+	test('submitting from `complete` passes the validation and sends the full code', async ({ page }) => {
+		const sent = await submitOn(page, 'complete');
+		await input(page).focus();
+		await page.keyboard.type('123456');
+		expect(await sent()).toEqual(['123456']);
+	});
+
+	test('submitting from `complete` with novalidate sends the full code, from `change` each state', async ({ page }) => {
+		const sent = await submitOn(page, 'complete', true);
+		await input(page).focus();
+		await page.keyboard.type('123456');
+		expect(await sent()).toEqual(['123456']);
+		const each = await submitOn(page, 'change', true);
+		await page.keyboard.press('Backspace');
+		expect(await each()).toEqual(['12345']);
+	});
+
+	test('submitting from `complete` after a corrected last digit sends the new code', async ({ page }) => {
+		await input(page).focus();
+		await page.keyboard.type('123456');
+		const sent = await submitOn(page, 'complete');
+		await page.keyboard.press('Shift+ArrowLeft');
+		await page.keyboard.type('7');
+		expect(await sent()).toEqual(['123457']);
+	});
+
+	test('in `change` the element already has the new validity, in both directions', async ({ page }) => {
+		await page.evaluate(() => {
+			const el = document.getElementById('otp') as HTMLElement & { validity: ValidityState };
+			const seen: [string, boolean][] = [];
+			(window as unknown as { seen: unknown }).seen = seen;
+			// the form reads the internals, not the synchronising getters of the element
+			el.addEventListener('change', (e) => seen.push([(e as CustomEvent<string>).detail, el.matches(':valid')]));
+		});
+		await input(page).focus();
+		await page.keyboard.type('123456');
+		await page.keyboard.press('Backspace');
+		const seen = await page.evaluate(() => (window as unknown as { seen: [string, boolean][] }).seen);
+		expect(seen.slice(-3)).toEqual([
+			['12345', false],
+			['123456', true],
+			['12345', false]
+		]);
+	});
+
+	test('the code never shows up in the value attribute of the element; reset restores the initial value', async ({ page }) => {
+		await expect(page.locator('#otp')).not.toHaveAttribute('value');
+		await input(page).focus();
+		await page.keyboard.type('123456');
+		await expect(page.locator('#otp')).toHaveJSProperty('value', '123456');
+		await expect(page.locator('#otp')).not.toHaveAttribute('value');
+		await page.locator('#reset button').click();
+		await expect(input(page)).toHaveValue('');
+		await expect(page.locator('#otp')).toHaveJSProperty('value', '');
+		// one with a value from the markup, in the same form
+		await page.evaluate(() =>
+			document
+				.getElementById('f')
+				?.insertAdjacentHTML('beforeend', '<k-code-field id="preset" label="Preset" name="preset" value="123"></k-code-field>')
+		);
+		await input(page, 'preset').focus();
+		await page.keyboard.press('End');
+		await page.keyboard.type('456');
+		await expect(page.locator('#preset')).toHaveJSProperty('value', '123456');
+		await expect(page.locator('#preset')).toHaveAttribute('value', '123');
+		await page.locator('#reset button').click();
+		await expect(input(page, 'preset')).toHaveValue('123');
+		await expect(page.locator('#preset')).toHaveAttribute('value', '123');
+	});
+
 	test('a value from code reaches the cells and the form without an event; junk is not sent', async ({ page }) => {
 		const sent = await page.evaluate(async () => {
 			(document.getElementById('otp') as HTMLElement & { value: string }).value = '12 34-56 7';

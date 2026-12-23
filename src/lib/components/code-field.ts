@@ -9,12 +9,22 @@ export function codeLength(length: number | undefined): number {
 }
 
 /**
- * The digits 0-9 of a text, at most `max` of them. Full-width digits count as digits (NFKC); spaces,
- * hyphens and everything else are dropped.
+ * The digits 0-9 of a text, at most `max` of them. Full-width digits (Japanese keyboards) count; spaces,
+ * hyphens and everything else are dropped. Not NFKC, which also makes digits of "½", "①" and "m²".
  */
 export function codeDigits(text: string | null | undefined, max = Infinity): string {
-	const digits = (text ?? '').normalize('NFKC').replace(/[^0-9]/g, '');
+	// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-conversion -- plain-JS callers may pass a number
+	const digits = String(text ?? '')
+		.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+		.replace(/[^0-9]/g, '');
 	return digits.length > max ? digits.slice(0, max) : digits;
+}
+
+/** The `groups` of the element: "3-3", "3 3", "3,3" or the list itself (`codeBreaks` checks the numbers); else undefined. */
+export function parseCodeGroups(groups: unknown): readonly number[] | undefined {
+	if (typeof groups !== 'string') return Array.isArray(groups) ? (groups as readonly number[]) : undefined;
+	// One way to match each separator: optional spaces around an optional one would backtrack exponentially.
+	return /^\s*\d+(?:(?:\s*[-,]\s*|\s+)\d+)*\s*$/.test(groups) ? (groups.match(/\d+/g) ?? []).map(Number) : undefined;
 }
 
 /**

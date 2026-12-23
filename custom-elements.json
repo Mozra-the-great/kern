@@ -2012,7 +2012,7 @@
 					"customElement": true,
 					"tagName": "k-code-field",
 					"name": "KCodeFieldElement",
-					"description": "One-time code in one real text field, drawn as `length` cells: one label, one tab stop, one value. The form gets the digits only. A partly filled code is invalid; `required` rejects an empty one. For letters, hidden characters or a field per character use <k-pin-input>.",
+					"description": "One-time code in one real text field, drawn as `length` cells: one label, one tab stop, one value. The form gets the digits only. A partly filled code is invalid; `required` rejects an empty one. For letters, hidden characters or a field per character use <k-pin-input>. `value` is deliberately not reflected: a one-time code has no place in an attribute of the page.",
 					"superclass": {
 						"name": "HTMLElement"
 					},
@@ -2067,8 +2067,7 @@
 								"text": "string"
 							},
 							"default": "''",
-							"attribute": "value",
-							"reflects": true
+							"attribute": "value"
 						},
 						{
 							"kind": "field",

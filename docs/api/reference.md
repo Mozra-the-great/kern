@@ -673,7 +673,7 @@ Svelte: `import { CodeField } from '@mozra-the-great/kern'` · Element: `<k-code
 
 Quelle: [`CodeField.svelte`](../../src/lib/components/CodeField.svelte), [`KCodeField.svelte`](../../src/elements/KCodeField.svelte)
 
-One-time code in one real text field, drawn as `length` cells: one label, one tab stop, one value. The form gets the digits only. A partly filled code is invalid; `required` rejects an empty one. For letters, hidden characters or a field per character use &lt;k-pin-input>.
+One-time code in one real text field, drawn as `length` cells: one label, one tab stop, one value. The form gets the digits only. A partly filled code is invalid; `required` rejects an empty one. For letters, hidden characters or a field per character use &lt;k-pin-input>. `value` is deliberately not reflected: a one-time code has no place in an attribute of the page.
 
 ### Svelte: Props
 
@@ -710,7 +710,7 @@ Weitere Attribute aus `Omit< HTMLInputAttributes, 'value' \| 'onchange' \| 'type
 | `error` | `error` | `string` |  |  |
 | `no-announce` | `noAnnounce` | `boolean` | `false` | The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control. |
 | `keep-hint` | `keepHint` | `boolean` | `false` | Show the hint under the error instead of hiding it (both are referenced, the error first). |
-| `value` | `value` (gespiegelt) | `string` | `''` | The digits, without separators. Other characters in a value set from outside are not shown. |
+| `value` | `value` | `string` | `''` | The digits, without separators. Other characters in a value set from outside are not shown. |
 | `length` | `length` | `number` | `6` | Number of digits, 1 to 32. |
 | `groups` | `groups` | `string \| readonly number[]` |  | Sizes of the groups: "3-3" (also "3 3" or "3,3") or the property `[3, 3]`. They must be positive whole numbers with the sum `length`, otherwise all cells form one group. |
 | `name` | `name` (gespiegelt) | `string` |  |  |
