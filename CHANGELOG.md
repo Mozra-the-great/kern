@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-23
+
 ### Added
 - `CodeField` and `<k-code-field>` (#246): a one-time code in **one** real input, drawn as `length` cells (default 6) with optional
   `groups` (`[3, 3]` shows `000-000`, element `groups="3-3"`; the separator is decoration). One label, one tab stop, one value; paste,
@@ -52,6 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `DatePicker` and `ColorPicker`: Enter with text that is not a date in range or not a colour shows the error and no longer submits
   the form (the value is cleared, so the form would have been sent without it). `NumberInput`: Enter with text that is not a number
   puts the last number back and does not submit. This also holds for the Svelte components in a native form.
+- The elements bundles contain svelte 5.60.2 (was 5.59.2). The Svelte minimum for the components stays `^5.20.0`.
 
 ### Fixed
 - Enter in a one-line text field of a custom element submits the form, by the rules of a native field (#249): it clicks the
