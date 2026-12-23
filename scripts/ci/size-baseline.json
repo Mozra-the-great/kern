@@ -18,5 +18,17 @@
 	"Sticker on top of Mascot": {
 		"raw": 2877,
 		"gzip": 1197
+	},
+	"ThemeToggle (bundled)": {
+		"raw": 69745,
+		"gzip": 26684
+	},
+	"ThemeToggle with setSeason": {
+		"raw": 98203,
+		"gzip": 35223
+	},
+	"Mascot (bundled)": {
+		"raw": 50451,
+		"gzip": 18344
 	}
 }

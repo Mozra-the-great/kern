@@ -31,6 +31,7 @@ const EXEMPT: Record<string, string> = {
 	Reveal: 'an animation wrapper',
 	Scramble: 'text',
 	ScrollArea: 'a region whose focus ring is an outline (kept); scrollbars follow the system',
+	SeasonButton: 'text and the set icon; its button and switch are Popover and Switch, which carry the rules',
 	Stat: 'a bordered card of text; the delta has an arrow glyph',
 	StatusDot: 'a glyph whose shape (not its colour) carries the status',
 	Typewriter: 'text',

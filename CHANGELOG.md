@@ -43,6 +43,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `PinInput`, `CodeField`, `<k-pin-input>` and `<k-code-field>`: a code that `onchange` (`change`) rewrites is no longer reported by
   `oncomplete` (`complete`), see Fixed. An app that normalises the value there (e.g. to upper case) and waits for `oncomplete` handles
   the full code in `onchange` instead.
+- `ThemeToggle` no longer brings the season code (#257): an app that never imports `setSeason` does not load the date rules, the art
+  table, the facts, `Popover` and `Switch` for it (toggle alone 33.8 to 27.7 kB gzip with the Svelte runtime; a page that uses `Popover`
+  anyway saves about 3 kB). They come with `setSeason` now, so the season button is still there in the same render, on the server and at
+  hydration too; nothing changes in the API or the markup. `elements/theme-toggle` shrinks as well (53 to 39 kB), `elements/season` brings
+  the button (51 to 62 kB). An app with `setSeason` and no `ThemeToggle` grows by the button (2.5 kB in an app that uses other overlays, up to
+  10 kB in a minimal one). If another kern copy sets the season (`window.kern.season.set` next to the Svelte package), the toggle loads the button as a
+  chunk, so it shows one request later and not in a server render; call `setSeason` from the package the toggle comes from to avoid that.
+- `Mascot`, `SeasonDecor` and `seasons.ts` no longer bring the English theme texts (#257).
 
 ### Fixed
 - `NumberInput` and `<k-number-input>`: text is read as the number it shows, or as none, never as another one (#260). With an English

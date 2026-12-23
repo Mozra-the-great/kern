@@ -55,6 +55,8 @@ export default defineConfig(({ mode }) => ({
 		emptyOutDir: true,
 		target: 'es2022',
 		// Art and other assets stay files: a data: URI is blocked by img-src 'self' (consumer guide, "Bundler").
-		assetsInlineLimit: 0
+		assetsInlineLimit: 0,
+		// index.html mounts every component; toggle.html is an app with nothing but a ThemeToggle (#257).
+		rollupOptions: { input: { index: `${root}index.html`, toggle: `${root}toggle.html` } }
 	}
 }));

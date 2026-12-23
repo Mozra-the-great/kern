@@ -420,7 +420,7 @@ idempotent), dann lädt die Seite aber zwei Kopien der Laufzeit; besser einen We
 | 1 Element (button) | 85 kB | 26 kB |
 
 CI misst die Größen (`npm run size`) und schlägt fehl, wenn eine um mehr als 10 % über
-`scripts/ci/size-baseline.json` wächst. Dazu gehören ein gebündelter `Sticker` allein (Vite, aus `dist/`, minifiziert: 16,0 kB gzip mit Svelte 5.59.2, 12,2 kB mit 5.58) und eine lazy geladene Seite mit `Sticker` in einer App, deren Shell schon `Mascot` und `CODE_ART` hat (1,2 kB gzip, #208); beide dürfen weder Kategorie-Tabellen noch eine eigene Kopie der Raster oder Namen enthalten.
+`scripts/ci/size-baseline.json` wächst. Dazu gehören ein gebündelter `Sticker` allein (Vite, aus `dist/`, minifiziert: 16,0 kB gzip mit Svelte 5.59.2, 12,2 kB mit 5.58) und eine lazy geladene Seite mit `Sticker` in einer App, deren Shell schon `Mascot` und `CODE_ART` hat (1,2 kB gzip, #208); beide dürfen weder Kategorie-Tabellen noch eine eigene Kopie der Raster oder Namen enthalten. Außerdem `ThemeToggle` ohne und mit `setSeason` und `Mascot` (#257, nur was die Seite sofort lädt): ohne `setSeason` darf kein Saison-Code dabei sein, mit `setSeason` darf der Saison-Knopf keinen weiteren Request brauchen.
 
 **Tag-Präfix und Kollisionen:** Das Präfix `k-` ist für kern reserviert und fest (Svelte kompiliert
 jede Element-Klasse einmal, und eine Klasse lässt sich nur unter einem Namen registrieren). Die
@@ -870,6 +870,15 @@ davon.
   kern.themeTexts.set(kern.themeTexts.de); // die Fakten auf Deutsch; die Set-Namen kommen mit kern.strings.set(kern.strings.de)
 </script>
 ```
+
+**Was ins Bundle kommt.** Den Code der Saison (Datumsregeln, Art-Tabelle, Fakten, die Karte mit `Popover` und `Switch`)
+bringt der Import von `setSeason` mit. Eine App mit `ThemeToggle`, die `setSeason` nie importiert, lädt ihn nicht; ihr Build
+enthält nur einen getrennten Chunk (`season-kit`), den die Seite nicht anfordert. Mit `setSeason` steht der Saison-Knopf im selben Render, auch
+im Server-Render und beim Hydrieren. Der Chunk ist für einen Fall da: Eine andere kern-Kopie auf der Seite setzt die Saison
+(etwa `window.kern.season.set` neben dem Svelte-Paket). Dann lädt `ThemeToggle` ihn nach, und der Knopf erscheint einen
+Request später, im Server-Render nicht; wer das vermeiden will, ruft `setSeason` aus derselben Kopie auf wie der Toggle. Lädt
+der Chunk nicht, bleibt der einfache Schalter. Bei den Custom Elements gilt dasselbe: `elements/theme-toggle` kommt ohne
+Saison, `elements/season` bringt sie mit.
 
 **Mit Bundler** (jede Datei bekommt ihre eigene URL) ist `base` eine Funktion vom Pfad unter `assets/code/` zur URL:
 
@@ -1763,7 +1772,7 @@ npm run test:types                # Element-Typen gegen eine strikte React-19-Fi
 npm run test:consumer             # Svelte-App mit strengen TS-Flags gegen dist/ (nach dem Build)
 npm run check:dts                 # kein `any` und keine veränderlichen Listen-Props in den veröffentlichten .d.ts (nach dem Build)
 npm run check:html                # kein {@html}/innerHTML in src/lib und src/elements
-npm run size                      # Größenbudget der Custom Elements und eines gebündelten Sticker (nach dem Build)
+npm run size                      # Größenbudget der Custom Elements und gebündelter Komponenten: Sticker, ThemeToggle, Mascot (nach dem Build)
 npm run test:mascot               # Playwright: <k-mascot> unter strenger CSP (nach npm run build)
 npm run assets:check              # Marken-Grafiken gegen assets/*/manifest.json (Drift- und SVG-Check)
 npm run docs:api                  # API-Referenz docs/api/reference.md neu erzeugen (nach Änderungen an Props, Ereignissen, Kommentaren)

@@ -578,6 +578,60 @@ test.describe('CodeField in a native form (#246)', () => {
 	}
 });
 
+// The production build of an app with nothing but a ThemeToggle: the season code is a chunk nobody asks for, unless
+// another kern copy on the page sets a season on the shared store.
+test.describe('ThemeToggle without setSeason (#257)', () => {
+	const SEASON_KEY = 'kern.season';
+	const foreignSeason = (page: Page): Promise<void> =>
+		page.evaluate((key) => {
+			const store = (globalThis as unknown as Record<symbol, { update(next: object): void }>)[Symbol.for(key)];
+			store?.update({ choice: 'pride', day: { set: 'pride', candles: 0 } });
+		}, SEASON_KEY);
+	/** Every script and stylesheet the page asks for, by file name. */
+	function requests(page: Page): string[] {
+		const files: string[] = [];
+		page.on('request', (r) => {
+			if (/\.(js|css)$/.test(new URL(r.url()).pathname)) files.push(new URL(r.url()).pathname.split('/').at(-1) ?? '');
+		});
+		return files;
+	}
+	const seasonFile = /season-kit-(?!slot)|SeasonButton|Popover/;
+
+	test('loads no season code; a season from another copy brings the button, styled, without a violation', async ({ page }) => {
+		const files = requests(page);
+		const report = await open(page, '/toggle.html', 'code');
+		await settle(page, report);
+		expect(files.length).toBeGreaterThan(0);
+		expect(files.filter((f) => seasonFile.test(f))).toEqual([]);
+		const before = files.length;
+		await foreignSeason(page);
+		const trigger = page.getByRole('button', { name: 'Pride (season)' });
+		await expect(trigger).toBeVisible();
+		expect(files.slice(before).some((f) => seasonFile.test(f))).toBe(true);
+		await expect(trigger.locator('..')).toHaveCSS('display', 'flex');
+		await trigger.click();
+		await expect(page.getByRole('switch', { name: 'Show decorations' })).toBeVisible();
+		expect(all(await settle(page, report))).toEqual([]);
+	});
+
+	test('works on as a theme toggle when the season chunk does not load', async ({ page }) => {
+		const report = await open(page, '/toggle.html', 'code');
+		let blocked = 0;
+		await page.route(/\.js$/, (route) => {
+			blocked++;
+			return route.abort();
+		});
+		await foreignSeason(page);
+		await expect.poll(() => blocked).toBeGreaterThan(0);
+		await settle(page, report);
+		await expect(page.getByRole('button')).toHaveCount(1);
+		await page.getByRole('button', { name: 'Dark mode' }).click();
+		await expect(page.locator('html')).toHaveAttribute('data-theme', 'code-light');
+		expect(report.errors).toEqual([]);
+		expect(report.violations).toEqual([]);
+	});
+});
+
 test.describe('strict CSP: the check itself', () => {
 	test('canary: a static style attribute in a component template is reported, so the check fails', async ({ page }) => {
 		const report = await open(page, '/canary/index.html', 'code');

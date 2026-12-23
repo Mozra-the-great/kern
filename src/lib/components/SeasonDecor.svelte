@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { CODE_ART, type CodeArt } from './code-art.js';
-	import { cssUrl, seasonArtUrl } from './season.js';
+	import { cssUrl, seasonArtUrl } from './season-art.js';
 	import { season } from './season.svelte.js';
 	import { seasonArtOf } from './seasons.js';
 
