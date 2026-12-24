@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-24
+
 ### Added
 - `RadioGroup` and `<k-radio-group>`: `disabled` turns the whole group off (#253). Until now the attribute on the element only took
   it out of the form, the options stayed usable.
