@@ -22,6 +22,11 @@ export interface NumberText {
 /** Digits with whatever may stand between them; the second one also takes a leading decimal separator ("$.50"). */
 const RUNS = [/\d(?:[\d .,'٬٫]*\d)?/, /[.,٫]\d(?:[\d .,'٬٫]*\d)?/];
 
+/** The invisible marks for the writing direction that formatters put around a sign or a currency. */
+const MARKS = /[\u061c\u200e\u200f]/g;
+/** One of them inside a number: there it can make the browser show the digits in another order. */
+const MARK_INSIDE = /\d[\s.,'’ʼ٬٫]*[\u061c\u200e\u200f][\s.,'’ʼ٬٫\u061c\u200e\u200f]*\d/;
+
 /** `n` times ten to the power of `k`, without the error of a multiplication. */
 function scale(n: number, k: number): number {
 	const [mantissa, exponent = '0'] = String(n).split('e');
@@ -38,13 +43,14 @@ function digitsOf(locale: string, numberingSystem: string | undefined): string[]
 
 /**
  * Undoes what only concerns the look: digits of another script, marks for the writing direction, the kinds of spaces, minus
- * signs and apostrophes. A space stays only between two digits, where it can group them.
+ * signs and apostrophes. A space stays only between two digits, where it can group them. What can turn digits around on screen
+ * stays, so the text is no number: a mark inside the number, and the direction overrides and isolates (U+202A-E, U+2066-9).
  */
 function clean(raw: string, digits: string[][]): string {
 	let s = raw;
 	for (const set of digits) set.forEach((digit, i) => (s = s.replaceAll(digit, String(i))));
+	if (!MARK_INSIDE.test(s)) s = s.replace(MARKS, '');
 	return s
-		.replace(/[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
 		.replace(/[−‒–]/g, '-')
 		.replace(/[’ʼ]/g, "'")
 		.replace(/\s+/g, ' ')
@@ -150,6 +156,8 @@ export function numberText(locale: string, format?: Intl.NumberFormatOptions, di
 			// "1.2K" and "1.2E3" name a power of ten in a way only the formatter knows: the one that gives the same text.
 			for (let k = -reach; k <= reach; k++) {
 				for (const n of sizes.flatMap((s) => [scale(s, k + shift), -scale(s, k + shift)])) {
+					// "∞" is not a number to enter.
+					if (!Number.isFinite(n)) continue;
 					const candidate = clean(formatter.format(n), digits);
 					if (candidate === text) return n;
 					const written = strict ? frame(candidate, RUNS[0]) : undefined;

@@ -178,6 +178,48 @@ describe('text in the format of the field', () => {
 	])('%s %j: "%s" is %s', (locale, format, text, expected) => expect(parse(locale, text, format)).toBe(expected));
 });
 
+describe('text the browser shows in another order is no number', () => {
+	it.each([
+		['override', '\u202e0015'],
+		['override in Arabic digits', '\u202e٠٠١٥'],
+		['embedding', '\u202b12\u202c'],
+		['isolate', '\u2067' + '12\u2069'],
+		['mark between digits', '\u200f12\u200f34'],
+		['mark next to a separator', '\u200f12\u200f.34'],
+		['mark behind a separator', '\u200f1,\u200f234'],
+		['mark behind a space', '\u200f1 \u061c234']
+	])('%s', (_, text) => {
+		for (const locale of ['en', 'de', 'ar-EG', 'he']) {
+			expect(parse(locale, text)).toBe(none);
+			expect(parse(locale, text, { style: 'currency', currency: 'EUR' })).toBe(none);
+			expect(parse(locale, text, { notation: 'scientific' })).toBe(none);
+		}
+	});
+	it('marks around the number are read over', () => {
+		expect(parse('en', '\u200e12.5\u200e')).toBe(12.5);
+		expect(parse('en', '\u200e-\u200e12.5')).toBe(-12.5);
+		expect(parse('en', '\u061c-1,234\u200f')).toBe(-1234);
+	});
+	it('a long run of marks costs no time', () => {
+		const start = performance.now();
+		expect(parse('en', `1${'\u200f'.repeat(200_000)}x`)).toBe(none);
+		expect(performance.now() - start).toBeLessThan(2000);
+	});
+});
+
+describe('infinity is no number', () => {
+	it.each(['∞', '-∞', '+∞', 'Infinity', '-Infinity', 'NaN'])('%s', (text) => {
+		for (const format of [
+			undefined,
+			{ notation: 'scientific' },
+			{ notation: 'engineering' },
+			{ notation: 'compact' },
+			{ style: 'percent' }
+		] as const)
+			for (const locale of ['en-US', 'de', 'ar-EG']) expect(parse(locale, text, format)).toBe(none);
+	});
+});
+
 describe('what the field shows is read back as the same number', () => {
 	const LOCALES =
 		'en en-IN en-ZA en-CH de de-AT de-CH de-LI fr fr-CH fr-CA es es-MX pl pt pt-PT it it-CH nl da sv nb fi et lt lv cs sk sl hr sr mk bg ru uk ro hu el tr ka hy he ar ar-EG fa ur ckb ps hi hi-u-nu-deva bn mr ne ta gu th th-u-nu-thai my dz vi id ja ko zh rm gsw af sq eu ca gl is ga'.split(
