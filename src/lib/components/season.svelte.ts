@@ -1,7 +1,7 @@
-import { normaliseSeasonState, sharedSeasonStore, type SeasonState } from './season.js';
+import { normaliseSeasonState, sharedSeasonStore, type SeasonState } from './season-state.js';
 
 /*
- * Reactive view of the shared season store (see season.ts). Every copy of this module mirrors the store into
+ * Reactive view of the shared season store (see season-state.ts). Every copy of this module mirrors the store into
  * its own state, so `setSeason()` and `setSeasonDecorations()` from either build update what is rendered.
  * The state is normalised on the way in: another kern copy may have written the shared store. Read it inside
  * `$derived`.

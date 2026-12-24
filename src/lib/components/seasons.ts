@@ -1,6 +1,7 @@
 import { CODE_ART, type CodeArt } from './code-art.js';
 import type { MascotName } from './mascots.js';
-import { THEME_TEXT_SETS, type ThemeTextSet } from './theme-texts.js';
+import { isSeasonSet } from './season-sets.js';
+import type { ThemeTextSet } from './theme-texts.js';
 
 /*
  * Season and special-day sets (#184): which set is active on a day, and the Code pixel art each set
@@ -13,11 +14,10 @@ import { THEME_TEXT_SETS, type ThemeTextSet } from './theme-texts.js';
  * holidays over seasons; among the special days the shorter window wins. Spring and summer have no set.
  */
 
+export { SEASON_SETS, isSeasonChoice, isSeasonSet } from './season-sets.js';
+
 /** The id of a season or special-day set: the keys of the theme texts (`winter`, `newYear` … `christmas`). */
 export type SeasonSet = ThemeTextSet;
-
-/** Every set, in calendar order from winter to Christmas (Advent sits on top of Christmas). */
-export const SEASON_SETS: readonly SeasonSet[] = THEME_TEXT_SETS;
 
 /** What a page shows: `auto` (the set of the day), `off` (nothing) or one set, fixed. */
 export type SeasonChoice = 'auto' | 'off' | SeasonSet;
@@ -275,14 +275,6 @@ export function seasonOn(value: Date | string | CalendarDate, timeZone?: string)
 	if (day === undefined) return undefined;
 	const set = seasonSetsOn(day)[0];
 	return set === undefined ? undefined : { set, candles: set === 'advent' ? adventCandles(day) : 0 };
-}
-
-export function isSeasonSet(value: unknown): value is SeasonSet {
-	return typeof value === 'string' && (SEASON_SETS as readonly string[]).includes(value);
-}
-
-export function isSeasonChoice(value: unknown): value is SeasonChoice {
-	return value === 'auto' || value === 'off' || isSeasonSet(value);
 }
 
 /**

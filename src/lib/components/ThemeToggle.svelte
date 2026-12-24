@@ -1,14 +1,8 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import Popover from './Popover.svelte';
-	import { fill } from './data-utils.js';
-	import { seasonArtUrl, setSeasonDecorations } from './season.js';
+	import { currentSeasonKit, loadSeasonKit } from './season-kit-slot.svelte.js';
 	import { season } from './season.svelte.js';
-	import { seasonArtOf } from './seasons.js';
 	import { strings } from './strings.svelte.js';
-	import Switch from './Switch.svelte';
-	import { fillThemeText } from './theme-texts.js';
-	import { themeTexts } from './theme-texts.svelte.js';
 	import { pickBySystem, readStoredTheme, themePair, toggleRoles, writeStoredTheme, isDarkTheme, type ThemeOption } from './theme.js';
 
 	interface Props {
@@ -74,20 +68,11 @@
 	const page = $derived(season());
 	// eslint-disable-next-line @typescript-eslint/no-unnecessary-boolean-literal-compare -- plain-JS callers may pass null, which keeps the default
 	const seasonDay = $derived(seasonal !== false ? page.day : undefined);
-	const seasonName = $derived(seasonDay === undefined ? '' : strings().themeToggle.seasons[seasonDay.set]);
-	// The name of the season button starts with its visible text (the set name), WCAG 2.5.3 Label in Name.
-	const seasonLabel = $derived(fill(strings().themeToggle.seasonLabel, { name: seasonName }));
-	const seasonFacts = $derived.by(() => {
-		if (seasonDay === undefined) return [];
-		const texts = themeTexts()[seasonDay.set];
-		return [texts.first, fillThemeText(texts.second, { lit: seasonDay.candles, total: 4 })];
+	// The season code comes with `setSeason` (#257); only when another kern copy set the season is it loaded here.
+	const SeasonButton = $derived(seasonDay === undefined ? undefined : currentSeasonKit()?.SeasonButton);
+	$effect(() => {
+		if (seasonDay !== undefined && SeasonButton === undefined) loadSeasonKit();
 	});
-	const seasonIcon = $derived(seasonDay === undefined ? undefined : seasonArtUrl(page.base, seasonArtOf(seasonDay).icon));
-
-	function showDecorations(visible: boolean): void {
-		setSeasonDecorations(visible);
-		ondecorations?.(visible);
-	}
 
 	// The theme control: on unless the consumer opted out (`themeControl={false}`: season button only, no theme handling).
 	// eslint-disable-next-line @typescript-eslint/no-unnecessary-boolean-literal-compare -- plain-JS callers may pass null, which keeps the default
@@ -228,38 +213,25 @@
 		</button>
 	{/if}
 {/snippet}
-{#snippet seasonView(day: NonNullable<typeof seasonDay>)}
-	<Popover
-		label={seasonLabel}
-		placement="bottom-end"
-		class="k-theme-season{compact ? ' k-theme-season-sm' : ''}{control ? '' : ` ${cls}`}"
-		triggerVariant="secondary"
-	>
-		{#snippet trigger()}
-			{#if seasonIcon !== undefined}<img class="season-icon" src={seasonIcon} alt="" width="24" height="24" draggable="false" />{/if}<span
-				class="season-name"
-			>
-				{seasonName}
-			</span>
-		{/snippet}
-		<div class="season-card" data-season={day.set}>
-			<p class="season-title">{seasonName}</p>
-			<ul class="season-facts">
-				{#each seasonFacts as fact, i (i)}<li>{fact}</li>{/each}
-			</ul>
-			<Switch label={strings().themeToggle.decorationsLabel} bind:checked={() => page.decorations, (v: boolean) => showDecorations(v)} />
-		</div>
-	</Popover>
-{/snippet}
-{#if control || seasonDay !== undefined}
+{#if control || SeasonButton !== undefined}
 	<!--
 		One wrapper whatever is shown, so the control keeps its element (and the focus) when a season set turns on or off.
 		With both parts it is a group: the gap sits between them, so a wrapped row never indents the season button. With one
 		part it is `display: contents` and takes no part in the layout.
 	-->
-	<div class="k-theme-group" class:solo={!control || seasonDay === undefined}>
+	<div class="k-theme-group" class:solo={!control || SeasonButton === undefined}>
 		{#if control}{@render themeControlView()}{/if}
-		{#if seasonDay !== undefined}{@render seasonView(seasonDay)}{/if}
+		{#if seasonDay !== undefined && SeasonButton !== undefined}
+			<SeasonButton
+				day={seasonDay}
+				setNames={strings().themeToggle.seasons}
+				labelText={strings().themeToggle.seasonLabel}
+				decorationsLabel={strings().themeToggle.decorationsLabel}
+				{compact}
+				class={control ? '' : cls}
+				{ondecorations}
+			/>
+		{/if}
 	</div>
 {/if}
 
@@ -357,19 +329,6 @@
 		height: 16px;
 	}
 
-	/* The season button (#184): the set's pixel icon and name; the card holds the facts and the switch. */
-	/* inline-flex, not Popover's inline-block: the wrapper then is exactly as high as the trigger, whatever the font's line box. */
-	:global(div.k-popover.k-theme-season) {
-		display: inline-flex;
-		max-width: 100%;
-		vertical-align: middle;
-	}
-	/* Never below the touch target (Popover's own height is --k-control-h); a long set name wraps instead of overflowing 320 px. */
-	:global(.k-popover.k-theme-season > .trigger) {
-		min-height: max(var(--k-control-h), var(--k-tap-target));
-		max-width: 100%;
-		padding-block: var(--k-space-1);
-	}
 	/* Control and season button: the gap is between them (no margin), and a row that wraps starts the button at the edge. */
 	.k-theme-group {
 		display: inline-flex;
@@ -391,43 +350,6 @@
 	}
 	.menu[data-size='sm'] select {
 		min-height: max(var(--k-control-h-sm), var(--k-tap-target));
-	}
-	:global(.k-popover.k-theme-season.k-theme-season-sm > .trigger) {
-		min-height: max(var(--k-control-h-sm), var(--k-tap-target));
-		padding-inline: var(--k-space-3);
-	}
-	.season-icon {
-		flex: none;
-		width: 24px;
-		height: 24px;
-		object-fit: contain;
-		image-rendering: pixelated;
-	}
-	.season-name {
-		overflow-wrap: anywhere;
-		text-align: start;
-	}
-	.season-card {
-		display: flex;
-		flex-direction: column;
-		gap: var(--k-space-3);
-		max-width: 320px;
-	}
-	.season-title {
-		margin: 0;
-		font-family: var(--k-font-sans);
-		font-size: var(--k-text-md);
-		font-weight: var(--k-weight-heading);
-		color: var(--k-fg);
-	}
-	.season-facts {
-		display: flex;
-		flex-direction: column;
-		gap: var(--k-space-2);
-		margin: 0;
-		padding-inline-start: var(--k-space-5);
-		color: var(--k-fg);
-		line-height: 1.5;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

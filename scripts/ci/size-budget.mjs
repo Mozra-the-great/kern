@@ -8,6 +8,8 @@
 //   it does not draw with); it needs `npm run package` (part of `npm run build`) first,
 // - `Sticker` on top of an app shell that has `Mascot` and `CODE_ART` (#208): the files of a lazy page that
 //   imports `Sticker`. They must hold the component and none of the art tables the shell already carries,
+// - `ThemeToggle` without and with `setSeason`, and `Mascot` (#257): what the page loads up front. Without `setSeason`
+//   there must be no season code in it, with `setSeason` the season button must be there without another request,
 // and fails when one of them grows more than 10 % over scripts/ci/size-baseline.json.
 // A size is the sum of the files a browser loads for that import, chunks shared once.
 // Usage: node scripts/ci/size-budget.mjs [--update [name ...]]
@@ -62,8 +64,10 @@ for (const [name, entries] of Object.entries(groups)) {
  * With `page` (the source of a second module, `./page.js`) the entry is a shell that loads that page lazily,
  * and only the files of the page count: everything the shell loads up front is left out, so the number is what
  * the page costs on top of the shell (`absent` is searched in those files only).
+ * With `upfront` it is the other way round: only what the browser loads before any `import()` counts.
+ * `modules` are the kern modules with code in the counted files, `later` the .js files left out.
  */
-async function bundled(source, absent = [], page = undefined) {
+async function bundled(source, absent = [], page = undefined, upfrontOnly = false) {
 	const entryFile = join(pkgDist, 'index.js');
 	try {
 		readFileSync(entryFile);
@@ -80,17 +84,18 @@ async function bundled(source, absent = [], page = undefined) {
 		writeFileSync(input, source(pkg));
 		if (page !== undefined) writeFileSync(join(dir, 'page.js'), page(pkg));
 		const out = join(dir, 'out');
-		await build({
+		const built = await build({
 			root: dir,
 			configFile: false,
 			logLevel: 'silent',
 			plugins: [svelte({ configFile: false })],
-			build: { outDir: out, emptyOutDir: true, minify: true, manifest: page !== undefined, rollupOptions: { input } }
+			build: { outDir: out, emptyOutDir: true, minify: true, manifest: true, rollupOptions: { input } }
 		});
 		let files = readdirSync(out, { recursive: true, encoding: 'utf8' })
 			.filter((f) => /\.(js|css)$/.test(f))
 			.map((f) => f.replaceAll('\\', '/'));
-		if (page !== undefined) {
+		let later = 0;
+		if (page !== undefined || upfrontOnly) {
 			// What the shell loads up front: its entry chunk, the chunks it imports statically and their CSS.
 			const manifest = JSON.parse(readFileSync(join(out, '.vite/manifest.json'), 'utf8'));
 			const upfront = new Set();
@@ -102,7 +107,8 @@ async function bundled(source, absent = [], page = undefined) {
 				for (const dep of chunk.imports ?? []) visit(dep);
 			};
 			for (const [key, chunk] of Object.entries(manifest)) if (chunk.isEntry === true) visit(key);
-			files = files.filter((f) => !upfront.has(f));
+			later = files.filter((f) => f.endsWith('.js') && !upfront.has(f)).length;
+			files = files.filter((f) => upfront.has(f) === upfrontOnly);
 		}
 		let raw = 0;
 		let gzip = 0;
@@ -115,7 +121,14 @@ async function bundled(source, absent = [], page = undefined) {
 				if (buf.includes(needle)) leaked.push(needle);
 			}
 		}
-		return { files: files.length, raw, gzip, leaked };
+		const modules = new Set();
+		for (const chunk of [built].flat().flatMap((o) => o.output)) {
+			if (chunk.type !== 'chunk' || !files.includes(chunk.fileName)) continue;
+			for (const [id, m] of Object.entries(chunk.modules)) {
+				if (m.renderedLength > 0) modules.add(id.replaceAll('\\', '/').split('/').at(-1));
+			}
+		}
+		return { files: files.length, raw, gzip, leaked, modules, later };
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
@@ -145,6 +158,69 @@ if (lazy.leaked.length > 0) {
 		`A lazy page with Sticker carries its own copy of the sticker grids or names (found: ${lazy.leaked.join(', ')}); they must come from CODE_ART.`
 	);
 }
+
+// ThemeToggle in an app that never calls `setSeason` (#257): neither the season data (date rules, art, facts) nor the
+// card of the season button (with Popover and Switch) may load with the page. Checked by module and by text, for the
+// toggle alone and for a shell whose lazy page calls `setSeason`: a module that both share would land in the shell.
+const SEASON_MODULES = [
+	'season.js',
+	'season-kit.js',
+	'season-art.js',
+	'seasons.js',
+	'SeasonButton.svelte',
+	'theme-texts.js',
+	'theme-texts.svelte.js',
+	'mascots.js',
+	'code-art.js',
+	'Popover.svelte',
+	'Switch.svelte'
+];
+const SEASON_TEXT = ['seasonal/deco-', 'Hedgehogs sleep', 'k-theme-season', 'k-popover', 'k-switch'];
+const toggleApp = (pkg) => `import { ThemeToggle } from ${JSON.stringify(pkg)};\nconsole.log(ThemeToggle);\n`;
+const fail = (message) => {
+	leakedFailed = true;
+	console.error(message);
+};
+function withoutSeason(name, app, modules = SEASON_MODULES) {
+	const found = [...app.leaked, ...modules.filter((m) => app.modules.has(m))];
+	if (found.length > 0) fail(`${name} loads season code without setSeason (found: ${[...new Set(found)].join(', ')}).`);
+}
+
+const toggle = await bundled(toggleApp, SEASON_TEXT, undefined, true);
+result['ThemeToggle (bundled)'] = toggle;
+withoutSeason('An app with ThemeToggle', toggle);
+withoutSeason(
+	'The shell of an app that calls setSeason on a lazy page',
+	await bundled(
+		(pkg) => `${toggleApp(pkg)}import('./page.js').then((m) => m.start());\n`,
+		SEASON_TEXT,
+		(pkg) => `import { setSeason } from ${JSON.stringify(pkg)};\nexport const start = () => setSeason('auto');\n`,
+		true
+	)
+);
+
+// With `setSeason` the season button comes with it, so it is there in the same render (SSR, no layout shift). This is
+// also the counter-check of the module names and texts above: all of them must be found here.
+const seasonal = await bundled(
+	(pkg) => `${toggleApp(pkg)}import { setSeason } from ${JSON.stringify(pkg)};\nsetSeason('auto');\n`,
+	SEASON_TEXT,
+	undefined,
+	true
+);
+result['ThemeToggle with setSeason'] = seasonal;
+const missing = [...SEASON_MODULES.filter((m) => !seasonal.modules.has(m)), ...SEASON_TEXT.filter((t) => !seasonal.leaked.includes(t))];
+if (missing.length > 0) fail(`ThemeToggle with setSeason lacks season code up front (missing: ${missing.join(', ')}).`);
+if (seasonal.later > 0)
+	fail(`ThemeToggle with setSeason loads ${seasonal.later} more script(s) later; the season button must not wait for one.`);
+
+// Mascot reads the season as well. It keeps the small table of the accessories, but not the facts or the card.
+const mascot = await bundled((pkg) => `import { Mascot } from ${JSON.stringify(pkg)};\nconsole.log(Mascot);\n`, [], undefined, true);
+result['Mascot (bundled)'] = mascot;
+withoutSeason(
+	'An app with Mascot',
+	mascot,
+	SEASON_MODULES.filter((m) => !['seasons.js', 'season-art.js', 'mascots.js', 'code-art.js'].includes(m))
+);
 
 const kb = (n) => `${(n / 1024).toFixed(1)} kB`;
 let baseline = (() => {

@@ -10,7 +10,7 @@
 <script lang="ts">
 	import { artPath, artUrl, mascotSize, normaliseScale, resolveMascotName, CODE_ART } from './mascots.js';
 	import { observeInView } from './motion.svelte.js';
-	import { seasonArtUrl } from './season.js';
+	import { seasonArtUrl } from './season-art.js';
 	import { season } from './season.svelte.js';
 	import { accessoryBox } from './seasons.js';
 
