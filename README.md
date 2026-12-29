@@ -1066,14 +1066,28 @@ Browser einen hat, und erst nach dem Hydrieren.
   den Rest (`moreErrors`). **Versteckte Dateien wie `.DS_Store` sind dabei**; wer sie nicht will, filtert sie nach `path`.
 - `onreaderror` (Element: `read-error`) meldet mit `{ path, error }[]`, was sich nicht lesen ließ; der Rest kommt trotzdem.
   Dazu gibt es eine sichtbare, angesagte Meldung (`unreadableError`), die `rejectMessages={false}` mit abschaltet.
-- Während ein abgelegter Ordner gelesen wird, zeigt die Zone `readingLabel` und nimmt nichts Weiteres an. `reset()`, ein
-  Zurücksetzen des Formulars, `disabled` (auch durch ein `<fieldset disabled>`) und das Entfernen brechen das Lesen ab;
-  danach wird nichts mehr gemeldet. `el.files = []` leert nur die Liste und bricht nicht ab.
+  Ein abgelegtes Element, zu dem der Browser weder Eintrag noch Datei liefert, steht dort mit seinem Namen oder `unnamedLabel`.
+- Während ein abgelegter Ordner gelesen wird, zeigt die Zone `readingLabel` und nimmt nichts Weiteres an. Ein Button
+  (`cancelLabel`) bricht das Lesen ab, etwa wenn ein Netzlaufwerk nicht antwortet; eine Zeitgrenze gibt es nicht. Die vorher
+  gewählten Dateien bleiben, `cancelledLabel` wird angesagt, kein Callback kommt. Ebenso brechen `reset()`, ein
+  Zurücksetzen des Formulars, `disabled` (auch durch ein `<fieldset disabled>`) und das Entfernen ab.
+  `el.files = []` leert nur die Liste und bricht nicht ab.
 - Ein Formular geht in dieser Zeit nicht mit einer halben Liste ab (Modus `field`): das Feld ist ungültig (`pendingError`,
   am Element `validity.badInput`), und mit `novalidate` hält FileDrop das `submit`-Ereignis an und zeigt die Meldung selbst.
   `form.submit()` prüft nichts und löst kein Ereignis aus, das kann FileDrop nicht aufhalten; also `requestSubmit()` nehmen.
+  `new FormData(form)` liefert solange die alte Liste: vorher `form.checkValidity()` prüfen. In `onreaderror` und `onreject`
+  ist das Formular noch gesperrt, ab `onfiles` ist die Liste vollständig und lässt sich absenden.
+- **Sehr große Ordner:** `mode="dispatch"` nehmen. Der Modus `field` zeigt eine Zeile je Datei, und die Svelte-Komponente legt
+  die Dateien für das Formular zusätzlich in ein natives Dateifeld; Chromium braucht dafür bei 16000 Dateien Sekunden, bei
+  jeder Änderung neu. Das Element `<k-file-drop>` braucht dieses Feld nicht, die lange Liste hat es auch.
+- Pfade sind **nicht eindeutig**: zwei abgelegte Ordner mit demselben Namen ergeben dieselben Pfade. Steht eine Datei mit
+  gleichem Pfad, gleicher Größe und gleichem Datum schon in der Liste, kommt sie nicht noch einmal dazu, auch wenn der
+  Inhalt ein anderer ist. Verknüpfte Ordner (Links, Junctions) überspringt Chromium unter Windows ohne Fehler; andere
+  Browser und Systeme sind nicht geprüft.
+- Steuer- und Richtungszeichen in Namen zeigt FileDrop (auch ohne `folders`) als `�`, sonst sähe `gpj.exe` hinter einem
+  U+202E wie `exe.jpg` aus. `path`, `file.name` und die Ereignisse behalten den echten Namen.
 - **Die Pfade kommen vom Rechner der Nutzer und sind nicht vertrauenswürdig.** Ein Server darf sie nie ungeprüft als
-  Dateipfad verwenden (`..`, absolute Pfade, reservierte Namen, Groß- und Kleinschreibung). Das gilt auch für ein normales
+  Dateipfad verwenden (`..`, absolute Pfade, Backslashes, Steuerzeichen, reservierte Namen, Groß- und Kleinschreibung). Das gilt auch für ein normales
   Formular: Chromium sendet bei Dateien aus dem Ordnerdialog den relativen Pfad als `filename`, bei abgelegten Ordnern nur
   den Namen. Wer die Struktur braucht, sendet `path` aus `onentries` selbst mit.
 

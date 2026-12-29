@@ -13,6 +13,7 @@ import {
 	droppedItems,
 	pathOf,
 	readFolders,
+	shownName,
 	type FileDropEntry,
 	type FileDropReadError
 } from '../../src/lib/components/folder-files.js';
@@ -108,6 +109,7 @@ beforeEach(() => {
 });
 afterEach(() => {
 	Reflect.deleteProperty(HTMLInputElement.prototype, 'webkitdirectory');
+	vi.unstubAllGlobals();
 	vi.restoreAllMocks();
 });
 
@@ -336,6 +338,84 @@ describe('FileDrop: what cannot be read', () => {
 	});
 });
 
+describe('FileDrop: a dropped item without entry and file', () => {
+	it('is reported next to the others, with the name the browser gives or a text', async () => {
+		const on = spies();
+		render(FileDrop, { folders: true, ...on });
+		await dropItems(item(null), fileItem(fileOf('a.txt')));
+		expect(on.onreaderror.mock.lastCall?.[0].map((e) => e.path)).toEqual(['Unknown item']);
+		expect(on.onreaderror.mock.lastCall?.[0][0]?.error).toBeInstanceOf(Error);
+		expect(pathsOf(on.onentries)).toEqual(['a.txt']);
+		expect(message()).toBe('Unknown item could not be read.');
+		await dropItems(item(null), item(folderEntry('b', [fileEntry('b.txt')])));
+		await done();
+		expect(on.onreaderror).toHaveBeenCalledTimes(2);
+		expect(pathsOf(on.onentries)).toEqual(['a.txt', 'b/b.txt']);
+	});
+
+	it('is reported alone too, with unnamedLabel', async () => {
+		const on = spies();
+		render(FileDrop, { folders: true, unnamedLabel: 'Something', ...on });
+		await dropItems(item(null));
+		expect(on.onreaderror.mock.lastCall?.[0].map((e) => e.path)).toEqual(['Something']);
+		expect(on.onfiles).not.toHaveBeenCalled();
+	});
+
+	it('takes the name from `files` when the lists match, and the files when no item gives anything', () => {
+		const list = (...files: File[]) => files as unknown as FileList;
+		const items = (...all: object[]) => all as unknown as DataTransferItemList;
+		const [a, b] = [fileOf('a.txt'), fileOf('b.txt')];
+		const paths = (files: FileList, ...all: object[]) =>
+			droppedItems({ files, items: items(...all) }, 'unnamed').map((i) => [i.path, !!i.error]);
+		expect(paths(list(a, b), fileItem(a), item(null))).toEqual([
+			['a.txt', false],
+			['b.txt', true]
+		]);
+		expect(paths(list(a), fileItem(a), item(null))).toEqual([
+			['a.txt', false],
+			['unnamed', true]
+		]);
+		expect(paths(list(a, b), item(null), item(null))).toEqual([
+			['a.txt', false],
+			['b.txt', false]
+		]);
+	});
+});
+
+describe('FileDrop: control and direction characters in names', () => {
+	const RLO = '\u202e';
+	it('replaces exactly these', () => {
+		const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+		const codes = [...range(0, 0x1f), ...range(0x7f, 0x9f), 0x61c, 0x200e, 0x200f, ...range(0x202a, 0x202e), ...range(0x2066, 0x2069)];
+		const changed = range(0, 0xffff).filter((c) => shownName(String.fromCharCode(c)) !== String.fromCharCode(c));
+		expect(changed).toEqual(codes);
+		expect(shownName(`a${RLO}b\n`)).toBe('a\ufffdb\ufffd');
+	});
+
+	it.each([true, false])('in the list, the button names and the messages, folders=%s; the callbacks get the real name', async (folders) => {
+		const on = spies();
+		render(FileDrop, { folders, multiple: true, accept: '.txt', maxSize: 100, ...on });
+		const files = [fileOf(`a${RLO}.txt`), fileOf(`b${RLO}.exe`), fileOf(`c${RLO}.txt`, '', 500)];
+		await fireEvent.drop(zone(), { dataTransfer: { files } });
+		expect(document.querySelector('.fname')?.textContent).toBe('a\ufffd.txt');
+		expect(screen.getByRole('button', { name: 'Remove a\ufffd.txt' })).toBeTruthy();
+		expect(message()).toContain('b\ufffd.exe is not');
+		expect(message()).toContain('c\ufffd.txt is larger');
+		expect(document.body.textContent).not.toContain(RLO);
+		expect(on.onfiles.mock.lastCall?.[0][0]?.name).toBe(`a${RLO}.txt`);
+		if (folders) expect(pathsOf(on.onentries)).toEqual([`a${RLO}.txt`]);
+	});
+
+	it('in the message about an unreadable folder', async () => {
+		const on = spies();
+		render(FileDrop, { folders: true, ...on });
+		await dropFolder(folderEntry(`x${RLO}`, [], { error: new Error('x') }));
+		await done();
+		expect(message()).toBe('x\ufffd could not be read.');
+		expect(on.onreaderror.mock.lastCall?.[0][0]?.path).toBe(`x${RLO}`);
+	});
+});
+
 describe('FileDrop: while a folder is read', () => {
 	/** Starts a walk that waits for the test. */
 	async function start(props: Record<string, unknown> = {}) {
@@ -391,6 +471,42 @@ describe('FileDrop: while a folder is read', () => {
 		expect(on.onfiles).not.toHaveBeenCalled();
 		await finish();
 		expect(pathsOf(on.onentries)).toEqual(['site/a.txt']);
+	});
+
+	it.each([undefined, 'Choose files'])(
+		'the cancel button ends it, keeps the files chosen before and the focus (buttonLabel %s)',
+		async (buttonLabel) => {
+			const old = fileOf('old.txt');
+			const { nothing, props } = await start({ buttonLabel, files: [old] });
+			const cancel = screen.getByRole<HTMLButtonElement>('button', { name: 'Cancel', description: /^(Site|)$/ });
+			expect(cancel.closest('button.zone')).toBeNull();
+			cancel.focus();
+			await userEvent.keyboard('{Enter}');
+			await vi.waitFor(() => expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull());
+			expect(reading()).toBe(false);
+			expect(document.activeElement).toBe(document.querySelector('[data-pick]'));
+			expect(status()).toBe('Reading cancelled. Nothing was added.');
+			await nothing();
+			expect(props.files).toEqual([old]);
+			expect(status()).toBe('Reading cancelled. Nothing was added.');
+		}
+	);
+
+	it('the cancel button is there without a folder dialog, and not without a walk', async () => {
+		Reflect.deleteProperty(HTMLInputElement.prototype, 'webkitdirectory');
+		const { finish } = await start({ cancelLabel: 'Stop' });
+		screen.getByRole('button', { name: 'Stop' }).focus();
+		await finish();
+		expect(screen.queryByRole('button', { name: 'Stop' })).toBeNull();
+		// The walk ended by itself while the button had the focus.
+		expect(document.activeElement).toBe(document.querySelector('[data-pick]'));
+	});
+
+	it('the end of a walk leaves the focus alone when it is elsewhere', async () => {
+		const { finish } = await start();
+		folderButton().focus();
+		await finish();
+		expect(document.activeElement).toBe(folderButton());
 	});
 
 	it('reset() cancels', async () => {
@@ -504,6 +620,120 @@ describe('FileDrop: a form submitted while a folder is read', () => {
 		expect(onsubmit).toHaveBeenCalledTimes(1);
 	});
 
+	it.each(['onreaderror', 'onreject'] as const)('stays blocked in %s, and is free with the complete list in onfiles', async (name) => {
+		const added: File[] = [];
+		class FakeDataTransfer {
+			readonly items = { add: (file: File): void => void added.push(file) };
+			readonly files = Object.assign(document.createElement('input'), { type: 'file' }).files;
+		}
+		vi.stubGlobal('DataTransfer', FakeDataTransfer);
+		for (const noValidate of [false, true]) {
+			const form = document.body.appendChild(document.createElement('form'));
+			form.noValidate = noValidate;
+			const onsubmit = vi.fn((e: Event) => {
+				e.preventDefault();
+			});
+			form.addEventListener('submit', onsubmit);
+			const on = spies();
+			const { unmount } = render(FileDrop, { target: form, props: { folders: true, accept: '.txt', required: false, ...on } });
+			const early = vi.fn(() => {
+				form.requestSubmit();
+				expect(onsubmit).not.toHaveBeenCalled();
+				expect(mainInput().validity.customError).toBe(true);
+			});
+			on[name].mockImplementation(early);
+			on.onfiles.mockImplementation(([file]) => {
+				expect(added).toContain(file);
+				form.requestSubmit();
+			});
+			// Once with a walk, once without.
+			const bad = name === 'onreject' ? fileItem(fileOf('b.exe')) : item(null);
+			for (const items of [
+				[bad, item(folderEntry('s', [fileEntry('a.txt')]))],
+				[bad, fileItem(fileOf('c.txt'))]
+			]) {
+				onsubmit.mockClear();
+				early.mockClear();
+				await dropItems(...items);
+				await done();
+				expect(early).toHaveBeenCalledTimes(1);
+				expect(onsubmit).toHaveBeenCalledTimes(1);
+			}
+			await flush();
+			// Not the message of the submit that was held back.
+			expect(message()).not.toContain('still being read');
+			expect(message()).not.toBe('');
+			unmount();
+			form.remove();
+		}
+	});
+
+	it('copies the files into the native input once per change, and again when the browser emptied it', async () => {
+		let copies = 0;
+		class FakeDataTransfer {
+			readonly files: File[] = [];
+			readonly items = {
+				add: (file: File): void => {
+					copies++;
+					this.files.push(file);
+				}
+			};
+		}
+		render(FileDrop, { folders: true });
+		let held: File[] = [];
+		Object.defineProperty(mainInput(), 'files', { get: () => held, set: (files: File[]) => (held = files) });
+		const file = fileOf('a.txt');
+		vi.stubGlobal('DataTransfer', FakeDataTransfer);
+		await dropItems(fileItem(file));
+		await flush();
+		expect([copies, held]).toEqual([1, [file]]);
+		held = []; // form.reset()
+		await dropItems(fileItem(file));
+		await flush();
+		expect([copies, held]).toEqual([2, [file]]);
+	});
+
+	it('is free again when nothing was accepted, a handler resets or disables, or throws; then the files still arrive', async () => {
+		const report = vi.fn();
+		vi.stubGlobal('reportError', report);
+		const free = (): void => {
+			expect(mainInput().validationMessage).toBe('');
+			expect(reading()).toBe(false);
+		};
+		const on = spies();
+		const props = reactive<Record<string, unknown>>({ folders: true, accept: '.txt', disabled: false, ...on });
+		const { component } = render(FileDrop, { props });
+		const site = () => folderEntry('s', [fileEntry('a.txt'), fileEntry('b.exe')]);
+		await dropFolder(folderEntry('s', [fileEntry('b.exe')]));
+		await done();
+		free();
+		on.onreject.mockImplementationOnce(() => {
+			(component as unknown as { reset: () => void }).reset();
+		});
+		await dropFolder(site());
+		await done();
+		free();
+		on.onreject.mockImplementationOnce(() => {
+			props.disabled = true;
+		});
+		await dropFolder(site());
+		await done();
+		free();
+		expect(status()).toBe('');
+		expect(on.onfiles).not.toHaveBeenCalled();
+		props.disabled = false;
+		await flush();
+		const error = new Error('handler');
+		on.onreject.mockImplementationOnce(() => {
+			throw error;
+		});
+		await dropFolder(site());
+		await done();
+		free();
+		expect(report).toHaveBeenCalledWith(error);
+		expect(pathsOf(on.onentries)).toEqual(['s/a.txt']);
+	});
+
 	it('dispatch mode has no list to wait for', async () => {
 		const { form, onsubmit } = await inForm({ mode: 'dispatch' });
 		form.requestSubmit();
@@ -526,6 +756,23 @@ describe('FileDrop: a form submitted while a folder is read', () => {
 		expect(host.field?.commit()).toBe(false);
 		host.field?.discard();
 		expect(problems.at(-1)).toBeUndefined();
+	});
+
+	it('inside a custom element the native input holds no files: the element submits them itself', async () => {
+		const transfer = vi.fn();
+		vi.stubGlobal('DataTransfer', transfer);
+		const Provider: Component<Record<string, never>> = (anchor) => {
+			provideTypedTextHost({ changed: () => undefined });
+			return (FileDrop as unknown as Component<Record<string, unknown>>)(anchor, { multiple: true });
+		};
+		render(Provider);
+		const input = mainInput();
+		const value = vi.spyOn(input, 'value', 'set');
+		await fireEvent.change(input, { target: { files: [fileOf('a.txt')] } });
+		expect(document.querySelectorAll('li')).toHaveLength(1);
+		expect(transfer).not.toHaveBeenCalled();
+		// Emptied, so the same file can be picked again.
+		expect(value).toHaveBeenCalledWith('');
 	});
 
 	it('a form reset cancels', async () => {
@@ -589,7 +836,7 @@ describe('FileDrop: the folder dialog', () => {
 
 describe('readFolders', () => {
 	const items = (...entries: FileSystemEntry[]) =>
-		droppedItems({ files: [] as unknown as FileList, items: entries.map((e) => item(e)) as unknown as DataTransferItemList });
+		droppedItems({ files: [] as unknown as FileList, items: entries.map((e) => item(e)) as unknown as DataTransferItemList }, 'unnamed');
 	const walk = (...entries: FileSystemEntry[]) =>
 		new Promise<{ paths: string[]; errors: FileDropReadError[] }>((resolve) => {
 			readFolders(items(...entries), (found, errors) => {

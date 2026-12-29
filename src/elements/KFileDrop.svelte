@@ -23,8 +23,11 @@
 			statusLabel: { type: 'String', attribute: 'status-label' },
 			folderLabel: { type: 'String', attribute: 'folder-label' },
 			readingLabel: { type: 'String', attribute: 'reading-label' },
+			cancelLabel: { type: 'String', attribute: 'cancel-label' },
+			cancelledLabel: { type: 'String', attribute: 'cancelled-label' },
 			pendingError: { type: 'String', attribute: 'pending-error' },
 			unreadableError: { type: 'String', attribute: 'unreadable-error' },
+			unnamedLabel: { type: 'String', attribute: 'unnamed-label' },
 			moreErrors: { type: 'String', attribute: 'more-errors' },
 			noRejectMessages: { type: 'Boolean', attribute: 'no-reject-messages' }
 		},
@@ -43,8 +46,11 @@
 	 * @prop folders Takes whole folders as well (implies `multiple`): by drop, and with a second button where the browser has a folder dialog. While a dropped folder is read the form cannot be submitted (`mode="field"`) and nothing else is taken.
 	 * @prop folderLabel With `folders`: label of the button that opens the folder dialog.
 	 * @prop readingLabel With `folders`: shown and announced while a dropped folder is read.
+	 * @prop cancelLabel With `folders`: label of the button that stops reading a dropped folder; the files chosen before stay.
+	 * @prop cancelledLabel With `folders`: announced after that button was used.
 	 * @prop pendingError With `folders`: why the form cannot be submitted while a folder is read.
 	 * @prop unreadableError With `folders`: message for a file or folder that cannot be read. `{name}` is replaced by its path.
+	 * @prop unnamedLabel With `folders`: the path in `read-error` and its message for a dropped item without a name.
 	 * @prop moreErrors With `folders`: ends the message when more files have a problem than it names. `{count}` is replaced.
 	 * @prop noRejectMessages No message of its own for refused and unreadable files; the page reports them from `reject` and `read-error`.
 	 * @event files {File[]} All chosen files after every change (`dispatch`: the files of this pick or drop).
@@ -81,8 +87,11 @@
 		statusLabel,
 		folderLabel,
 		readingLabel,
+		cancelLabel,
+		cancelledLabel,
 		pendingError,
 		unreadableError,
+		unnamedLabel,
 		moreErrors,
 		noRejectMessages = false
 	} = $props();
@@ -152,8 +161,11 @@
 	{statusLabel}
 	{folderLabel}
 	{readingLabel}
+	{cancelLabel}
+	{cancelledLabel}
 	{pendingError}
 	{unreadableError}
+	{unnamedLabel}
 	{moreErrors}
 	rejectMessages={!noRejectMessages}
 	bind:files

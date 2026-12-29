@@ -91,8 +91,11 @@ export const de: KernBundle = {
 		dropFoldersOrChoose: 'Dateien oder Ordner hier ablegen oder klicken, um Dateien auszuwählen',
 		folderLabel: 'Ordner auswählen',
 		readingLabel: 'Ordner wird gelesen…',
+		cancelLabel: 'Abbrechen',
+		cancelledLabel: 'Lesen abgebrochen. Es wurde nichts hinzugefügt.',
 		pendingError: 'Der Ordner wird noch gelesen. Bitte warte einen Moment.',
 		unreadableError: '{name} konnte nicht gelesen werden.',
+		unnamedLabel: 'Unbekanntes Element',
 		moreErrors: 'Und {count} weitere.'
 	},
 	heatmap: { cellLabel: '{date}: {value}', lessLabel: 'Weniger', moreLabel: 'Mehr', emptyLabel: 'Keine Daten' },

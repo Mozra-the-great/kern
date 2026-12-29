@@ -1629,8 +1629,11 @@ Drop zone and file picker. The chosen files are the property `el.files`; setting
 | `statusLabel` | `string` | Katalog `fileDrop.statusLabel` | Announced after a change. `{count}` is replaced. |
 | `folderLabel` | `string` | Katalog `fileDrop.folderLabel` | With `folders`: label of the button that opens the folder dialog. |
 | `readingLabel` | `string` | Katalog `fileDrop.readingLabel` | With `folders`: shown in the zone and announced while a dropped folder is read. |
+| `cancelLabel` | `string` | Katalog `fileDrop.cancelLabel` | With `folders`: label of the button that stops reading a dropped folder. |
+| `cancelledLabel` | `string` | Katalog `fileDrop.cancelledLabel` | With `folders`: announced after that button was used. |
 | `pendingError` | `string` | Katalog `fileDrop.pendingError` | With `folders`: why the form cannot be submitted while a folder is read. |
 | `unreadableError` | `string` | Katalog `fileDrop.unreadableError` | With `folders`: message for a file or folder that cannot be read. `{name}` is replaced by its path. |
+| `unnamedLabel` | `string` | Katalog `fileDrop.unnamedLabel` | With `folders`: the path in `onreaderror` and its message for a dropped item without a name. |
 | `moreErrors` | `string` | Katalog `fileDrop.moreErrors` | With `folders`: ends the message when more files have a problem than it names. `{count}` is replaced. |
 | `class` | `string` | `''` |  |
 
@@ -1669,8 +1672,11 @@ Drop zone and file picker. The chosen files are the property `el.files`; setting
 | `status-label` | `statusLabel` | `string` | Katalog `fileDrop.statusLabel` (wie FileDrop) | Announced after a change. `{count}` is replaced. |
 | `folder-label` | `folderLabel` | `string` | Katalog `fileDrop.folderLabel` (wie FileDrop) | With `folders`: label of the button that opens the folder dialog. |
 | `reading-label` | `readingLabel` | `string` | Katalog `fileDrop.readingLabel` (wie FileDrop) | With `folders`: shown and announced while a dropped folder is read. |
+| `cancel-label` | `cancelLabel` | `string` | Katalog `fileDrop.cancelLabel` (wie FileDrop) | With `folders`: label of the button that stops reading a dropped folder; the files chosen before stay. |
+| `cancelled-label` | `cancelledLabel` | `string` | Katalog `fileDrop.cancelledLabel` (wie FileDrop) | With `folders`: announced after that button was used. |
 | `pending-error` | `pendingError` | `string` | Katalog `fileDrop.pendingError` (wie FileDrop) | With `folders`: why the form cannot be submitted while a folder is read. |
 | `unreadable-error` | `unreadableError` | `string` | Katalog `fileDrop.unreadableError` (wie FileDrop) | With `folders`: message for a file or folder that cannot be read. `{name}` is replaced by its path. |
+| `unnamed-label` | `unnamedLabel` | `string` | Katalog `fileDrop.unnamedLabel` (wie FileDrop) | With `folders`: the path in `read-error` and its message for a dropped item without a name. |
 | `more-errors` | `moreErrors` | `string` | Katalog `fileDrop.moreErrors` (wie FileDrop) | With `folders`: ends the message when more files have a problem than it names. `{count}` is replaced. |
 | `no-reject-messages` | `noRejectMessages` | `boolean` | `false` | No message of its own for refused and unreadable files; the page reports them from `reject` and `read-error`. |
 

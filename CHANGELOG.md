@@ -27,12 +27,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `FileDrop` and `<k-file-drop>`: `folders` takes whole folders (#273), by drop, with all subfolders, and with a second button
   (`folderLabel`, `folder-label`) that opens the folder dialog where the browser has one. `onentries` (event `entries`) reports
   `{ file, path }[]` right after `onfiles`, `onreaderror` (event `read-error`) what could not be read as `{ path, error }[]`. While
-  a dropped folder is read the zone says so, takes nothing else, and the form cannot be submitted. The paths come from the user's disk: a
+  a dropped folder is read the zone says so and has a cancel button, takes nothing else, and the form cannot be submitted. The paths come from the user's disk: a
   server must not use them as file paths unchecked. Hidden files such as `.DS_Store` are included. New texts, props and
-  attributes: `folderLabel`, `readingLabel`, `pendingError`, `unreadableError`, `moreErrors`; new types `FileDropEntry` and
+  attributes: `folderLabel`, `readingLabel`, `cancelLabel`, `cancelledLabel`, `pendingError`, `unreadableError`, `unnamedLabel`, `moreErrors`; new types `FileDropEntry` and
   `FileDropReadError`. Without `folders` nothing changes.
 
+### Changed
+- `<k-file-drop>`: thousands of files no longer block the page for seconds after every change (#273). The inner native input keeps
+  no copy of the files any more; `el.files`, the form value and the validity are as before.
+
 ### Fixed
+- `FileDrop`: control and direction characters in file names are shown as U+FFFD in the list, the button names and the messages, so
+  `gpj.exe` behind a U+202E no longer reads like a picture (#273). `file.name` and the events keep the real name.
 - Hints and errors of all fields: a long file name or path without a break wraps instead of widening the page (#273).
 
 ## [0.20.0] - 2026-12-24

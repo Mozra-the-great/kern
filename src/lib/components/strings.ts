@@ -122,10 +122,15 @@ const catalogue = {
 		folderLabel: 'Choose folder',
 		/** Shown and announced while a dropped folder is read. */
 		readingLabel: 'Reading folder…',
+		/** Button that stops the reading, and what is announced then. */
+		cancelLabel: 'Cancel',
+		cancelledLabel: 'Reading cancelled. Nothing was added.',
 		/** Shown when the form is submitted meanwhile. */
 		pendingError: 'The folder is still being read. Please wait a moment.',
 		/** `{name}` is replaced by the path of the file or folder. */
 		unreadableError: '{name} could not be read.',
+		/** Stands for the name of a dropped item that the browser gives none for. */
+		unnamedLabel: 'Unknown item',
 		/** After the first messages, when there are more. `{count}` is replaced. */
 		moreErrors: 'And {count} more.'
 	},

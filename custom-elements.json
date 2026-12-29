@@ -5814,6 +5814,24 @@
 						},
 						{
 							"kind": "field",
+							"name": "cancelLabel",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "cancel-label",
+							"description": "With `folders`: label of the button that stops reading a dropped folder; the files chosen before stay."
+						},
+						{
+							"kind": "field",
+							"name": "cancelledLabel",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "cancelled-label",
+							"description": "With `folders`: announced after that button was used."
+						},
+						{
+							"kind": "field",
 							"name": "pendingError",
 							"type": {
 								"text": "string | undefined"
@@ -5829,6 +5847,15 @@
 							},
 							"attribute": "unreadable-error",
 							"description": "With `folders`: message for a file or folder that cannot be read. `{name}` is replaced by its path."
+						},
+						{
+							"kind": "field",
+							"name": "unnamedLabel",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "unnamed-label",
+							"description": "With `folders`: the path in `read-error` and its message for a dropped item without a name."
 						},
 						{
 							"kind": "field",
@@ -6103,6 +6130,20 @@
 							"fieldName": "readingLabel"
 						},
 						{
+							"name": "cancel-label",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "cancelLabel"
+						},
+						{
+							"name": "cancelled-label",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "cancelledLabel"
+						},
+						{
 							"name": "pending-error",
 							"type": {
 								"text": "string"
@@ -6115,6 +6156,13 @@
 								"text": "string"
 							},
 							"fieldName": "unreadableError"
+						},
+						{
+							"name": "unnamed-label",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "unnamedLabel"
 						},
 						{
 							"name": "more-errors",

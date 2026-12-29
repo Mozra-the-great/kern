@@ -64,7 +64,7 @@
 				<k-switch name="news" label="Neuigkeiten" checked></k-switch>
 				<k-slider name="volume" label="Lautstärke" value="40" show-value unit=" %"></k-slider>
 				<k-file-drop id="fd" name="docs" label="Dateien" multiple accept=".pdf,image/*" max-size="2097152" drop-label="Dateien hierher ziehen oder klicken" remove-label="Entfernen:"></k-file-drop>
-				<k-file-drop id="site" name="site" label="Website" folders drop-label="Ordner hierher ziehen oder klicken, um Dateien zu wählen" folder-label="Ordner wählen" remove-label="Entfernen:" reading-label="Ordner wird gelesen…" pending-error="Der Ordner wird noch gelesen."></k-file-drop>
+				<k-file-drop id="site" name="site" label="Website" folders drop-label="Ordner hierher ziehen oder klicken, um Dateien zu wählen" folder-label="Ordner wählen" remove-label="Entfernen:" reading-label="Ordner wird gelesen…" cancel-label="Abbrechen" cancelled-label="Abgebrochen, nichts hinzugefügt." pending-error="Der Ordner wird noch gelesen."></k-file-drop>
 				<div class="row"><k-button type="submit">Absenden</k-button> <output id="out"></output></div>
 			</form>
 			<k-tabs label="Bereiche" tabs='[{"id":"a","label":"Dateien"},{"id":"b","label":"Geteilt"}]'>

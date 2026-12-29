@@ -43,23 +43,41 @@ export function pathOf(file: File): string {
 	return paths.get(file) ?? (file.webkitRelativePath || file.name);
 }
 
+/**
+ * A name for display. Control and direction characters become a replacement character: `photos` + U+202E + `gpj.exe` would
+ * otherwise read `photosexe.jpg`, and turn around the rest of the sentence it stands in.
+ */
+export const shownName = (name: string): string => name.replace(/[\p{Cc}\p{Bidi_Control}]/gu, '\uFFFD');
+
 export const entryOf = (file: File): FileDropEntry => ({ file, path: pathOf(file) });
 
-/** What was dropped. Only works while the `drop` event is handled. Without entries (old browsers) these are the plain files. */
-export function droppedItems(data: Pick<DataTransfer, 'files'> & { readonly items?: DataTransfer['items'] | undefined }): DroppedItem[] {
+/**
+ * What was dropped. Only works while the `drop` event is handled. Without entries (old browsers) these are the plain files.
+ * An item the browser gives no access to is an error; without a name it is called `unnamed`.
+ */
+export function droppedItems(
+	data: Pick<DataTransfer, 'files'> & { readonly items?: DataTransfer['items'] | undefined },
+	unnamed: string
+): DroppedItem[] {
 	const dropped: DroppedItem[] = [];
-	for (const item of Array.from(data.items ?? [])) {
-		if (item.kind !== 'file') continue;
+	const files = Array.from(data.files);
+	const items = Array.from(data.items ?? []).filter((item) => item.kind === 'file');
+	for (const [i, item] of items.entries()) {
 		const entry = (item as { webkitGetAsEntry?: () => FileSystemEntry | null }).webkitGetAsEntry?.();
 		const file = entry?.isDirectory ? null : item.getAsFile();
 		if (file) dropped.push({ path: file.name, file });
 		else if (entry) dropped.push({ path: entry.name, entry });
+		else {
+			// The two lists only match when they are equally long.
+			const name = files.length === items.length ? files[i]?.name : undefined;
+			dropped.push({ path: name || unnamed, error: new Error('The browser gives no access to this item.') });
+		}
 	}
-	return dropped.length ? dropped : Array.from(data.files, (file) => ({ path: file.name, file }));
+	return files.length && dropped.every((item) => item.error) ? files.map((file) => ({ path: file.name, file })) : dropped;
 }
 
 /** The results in the order of the folders, whichever read ended first: a folder's content stands where the folder does. */
-function collect(items: readonly DroppedItem[]): [FileDropEntry[], FileDropReadError[]] {
+export function collect(items: readonly DroppedItem[]): [FileDropEntry[], FileDropReadError[]] {
 	const entries: FileDropEntry[] = [];
 	const errors: FileDropReadError[] = [];
 	const rest = [...items].reverse();

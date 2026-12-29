@@ -185,6 +185,101 @@ test('the form waits for the folder: button, requestSubmit() and novalidate', as
 	expect(await submits(page)).toEqual([['a.txt']]);
 });
 
+test('a submit in read-error or reject never sends the old list; in files and entries it has the new one', async ({ page }) => {
+	for (const noValidate of [false, true])
+		for (const type of ['read-error', 'reject', 'files', 'entries']) {
+			const got = await page.evaluate(
+				async ([type, noValidate]) => {
+					const w = window as unknown as TestWindow;
+					const el = document.getElementById('site') as FileDropElement & { accept: string };
+					const form = document.getElementById('form') as HTMLFormElement;
+					form.noValidate = noValidate;
+					el.accept = '.txt';
+					el.files = [new File(['o'], 'old.txt')];
+					await new Promise((r) => setTimeout(r, 20));
+					w.submits = [];
+					el.addEventListener(type, () => form.requestSubmit(), { once: true });
+					const entry = (name: string) => ({
+						name,
+						isDirectory: false,
+						file: (ok: (f: File) => void, fail: (e: Error) => void) => {
+							if (name === 'locked') fail(new Error('locked'));
+							else ok(new File(['x'], name));
+						}
+					});
+					const batches = [[entry('locked'), entry('a.txt'), entry('b.exe')], []];
+					const readEntries = (ok: (b: object[]) => void) => setTimeout(() => ok(batches.shift() ?? []));
+					const folder = { name: 'd', isDirectory: true, createReader: () => ({ readEntries }) };
+					const event = new Event('drop', { bubbles: true, cancelable: true });
+					Object.defineProperty(event, 'dataTransfer', {
+						value: { files: [], items: [{ kind: 'file', webkitGetAsEntry: () => folder, getAsFile: () => null }] }
+					});
+					el.shadowRoot?.querySelector('.drop')?.dispatchEvent(event);
+					await new Promise((r) => setTimeout(r, 80));
+					const early = w.submits;
+					w.submits = [];
+					form.requestSubmit();
+					return { early, after: w.submits, message: el.shadowRoot?.querySelector('.error')?.textContent.trim() };
+				},
+				[type, noValidate] as const
+			);
+			const full = [['old.txt', 'a.txt']];
+			expect(got, `${type} ${noValidate}`).toEqual({
+				early: type === 'files' || type === 'entries' ? full : [],
+				after: full,
+				message: 'd/locked could not be read. d/b.exe is not an accepted file type.'
+			});
+		}
+});
+
+test('the native input keeps no copy of the files; the same file can be picked again', async ({ page }) => {
+	await page.evaluate(() => {
+		document.getElementById('site')?.setAttribute('required', '');
+		DataTransferItemList.prototype.add = () => {
+			throw new Error('mirrored');
+		};
+	});
+	const errors: Error[] = [];
+	page.on('pageerror', (e) => errors.push(e));
+	const input = page.locator('#site input:not([webkitdirectory])');
+	const state = () =>
+		page.evaluate(() => {
+			const form = document.getElementById('form') as HTMLFormElement;
+			return [form.checkValidity(), new FormData(form).getAll('site').length];
+		});
+	expect(await state()).toEqual([false, 0]);
+	const file = { name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('a') };
+	for (let i = 0; i < 2; i++) {
+		await input.setInputFiles(file);
+		await expect(page.locator('#site li')).toHaveCount(1);
+		expect(await input.evaluate((el: HTMLInputElement) => el.files?.length)).toBe(0);
+		expect(await state()).toEqual([true, 1]);
+		await page.locator('#site').getByRole('button', { name: 'Remove a.txt' }).click();
+		await expect(page.locator('#site li')).toHaveCount(0);
+		expect(await state()).toEqual([false, 0]);
+	}
+	expect(errors).toEqual([]);
+});
+
+test('Cancel ends a read that never answers: earlier files stay, no event, the focus goes to the zone', async ({ page }) => {
+	await page.evaluate(() => {
+		(document.getElementById('site') as FileDropElement).files = [new File(['o'], 'old.txt')];
+	});
+	await hang(page, 'site');
+	await page.locator('#site').getByRole('button', { name: 'Choose folder' }).focus();
+	await page.keyboard.press('Tab');
+	const cancel = page.locator('#site').getByRole('button', { name: 'Cancel' });
+	await expect(cancel).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(cancel).toHaveCount(0);
+	await expect(page.locator('#site .zone')).toBeFocused();
+	await expect(page.locator('#site [role=status]')).toHaveText('Reading cancelled. Nothing was added.');
+	await finish(page);
+	expect(await seen(page)).toEqual([]);
+	await page.locator('#send button').click();
+	expect(await submits(page)).toEqual([['old.txt']]);
+});
+
 test('a file that cannot be read: read-error, a message, nothing else', async ({ page }) => {
 	await hang(page, 'site');
 	await finish(page, true);
@@ -269,6 +364,7 @@ for (const theme of THEMES) {
 		await expect(page.locator('#tool .error')).toContainText('And 3 more.');
 		await hang(page, 'site');
 		await page.waitForTimeout(300); // colour transitions
+		await expect(page.locator('#site').getByRole('button', { name: 'Cancel' })).toBeVisible();
 		expect(await axeViolations(page)).toEqual([]);
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 		for (const id of ['site', 'tool']) {
@@ -282,7 +378,8 @@ for (const theme of THEMES) {
 				);
 			expect(cut, id).toBe(0);
 			const tap = await page.locator(`#${id}`).evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue('--k-tap-target')));
-			const area = await page.locator(`#${id} [data-pick-folder]`).evaluate((el) => {
+			const last = page.locator(`#${id} .actions button`).last(); // Cancel, or the folder button
+			const area = await last.evaluate((el) => {
 				const after = getComputedStyle(el, '::after');
 				return Math.max(el.getBoundingClientRect().height, after.content === 'none' ? 0 : parseFloat(after.height) || 0);
 			});

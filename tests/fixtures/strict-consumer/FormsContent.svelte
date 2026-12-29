@@ -64,6 +64,9 @@
 	folders={maybeBoolean}
 	folderLabel={maybeString}
 	readingLabel={maybeString}
+	cancelLabel={maybeString}
+	cancelledLabel={maybeString}
+	unnamedLabel={maybeString}
 	pendingError={maybeString}
 	unreadableError={maybeString}
 	moreErrors={maybeString}

@@ -196,6 +196,8 @@
 			sizeError={'{name} ist größer als {max}.'}
 			statusLabel={'Ausgewählte Dateien: {count}'}
 			readingLabel="Ordner wird gelesen…"
+			cancelLabel="Abbrechen"
+			cancelledLabel="Abgebrochen, nichts hinzugefügt."
 			pendingError="Der Ordner wird noch gelesen."
 			unreadableError={'{name} lässt sich nicht lesen.'}
 			moreErrors={'Und {count} weitere.'}

@@ -6,10 +6,12 @@
 	import { matchesAccept } from './accept.js';
 	import { joinIds } from './data-utils.js';
 	import {
+		collect,
 		droppedItems,
 		entryOf,
 		pathOf,
 		readFolders,
+		shownName,
 		type DroppedItem,
 		type FileDropEntry,
 		type FileDropReadError
@@ -90,10 +92,16 @@
 		folderLabel?: string | undefined;
 		/** With `folders`: shown in the zone and announced while a dropped folder is read. */
 		readingLabel?: string | undefined;
+		/** With `folders`: label of the button that stops reading a dropped folder. */
+		cancelLabel?: string | undefined;
+		/** With `folders`: announced after that button was used. */
+		cancelledLabel?: string | undefined;
 		/** With `folders`: why the form cannot be submitted while a folder is read. */
 		pendingError?: string | undefined;
 		/** With `folders`: message for a file or folder that cannot be read. `{name}` is replaced by its path. */
 		unreadableError?: string | undefined;
+		/** With `folders`: the path in `onreaderror` and its message for a dropped item without a name. */
+		unnamedLabel?: string | undefined;
 		/** With `folders`: ends the message when more files have a problem than it names. `{count}` is replaced. */
 		moreErrors?: string | undefined;
 		class?: string | undefined;
@@ -128,8 +136,11 @@
 		statusLabel: statusLabelProp,
 		folderLabel: folderLabelProp,
 		readingLabel: readingLabelProp,
+		cancelLabel: cancelLabelProp,
+		cancelledLabel: cancelledLabelProp,
 		pendingError: pendingErrorProp,
 		unreadableError: unreadableErrorProp,
+		unnamedLabel: unnamedLabelProp,
 		moreErrors: moreErrorsProp,
 		class: cls = ''
 	}: Props = $props();
@@ -141,8 +152,11 @@
 	const statusLabel = $derived(statusLabelProp ?? strings().fileDrop.statusLabel);
 	const folderLabel = $derived(folderLabelProp ?? strings().fileDrop.folderLabel);
 	const readingLabel = $derived(readingLabelProp ?? strings().fileDrop.readingLabel);
+	const cancelLabel = $derived(cancelLabelProp ?? strings().fileDrop.cancelLabel);
+	const cancelledLabel = $derived(cancelledLabelProp ?? strings().fileDrop.cancelledLabel);
 	const pendingError = $derived(pendingErrorProp ?? strings().fileDrop.pendingError);
 	const unreadableError = $derived(unreadableErrorProp ?? strings().fileDrop.unreadableError);
+	const unnamedLabel = $derived(unnamedLabelProp ?? strings().fileDrop.unnamedLabel);
 	const moreErrors = $derived(moreErrorsProp ?? strings().fileDrop.moreErrors);
 	const multiple = $derived(multipleProp || folders);
 	const uid = $props.id();
@@ -198,10 +212,12 @@
 	/** A dropped folder is being read. */
 	let reading = $state(false);
 	let stopReading: (() => void) | undefined;
+	/** What was chosen is checked and refused files are reported; the list does not have the accepted ones yet. */
+	let adding = $state(false);
 	/** Counts what ends a drop early: `reset()`, disabling, unmounting. Callbacks of an older drop are not called any more. */
 	let ended = 0;
-	/** The list is incomplete until the folder is read, so the form must not be submitted with it. */
-	const problem = $derived(reading && !dispatch ? { flag: 'badInput' as const, message: pendingError } : undefined);
+	/** The list is incomplete until then, so the form must not be submitted with it. */
+	const problem = $derived((reading || adding) && !dispatch ? { flag: 'badInput' as const, message: pendingError } : undefined);
 	const part: FormPart = {
 		get problem() {
 			return problem;
@@ -277,26 +293,35 @@
 				cancelReading();
 				return;
 			}
-			reading = false;
 			problems = [];
-			markProblem();
-			if (entries.length || errors.length)
+			if (entries.length || errors.length) {
+				// Ends the reading itself, once the list is complete.
 				add(
 					entries.map((e) => e.file),
 					errors
 				);
+				return;
+			}
 			// Empty folders only.
-			else status = fill(statusLabel, { count: String(fileList.length) });
+			endReading();
+			status = fill(statusLabel, { count: String(fileList.length) });
 		});
 	}
-	function cancelReading() {
+	/** The form may be submitted again. The cancel button goes away: the focus must not get lost with it. */
+	function endReading() {
+		const button = wrap?.querySelector('[data-cancel]');
+		if (button && (button.getRootNode() as Document | ShadowRoot).activeElement === button) pickControl()?.focus();
+		reading = false;
+		adding = false;
+		markProblem();
+	}
+	function cancelReading(message = '') {
 		ended++;
 		if (!reading) return;
 		stopReading?.();
-		reading = false;
 		problems = [];
-		status = '';
-		markProblem();
+		status = message;
+		endReading();
 	}
 
 	const sameFile = (a: File, b: File): boolean => a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
@@ -304,12 +329,32 @@
 	/** The control that opens the picker: the zone, or the separate button. */
 	const pickControl = (): HTMLButtonElement | null => wrap?.querySelector<HTMLButtonElement>('[data-pick]') ?? null;
 
-	/** Mirrors `files` into the native input so the form submits them. */
+	/** What the native input holds; undefined when it is not known. */
+	let mirrored: { input: HTMLInputElement; files: File[] } | undefined;
+	/**
+	 * Mirrors `files` into the native input so the form submits them. That is slow for thousands of files (Chromium needs
+	 * quadratic time for `DataTransfer.items.add()`), so not without need: a custom element submits its files itself, and
+	 * its input is only emptied, so the same file can be picked again.
+	 */
 	function syncInput() {
-		if (!input || typeof DataTransfer === 'undefined') return;
+		if (!input) return;
+		if (host) {
+			if (input.files?.length) input.value = '';
+			return;
+		}
+		if (typeof DataTransfer === 'undefined') return;
+		const list = [...fileList];
+		if (
+			mirrored?.input === input &&
+			input.files?.length === list.length &&
+			mirrored.files.length === list.length &&
+			mirrored.files.every((f, i) => f === list[i])
+		)
+			return;
 		const dt = new DataTransfer();
-		for (const f of fileList) dt.items.add(f);
+		for (const f of list) dt.items.add(f);
 		input.files = dt.files;
+		mirrored = { input, files: list };
 	}
 	$effect(() => {
 		void fileList;
@@ -317,15 +362,33 @@
 		syncInput();
 	});
 
+	/** With `folders` a handler that throws must not cost the user the other files of the folder. */
+	function call(handler: () => void) {
+		if (!folders) {
+			handler();
+			return;
+		}
+		try {
+			handler();
+		} catch (error) {
+			reportError(error);
+		}
+	}
+
 	/** `onfiles`, then `onentries`: an app uses one of them. */
 	function report(list: File[]) {
 		const drop = ended;
-		onfiles?.(list);
-		if (folders && drop === ended) onentries?.(list.map(entryOf));
+		call(() => onfiles?.(list));
+		if (folders && drop === ended) call(() => onentries?.(list.map(entryOf)));
 	}
 
 	function commit(next: File[]) {
 		files = next;
+		if (folders) {
+			// Before the handlers: they may submit the form, and the browser validates it before Svelte flushes.
+			syncInput();
+			endReading();
+		}
 		report(next);
 	}
 
@@ -344,21 +407,25 @@
 		return [...msgs.slice(0, MAX_MESSAGES), fill(moreErrors, { count: String(msgs.length - MAX_MESSAGES) })];
 	}
 
+	/** The path or name as it is shown. */
+	const shownNameOf = (f: File): string => shownName(folders ? pathOf(f) : f.name);
+
 	/** Looks at name, type and size only; the content of a file is never read. */
 	function add(list: File[], unread: FileDropReadError[] = []) {
 		if (disabled || (list.length === 0 && unread.length === 0)) return;
 		const drop = ended;
-		const nameOf = (f: File): string => (folders ? pathOf(f) : f.name);
-		const msgs = unread.map((e) => fill(unreadableError, { name: e.path }));
+		/** `reset()`, or disabled: by a handler, or by the page while the folder was read. */
+		const isOver = (): boolean => folders && (drop !== ended || isDisabled());
+		const msgs = unread.map((e) => fill(unreadableError, { name: shownName(e.path) }));
 		const refused: File[] = [];
 		let ok: File[] = [];
 		for (const f of list) {
 			if (!matchesAccept(f, accept)) {
 				refused.push(f);
-				msgs.push(fill(typeError, { name: nameOf(f) }));
+				msgs.push(fill(typeError, { name: shownNameOf(f) }));
 			} else if (maxSize !== undefined && f.size > maxSize) {
 				refused.push(f);
-				msgs.push(fill(sizeError, { name: nameOf(f), max: formatSize(maxSize) }));
+				msgs.push(fill(sizeError, { name: shownNameOf(f), max: formatSize(maxSize) }));
 			} else ok.push(f);
 		}
 		if (!multiple && ok.length > 1) {
@@ -370,13 +437,24 @@
 		const own = rejectMessages ? shorten(msgs) : [];
 		problems = own;
 		// Like stuffcloud's dropzone: the refused files are reported first, then the accepted ones.
-		if (unread.length) onreaderror?.(unread);
-		if (folders && (drop !== ended || disabled)) return;
-		if (refused.length) onreject?.(refused);
-		if (folders && (drop !== ended || disabled)) return;
+		if (folders && !adding) {
+			adding = true;
+			markProblem();
+		}
+		if (unread.length) call(() => onreaderror?.(unread));
+		if (refused.length && !isOver()) call(() => onreject?.(refused));
+		if (isOver()) {
+			cancelReading();
+			endReading();
+			return;
+		}
+		// A submit that was held back in a handler has put its own message there.
+		if (folders) problems = own;
 		if (ok.length === 0) {
+			if (folders) endReading();
 			status = own.join(' ');
 		} else if (dispatch) {
+			if (folders) endReading();
 			status = [fill(statusLabel, { count: String(ok.length) }), ...own].join(' ');
 			report(ok);
 		} else {
@@ -395,6 +473,7 @@
 	function onpick() {
 		// The dialog may have been open when a folder was dropped.
 		if (!reading) add(Array.from(input?.files ?? []));
+		mirrored = undefined;
 		// Cancelling the picker clears the native input in some browsers. In dispatch mode this empties
 		// it, so picking the same file again fires again.
 		syncInput();
@@ -413,6 +492,7 @@
 	 */
 	export function reset(): void {
 		cancelReading();
+		mirrored = undefined;
 		files = [];
 		problems = [];
 		status = '';
@@ -433,7 +513,7 @@
 
 	$effect.pre(() => {
 		if (disabled) dragging = false;
-		if (disabled || !folders) untrack(cancelReading);
+		if (disabled || !folders) untrack(() => cancelReading());
 	});
 	const takesDrop = (): boolean => !reading && !isDisabled();
 	function dragenter(e: DragEvent) {
@@ -456,9 +536,16 @@
 		dragging = false;
 		if (!folders) add(Array.from(e.dataTransfer?.files ?? []));
 		else if (e.dataTransfer && takesDrop()) {
-			const items = droppedItems(e.dataTransfer);
-			if (items.some((item) => item.entry)) readDrop(items);
-			else add(items.flatMap((item) => item.file ?? []));
+			const items = droppedItems(e.dataTransfer, unnamedLabel);
+			if (items.some((item) => item.entry)) {
+				readDrop(items);
+				return;
+			}
+			const [entries, errors] = collect(items);
+			add(
+				entries.map((entry) => entry.file),
+				errors
+			);
 		}
 	}
 </script>
@@ -494,10 +581,10 @@
 						<path d="M12 16V4M7 9l5-5 5 5M4 15v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" />
 					</svg>
 					<span class="prompt" id={promptId}>{reading ? readingLabel : prompt}</span>
-					{#if folders && folderDialog}
+					{#if folders}
 						<div class="actions">
 							{@render pickButton(describedby)}
-							{@render folderButton(describedby)}
+							{@render folderButtons(describedby)}
 						</div>
 					{:else}
 						{@render pickButton(describedby)}
@@ -527,14 +614,14 @@
 					</button>
 					{@render native()}
 				</div>
-				{#if folders && folderDialog}
-					<div class="actions">{@render folderButton(joinIds(label ? labelId : undefined, describedby))}</div>
+				{#if folders && (folderDialog || reading)}
+					<div class="actions">{@render folderButtons(joinIds(label ? labelId : undefined, describedby))}</div>
 				{/if}
 			{/if}
 			{#if fileList.length}
 				<ul class="files" aria-label={listLabel} bind:this={listEl}>
 					{#each fileList as f, i (i)}
-						{@const shown = folders ? pathOf(f) : f.name}
+						{@const shown = shownNameOf(f)}
 						<li>
 							<span class="fname">{shown}</span>
 							<span class="fsize">{formatSize(f.size)}</span>
@@ -563,6 +650,15 @@
 	>
 		{buttonLabel}
 	</Button>
+{/snippet}
+
+{#snippet folderButtons(describedby: string | undefined)}
+	{#if folderDialog}{@render folderButton(describedby)}{/if}
+	{#if reading}
+		<Button variant="secondary" size="sm" data-cancel="" aria-describedby={describedby} onclick={() => cancelReading(cancelledLabel)}>
+			{cancelLabel}
+		</Button>
+	{/if}
 {/snippet}
 
 {#snippet folderButton(describedby: string | undefined)}
