@@ -304,6 +304,7 @@ es meldet das Ende einer Animation.
   Ziehens oder nach einer Taste) · `toggle` außerdem: Collapsible
 - `toggle`: Popover (`detail` = offen), TreeView (`detail` = `{id, expanded}`)
 - `files`: FileDrop (`detail` = `File[]`, auch als `el.files`) · `reject`: FileDrop (abgelehnte Dateien, `File[]`)
+- `entries` und `read-error`: FileDrop mit `folders` (`detail` = `{file, path}[]` bzw. `{path, error}[]`)
 - `close`: Modal, Drawer, Popover, CommandPalette · `dismiss`: Alert · `remove`: Tag. Modal und Drawer
   melden `close` nur, wenn die Nutzerin schließt (Escape, ✕, Hintergrund), nie für `open = false` aus dem Code
 - `cancel`: Modal und Drawer, bevor Escape, ✕ oder Hintergrund sie schließen; abbrechbar (`preventDefault()` hält sie offen)
@@ -1038,6 +1039,43 @@ und Ablegetext. Leeren: `reset()` (Svelte über `bind:this`, Element `el.reset()
 `el.files = []`, beides ohne Ereignis. `matchesAccept(file, accept)` und `splitFiles()` sind
 exportiert (Grammatik von `<input accept>`). FileDrop liest nur Name, Typ und Größe einer Datei,
 nie ihren Inhalt, und sendet nichts.
+
+Mit `folders` nimmt FileDrop auch ganze Ordner an (und immer mehrere Dateien, egal was `multiple` sagt): beim Ablegen
+geht es durch alle Unterordner, und ein zweiter Button (`folderLabel`) öffnet den Ordnerdialog. Er erscheint nur, wo der
+Browser einen hat, und erst nach dem Hydrieren.
+
+```svelte
+<FileDrop
+	label="Website"
+	folders
+	mode="dispatch"
+	accept=".html,.css,.js,image/*"
+	onentries={(entries) => upload(entries)}
+	onreaderror={(errors) => log(errors)}
+/>
+```
+
+- `onentries` (Element: `entries`) bekommt `{ file, path }[]`. `path` ist relativ, mit `/`, ohne `/` am Anfang und beginnt
+  mit dem Namen des gewählten Ordners (`site/css/main.css`); bei einer einzelnen Datei ist er ihr Name. Die Reihenfolge ist
+  die des Browsers, der Inhalt eines Ordners steht an der Stelle des Ordners. Leere Ordner ergeben nichts.
+- Reihenfolge der Aufrufe: `onreaderror`, `onreject`, `onfiles`, `onentries`. `onfiles` meldet dieselben Dateien ohne
+  Pfad; eine App nutzt **einen** der beiden. Im Modus `field` melden beide immer die ganze Liste. Dateien, die sich nur im
+  Ordner unterscheiden, sind verschiedene Dateien; die Liste zeigt den Pfad. Dateien, die der Code über `files` setzt,
+  haben als Pfad `webkitRelativePath` oder ihren Namen.
+- `accept`, `maxSize` und `onreject` gelten für jede Datei im Ordner. Die Meldung nennt die ersten drei Probleme und zählt
+  den Rest (`moreErrors`). **Versteckte Dateien wie `.DS_Store` sind dabei**; wer sie nicht will, filtert sie nach `path`.
+- `onreaderror` (Element: `read-error`) meldet mit `{ path, error }[]`, was sich nicht lesen ließ; der Rest kommt trotzdem.
+  Dazu gibt es eine sichtbare, angesagte Meldung (`unreadableError`), die `rejectMessages={false}` mit abschaltet.
+- Während ein abgelegter Ordner gelesen wird, zeigt die Zone `readingLabel` und nimmt nichts Weiteres an. `reset()`, ein
+  Zurücksetzen des Formulars, `disabled` (auch durch ein `<fieldset disabled>`) und das Entfernen brechen das Lesen ab;
+  danach wird nichts mehr gemeldet. `el.files = []` leert nur die Liste und bricht nicht ab.
+- Ein Formular geht in dieser Zeit nicht mit einer halben Liste ab (Modus `field`): das Feld ist ungültig (`pendingError`,
+  am Element `validity.badInput`), und mit `novalidate` hält FileDrop das `submit`-Ereignis an und zeigt die Meldung selbst.
+  `form.submit()` prüft nichts und löst kein Ereignis aus, das kann FileDrop nicht aufhalten; also `requestSubmit()` nehmen.
+- **Die Pfade kommen vom Rechner der Nutzer und sind nicht vertrauenswürdig.** Ein Server darf sie nie ungeprüft als
+  Dateipfad verwenden (`..`, absolute Pfade, reservierte Namen, Groß- und Kleinschreibung). Das gilt auch für ein normales
+  Formular: Chromium sendet bei Dateien aus dem Ordnerdialog den relativen Pfad als `filename`, bei abgelegten Ordnern nur
+  den Namen. Wer die Struktur braucht, sendet `path` aus `onentries` selbst mit.
 
 **Field, Input, Select, Textarea:** Ein Fehler ist ein `role="alert"`-Absatz: angesagt, wenn er
 erscheint oder sich ändert, nicht bei jedem Rendern. `keepHint` (Element: `keep-hint`) zeigt

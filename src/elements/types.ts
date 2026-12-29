@@ -279,6 +279,16 @@ export interface OnlineChangeDetail {
 	online: boolean;
 }
 /** Detail of the `download` event of <k-download-button>. */
+export interface FileDropEntry {
+	readonly file: File;
+	/** Relative path with `/`, starting with the name of the chosen folder; the name of a file chosen on its own. Never use it as a path on a server unchecked. */
+	readonly path: string;
+}
+export interface FileDropReadError {
+	/** Path of the file or folder that could not be read. */
+	readonly path: string;
+	readonly error: Error;
+}
 export interface DownloadDetail {
 	/** The file name used, after cleaning. */
 	name: string;

@@ -7,7 +7,7 @@ Elements, erzeugt aus den Quellen. Wie man die Tabellen liest (Attribut oder Pro
 bei Nutzereingaben, Katalogtexte), steht in [`docs/api/README.md`](README.md). Die Beschreibungen stammen aus den
 Quelltext-Kommentaren und sind deshalb englisch.
 
-93 Komponenten, 92 Custom Elements, 43 Datentypen der Svelte-Komponenten und 34 der
+93 Komponenten, 92 Custom Elements, 43 Datentypen der Svelte-Komponenten und 36 der
 Elemente.
 
 [Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [CodeField](#codefield) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SeasonDecor](#seasondecor) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [SelectionFrame](#selectionframe) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
@@ -1598,7 +1598,7 @@ Svelte: `import { FileDrop } from '@mozra-the-great/kern'` · Element: `<k-file-
 
 Quelle: [`FileDrop.svelte`](../../src/lib/components/FileDrop.svelte), [`KFileDrop.svelte`](../../src/elements/KFileDrop.svelte)
 
-Drop zone and file picker. The chosen files are the property `el.files`; setting it (e.g. to `[]` after an upload) replaces them without an event, `el.reset()` also clears the messages. `required` needs at least one file. `mode="dispatch"` keeps no list: every pick or drop fires `files` with just those files. Only name, type and size of a file are read, never its content.
+Drop zone and file picker. The chosen files are the property `el.files`; setting it (e.g. to `[]` after an upload) replaces them without an event, `el.reset()` also clears the messages. `required` needs at least one file. `mode="dispatch"` keeps no list: every pick or drop fires `files` with just those files. Only name, type and size of a file are read, never its content. With `folders` whole folders can be dropped or picked; `entries` then reports each file with its path.
 
 ### Svelte: Props
 
@@ -1610,10 +1610,11 @@ Drop zone and file picker. The chosen files are the property `el.files`; setting
 | `announce` | `boolean` |  | Announce the `error` prop as `role="alert"` (the default); turn off when the page announces it itself. Messages for refused files are never announced. |
 | `accept` | `string` |  | Same syntax as `<input accept>`: `.pdf`, `image/*`, `image/png`. Also enforced for dropped files. |
 | `multiple` | `boolean` | `false` |  |
+| `folders` | `boolean` | `false` | Takes whole folders as well (implies `multiple`): a drop walks through them, and a second button opens the folder dialog where the browser has one. `accept` and `maxSize` apply to each file in them. Hidden files (`.DS_Store`) are included. While a dropped folder is read, nothing else is taken and the form (`field` mode) cannot be submitted. |
 | `maxSize` | `number` |  | Largest allowed file in bytes. |
 | `mode` | `'field' \| 'dispatch'` | `'field'` | `field` (default): a form field that keeps the chosen files in a list (remove buttons, `files`, form value) and adds new ones to it. `dispatch`: hands every pick or drop to `onfiles` and forgets it (no list, `files` stays empty, no form value, the same file can be picked again), for tools that process files at once. |
 | `files` (`bind:`) | `File[]` |  | The chosen files (`field` mode). |
-| `rejectMessages` | `boolean` | `true` | Show and announce a message for refused files (`typeError`, `sizeError`, `countError`). Turn off when the host reports them itself from `onreject`. |
+| `rejectMessages` | `boolean` | `true` | Show and announce a message for refused files (`typeError`, `sizeError`, `countError`) and unreadable ones (`unreadableError`). Turn off when the host reports them itself from `onreject` and `onreaderror`. |
 | `name` | `string` |  | Form field name; the files are submitted with the form (`field` mode). |
 | `disabled` | `boolean` | `false` |  |
 | `required` | `boolean` | `false` |  |
@@ -1626,6 +1627,11 @@ Drop zone and file picker. The chosen files are the property `el.files`; setting
 | `typeError` | `string` | Katalog `fileDrop.typeError` | Message for a file of a type that is not accepted. `{name}` is replaced. |
 | `countError` | `string` | Katalog `fileDrop.countError` | Message when several files were offered but only one is allowed. |
 | `statusLabel` | `string` | Katalog `fileDrop.statusLabel` | Announced after a change. `{count}` is replaced. |
+| `folderLabel` | `string` | Katalog `fileDrop.folderLabel` | With `folders`: label of the button that opens the folder dialog. |
+| `readingLabel` | `string` | Katalog `fileDrop.readingLabel` | With `folders`: shown in the zone and announced while a dropped folder is read. |
+| `pendingError` | `string` | Katalog `fileDrop.pendingError` | With `folders`: why the form cannot be submitted while a folder is read. |
+| `unreadableError` | `string` | Katalog `fileDrop.unreadableError` | With `folders`: message for a file or folder that cannot be read. `{name}` is replaced by its path. |
+| `moreErrors` | `string` | Katalog `fileDrop.moreErrors` | With `folders`: ends the message when more files have a problem than it names. `{count}` is replaced. |
 | `class` | `string` | `''` |  |
 
 ### Svelte: Callbacks
@@ -1633,6 +1639,8 @@ Drop zone and file picker. The chosen files are the property `el.files`; setting
 | Prop | Typ | Beschreibung |
 | --- | --- | --- |
 | `onfiles` | `(files: File[]) => void` | `field`: the full list of chosen files after every change. `dispatch`: the files of this pick or drop. |
+| `onentries` | `(entries: FileDropEntry[]) => void` | With `folders`: the same files as `onfiles`, each with its path in the chosen folder. Called right after `onfiles`; use one of the two. The paths come from the user's disk: a server must not use them as file paths unchecked. |
+| `onreaderror` | `(errors: FileDropReadError[]) => void` | With `folders`: the files and folders of a drop that could not be read. Called before `onreject` and `onfiles`; the rest is taken. |
 | `onreject` | `(files: File[]) => void` | Called with the refused files of a pick or drop: type not in `accept`, larger than `maxSize`, or more than one without `multiple` (all but the first). |
 
 ### Element: Attribute und Properties
@@ -1645,6 +1653,7 @@ Drop zone and file picker. The chosen files are the property `el.files`; setting
 | `no-announce` | `noAnnounce` | `boolean` | `false` | The error given as `error` is not announced (no `role="alert"`); the page announces it itself. Messages for refused files are never announced. |
 | `accept` | `accept` | `string` |  | Same syntax as `<input accept>`: `.pdf`, `image/*`, `image/png`. Also enforced for dropped files. |
 | `multiple` | `multiple` | `boolean` | `false` |  |
+| `folders` | `folders` | `boolean` | `false` | Takes whole folders as well (implies `multiple`): by drop, and with a second button where the browser has a folder dialog. While a dropped folder is read the form cannot be submitted (`mode="field"`) and nothing else is taken. |
 | `max-size` | `maxSize` | `number` |  | Largest allowed file in bytes. |
 | `mode` | `mode` | `'field' \| 'dispatch'` | `'field'` (wie FileDrop) | `field` keeps a list of chosen files (form value); `dispatch` fires `files` per pick or drop and keeps nothing. |
 | `name` | `name` (gespiegelt) | `string` |  | Form field name; the files are submitted with the form (`field` mode). |
@@ -1658,14 +1667,19 @@ Drop zone and file picker. The chosen files are the property `el.files`; setting
 | `type-error` | `typeError` | `string` | Katalog `fileDrop.typeError` (wie FileDrop) | Message for a file of a type that is not accepted. `{name}` is replaced. |
 | `count-error` | `countError` | `string` | Katalog `fileDrop.countError` (wie FileDrop) | Message when several files were offered but only one is allowed. |
 | `status-label` | `statusLabel` | `string` | Katalog `fileDrop.statusLabel` (wie FileDrop) | Announced after a change. `{count}` is replaced. |
-| `no-reject-messages` | `noRejectMessages` | `boolean` | `false` | No message of its own for refused files; the page reports them from `reject`. |
+| `folder-label` | `folderLabel` | `string` | Katalog `fileDrop.folderLabel` (wie FileDrop) | With `folders`: label of the button that opens the folder dialog. |
+| `reading-label` | `readingLabel` | `string` | Katalog `fileDrop.readingLabel` (wie FileDrop) | With `folders`: shown and announced while a dropped folder is read. |
+| `pending-error` | `pendingError` | `string` | Katalog `fileDrop.pendingError` (wie FileDrop) | With `folders`: why the form cannot be submitted while a folder is read. |
+| `unreadable-error` | `unreadableError` | `string` | Katalog `fileDrop.unreadableError` (wie FileDrop) | With `folders`: message for a file or folder that cannot be read. `{name}` is replaced by its path. |
+| `more-errors` | `moreErrors` | `string` | Katalog `fileDrop.moreErrors` (wie FileDrop) | With `folders`: ends the message when more files have a problem than it names. `{count}` is replaced. |
+| `no-reject-messages` | `noRejectMessages` | `boolean` | `false` | No message of its own for refused and unreadable files; the page reports them from `reject` and `read-error`. |
 
 Nur als Property oder Methode:
 
 | Name | Typ | Beschreibung |
 | --- | --- | --- |
 | `files` | `File[]` | The chosen files. Setting it (e.g. to `[]`) replaces them without an event. |
-| `reset()` | `void` | Clears the files, the messages and the native input; fires no event. |
+| `reset()` | `void` | Clears the files, the messages and the native input, and stops reading a dropped folder; fires no event. |
 
 Formular-assoziiert (`ElementInternals`), wie ein natives Feld: `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()`, `setCustomValidity()` und die Attribute `form` (Id des Formulars) und `autofocus`.
 
@@ -1674,6 +1688,8 @@ Formular-assoziiert (`ElementInternals`), wie ein natives Feld: `form`, `validit
 | Ereignis | `detail` | Beschreibung |
 | --- | --- | --- |
 | `files` | `File[]` | All chosen files after every change (`dispatch`: the files of this pick or drop). |
+| `entries` | `FileDropEntry[]` | Only with `folders`, right after `files` and for the same files: each with its path in the chosen folder (its name without one). Use one of the two events. The paths come from the user's disk: a server must not use them as file paths unchecked. |
+| `read-error` | `FileDropReadError[]` | Only with `folders`, before `reject` and `files`: files and folders of a drop that could not be read. The rest is taken. |
 | `reject` | `File[]` | Refused files of a pick or drop: wrong type, too large, or more than one without `multiple`. |
 
 ### Element: Slots
@@ -5317,7 +5333,7 @@ type DotStatus = 'ok' | 'warn' | 'down' | 'idle' | 'busy';
 
 ### DownloadDetail (Element)
 
-Aus [`types.ts`](../../src/elements/types.ts): Detail of the `download` event of &lt;k-download-button>.
+Aus [`types.ts`](../../src/elements/types.ts).
 
 | Feld | Typ | Beschreibung |
 | --- | --- | --- |
@@ -5333,6 +5349,24 @@ Aus [`types.ts`](../../src/elements/types.ts): Detail of the `download-error` ev
 | --- | --- | --- |
 | `code` (Pflicht) | `DownloadErrorCode` | `content`: no content or `getContent` failed; `failed`: the browser refused; `invalid`, `no-dom`: not a Blob, no document. |
 | `message` (Pflicht) | `string` | For developers (English). |
+
+### FileDropEntry (Element)
+
+Aus [`types.ts`](../../src/elements/types.ts): Detail of the `download` event of &lt;k-download-button>.
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `file` (Pflicht) | `File` |  |
+| `path` (Pflicht) | `string` | Relative path with `/`, starting with the name of the chosen folder; the name of a file chosen on its own. Never use it as a path on a server unchecked. |
+
+### FileDropReadError (Element)
+
+Aus [`types.ts`](../../src/elements/types.ts).
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `path` (Pflicht) | `string` | Path of the file or folder that could not be read. |
+| `error` (Pflicht) | `Error` |  |
 
 ### HeatmapDatum (Element)
 

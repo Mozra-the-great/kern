@@ -64,6 +64,7 @@
 				<k-switch name="news" label="Neuigkeiten" checked></k-switch>
 				<k-slider name="volume" label="Lautstärke" value="40" show-value unit=" %"></k-slider>
 				<k-file-drop id="fd" name="docs" label="Dateien" multiple accept=".pdf,image/*" max-size="2097152" drop-label="Dateien hierher ziehen oder klicken" remove-label="Entfernen:"></k-file-drop>
+				<k-file-drop id="site" name="site" label="Website" folders drop-label="Ordner hierher ziehen oder klicken, um Dateien zu wählen" folder-label="Ordner wählen" remove-label="Entfernen:" reading-label="Ordner wird gelesen…" pending-error="Der Ordner wird noch gelesen."></k-file-drop>
 				<div class="row"><k-button type="submit">Absenden</k-button> <output id="out"></output></div>
 			</form>
 			<k-tabs label="Bereiche" tabs='[{"id":"a","label":"Dateien"},{"id":"b","label":"Geteilt"}]'>
@@ -412,6 +413,7 @@
 			$('#form').addEventListener('submit', (e) => { e.preventDefault(); $('#out').textContent = JSON.stringify(Object.fromEntries(new FormData(e.target))); });
 			$('#pg').addEventListener('change', (e) => window.kern.toast('Seite ' + e.detail));
 			$('#car').addEventListener('change', (e) => window.kern.toast('Folie ' + (e.detail + 1)));
+			$('#site').addEventListener('entries', (e) => window.kern.toast(e.detail.length + ' Datei(en), die erste: ' + (e.detail[0]?.path ?? 'keine')));
 			$('#fd').addEventListener('files', (e) => window.kern.toast(e.detail.length + ' Datei(en)'));
 			$('#pc').addEventListener('action', () => window.kern.toast('Rubinrot öffnen'));
 			$('#tool').addEventListener('files', (e) => { $('#tool-error').message = ''; $('#tool-status').message = e.detail.map((f) => f.name).join(', ') + ' geladen.'; });

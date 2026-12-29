@@ -26,6 +26,7 @@ import type { ThemeOption } from '../lib/components/theme.js';
 import type { ToastCloseReason, ToastInput, ToastItem } from '../lib/components/toast.svelte.js';
 import type { toast, dismissToast } from '../lib/components/toast.svelte.js';
 import type { KernBundle, KernStringsInput } from '../lib/components/strings.js';
+import type { FileDropEntry, FileDropReadError } from '../lib/components/folder-files.js';
 import type { Politeness } from '../lib/components/announcer.js';
 import type { DownloadError, DownloadErrorCode, DownloadOk } from '../lib/components/download.js';
 import type * as A from '../lib/components/accent.js';
@@ -52,6 +53,8 @@ export type Checks = [
 	Assert<Same<E.NavbarItem, NavbarItem>>,
 	Assert<Same<E.TreeNode, TreeNode>>,
 	Assert<Same<E.StepItem, StepItem>>,
+	Assert<Same<E.FileDropEntry, FileDropEntry>>,
+	Assert<Same<E.FileDropReadError, FileDropReadError>>,
 	Assert<Same<E.TimelineItem, TimelineItem>>,
 	Assert<Same<E.TimelineStatus, TimelineStatus>>,
 	Assert<Same<E.HistoryItem, HistoryItem>>,

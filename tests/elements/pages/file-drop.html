@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="code">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>kern elements: file drop with folders</title>
+		<link rel="stylesheet" href="/dist/themes/index.css" />
+		<script type="module" src="/dist-elements/kern-elements.js"></script>
+		<style>
+			main {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				gap: 24px;
+				max-width: 720px;
+				padding: 16px;
+			}
+			form {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				gap: 16px;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1>File drop</h1>
+			<form id="form">
+				<k-file-drop id="site" name="site" label="Site" folders hint="A folder with an index.html."></k-file-drop>
+				<k-button id="send" type="submit">Upload</k-button>
+			</form>
+			<k-file-drop id="tool" label="Pictures" folders mode="dispatch" button-label="Choose files" accept=".png" max-size="100"></k-file-drop>
+			<k-file-drop id="plain" label="Files only" multiple></k-file-drop>
+		</main>
+	</body>
+</html>

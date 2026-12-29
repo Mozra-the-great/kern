@@ -86,7 +86,14 @@ export const de: KernBundle = {
 		dropOne: 'Datei hier ablegen',
 		dropMany: 'Dateien hier ablegen',
 		dropOneOrChoose: 'Datei hier ablegen oder zum Auswählen klicken',
-		dropManyOrChoose: 'Dateien hier ablegen oder zum Auswählen klicken'
+		dropManyOrChoose: 'Dateien hier ablegen oder zum Auswählen klicken',
+		dropFolders: 'Dateien oder Ordner hier ablegen',
+		dropFoldersOrChoose: 'Dateien oder Ordner hier ablegen oder klicken, um Dateien auszuwählen',
+		folderLabel: 'Ordner auswählen',
+		readingLabel: 'Ordner wird gelesen…',
+		pendingError: 'Der Ordner wird noch gelesen. Bitte warte einen Moment.',
+		unreadableError: '{name} konnte nicht gelesen werden.',
+		moreErrors: 'Und {count} weitere.'
 	},
 	heatmap: { cellLabel: '{date}: {value}', lessLabel: 'Weniger', moreLabel: 'Mehr', emptyLabel: 'Keine Daten' },
 	historyBar: {

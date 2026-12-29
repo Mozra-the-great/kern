@@ -23,6 +23,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `FileDrop` and `<k-file-drop>`: `folders` takes whole folders (#273), by drop, with all subfolders, and with a second button
+  (`folderLabel`, `folder-label`) that opens the folder dialog where the browser has one. `onentries` (event `entries`) reports
+  `{ file, path }[]` right after `onfiles`, `onreaderror` (event `read-error`) what could not be read as `{ path, error }[]`. While
+  a dropped folder is read the zone says so, takes nothing else, and the form cannot be submitted. The paths come from the user's disk: a
+  server must not use them as file paths unchecked. Hidden files such as `.DS_Store` are included. New texts, props and
+  attributes: `folderLabel`, `readingLabel`, `pendingError`, `unreadableError`, `moreErrors`; new types `FileDropEntry` and
+  `FileDropReadError`. Without `folders` nothing changes.
+
+### Fixed
+- Hints and errors of all fields: a long file name or path without a break wraps instead of widening the page (#273).
+
 ## [0.20.0] - 2026-12-24
 
 ### Added

@@ -5619,7 +5619,7 @@
 					"customElement": true,
 					"tagName": "k-file-drop",
 					"name": "KFileDropElement",
-					"description": "Drop zone and file picker. The chosen files are the property `el.files`; setting it (e.g. to `[]` after an upload) replaces them without an event, `el.reset()` also clears the messages. `required` needs at least one file. `mode=\"dispatch\"` keeps no list: every pick or drop fires `files` with just those files. Only name, type and size of a file are read, never its content.",
+					"description": "Drop zone and file picker. The chosen files are the property `el.files`; setting it (e.g. to `[]` after an upload) replaces them without an event, `el.reset()` also clears the messages. `required` needs at least one file. `mode=\"dispatch\"` keeps no list: every pick or drop fires `files` with just those files. Only name, type and size of a file are read, never its content. With `folders` whole folders can be dropped or picked; `entries` then reports each file with its path.",
 					"superclass": {
 						"name": "HTMLElement"
 					},
@@ -5674,6 +5674,16 @@
 							},
 							"default": "false",
 							"attribute": "multiple"
+						},
+						{
+							"kind": "field",
+							"name": "folders",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "folders",
+							"description": "Takes whole folders as well (implies `multiple`): by drop, and with a second button where the browser has a folder dialog. While a dropped folder is read the form cannot be submitted (`mode=\"field\"`) and nothing else is taken."
 						},
 						{
 							"kind": "field",
@@ -5786,13 +5796,58 @@
 						},
 						{
 							"kind": "field",
+							"name": "folderLabel",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "folder-label",
+							"description": "With `folders`: label of the button that opens the folder dialog."
+						},
+						{
+							"kind": "field",
+							"name": "readingLabel",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "reading-label",
+							"description": "With `folders`: shown and announced while a dropped folder is read."
+						},
+						{
+							"kind": "field",
+							"name": "pendingError",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "pending-error",
+							"description": "With `folders`: why the form cannot be submitted while a folder is read."
+						},
+						{
+							"kind": "field",
+							"name": "unreadableError",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "unreadable-error",
+							"description": "With `folders`: message for a file or folder that cannot be read. `{name}` is replaced by its path."
+						},
+						{
+							"kind": "field",
+							"name": "moreErrors",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "more-errors",
+							"description": "With `folders`: ends the message when more files have a problem than it names. `{count}` is replaced."
+						},
+						{
+							"kind": "field",
 							"name": "noRejectMessages",
 							"type": {
 								"text": "boolean"
 							},
 							"default": "false",
 							"attribute": "no-reject-messages",
-							"description": "No message of its own for refused files; the page reports them from `reject`."
+							"description": "No message of its own for refused and unreadable files; the page reports them from `reject` and `read-error`."
 						},
 						{
 							"kind": "field",
@@ -5841,7 +5896,7 @@
 						{
 							"kind": "method",
 							"name": "reset",
-							"description": "Clears the files, the messages and the native input; fires no event.",
+							"description": "Clears the files, the messages and the native input, and stops reading a dropped folder; fires no event.",
 							"return": {
 								"type": {
 									"text": "void"
@@ -5931,6 +5986,14 @@
 							},
 							"default": "false",
 							"fieldName": "multiple"
+						},
+						{
+							"name": "folders",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "folders"
 						},
 						{
 							"name": "max-size",
@@ -6026,6 +6089,41 @@
 							"fieldName": "statusLabel"
 						},
 						{
+							"name": "folder-label",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "folderLabel"
+						},
+						{
+							"name": "reading-label",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "readingLabel"
+						},
+						{
+							"name": "pending-error",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "pendingError"
+						},
+						{
+							"name": "unreadable-error",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "unreadableError"
+						},
+						{
+							"name": "more-errors",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "moreErrors"
+						},
+						{
 							"name": "no-reject-messages",
 							"type": {
 								"text": "boolean"
@@ -6055,6 +6153,20 @@
 								"text": "CustomEvent<File[]>"
 							},
 							"description": "All chosen files after every change (`dispatch`: the files of this pick or drop)."
+						},
+						{
+							"name": "entries",
+							"type": {
+								"text": "CustomEvent<FileDropEntry[]>"
+							},
+							"description": "Only with `folders`, right after `files` and for the same files: each with its path in the chosen folder (its name without one). Use one of the two events. The paths come from the user's disk: a server must not use them as file paths unchecked."
+						},
+						{
+							"name": "read-error",
+							"type": {
+								"text": "CustomEvent<FileDropReadError[]>"
+							},
+							"description": "Only with `folders`, before `reject` and `files`: files and folders of a drop that could not be read. The rest is taken."
 						},
 						{
 							"name": "reject",

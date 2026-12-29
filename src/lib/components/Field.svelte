@@ -106,6 +106,8 @@
 		font-size: var(--k-field-hint-size);
 		color: var(--k-field-hint-color);
 		line-height: 1.4;
+		/* a path or file name in a message has no place to break */
+		overflow-wrap: anywhere;
 	}
 	.error {
 		display: flex;

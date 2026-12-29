@@ -14,17 +14,14 @@ export interface TextProblem {
 	message: string;
 }
 
-export interface TypedText {
+/** What a field tells the form around it: `TypedText`, and FileDrop while it reads a folder (#273). */
+export interface FormPart {
 	/** Why the shown text cannot be submitted; undefined when it can. */
 	readonly problem: TextProblem | undefined;
 	/** What the edited text stands for before it is committed ('' = nothing); undefined when the bound value says it already. */
 	readonly value?: string | undefined;
 	/** The edited text itself, to keep it when an element is removed and inserted again; undefined when there is none to keep. */
 	readonly text?: string | undefined;
-	/** What the hidden input of a native form submits. */
-	readonly sent: string;
-	/** The user changed the text. */
-	edit(): void;
 	/**
 	 * Before the `submit` event of the form: takes over an edit that no `change` event has reported yet. True when the
 	 * browser has to check the form again, because the edit changed something or cannot be submitted.
@@ -36,16 +33,30 @@ export interface TypedText {
 	restore?(text: string): void;
 	/** The browser blocked a submit because of this field. */
 	blocked?(): void;
+	/** Before the `submit` event: true stops it, also in a form with `novalidate`. The field then shows why. */
+	holds?(): boolean;
+}
+
+export interface TypedText extends FormPart {
+	/** What the hidden input of a native form submits. */
+	readonly sent: string;
+	/** The user changed the text. */
+	edit(): void;
 }
 
 /** The custom element around the component. */
 export interface TypedTextHost {
-	field?: TypedText | undefined;
+	field?: FormPart | undefined;
 	/** `field.problem` may have changed: called at once, not with the next flush. */
 	changed(): void;
 }
 
 const KEY = Symbol('kern.typedText');
+
+/** Call during component init: the custom element around the component, if there is one. */
+export function typedTextHost(): TypedTextHost | undefined {
+	return getContext<TypedTextHost | undefined>(KEY);
+}
 
 /** Call during component init. */
 export function provideTypedTextHost(host: TypedTextHost): void {
@@ -71,7 +82,7 @@ export function flushNow(): void {
 export function watchForm(
 	node: HTMLElement,
 	form: () => HTMLFormElement | null | undefined,
-	field: () => TypedText | undefined,
+	field: () => FormPart | undefined,
 	/** Brings the submitted value and the validity up to date. */
 	sync: () => void,
 	onreset?: () => void
@@ -80,6 +91,11 @@ export function watchForm(
 	const submit = (e: Event) => {
 		const owner = form();
 		if (!owner || e.target !== owner || node.matches(':disabled')) return;
+		if (field()?.holds?.()) {
+			e.preventDefault();
+			e.stopImmediatePropagation();
+			return;
+		}
 		let again: boolean | undefined = true;
 		try {
 			again = field()?.commit();
@@ -138,7 +154,7 @@ export function typedText(
 	input: () => HTMLInputElement | undefined,
 	hidden: () => HTMLInputElement | undefined
 ): () => void {
-	const host = getContext<TypedTextHost | undefined>(KEY);
+	const host = typedTextHost();
 	if (host) host.field = field;
 	/** The message the input was left with, and the part of it the page set itself: that one comes back when ours is gone. */
 	let written = '';

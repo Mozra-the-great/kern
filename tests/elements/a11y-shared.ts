@@ -15,6 +15,7 @@ export const PAGES = [
 	'code-field',
 	'download',
 	'feedback',
+	'file-drop',
 	'forced-colors',
 	'form',
 	'navigation',

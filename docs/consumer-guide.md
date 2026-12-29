@@ -373,7 +373,7 @@ Abschnitten zum Abgleich; welche Tests stuffclouds Tests ersetzen, steht in
 | `Card` | `Card` | Prop `tag` heißt `as`; klickbar mit `onclick` |
 | `Input`, `Select`, `Checkbox`, `field.css`, `field-ids.ts` | `Input`, `Select`, `Checkbox`, `Field` | Fehler als `role="alert"`; `Field`-Snippet liefert `{ describedby, invalid, required }` |
 | `Dialog` | `Modal` | `dismissOnBackdrop` → `closeOnBackdrop`; `dismissible`, `initialFocus`, `oncancel` |
-| `FileDropzone`, `accept.ts` | `FileDrop mode="dispatch"`, `matchesAccept`, `splitFiles` | [FileDrop](../README.md#formulare-und-inhalt-abgleich-mit-stuffcloud-und-nagellacke) |
+| `FileDropzone`, `accept.ts` | `FileDrop mode="dispatch"` (whole folders: `folders`, `onentries`), `matchesAccept`, `splitFiles` | [FileDrop](../README.md#formulare-und-inhalt-abgleich-mit-stuffcloud-und-nagellacke) |
 | `ToastRegion`, `toast.svelte.ts` (Klasse `Toaster`) | `Toaster`, `toast()`, `createToastQueue()` | eine seitenweite Warteschlange; Rückgängig/Commit |
 | `Progress`, `progress.ts` | `Progress` | `tone`, `valueText`, `hideLabel` |
 | `CodeBlock` | `CodeBlock` | die Kopier-Ansage bleibt bis zum nächsten Klick |
