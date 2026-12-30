@@ -16443,7 +16443,7 @@
 							},
 							"default": "[]",
 							"attribute": "options",
-							"description": "`{ value, label, disabled?, src? }`; `src` is the URL of a small picture before the label (inline SVG: the Svelte component's `icon` snippet)."
+							"description": "`{ value, label, disabled?, src? }`, every `value` once; `src` is the URL of a small picture before the label (inline SVG: the Svelte component's `icon` snippet)."
 						},
 						{
 							"kind": "field",

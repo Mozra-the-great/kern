@@ -29,7 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `string[]` in the order of the options, one form entry per chosen value, `min` and `required` with a message from the catalogue
   (`toggleGroup.minOneText` and `minText`, prop `minText`, attribute `min-text`) that shows once the user leaves the group after a change or
   a submit was blocked. `label`, `hint`, `error` and `announce` work as in `SegmentedControl`. A chosen option that is disabled stays in
-  `value` but is not submitted, and `min` never asks for more than can be chosen.
+  `value` but is not submitted, and `min` never asks for more than can be chosen. Without a `hint`, a minimum above 1 is written below the
+  chips. The values of `options` must be unique: the first of two equal ones counts.
 - `FileDrop` and `<k-file-drop>`: `folders` takes whole folders (#273), by drop, with all subfolders, and with a second button
   (`folderLabel`, `folder-label`) that opens the folder dialog where the browser has one. `onentries` (event `entries`) reports
   `{ file, path }[]` right after `onfiles`, `onreaderror` (event `read-error`) what could not be read as `{ path, error }[]`. While

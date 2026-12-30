@@ -4665,7 +4665,7 @@ Any number of choices as chips that wrap. `group-label`: accessible name when th
 | --- | --- | --- | --- |
 | `label` | `string` |  | Name of the group; omit only when the context names it (then pass `ariaLabel`). |
 | `ariaLabel` | `string` |  | Accessible name without a visible label. |
-| `hint` | `string` |  |  |
+| `hint` | `string` |  | Help text under the chips. Without one, a minimum above 1 is shown there. |
 | `error` | `string` |  |  |
 | `announce` | `boolean` |  | Announce the error as `role="alert"` (the default); turn off when the page announces it itself. |
 | `options` (Pflicht) | `readonly ToggleOption[]` |  |  |
@@ -4673,7 +4673,7 @@ Any number of choices as chips that wrap. `group-label`: accessible name when th
 | `name` | `string` |  | Form field name; one entry per chosen value. |
 | `required` | `boolean` | `false` | At least one option must be chosen, like `min={1}`. |
 | `min` | `number` |  | How many options must be chosen at least. With fewer the group is invalid for its form; the user can still go below it for a moment. Never more than can be chosen: with two selectable options a `min` of 3 asks for 2, with none for nothing. |
-| `minText` | `string` |  | Message when too few are chosen; `{min}` is replaced. |
+| `minText` | `string` |  | Message when too few are chosen; `{min}` is replaced. An empty text counts as none. |
 | `disabled` | `boolean` | `false` |  |
 | `class` | `string` | `''` |  |
 
@@ -4695,15 +4695,15 @@ Any number of choices as chips that wrap. `group-label`: accessible name when th
 | --- | --- | --- | --- | --- |
 | `label` | `label` | `string` |  | Name of the group; omit only when the context names it (then pass `ariaLabel`). |
 | `group-label` | `groupLabel` | `string` |  |  |
-| `hint` | `hint` | `string` |  |  |
+| `hint` | `hint` | `string` |  | Help text under the chips. Without one, a minimum above 1 is shown there. |
 | `error` | `error` | `string` |  |  |
 | `no-announce` | `noAnnounce` | `boolean` | `false` | The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control. |
-| `options` (JSON) | `options` | `readonly ToggleOption[]` | `[]` | `{ value, label, disabled?, src? }`; `src` is the URL of a small picture before the label (inline SVG: the Svelte component's `icon` snippet). |
+| `options` (JSON) | `options` | `readonly ToggleOption[]` | `[]` | `{ value, label, disabled?, src? }`, every `value` once; `src` is the URL of a small picture before the label (inline SVG: the Svelte component's `icon` snippet). |
 | `value` (JSON) | `value` | `string[]` | `[]` | Values of the chosen options, in the order of `options`. A value without an option is ignored and dropped with the next change by the user. |
 | `name` | `name` (gespiegelt) | `string` |  | Form field name; one entry per chosen value. |
 | `required` | `required` | `boolean` | `false` | At least one option must be chosen, like `min={1}`. |
 | `min` | `min` | `number` |  | How many options must be chosen at least, never more than can be chosen. `required` is the same as 1. |
-| `min-text` | `minText` | `string` |  | Message when too few are chosen; `{min}` is replaced. |
+| `min-text` | `minText` | `string` |  | Message when too few are chosen; `{min}` is replaced. An empty text counts as none. |
 | `disabled` | `disabled` (gespiegelt) | `boolean` | `false` |  |
 
 Formular-assoziiert (`ElementInternals`), wie ein natives Feld: `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()`, `setCustomValidity()` und die Attribute `form` (Id des Formulars) und `autofocus`.
@@ -5320,7 +5320,7 @@ Aus [`ToggleGroup.svelte`](../../src/lib/components/ToggleGroup.svelte).
 
 | Feld | Typ | Beschreibung |
 | --- | --- | --- |
-| `value` (Pflicht) | `string` |  |
+| `value` (Pflicht) | `string` | Unique in the list: of two options with the same value only the first is shown. |
 | `label` (Pflicht) | `string` | Visible text and accessible name of the chip. |
 | `disabled` | `boolean` | The user cannot change it: chosen it stays chosen, but it is not submitted. |
 | `src` | `string` | URL of a picture before the label. Decoration: the label is the name. |

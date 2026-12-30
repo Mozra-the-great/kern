@@ -30,6 +30,7 @@
 	let period = $state('month');
 	let finishes = $state(['gel', 'limited']);
 	let seasons = $state<string[]>([]);
+	let compared = $state<string[]>([]);
 	let step = $state(1);
 	let labels = $state(['Gel', 'Pastell']);
 	let colors = $state<string[]>([]);
@@ -38,6 +39,11 @@
 	let own = $state('rgb(44, 79, 56)');
 	let formOut = $state('');
 
+	const compareOptions: ToggleOption[] = [
+		{ value: 'rose', label: 'Altrosa' },
+		{ value: 'moss', label: 'Moosgrün' },
+		{ value: 'night', label: 'Nachtblau' }
+	];
 	const views: SegmentOption[] = [
 		{ value: 'grid', label: 'Raster' },
 		{ value: 'list', label: 'Liste' },
@@ -216,8 +222,10 @@
 			options={seasonOptions}
 			bind:value={seasons}
 			min={2}
+			hint="Mindestens zwei, nach denen sortiert wird."
 			minText="Mindestens {'{min}'} Jahreszeiten wählen."
 		/>
+		<ToggleGroup label="Lacke für den Vergleich" options={compareOptions} bind:value={compared} min={2} />
 		<p class="muted">Eigenschaften: {finishes.join(', ') || 'keine'} · Jahreszeiten: {seasons.join(', ') || 'keine'}</p>
 	</div>
 </section>

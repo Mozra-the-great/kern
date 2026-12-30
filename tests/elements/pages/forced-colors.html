@@ -118,6 +118,7 @@
 					<k-rating id="rating-ro" label="Average" value="4" readonly></k-rating>
 					<k-segmented-control id="segmented" name="view" label="View" value="list" options='[{"value":"grid","label":"Grid"},{"value":"list","label":"List"},{"value":"map","label":"Map"}]'></k-segmented-control>
 					<k-toggle-group id="togglegroup" name="finish" label="Finish" hint="Any number" required value='["gel","limited"]' options='[{"value":"matte","label":"Matte"},{"value":"gel","label":"Gel","src":"/assets/pop/tool-icons/hosting-paste.svg"},{"value":"holo","label":"Holographic","disabled":true},{"value":"limited","label":"Limited","disabled":true}]'></k-toggle-group>
+					<k-toggle-group id="togglegroup-invalid" name="finish2" label="Finish invalid" error="Choose one" options='[{"value":"matte","label":"Matte"},{"value":"gel","label":"Gel"}]'></k-toggle-group>
 					<k-tag-input id="taginput" name="tags" label="Tags" value='["Gel","Matt"]' suggestions='["Gel","Matt","Holo"]'></k-tag-input>
 					<k-color-picker id="color" name="color" label="Colour" value="#d77b6f" swatches='["#2c4f38","#d77b6f","#f5c518"]'></k-color-picker>
 					<div class="color-row"><k-input id="color-own" label="Own colour field" value="rgb(215, 123, 111)"></k-input><k-color-picker id="color-button" no-field alpha picker-label="Choose colour" value="#d77b6f" swatches='["#2c4f38","#d77b6f","#f5c518"]'></k-color-picker></div>

@@ -214,6 +214,172 @@ test('reset returns to the first value and k-reset fires; a removed and inserted
 	expect((await read(page, 'log')).slice(2)).toEqual(['k-reset']);
 });
 
+test('options sorted in a change listener: the right chips stay on and are sent', async ({ page }) => {
+	await mount(page, group(`value='["holo"]'`, OPTIONS.slice(0, 3)));
+	await page.locator('#a').evaluate((el) =>
+		el.addEventListener('change', (e) => {
+			const { detail } = e as CustomEvent<string[]>;
+			const g = el as ToggleGroupElement;
+			const on = (o: object) => Number(detail.includes((o as { value: string }).value));
+			g.options = [...g.options].sort((a, b) => on(b) - on(a));
+		})
+	);
+	await chip(page, 'Gel').click();
+	await expect(page.locator('#a .chip').first()).toHaveText('Gel');
+	await expect(chip(page, 'Gel')).toBeChecked();
+	await expect(chip(page, 'Holo')).toBeChecked();
+	await expect(chip(page, 'Matte')).not.toBeChecked();
+	await page.locator('#go').click();
+	expect(await read(page, 'submits')).toEqual([['gel', 'holo']]);
+});
+
+test('an input listener already finds the new entries, and change fires once', async ({ page }) => {
+	await mount(page, group('required'));
+	await page.locator('#a').evaluate((el) =>
+		el.addEventListener('input', () => {
+			const { form } = el as HTMLInputElement;
+			(window as unknown as TestWindow).log.push(
+				`input ${new FormData(form as HTMLFormElement).getAll('f').join()} ${form?.checkValidity()}`
+			);
+		})
+	);
+	await chip(page, 'Gel').click();
+	await chip(page, 'Gel').click();
+	expect(await read(page, 'log')).toEqual(['input gel true', '["gel"]', 'input  false', '[]']);
+});
+
+test('a repeated value and what is no object do not break the group', async ({ page }) => {
+	await mount(page, group('required', [null, ...OPTIONS, { value: 'gel', label: 'Again' }] as object[]));
+	await expect(page.locator('#a .chip')).toHaveCount(4);
+	await page.locator('#go').click();
+	expect(await read(page, 'submits')).toEqual([]);
+	await chip(page, 'Gel').click();
+	await page.locator('#go').click();
+	expect(await read(page, 'submits')).toEqual([['gel']]);
+});
+
+test('an empty min-text falls back to the text of the catalogue', async ({ page }) => {
+	await mount(page, group('required min-text=""'));
+	expect(await page.locator('#a').evaluate((el) => (el as ToggleGroupElement).validationMessage)).toBe('Choose at least one option.');
+});
+
+/** The last chip is turned off and a button right below the group is pressed: the message must not move it away before the click. */
+async function belowMinimum(page: Page): Promise<{ x: number; y: number }> {
+	await mount(page, `${group(`required value='["gel"]'`)}<button type="button" id="below" style="display:block">Below</button>`);
+	await page.evaluate(() =>
+		document.getElementById('below')?.addEventListener('click', () => (window as unknown as TestWindow).log.push('click'))
+	);
+	await chip(page, 'Gel').click();
+	const at = await page.locator('#below').boundingBox();
+	if (!at) throw new Error('no button');
+	return { x: at.x + at.width / 2, y: at.y + 3 };
+}
+
+test('mouse: the click below the group arrives, then the message shows', async ({ page }) => {
+	const { x, y } = await belowMinimum(page);
+	await page.mouse.move(x, y);
+	await page.mouse.down();
+	await page.waitForTimeout(100);
+	await expect(error(page)).toHaveCount(0);
+	await page.mouse.up();
+	await expect(error(page)).toHaveText('Choose at least one option.');
+	expect((await read(page, 'log')).slice(1)).toEqual(['click']);
+	const moved = await page.locator('#below').boundingBox();
+	expect(moved?.y, 'the message does move the button').toBeGreaterThan(y);
+});
+
+test('mouse: released elsewhere, the message shows all the same', async ({ page }) => {
+	const { x, y } = await belowMinimum(page);
+	await page.mouse.move(x, y);
+	await page.mouse.down();
+	await page.mouse.move(x + 200, y + 200);
+	await expect(error(page)).toHaveCount(0);
+	await page.mouse.up();
+	await expect(error(page)).toBeVisible();
+	expect((await read(page, 'log')).slice(1)).toEqual([]);
+});
+
+test.describe('touch', () => {
+	test.use({ hasTouch: true });
+	test('the tap below the group arrives, then the message shows', async ({ page }) => {
+		const { x, y } = await belowMinimum(page);
+		await page.touchscreen.tap(x, y);
+		await expect(error(page)).toHaveText('Choose at least one option.');
+		expect((await read(page, 'log')).slice(1)).toEqual(['click']);
+	});
+});
+
+/** How far the lines of text reach past the rounded corners of their chip, in px (0: all inside). */
+const overCorner = (page: Page): Promise<number> =>
+	page.locator('#a').evaluate((el) => {
+		let worst = 0;
+		for (const chip of el.shadowRoot?.querySelectorAll('.chip') ?? []) {
+			const c = chip.getBoundingClientRect();
+			// CSS shrinks a radius that does not fit.
+			const r = Math.min(parseFloat(getComputedStyle(chip).borderTopLeftRadius), c.width / 2, c.height / 2);
+			const range = document.createRange();
+			range.selectNodeContents(chip.querySelector('.txt') as Element);
+			for (const t of range.getClientRects()) {
+				// The letters fill about the middle 70 % of their line box.
+				const trim = t.height * 0.15;
+				for (const x of [t.left - c.left, c.right - t.right])
+					for (const y of [t.top + trim - c.top, c.bottom - t.bottom + trim])
+						if (x < r && y < r) worst = Math.max(worst, Math.hypot(r - x, r - y) - r);
+			}
+		}
+		return Math.round(worst * 10) / 10;
+	});
+
+for (const theme of THEMES) {
+	test(`${theme}: long labels stay inside the round edge, also with large text`, async ({ page }) => {
+		await page.setViewportSize({ width: 320, height: 900 });
+		await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+		const long = 'Donaudampfschifffahrtsgesellschaftskapitänsmütze';
+		await mount(
+			page,
+			group(
+				'',
+				[1, 2, 3, 5].map((n) => ({ value: String(n), label: long.repeat(n) }))
+			)
+		);
+		for (const size of ['', '28px']) {
+			await page.locator('#a').evaluate((el, s) => el.style.setProperty('--k-label-size', s), size);
+			expect(
+				await page
+					.locator('#a .txt')
+					.last()
+					.evaluate((el) => el.getBoundingClientRect().height)
+			).toBeGreaterThan(80);
+			expect(await overCorner(page), size).toBe(0);
+		}
+		const radius = await page
+			.locator('#a .chip')
+			.first()
+			.evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+		if (theme.startsWith('code')) expect(radius).toBe(0);
+		else expect(radius).toBeGreaterThanOrEqual(20);
+	});
+}
+
+test('an invalid group has a double edge in forced colours, on the chips that can be changed, and no other size', async ({ page }) => {
+	await page.emulateMedia({ forcedColors: 'active' });
+	await mount(page, group(`value='["gel"]'`));
+	const look = () =>
+		page.locator('#a .chip').evaluateAll((all) =>
+			all.map((el) => {
+				const { width, height } = el.getBoundingClientRect();
+				return { style: getComputedStyle(el).borderTopStyle, size: [Math.round(width * 10), Math.round(height * 10)] };
+			})
+		);
+	const valid = await look();
+	await page.locator('#a').evaluate((el) => el.setAttribute('error', 'Wrong'));
+	await expect(error(page)).toBeVisible();
+	const invalid = await look();
+	expect(valid.map((c) => c.style)).toEqual(['solid', 'solid', 'solid', 'solid']);
+	expect(invalid.map((c) => c.style)).toEqual(['double', 'double', 'double', 'solid']);
+	expect(invalid.map((c) => c.size)).toEqual(valid.map((c) => c.size));
+});
+
 for (const theme of THEMES) {
 	test(`${theme}: 320 px, touch targets, the same width chosen or not, axe`, async ({ page }) => {
 		await page.setViewportSize({ width: 320, height: 640 });

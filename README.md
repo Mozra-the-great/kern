@@ -1161,10 +1161,11 @@ Schlagwörter `TagInput`.
 	options='[{"value":"matte","label":"Matt"},{"value":"gel","label":"Gel"}]'></k-toggle-group>
 ```
 
+- **`options`:** Jeder `value` darf nur einmal vorkommen; von doppelten zählt der erste, Einträge ohne Objekt (`null`) fallen weg.
 - **Bedienung:** Darunter liegen native Checkboxen. Jeder Chip ist ein eigener Tab-Stopp, die Leertaste schaltet um, Enter schickt das
   Formular ab. Ein Haken im Kästchen zeigt die Wahl, nicht nur die Farbe; der Chip bleibt dabei gleich breit.
 - **`value`** ist ein `string[]` in der Reihenfolge der `options`, egal in welcher geklickt wurde. `onchange` (Element: `change`, `detail` =
-  alle Werte) kommt nur bei Nutzereingaben; das Array der App wird nie verändert. Werte ohne passende Option bleiben wie bei `SelectGrid`
+  alle Werte) kommt nur bei Nutzereingaben, einmal pro Umschalten; das Array der App wird nie verändert. Werte ohne passende Option bleiben wie bei `SelectGrid`
   stehen, bis die Nutzerin etwas ändert, und fallen dann weg; angezeigt, gezählt und gesendet werden sie nicht.
 - **Gesperrte Optionen** (`disabled` an der Option) bleiben an, wenn sie gewählt sind, und stehen weiter in `value`. Gesendet werden sie
   nicht, wie eine gesperrte native Checkbox: Braucht der Server sie, schickt die App sie selbst mit.
@@ -1172,6 +1173,10 @@ Schlagwörter `TagInput`.
   tauschen; das Feld ist dann ungültig (`valueMissing` ohne Wahl, sonst `rangeUnderflow`). Der Text steht im Katalog (`toggleGroup.minOneText`,
   `toggleGroup.minText`), `minText` (`min-text`) ersetzt beide, `{min}` ist die Zahl. Sichtbar wird er erst, wenn die Nutzerin nach einer
   Änderung die Gruppe verlässt oder der Browser sie nach einem blockierten Absenden dorthin führt, nicht durch ein `form.checkValidity()` der App.
+  Verlässt sie die Gruppe mit Maus oder Finger, erscheint er erst nach dem Klick, damit der Knopf darunter nicht wegrückt. Ein leerer
+  `minText` gilt als nicht gesetzt.
+- **Mindestzahl ansagen:** Der Stern am Label sagt nur „Pflicht“. Ab `min={2}` steht die Regel deshalb ohne `hint` sichtbar unter den Chips. Mit
+  eigenem `hint` hören sie nur Screenreader: Nenne die Zahl dann im `hint`.
 - **Mehr verlangt als möglich:** `min` zählt höchstens so weit, wie sich Optionen wählen lassen (gesperrte, die schon an sind, zählen
   mit). Bei zwei wählbaren Optionen verlangt `min={3}` also 2, ohne wählbare Option (auch solange `options` noch leer ist) verlangen `min` und
   `required` nichts. Wer die Optionen nachlädt, sperrt das Absenden so lange selbst. Ein Maximum gibt es nicht.

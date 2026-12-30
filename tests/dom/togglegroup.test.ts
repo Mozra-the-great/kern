@@ -11,6 +11,7 @@ import ToggleGroup, { type ToggleOption } from '../../src/lib/components/ToggleG
 import { provideTypedTextHost, type TypedTextHost } from '../../src/lib/components/typed-text.svelte.js';
 import { resetStrings, setStrings } from '../../src/lib/components/strings.js';
 import { de } from '../../src/lib/components/strings-de.js';
+import ToggleGroupForm from './harness/ToggleGroupForm.svelte';
 import { flush, mapSnippet2 } from './helpers.js';
 import { reactive } from './reactive.svelte.js';
 
@@ -28,6 +29,8 @@ interface TestProps {
 	required?: boolean;
 	disabled?: boolean;
 	error?: string | undefined;
+	hint?: string;
+	announce?: boolean;
 	minText?: string;
 	onchange?: (value: string[]) => void;
 }
@@ -416,5 +419,309 @@ describe('ToggleGroup: min and required', () => {
 		form.requestSubmit();
 		expect(seen).toEqual([['holo']]);
 		await flush();
+	});
+});
+
+describe('ToggleGroup: the options change under it', () => {
+	const chosenFirst = (value: string[]) => [...options].sort((a, b) => Number(value.includes(b.value)) - Number(value.includes(a.value)));
+
+	it('options sorted or shortened in onchange: the right boxes stay on and are submitted', async () => {
+		const user = userEvent.setup();
+		const { props, sent } = inForm({ value: ['holo'] });
+		const seen: unknown[] = [];
+		props.onchange = (value) => {
+			props.options = chosenFirst(value);
+			// in the same task, before Svelte moves the chips
+			queueMicrotask(() => seen.push(sent().sort()));
+		};
+		await user.click(box('Gel'));
+		expect(props.value).toEqual(['gel', 'holo']);
+		expect(boxes().map((b) => [b.value, b.checked])).toEqual([
+			['gel', true],
+			['holo', true],
+			['matte', false]
+		]);
+		expect(sent()).toEqual(['gel', 'holo']);
+		expect(seen).toEqual([['gel', 'holo']]);
+		props.onchange = () => (props.options = options.slice(1));
+		await user.click(box('Holo'));
+		expect(checked()).toEqual(['gel']);
+		expect(sent()).toEqual(['gel']);
+	});
+
+	it('options sorted in a reset handler', async () => {
+		const { form, props, sent } = inForm({ value: ['holo'] });
+		form.addEventListener('reset', () => (props.options = [...options].reverse()));
+		form.reset();
+		await flush();
+		expect(checked()).toEqual(['holo']);
+		expect(sent()).toEqual(['holo']);
+	});
+
+	it('the message is on the chip of the option, also when the options move in onchange', async () => {
+		const user = userEvent.setup();
+		const { props, form } = inForm({ min: 2, value: [] });
+		let carriers: string[] = [];
+		props.onchange = () => {
+			props.options = [...options].reverse();
+			queueMicrotask(() => (carriers = boxes().flatMap((b) => (b.validity.customError ? [b.value] : []))));
+		};
+		await user.click(box('Gel'));
+		expect(carriers).toEqual(['holo']);
+		expect(boxes().flatMap((b) => (b.validity.customError ? [b.value] : []))).toEqual(['holo']);
+		expect(form.checkValidity()).toBe(false);
+	});
+
+	it('the message is back at once when a disabled group is enabled', async () => {
+		const { props, form } = inForm({ required: true, disabled: true });
+		expect(form.checkValidity()).toBe(true);
+		props.disabled = false;
+		await flush();
+		expect(form.checkValidity()).toBe(false);
+	});
+
+	it('a repeated value counts once and what is no object is left out', async () => {
+		const user = userEvent.setup();
+		const messy = [null, 'x', undefined, ...options, { value: 'gel', label: 'Gel again' }] as unknown as ToggleOption[];
+		const { props, form, sent } = inForm({ options: messy, min: 9 });
+		expect(boxes().map((b) => b.value)).toEqual(['matte', 'gel', 'holo']);
+		expect(form.checkValidity()).toBe(false);
+		expect(boxes()[0]?.validationMessage).toBe('Choose at least 3 options.');
+		await user.click(box('Gel'));
+		expect(props.value).toEqual(['gel']);
+		expect(sent()).toEqual(['gel']);
+	});
+
+	it('numbers as values are taken as text', async () => {
+		const user = userEvent.setup();
+		const { props, sent } = inForm({
+			options: [
+				{ value: 1, label: 'One' },
+				{ value: 2, label: 'Two' }
+			] as unknown as ToggleOption[],
+			value: [2] as unknown as string[]
+		});
+		expect(checked()).toEqual(['2']);
+		await user.click(box('One'));
+		expect(props.value).toEqual(['1', '2']);
+		expect(sent()).toEqual(['1', '2']);
+	});
+});
+
+describe('ToggleGroup: a form inside the same component', () => {
+	function mounted(initial: { value?: string[]; min?: number; required?: boolean }, type: 'change' | 'input') {
+		const onchange = vi.fn();
+		render(ToggleGroupForm, { options, onchange, ...initial });
+		const form = document.querySelector('form') as HTMLFormElement;
+		const submits: unknown[] = [];
+		const invalid = vi.fn();
+		form.addEventListener('invalid', invalid, true);
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			submits.push(new FormData(form).getAll('f'));
+		});
+		form.addEventListener(type, () => form.requestSubmit());
+		return { onchange, submits, invalid };
+	}
+
+	it.each(['change', 'input'] as const)('a %s listener on the form that submits sees the new state', async (type) => {
+		const user = userEvent.setup();
+		const { onchange, submits, invalid } = mounted({ required: true }, type);
+		await user.click(box('Gel'));
+		expect(submits).toEqual([['gel']]);
+		expect(invalid).not.toHaveBeenCalled();
+		await user.click(box('Gel'));
+		expect(submits).toHaveLength(1);
+		expect(invalid).toHaveBeenCalledTimes(1);
+		// once per toggle, although both events are handled
+		expect(onchange.mock.calls).toEqual([[['gel']], [[]]]);
+	});
+});
+
+describe('ToggleGroup: the message waits for the click', () => {
+	/** Going below the minimum, then a press on what comes after the group. */
+	async function pressOutside(initial: Partial<TestProps> = {}) {
+		const user = userEvent.setup();
+		const mounted = inForm({ required: true, value: ['gel'], ...initial });
+		await user.click(box('Gel'));
+		await user.pointer({ keys: '[MouseLeft>]', target: mounted.after });
+		await flush();
+		expect(document.activeElement).toBe(mounted.after);
+		return { user, ...mounted };
+	}
+	const later = () => new Promise((r) => setTimeout(r, 5));
+
+	it('nothing moves while the button is down, the message comes after the click', async () => {
+		const { user, after } = await pressOutside();
+		await later();
+		expect(screen.queryByRole('alert')).toBeNull();
+		const during: boolean[] = [];
+		after.addEventListener('click', () => during.push(screen.queryByRole('alert') !== null));
+		await user.pointer('[/MouseLeft]');
+		await later();
+		expect(during).toEqual([false]);
+		expect(screen.getByRole('alert')).toBeTruthy();
+	});
+
+	it.each(['pointercancel', 'dragend', 'blur'])('%s ends the press without a click', async (type) => {
+		await pressOutside();
+		window.dispatchEvent(new Event(type));
+		await later();
+		expect(screen.getByRole('alert')).toBeTruthy();
+	});
+
+	it('the keyboard ends it at once', async () => {
+		await pressOutside();
+		await fireEvent.keyDown(document.body, { key: 'Tab' });
+		await flush();
+		expect(screen.getByRole('alert')).toBeTruthy();
+	});
+
+	it('nothing is shown when the choice is enough by then, the form was reset, or the focus is back', async () => {
+		const enough = await pressOutside();
+		enough.props.value = ['holo'];
+		await flush();
+		await enough.user.pointer('[/MouseLeft]');
+		await later();
+		enough.props.value = [];
+		await later();
+		expect(screen.queryByRole('alert')).toBeNull();
+		document.body.replaceChildren();
+
+		const reset = await pressOutside();
+		reset.form.reset();
+		await reset.user.pointer('[/MouseLeft]');
+		await later();
+		expect(screen.queryByRole('alert')).toBeNull();
+		document.body.replaceChildren();
+
+		const back = await pressOutside();
+		box('Holo').focus();
+		await back.user.pointer('[/MouseLeft]');
+		await later();
+		expect(screen.queryByRole('alert')).toBeNull();
+	});
+
+	it('leaves no listener and no timer behind', async () => {
+		const live = new Set<unknown>();
+		const add = vi.spyOn(window, 'addEventListener').mockImplementation((type, fn) => void live.add(`${type}${String(fn)}`));
+		const remove = vi.spyOn(window, 'removeEventListener').mockImplementation((type, fn) => void live.delete(`${type}${String(fn)}`));
+		const clear = vi.spyOn(globalThis, 'clearTimeout');
+		try {
+			const { unmount } = render(ToggleGroup, { label: 'Finish', options });
+			expect(live.size).toBeGreaterThan(5);
+			clear.mockClear();
+			unmount();
+			expect(live.size).toBe(0);
+			expect(clear).toHaveBeenCalled();
+		} finally {
+			for (const spy of [add, remove, clear]) spy.mockRestore();
+		}
+	});
+});
+
+describe('ToggleGroup: what is said about the rule and the error', () => {
+	const describe = (el: Element): string =>
+		(el.getAttribute('aria-describedby') ?? '')
+			.split(' ')
+			.filter(Boolean)
+			.map((id) => document.getElementById(id)?.textContent.trim())
+			.join(' | ');
+	const group = () => screen.getByRole('group');
+
+	it('a minimum above 1 is visible without a hint, and said once', async () => {
+		const { props } = inForm({ min: 2 });
+		expect(document.querySelector('.k-field > .desc')?.textContent).toBe('Choose at least 2 options.');
+		expect(document.querySelector('.rule')).toBeNull();
+		expect(describe(group())).toBe('Choose at least 2 options.');
+		// with a hint of the app it stays a description
+		props.hint = 'Your favourites';
+		await flush();
+		expect(document.querySelector('.k-field > .desc')?.textContent).toBe('Your favourites');
+		expect(describe(group())).toBe('Your favourites | Choose at least 2 options.');
+		// one is what the asterisk means
+		props.hint = '';
+		props.min = 1;
+		await flush();
+		expect(document.querySelector('.k-field > .desc')).toBeNull();
+		expect(describe(group())).toBe('Choose at least one option.');
+	});
+
+	it.each([1, 2])('a disabled group states no rule (min %i)', (min) => {
+		inForm({ min, disabled: true });
+		expect(group().getAttribute('aria-describedby')).toBeNull();
+		expect(document.querySelector('.rule, .desc')).toBeNull();
+	});
+
+	it('only chips the user can change are invalid', async () => {
+		const { props } = inForm({ error: 'Wrong', options: options.map((o) => ({ ...o, disabled: o.value === 'matte' })) });
+		expect(boxes().map((b) => b.getAttribute('aria-invalid'))).toEqual([null, 'true', 'true']);
+		props.disabled = true;
+		await flush();
+		expect(boxes().map((b) => b.getAttribute('aria-invalid'))).toEqual([null, null, null]);
+	});
+
+	it('the first chip that can be reached refers to the error; the group does not while the focus is there', async () => {
+		const { props } = inForm({
+			error: 'Wrong',
+			announce: false,
+			options: options.map((o) => ({ ...o, disabled: o.value === 'matte' }))
+		});
+		expect(boxes().map(describe)).toEqual(['', 'Wrong', '']);
+		expect(describe(group())).toBe('Wrong');
+		box('Gel').focus();
+		await flush();
+		expect(describe(group())).toBe('');
+		box('Holo').focus();
+		await flush();
+		expect(describe(group())).toBe('Wrong');
+		props.error = undefined;
+		await flush();
+		expect(boxes().map(describe)).toEqual(['', '', '']);
+	});
+
+	it('an empty text never makes the group valid', async () => {
+		const { props, form } = inForm({ required: true, minText: '' });
+		const message = () => boxes()[0]?.validationMessage;
+		expect(message()).toBe('Choose at least one option.');
+		setStrings({ toggleGroup: { minOneText: 'Pick one', minText: '' } });
+		await flush();
+		expect(message()).toBe('Pick one');
+		props.min = 2;
+		await flush();
+		expect(message()).toBe('Choose at least 2 options.');
+		expect(form.checkValidity()).toBe(false);
+	});
+});
+
+describe('ToggleGroup: a form built apart and put into a shadow tree', () => {
+	it.each([true, false])('form.reset() keeps the value (toggled before: %s)', async (toggled) => {
+		const form = document.createElement('form');
+		const props = reactive<TestProps>({ label: 'Finish', options, value: ['gel'], name: 'f' });
+		render(ToggleGroup, { target: form, props });
+		await flush();
+		const host = document.body.appendChild(document.createElement('div'));
+		host.attachShadow({ mode: 'open' }).append(form);
+		if (toggled) form.querySelectorAll('input')[2]?.click();
+		await flush();
+		form.reset();
+		await flush();
+		expect(props.value).toEqual(toggled ? ['gel', 'holo'] : ['gel']);
+		expect(new FormData(form).getAll('f')).toEqual(props.value);
+	});
+
+	it('a blocked submit is noticed there', async () => {
+		const form = document.createElement('form');
+		const props = reactive<TestProps>({ label: 'Finish', options, value: ['gel'], name: 'f', required: true });
+		render(ToggleGroup, { target: form, props });
+		await flush();
+		const root = document.body.appendChild(document.createElement('div')).attachShadow({ mode: 'open' });
+		root.append(form);
+		const first = form.querySelectorAll('input')[0] as HTMLInputElement;
+		form.querySelectorAll('input')[1]?.click();
+		form.requestSubmit();
+		first.focus();
+		await flush();
+		expect(root.querySelector('[role="alert"]')).not.toBeNull();
 	});
 });

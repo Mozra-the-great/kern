@@ -22,13 +22,14 @@
 	/**
 	 * Any number of choices as chips that wrap. `group-label`: accessible name when there is no visible label. The form gets one
 	 * entry per chosen value under `name`, like a multi-select, without those of disabled options.
-	 * @prop options {readonly ToggleOption[]} `{ value, label, disabled?, src? }`; `src` is the URL of a small picture before the label (inline SVG: the Svelte component's `icon` snippet).
+	 * @prop options {readonly ToggleOption[]} `{ value, label, disabled?, src? }`, every `value` once; `src` is the URL of a small picture before the label (inline SVG: the Svelte component's `icon` snippet).
 	 * @prop value {string[]} Values of the chosen options, in the order of `options`. A value without an option is ignored and dropped with the next change by the user.
 	 * @prop min {number} How many options must be chosen at least, never more than can be chosen. `required` is the same as 1.
 	 * @event change {string[]} All chosen values after the user turned an option on or off.
 	 * @prop noAnnounce The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control.
 	 */
 	import ToggleGroup, { type ToggleOption } from '../lib/components/ToggleGroup.svelte';
+	import { uniqueOptions } from '../lib/components/data-utils.js';
 	import { formAssociated, emit } from './form.js';
 	import { formControl, resetWithForm } from './control.svelte.js';
 	let {
@@ -46,10 +47,10 @@
 		disabled = false
 	} = $props();
 	const host = $host();
-	const list = $derived<ToggleOption[]>(Array.isArray(options) ? options : []);
+	const list = $derived(uniqueOptions<ToggleOption>(options));
 	/** One entry per chosen option the user can change, as native checkboxes send it. */
 	function formValue(): FormData | null {
-		const chosen: unknown[] = Array.isArray(value) ? value : [];
+		const chosen: string[] = Array.isArray(value) ? value.map(String) : [];
 		const sent = list.filter((o) => !o.disabled && chosen.includes(o.value));
 		if (!name || !sent.length) return null;
 		const data = new FormData();

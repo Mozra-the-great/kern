@@ -48,6 +48,21 @@ export function withDefaults<T extends object>(defaults: T, overrides: { [K in k
 	return out;
 }
 
+/**
+ * The usable entries of a list of options: objects only, every value a string and there once (the first one wins). A
+ * repeated value would otherwise throw in a keyed list and take the whole component with it.
+ */
+export function uniqueOptions<O extends { value: string }>(options: readonly O[] | null | undefined): O[] {
+	const seen = new Map<string, O>();
+	for (const o of Array.isArray(options) ? (options as readonly (O | null | undefined)[]) : []) {
+		if (typeof o !== 'object' || o === null) continue;
+		// From JSON or untyped code it may be a number.
+		const value = String((o.value as string | number | null | undefined) ?? '');
+		if (!seen.has(value)) seen.set(value, o.value === value ? o : { ...o, value });
+	}
+	return [...seen.values()];
+}
+
 /** Space-separated id list for `aria-describedby`, without empty or repeated ids; `undefined` when none is left. */
 export function joinIds(...ids: readonly (string | null | undefined)[]): string | undefined {
 	const present: string[] = [];
