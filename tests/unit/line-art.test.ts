@@ -1,5 +1,5 @@
 /**
- * Line's figures and Stuffy's outfits (assets/line/mascots, assets/line/outfits) are drawn for kern (docs/artwork.md),
+ * Line's figures, Stuffy's outfits and the scenes (assets/line/mascots, outfits, illustrations) are drawn for kern (docs/artwork.md),
  * so the SVG in the repository is their source. Two things are easy to forget when one of them is edited by hand:
  * the white rim is a copy of the ink that `scripts/line-rim.mjs` writes, and Stuffy stays exactly where he is in
  * every outfit, so nothing jumps when a page swaps one picture for the other.
@@ -22,9 +22,10 @@ const frame = (svg: string): number[] => (/<svg\b[^>]*\sviewBox="([^"]+)"/.exec(
 
 const mascots = filesOf('mascots');
 const outfits = filesOf('outfits');
+const scenes = filesOf('illustrations');
 
 describe('the rim of the Line figures', () => {
-	it.each([...mascots, ...outfits])('%s: is what scripts/line-rim.mjs writes from the ink', (file) => {
+	it.each([...mascots, ...outfits, ...scenes])('%s: is what scripts/line-rim.mjs writes from the ink', (file) => {
 		const svg = read(file);
 		expect(rim(svg)).toBe(svg);
 	});

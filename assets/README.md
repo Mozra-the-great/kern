@@ -118,14 +118,13 @@ white rim round every figure so it reads on Line's dark ground and on colour.
 | `outfits/` | 17 | Stuffy dressed up for each seasonal set, the same names as in pop (`stuffy-<set>.svg`), all in one frame (`viewBox="0 -14 468 418"`) with the width and the lower edge of `mascots/stuffy.svg`: swap the picture and he stays where he is. [What each one shows](../docs/artwork.md#outfits-for-whoever-draws-the-18th), for the `alt` text. |
 | `tool-icons/` | 8 | One tile per tool category (pdf, images, convert, network, text, dev-extras, hosting, account): a rounded colour square with a line glyph, 64 × 64. Beside a visible name it is decoration. |
 | `seasonal/` | 6 | `advent-wreath-1` to `-4` (one to four candles lit) and the header garlands `garland-christmas.svg` and `garland-halloween.svg` (1200 × 88, along the top edge of a page). One set at a time. |
-| `illustrations/` | 6 | Spot illustrations: `stuffy-folder` (Stuffy next to a folder), `host-site` (a small site in a browser window with Cumulo), `site-live` (a published site), `burn-letter` (Ember with a sealed letter), `build-page` (Bun and a page of blocks), `gang-row` (Hop, Stuffy and Mochi in a row). |
+| `illustrations/` | 6 | Small scenes for a page: `stuffy-folder` (a folder in Stuffy's drawer), `host-site` (Cumulo carries a small website), `site-live` (the sun rises behind a page that has just gone live), `burn-letter` (Ember behind a sealed letter), `build-page` (Bun as one block of a page), `gang-row` (Hop, Stuffy and Mochi, for the foot of a page). They have a `viewBox` and no size: set the width. [What each one shows](../docs/artwork.md#scenes-for-whoever-draws-the-seventh), for the `alt` text. |
 
-Sources: `mascots/` and `outfits/` are **drawn for kern** (#283), the files here are their source; the
+Sources: `mascots/`, `outfits/` and `illustrations/` are **drawn for kern** (#283), the files here are their source; the
 rules, the colours and the tool for the white rim are in [docs/artwork.md](../docs/artwork.md) (the design system still
 shows the earlier figures). The rest comes from the claude.ai artifact **"Line-Designsystem"** (logo, tool icons; byte
 for byte its uploaded files) and the **stuffcloud Line design canvas** for the art the design system does not
-have (`seasonal/` from "line-seasons" and the Christmas and Halloween tool pages, `illustrations/` from
-"line-home" and "line-live"). Figures and outfits keep `role="img"` and an `aria-label` for pages that inline them; an
+have (`seasonal/`, from "line-seasons" and the Christmas and Halloween tool pages). Figures and outfits keep `role="img"` and an `aria-label` for pages that inline them; an
 `<img>` ignores both, so set `alt` yourself. The `class` attributes in the files (`hl` for the rim, `ink` for the drawing,
 `pt-*` for parts that may move) do nothing in a file: the art shows its still pose.
 
@@ -141,12 +140,13 @@ banners, which bring their own cream ground.
 | `leaves/` | 33 | Ten single leaves (olive, green, dark) and ten branches, tendrils and plants. Dark leaves not on a dark green ground. And 13 real plants: maple, ginkgo, hosta and magnolia leaf, fern, ivy, nasturtium, acorn twig, barley, cattail, rose hips, grapes, dandelion clock. |
 | `trees/` | 18 | Trees and bushes on an oval ground shadow (`viewBox="0 0 300 360"`): round dark tree, olive tree, conifer, blossom tree, cypress, fruit tree, young tree, bush with white blossoms, shrub with buds, and `hill-with-trees.svg`, a finished small scene (not mixed with single trees). And eight kinds: cherry in bloom, Japanese maple, weeping willow, birch, lemon tree in a pot, linden, oak, stone pine. |
 | `ornaments/` | 5 | Pieces for whole pages: `wreath` (empty in the middle), `corner` (top left; mirror it for the other corners), `divider` (1200 × 88, centred at its own size, a phone shows its middle), `meadow` (1200 × 160, `repeat-x` along the foot of a page, without a seam) and `jug` (a jug of flowers). |
+| `seasonal/` | 12 | Plants for the season and special-day sets: `clover-pot` (New Year), `snowdrops` and `winter-tree` (winter), `advent-wreath-1` to `-4` (one to four candles lit, everything else the same), `nicholas-boot` (St Nicholas), `olive-twig` (Human Rights Day), `fir-twig` and `christmas-tree` (Christmas) and `garland-christmas` (1200 × 88, `repeat-x` along the top edge of a page, without a seam). One set at a time. |
 | `banners/` | 2 | `garden-bed.svg`: plants grow in from the lower corners and the lower edge, the middle stays empty for a heading (`viewBox="0 0 1536 650"`). `garden-frame.svg`: the Flower banner as a picture without any text (`viewBox="0 0 1536 650"`, the 1536:650 ratio of the original). Plants grow in from all four edges (pink blossom, lavender and white blossoms on the left, a red blossom and a large split leaf on the right, hanging twigs at the top), three flat hills lie along the lower edge, and the middle stays empty. It is opaque: its own cream ground (`#F6F0E0`) makes it a light panel on Flower's dark `wald` ground too. Show it whole, as a page or section header (`<img alt="" width="1536" height="650" loading="lazy">`, `width: 100%; height: auto`; 70 kB); round the corners in CSS if you like. A heading may stand in the empty middle (about the central 40 % of the width and half of the height) as real text in your page, in ink `#2C4F38`; nothing else goes on top. |
 
 Sources: the claude.ai artifact **"Flower-Designs"** (design system); its 46 SVGs are byte-identical
 to the motifs on the canvas **"Mozra Botanik-Bausteine"**. The file names translate the German
 originals (`rosa-bluete.svg` → `blossoms/pink-blossom.svg`, `olivbaum.svg` → `trees/olive-tree.svg`, …).
-The other 42 files are **drawn for kern**, the files here are their source. 41 of them came with #283:
+The other 54 files are **drawn for kern**, the files here are their source. 53 of them came with #283:
 [docs/artwork.md](../docs/artwork.md#the-motifs-and-where-they-do-not-work) names each plant, the grounds on which it is weak, how the
 pieces for whole pages are used, and the rules they were drawn by. The first was `banners/garden-frame.svg` (#110): the design system's `banner.png` is a
 500 kB raster picture with a title and account names in it, so the banner was redrawn as vector art

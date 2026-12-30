@@ -37,12 +37,12 @@ const BRANDS = {
 	},
 	line: {
 		source:
-			'claude.ai artifacts "Line-Designsystem" (logo, tool icons) and the stuffcloud Line design canvas (seasonal, illustrations); mascots/ and outfits/ are drawn for kern (#283, docs/artwork.md)',
+			'claude.ai artifacts "Line-Designsystem" (logo, tool icons) and the stuffcloud Line design canvas (seasonal); mascots/, outfits/ and illustrations/ are drawn for kern (#283, docs/artwork.md)',
 		pixel: false
 	},
 	flower: {
 		source:
-			'claude.ai artifacts "Flower-Designs" and "Mozra Botanik-Bausteine" (identical files: 46 of blossoms, leaves, trees); banners/garden-frame.svg is drawn for kern after the Flower banner (#110), the other 41 files by the rules in docs/artwork.md (#283)',
+			'claude.ai artifacts "Flower-Designs" and "Mozra Botanik-Bausteine" (identical files: 46 of blossoms, leaves, trees); banners/garden-frame.svg is drawn for kern after the Flower banner (#110), the other 53 files by the rules in docs/artwork.md (#283)',
 		pixel: false
 	}
 };

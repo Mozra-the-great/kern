@@ -369,7 +369,8 @@ already there for all 17 sets. What kern does differently, and why:
   the toggle load it as a chunk. The price: an app with `setSeason` and no `ThemeToggle` carries the button as well.
 - **The accessory** sits on the mascot inside `Mascot`, with the reference's placement (`accessoryBox`), and the space
   above the head that a hat needs is reserved, so it covers nothing above the mascot.
-- The art keeps its fixed colours in every theme (it is drawn for the violet stage of `code`); flower has no season art.
+- The art keeps its fixed colours in every theme (it is drawn for the violet stage of `code`). Flower's season plants
+  (`assets/flower/seasonal/`) are pictures for a page to place itself, `SeasonDecor` does not use them.
 
 Both are parts of [#181](https://github.com/Mozra-the-great/kern/issues/181), the issue that made kern the
 design source. A token that stuffcloud still defines locally and kern lacks is not on the list: stuffcloud#199 files

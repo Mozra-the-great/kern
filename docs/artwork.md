@@ -3,8 +3,9 @@
 For whoever draws the next figure, outfit or plant. Since [#283](https://github.com/Mozra-the-great/kern/pull/283) kern draws
 part of its artwork itself, at the owner's request:
 
-- **Line:** the nine figures in `assets/line/mascots/` and Stuffy's 17 outfits in `assets/line/outfits/`,
-- **Flower:** 41 motifs, listed [below](#the-motifs-and-where-they-do-not-work).
+- **Line:** the nine figures in `assets/line/mascots/`, Stuffy's 17 outfits in `assets/line/outfits/` and the six scenes in
+  `assets/line/illustrations/`,
+- **Flower:** 53 files, listed [below](#the-motifs-and-where-they-do-not-work).
 
 For these files the SVG in this repository is the source. All other Line and Flower art still comes from its design-system
 artifacts ([assets/README.md](../assets/README.md)), and nothing is drawn without the owner asking for it. The new pieces were
@@ -137,6 +138,33 @@ Canvas `0 -14 468 418`: the same coordinates, 34 more air on top. Everything abo
 | `stuffy-human-rights-day` | scales in balance: a crown weighs as much as a woolly hat |
 | `stuffy-christmas` | Santa's boots stick out of him like out of a chimney, snowflakes |
 
+### Scenes: for whoever draws the seventh
+
+A scene is a small picture for a page: one or more figures and the thing the page is about. One ink group and its rim, as in every
+figure, and only a `viewBox`: no size, no label.
+
+1. **Give the figure a job in the picture.** It is the cabinet, the hook of the sign, a block of the page, the flame on the letter,
+   and does not just stand beside the thing. Four or five things, one of them the joke, and half of the frame stays paper. A small web
+   page is always the same one: a picture with one green hill, two or three grey bars.
+2. **Scale the shapes, never the line.** Down to 0.6 of the size in `mascots/` the faces stay open. If there is less room, hide half of
+   the figure (behind a letter, in a box) instead of shrinking it further; what is hidden runs on behind the edge. The species mark
+   stays in sight: a cat under a lid has no ears, and then nobody knows her.
+3. **Cover a line completely or leave it alone.** Two stubs of his leg lines turned a drawer into a table, and two units of a tail above
+   an edge were only dirt: show at least 6 of a colour or none. A line that ends on another one stops 1.5 before its middle; exactly on
+   the middle, its round end shows as a tick at real size.
+4. **The rim eats the air first.** 30 units where something hangs, 15 or more above a tip. Smoke is one open S of two arcs with radius
+   15. Loose pieces are about 36 × 29, so that at least half of each is colour, scattered unevenly and never between somebody's legs.
+   Look on dark, at 110 px, and beside a heading and a text.
+
+| Scene | Frame | What you see |
+| --- | --- | --- |
+| `stuffy-folder` | `0 20 468 384` | Stuffy with an open drawer in his belly, in it a yellow folder |
+| `host-site` | `0 0 440 300` | Cumulo carries a small website through the air, hanging from his legs |
+| `site-live` | `0 0 520 320` | Cumulo has given his sun away: it rises behind a finished page, he floats beside it |
+| `burn-letter` | `0 0 440 300` | Ember looks out from behind a sealed letter, the tip of the tail smokes |
+| `build-page` | `0 0 440 300` | a page of four blocks: a picture, a text, a yellow one, and Bun |
+| `gang-row` | `0 0 800 330` | Hop with a ball of wool on the head, next to him Stuffy, and Mochi sits in Stuffy like a cat in a box |
+
 ## Flower
 
 Calm and warm, like a botanical picture book cut from painted paper. Real plants, simplified: no faces, no symmetry from a drawing
@@ -179,8 +207,8 @@ Only these values. The page is cream, `#F6F0E0`.
 | ochre (rare: centres and small things) | `#E1AD57` |
 | bark | `#6C5D49` `#8A6753` `#9D6D59` |
 
-Frames: blossoms `0 0 240 240`, leaves and twigs `0 0 200 200`, trees `0 0 300 360`, wreath, corner and jug `0 0 400 400`, divider
-`0 0 1200 88`, meadow `0 0 1200 160`, banner `0 0 1536 650`. No file above 60 kB.
+Frames: blossoms `0 0 240 240`, leaves and twigs `0 0 200 200`, trees `0 0 300 360`, wreaths, corner and jug `0 0 400 400`, divider and
+garland `0 0 1200 88`, meadow `0 0 1200 160`, banner `0 0 1536 650`. No file above 60 kB.
 
 ### The motifs, and where they do not work
 
@@ -237,3 +265,20 @@ All trees stand on the same sage shadow, which vanishes on sage.
 | `ornaments/meadow` | poppy; knapweed, barley, dandelion clocks, grasses | For the foot of a page: `background: repeat-x bottom` at its own size (1200 × 160 px). It repeats without a seam. |
 | `ornaments/jug` | cosmos; knapweed, one ear of barley | An empty state or a welcome. Sage: the jug itself is weak. |
 | `banners/garden-bed` | poppy; knapweed and fern, hosta and dark leaves in front | Has its own cream ground. Free for real text: x 456 to 1096 above y 500, on a phone everything above y 528. In a header lower than 42 % of its width the big poppy is cut off at the top. |
+
+**Through the year.** Plants for the season and special-day sets, in `assets/flower/seasonal/`. In each of them something small is just
+happening, and it explains itself: it hangs on something, lies on the ground, or is so light that it floats. If somebody would have to
+ask what it is, it stays out. Fir is drawn the same way everywhere: a closed body folded in the middle like a leaf, needles only as its
+edge. "Set" is the name in the outfits' file names.
+
+| File | Set | What you see | Where it does not work, or only partly |
+| --- | --- | --- | --- |
+| `seasonal/clover-pot` | `new-year` | lucky clover in a clay pot, a ladybird climbs onto a leaf | dark: the two dark leaves are weak; at 56 px the ladybird is a red dot |
+| `seasonal/snowdrops` | `winter` | three snowdrops in front of dark leaves where the snow has melted, one more bud pushes up | cream: the single bud is faint; sage: the snow is weak |
+| `seasonal/winter-tree` | `winter` | old bare tree, a robin has landed and snow comes down below it | dark: the crown is weak; at 56 px the finest twigs and the falling snow are lost |
+| `seasonal/advent-wreath-1` to `-4` | `advent` | fir wreath with cones, berries and orange slices, one to four candles lit, shorter the longer they have burned | The four files differ in the candles only, so a page can swap them in place. Dark: the fir almost vanishes, candles and flames stand. |
+| `seasonal/nicholas-boot` | `st-nicholas` | a child's worn boot with fir, tangerines and a walnut, one of each has rolled out | dark: the fir at the back is weak |
+| `seasonal/olive-twig` | `human-rights-day` | olive twig with narrow leaves and three olives, the middle one has just turned dark | dark: the dark olive and half of the leaves almost vanish; sage: the pale leaves are weak |
+| `seasonal/fir-twig` | `christmas` | fir branch with two hanging cones and holly | dark: the shoots behind are weak, cones and berries stand |
+| `seasonal/christmas-tree` | `christmas` | tree with apples, candles and straw stars, one apple has fallen | below 96 px the candles are only light strokes; dark: the outer branches are weak |
+| `seasonal/garland-christmas` | `advent`, `christmas` | three uneven swags of fir with cones and berries, a small cone dangles on a thread | For the top edge of a page: `background: repeat-x top` at its own size (1200 × 88 px). It repeats without a seam. Dark: mostly cones and berries stand out. |
