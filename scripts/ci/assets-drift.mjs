@@ -4,10 +4,10 @@
 // its size and sha256: the contract with the art's source. The Code pixel art (called stuffcloud before the rename) is drawn in the
 // stuffcloud repository (docs/design/prototypes, a frozen reference since #181; generated from ASCII sources by
 // docs/design/tools/mascots.py and stickers.py) and its manifest also records the pixel grid; the
-// pop, line and flower art is vector art from their design-system artifacts and moodboards (plus the
-// flower banner, drawn for kern in #110 because its source is a raster picture with text), and its
+// pop, line and flower art is vector art from their design-system artifacts and moodboards, and its
 // manifest records the SVG viewBox. CI cannot reach any of these sources, so the manifests are the
-// contract.
+// contract. Line's figures and outfits and 42 flower files are drawn for kern (#110, #283,
+// docs/artwork.md): for them the file in assets/ is the source.
 //
 // Usage:
 //   node scripts/ci/assets-drift.mjs                    check every brand against its manifest, the
@@ -37,12 +37,12 @@ const BRANDS = {
 	},
 	line: {
 		source:
-			'claude.ai artifacts "Line-Designsystem" (logo, mascots, outfits, tool icons) and the stuffcloud Line design canvas (seasonal, illustrations)',
+			'claude.ai artifacts "Line-Designsystem" (logo, tool icons) and the stuffcloud Line design canvas (seasonal, illustrations); mascots/ and outfits/ are drawn for kern (#283, docs/artwork.md)',
 		pixel: false
 	},
 	flower: {
 		source:
-			'claude.ai artifacts "Flower-Designs" and "Mozra Botanik-Bausteine" (identical files: blossoms, leaves, trees); banners/ is drawn for kern after the Flower banner (#110)',
+			'claude.ai artifacts "Flower-Designs" and "Mozra Botanik-Bausteine" (identical files: 46 of blossoms, leaves, trees); banners/garden-frame.svg is drawn for kern after the Flower banner (#110), the other 41 files by the rules in docs/artwork.md (#283)',
 		pixel: false
 	}
 };

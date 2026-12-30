@@ -118,7 +118,10 @@ CI builds on Node 22 + 24 and on the lowest/newest Svelte inside the `build` job
   decorations switch), `season.svelte.ts` (reactive `season()`). `SeasonDecor` (backdrop or `edge` strip), the season button of
   `ThemeToggle` (set names in `strings.ts` under `themeToggle.seasons`) and the accessory of `Mascot` read it; nothing shows
   before `setSeason`. Decoration is `aria-hidden`, never takes focus or pointer input, never covers content (strips are in
-  the flow), stands still under reduced motion and is hidden under forced colours. kern draws no new art (`assets/README.md`).
+  the flow), stands still under reduced motion and is hidden under forced colours.
+- New art is drawn in kern only when the owner asks for it. So far: Line's `mascots/` and `outfits/` and 42 Flower files (#110, #283),
+  for which the SVG in `assets/` is the source. Rules, colours and what each piece shows: `docs/artwork.md`. After a change to a Line figure
+  run `node scripts/line-rim.mjs <file>` (writes the white rim, checked by `tests/unit/line-art.test.ts`), then `npm run assets:manifest`.
 - Input-only list props and the array fields of exported item types are `readonly X[]` (like SortableList/SelectGrid),
   so a consumer's `readonly` or `as const` data is accepted (#142); copy before `sort`/`splice`/`reverse`. Only bindable
   outputs (`FileDrop.files`, `TagInput.value`, `DataTable.selected`, `TreeView.expanded`, `Resizable.sizes`) and callback

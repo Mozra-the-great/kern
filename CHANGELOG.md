@@ -23,6 +23,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- 41 Flower motifs (#283): 14 blossoms (poppy, wild rose, hibiscus, garden rose, magnolia, cherry, camellia, chestnut, hydrangea, lily of
+  the valley, cosmos, knapweed, iris, bleeding heart), 13 leaves, twigs and grasses, eight trees (cherry in bloom, Japanese maple, weeping
+  willow, birch, lemon tree, linden, oak, stone pine), the banner `banners/garden-bed.svg` and, new, `flower/ornaments/` with pieces for whole
+  pages: `wreath`, `corner`, `divider`, `meadow` (repeats sideways without a seam) and `jug`. `assets/flower/` now has 88 files; the 47
+  earlier ones are unchanged.
+- `docs/artwork.md` (#283): how Line and Flower art is drawn (rules, colours, frames), what each outfit shows, and on which grounds a Flower
+  motif is weak. `scripts/line-rim.mjs` writes the white rim of a Line figure.
+
+### Changed
+- The nine Line mascots and Stuffy's 17 Line outfits are drawn anew (#283): every figure is one box with a species mark, everybody looks at
+  you. File names, `aria-label`s and the frame of the outfits are the same, so `seasonVectorArt()` needs no change. The frames of the mascots other than Stuffy are new (cut to
+  the drawing, all at one scale): if you set `width` and `height`, take the ratio from the `viewBox` again (Cumulo was 400 × 300 and is
+  323 × 271).
+
 ## [0.21.0] - 2026-12-30
 
 ### Added

@@ -19,7 +19,7 @@ Rules for every brand:
   takes focus, is never the only carrier of a state and stands still under `prefers-reduced-motion`.
 - **Fixed colours.** No file follows the theme: none uses `currentColor`, a CSS variable or a
   `<style>` element. Each brand's art is drawn for a ground (named below); dark twins exist where the
-  source has them. Do not recolour, crop or mirror the art.
+  source has them. Do not recolour, crop or mirror the art, except the few pieces made for it (`flower/ornaments/`).
 - **Safe files.** Only SVG, each with `xmlns` and `viewBox`, without scripts, event handlers,
   `<foreignObject>`, `<image>`, external `href`/`url()` or `data:` URIs (`npm run assets:check`).
 - **Same-origin files.** Serve them as files (`img-src 'self'`), not as `data:` URIs (README,
@@ -114,37 +114,41 @@ white rim round every figure so it reads on Line's dark ground and on colour.
 | Group | Files | Use |
 | --- | --- | --- |
 | `logo/` | 2 | The cloud mark: `mark-ink.svg` on a light ground, `mark-white.svg` on a dark one. |
-| `mascots/` | 9 | The gang (Stuffy, Cumulo, Hop, Boo, Mochi, Bun, Bloop, Waddle, Ember), each on a floor line (the floaters over two short dashes). One figure per view. |
-| `outfits/` | 17 | Stuffy dressed up for each seasonal set, the same names as in pop (`stuffy-<set>.svg`), all in one frame (`viewBox="0 -14 468 418"`). |
+| `mascots/` | 9 | The gang (Stuffy, Cumulo, Hop, Boo, Mochi, Bun, Bloop, Waddle, Ember), each one box on a floor line (the floaters over two short dashes). All nine share one scale: `width` and `height` are those of the `viewBox`, which is cut to the drawing. Only Stuffy has the wider frame of his outfits. One figure per view. |
+| `outfits/` | 17 | Stuffy dressed up for each seasonal set, the same names as in pop (`stuffy-<set>.svg`), all in one frame (`viewBox="0 -14 468 418"`) with the width and the lower edge of `mascots/stuffy.svg`: swap the picture and he stays where he is. [What each one shows](../docs/artwork.md#outfits-for-whoever-draws-the-18th), for the `alt` text. |
 | `tool-icons/` | 8 | One tile per tool category (pdf, images, convert, network, text, dev-extras, hosting, account): a rounded colour square with a line glyph, 64 × 64. Beside a visible name it is decoration. |
 | `seasonal/` | 6 | `advent-wreath-1` to `-4` (one to four candles lit) and the header garlands `garland-christmas.svg` and `garland-halloween.svg` (1200 × 88, along the top edge of a page). One set at a time. |
 | `illustrations/` | 6 | Spot illustrations: `stuffy-folder` (Stuffy next to a folder), `host-site` (a small site in a browser window with Cumulo), `site-live` (a published site), `burn-letter` (Ember with a sealed letter), `build-page` (Bun and a page of blocks), `gang-row` (Hop, Stuffy and Mochi in a row). |
 
-Sources: the claude.ai artifact **"Line-Designsystem"** (logo, mascots, outfits, tool icons; byte for
-byte its uploaded files, which keep their `width`, `height`, `role="img"` and `aria-label`; an `<img>`
-ignores the last two, so set `alt` yourself) and the **stuffcloud Line design canvas** for the art the
-design system does not have (`seasonal/` from "line-seasons" and the Christmas and Halloween tool
-pages, `illustrations/` from "line-home" and "line-live"). The `class` attributes left in the files
-(`hl` for the rim, `pt-*` for particles) only drive the canvas' animations; in a file they do nothing
-and the art shows its still pose.
+Sources: `mascots/` and `outfits/` are **drawn for kern** (#283), the files here are their source; the
+rules, the colours and the tool for the white rim are in [docs/artwork.md](../docs/artwork.md) (the design system still
+shows the earlier figures). The rest comes from the claude.ai artifact **"Line-Designsystem"** (logo, tool icons; byte
+for byte its uploaded files) and the **stuffcloud Line design canvas** for the art the design system does not
+have (`seasonal/` from "line-seasons" and the Christmas and Halloween tool pages, `illustrations/` from
+"line-home" and "line-live"). Figures and outfits keep `role="img"` and an `aria-label` for pages that inline them; an
+`<img>` ignores both, so set `alt` yourself. The `class` attributes in the files (`hl` for the rim, `ink` for the drawing,
+`pt-*` for parts that may move) do nothing in a file: the art shows its still pose.
 
 ## flower
 
 Botanical motifs from the Flower designs, drawn after the "Mozra-the-great" banner: soft flat
-shapes in fixed colours, made for Flower's cream ground (`#F6F0E0`). The blossoms, leaves and trees
-are transparent; the banner brings its own cream ground.
+shapes in fixed colours, made for Flower's cream ground (`#F6F0E0`). Everything is transparent except the
+banners, which bring their own cream ground.
 
 | Group | Files | Use |
 | --- | --- | --- |
-| `blossoms/` | 16 | Single blossoms (pink, red, purple, ochre, white), blossoms on a stem, buds, lavender, a pink panicle and `bouquet.svg` (a main motif on its own). The white ones need their foliage or a darker ground for contrast. |
-| `leaves/` | 20 | Ten single leaves (olive, green, dark) and ten branches, tendrils and plants. Dark leaves not on a dark green ground. |
-| `trees/` | 10 | Trees and bushes on an oval ground shadow (`viewBox="0 0 300 360"`): round dark tree, olive tree, conifer, blossom tree, cypress, fruit tree, young tree, bush with white blossoms, shrub with buds, and `hill-with-trees.svg`, a finished small scene (not mixed with single trees). |
-| `banners/` | 1 | `garden-frame.svg`: the Flower banner as a picture without any text (`viewBox="0 0 1536 650"`, the 1536:650 ratio of the original). Plants grow in from all four edges (pink blossom, lavender and white blossoms on the left, a red blossom and a large split leaf on the right, hanging twigs at the top), three flat hills lie along the lower edge, and the middle stays empty. It is opaque: its own cream ground (`#F6F0E0`) makes it a light panel on Flower's dark `wald` ground too. Show it whole, as a page or section header (`<img alt="" width="1536" height="650" loading="lazy">`, `width: 100%; height: auto`; 70 kB); round the corners in CSS if you like. A heading may stand in the empty middle (about the central 40 % of the width and half of the height) as real text in your page, in ink `#2C4F38`; nothing else goes on top. |
+| `blossoms/` | 30 | Single blossoms (pink, red, purple, ochre, white), blossoms on a stem, buds, lavender, a pink panicle and `bouquet.svg` (a main motif on its own). The white ones need their foliage or a darker ground for contrast. And 14 real plants: poppy, wild rose, hibiscus, garden rose, magnolia, cherry, camellia, chestnut, hydrangea, lily of the valley, cosmos, knapweed, iris, bleeding heart. |
+| `leaves/` | 33 | Ten single leaves (olive, green, dark) and ten branches, tendrils and plants. Dark leaves not on a dark green ground. And 13 real plants: maple, ginkgo, hosta and magnolia leaf, fern, ivy, nasturtium, acorn twig, barley, cattail, rose hips, grapes, dandelion clock. |
+| `trees/` | 18 | Trees and bushes on an oval ground shadow (`viewBox="0 0 300 360"`): round dark tree, olive tree, conifer, blossom tree, cypress, fruit tree, young tree, bush with white blossoms, shrub with buds, and `hill-with-trees.svg`, a finished small scene (not mixed with single trees). And eight kinds: cherry in bloom, Japanese maple, weeping willow, birch, lemon tree in a pot, linden, oak, stone pine. |
+| `ornaments/` | 5 | Pieces for whole pages: `wreath` (empty in the middle), `corner` (top left; mirror it for the other corners), `divider` (1200 × 88, centred at its own size, a phone shows its middle), `meadow` (1200 × 160, `repeat-x` along the foot of a page, without a seam) and `jug` (a jug of flowers). |
+| `banners/` | 2 | `garden-bed.svg`: plants grow in from the lower corners and the lower edge, the middle stays empty for a heading (`viewBox="0 0 1536 650"`). `garden-frame.svg`: the Flower banner as a picture without any text (`viewBox="0 0 1536 650"`, the 1536:650 ratio of the original). Plants grow in from all four edges (pink blossom, lavender and white blossoms on the left, a red blossom and a large split leaf on the right, hanging twigs at the top), three flat hills lie along the lower edge, and the middle stays empty. It is opaque: its own cream ground (`#F6F0E0`) makes it a light panel on Flower's dark `wald` ground too. Show it whole, as a page or section header (`<img alt="" width="1536" height="650" loading="lazy">`, `width: 100%; height: auto`; 70 kB); round the corners in CSS if you like. A heading may stand in the empty middle (about the central 40 % of the width and half of the height) as real text in your page, in ink `#2C4F38`; nothing else goes on top. |
 
 Sources: the claude.ai artifact **"Flower-Designs"** (design system); its 46 SVGs are byte-identical
 to the motifs on the canvas **"Mozra Botanik-Bausteine"**. The file names translate the German
 originals (`rosa-bluete.svg` → `blossoms/pink-blossom.svg`, `olivbaum.svg` → `trees/olive-tree.svg`, …).
-`banners/garden-frame.svg` is the one file drawn for kern (#110): the design system's `banner.png` is a
+The other 42 files are **drawn for kern**, the files here are their source. 41 of them came with #283:
+[docs/artwork.md](../docs/artwork.md#the-motifs-and-where-they-do-not-work) names each plant, the grounds on which it is weak, how the
+pieces for whole pages are used, and the rules they were drawn by. The first was `banners/garden-frame.svg` (#110): the design system's `banner.png` is a
 500 kB raster picture with a title and account names in it, so the banner was redrawn as vector art
 with the same composition and the palette of the design system's tokens, and without text. It is built
 like the other motifs: filled shapes only (`<path fill d>`), no outlines, no gradients, a few tones per
@@ -176,8 +180,10 @@ When the art changes (kern owns it since #181; copy from the stuffcloud referenc
 When pop, line or flower art changes in its artifact: take the changed file from the artifact's
 assets, or extract the inline `<svg>` from the canvas page (add `xmlns`, keep the `viewBox`, drop only
 presentation attributes of the root such as `class`, `width` or `aria-hidden`), keep the kern file
-name, run `npm run assets:manifest` and commit file and manifest together. New art comes from the
-sources only; kern does not draw its own (the one exception is the text-free flower banner, see above).
+name, run `npm run assets:manifest` and commit file and manifest together. New art comes from the sources, or is
+drawn for kern when the owner asks for it: so far `flower/banners/garden-frame.svg` (#110), Line's `mascots/` and `outfits/` and 41
+Flower motifs (#283). For those the file in this repository is the source; change it by the rules in
+[docs/artwork.md](../docs/artwork.md) and run `npm run assets:manifest`.
 
 ## Licence and attribution
 
@@ -191,7 +197,8 @@ Same as the project: GPL-3.0-or-later, see `NOTICE` (copyright holder: the autho
   redistribute the files.
 - **pop, line, flower:** art from the design-system artifacts named in their sections. The copyright holder confirmed
   (2026-11-27) that it is original work of the same author, released under the same licence as the project
-  (GPL-3.0-or-later); no attribution notice is needed.
+  (GPL-3.0-or-later); no attribution notice is needed. The files drawn for kern (#110, #283) were made in this project
+  with Claude Code from written rules, without a third-party template, and are released under the same licence.
 
 The art deliberately has no separate, more permissive asset licence (decision of 2026-11-27): it is GPL-3.0-or-later
 like the code.
