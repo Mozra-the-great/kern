@@ -42,7 +42,7 @@ const BRANDS = {
 	},
 	flower: {
 		source:
-			'claude.ai artifacts "Flower-Designs" and "Mozra Botanik-Bausteine" (identical files: 46 of blossoms, leaves, trees); banners/garden-frame.svg is drawn for kern after the Flower banner (#110), the other 61 files by the rules in docs/artwork.md (#283)',
+			'claude.ai artifacts "Flower-Designs" and "Mozra Botanik-Bausteine" (identical files: 46 of blossoms, leaves, trees); banners/garden-frame.svg is drawn for kern after the Flower banner (#110), the other 67 files by the rules in docs/artwork.md (#283)',
 		pixel: false
 	}
 };

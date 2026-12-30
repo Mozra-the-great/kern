@@ -28,10 +28,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   the valley, cosmos, knapweed, iris, bleeding heart), 13 leaves, twigs and grasses, eight trees (cherry in bloom, Japanese maple, weeping
   willow, birch, lemon tree, linden, oak, stone pine), the banner `banners/garden-bed.svg` and, new, `flower/ornaments/` with pieces for whole
   pages: `wreath`, `corner`, `divider`, `meadow` (repeats sideways without a seam) and `jug`.
-- Flower's first season art (#283), `flower/seasonal/` with 20 files: `clover-pot` (New Year), `snowdrops`, `winter-tree`, `heart-wreath`
-  (Valentine), `carnival-posy`, `mimosa` (Women's Day), `nest` and `daffodils` (Easter), `seedling` (Earth Day), `star-ring` (Europe Day),
-  `many-flowers` (Pride), `advent-wreath-1` to `-4`, `nicholas-boot`, `olive-twig` (Human Rights Day), `fir-twig`, `christmas-tree` and
-  `garland-christmas` (repeats sideways without a seam). `assets/flower/` now has 108 files; the 47 earlier ones are unchanged.
+- Flower's first season art (#283), `flower/seasonal/` with 26 files, at least one for each of the 17 sets: `clover-pot` (New Year), `snowdrops`,
+  `winter-tree`, `heart-wreath` (Valentine), `carnival-posy`, `mimosa` (Women's Day), `nest` and `daffodils` (Easter), `seedling` (Earth Day),
+  `star-ring` (Europe Day), `many-flowers` (Pride), `conker-twig`, `toadstools`, `harvest`, `two-trunks` (German Unity Day), `pumpkin-lantern`
+  (Halloween), `advent-wreath-1` to `-4`, `nicholas-boot`, `olive-twig` (Human Rights Day), `fir-twig`, `christmas-tree` and the garlands
+  `garland-autumn` and `garland-christmas` (repeat sideways without a seam). `assets/flower/` now has 114 files; the 47 earlier ones are unchanged.
 - `docs/artwork.md` (#283): how Line and Flower art is drawn (rules, colours, frames), what each outfit shows, and on which grounds a Flower
   motif is weak. `scripts/line-rim.mjs` writes the white rim of a Line figure.
 
