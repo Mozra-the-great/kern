@@ -98,7 +98,7 @@
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@playwright/test": "^1.66.0",
-		"@sveltejs/package": "^3.0.2",
+		"@sveltejs/package": "^4.0.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@testing-library/dom": "^10.4.2",
 		"@testing-library/svelte": "^5.4.2",
