@@ -22,6 +22,10 @@ drawn from written rules alone, without a look at the older drawings. These are 
 Then ask of every piece: does it look strange to anybody? Draw several ideas before you choose, and judge a piece next to its
 neighbours, never alone.
 
+Zoom in on every joint before you call it done: whoever sees it on a phone will. Whatever grows is attached, whatever is held is
+touched, nothing ends just beside the thing it belongs to. What stands in a pot, a jug or a boot comes out of its opening, never from
+behind it. Paint in this order: back rim and opening, then the stems, then the front of the vessel over their lower ends.
+
 **Every file** has `xmlns` and a `viewBox` and fixed colours from the palette as attributes. No `<style>`, script, gradient, filter,
 opacity, text or external reference. After a change run `npm run assets:manifest` and commit file and manifest together.
 
