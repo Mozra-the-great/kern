@@ -12,7 +12,7 @@
 // Usage:
 //   node scripts/ci/assets-drift.mjs                    check every brand against its manifest, the
 //                                                       Code catalogue and the SVG safety rules
-//                                                       (CI, `build` job)
+//                                                       (CI, `checks` job)
 //   node scripts/ci/assets-drift.mjs --write            rewrite the manifests and the catalogue
 //                                                       (src/lib/components/code-art.ts) from the tree
 //   node scripts/ci/assets-drift.mjs --against <dir>    also compare the Code art's names and bytes with a

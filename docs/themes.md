@@ -180,7 +180,7 @@ the scrim behind the delete-site dialog (`rgba(16,16,18,.55)`; it was `rgba(0,0,
 and the Modal follows the reference's one dialog (S/T: 520 px, 32 px heading, page background) rather than
 the app's `Dialog.svelte` (480 px, 22 px). These are kern's decisions now; the reference is not consulted again.
 
-**The drift check.** `npm run tokens:check` runs in the `build` job and guards against *accidental* drift
+**The drift check.** `npm run tokens:check` runs in the `checks` job and guards against *accidental* drift
 from the frozen reference. It fails when `brands/code.css` is not the generated file, when a recorded value
 disagrees with the snapshot, when the snapshot lacks a reference, when a mockup literal is gone, when the
 reference has a root token (`stuff.css :root`, the app's `theme.css :root`) that the theme neither uses nor lists in
@@ -216,7 +216,7 @@ snapshot does not hold yet (#188: the artifact's `panel` for light, paper and co
 one value added by hand, read from the frozen artifact (its `sha256` in the snapshot is unchanged); no existing value
 and no stuffcloud commit is touched, because a refresh would pull stuffcloud's later changes in.
 
-**Instance neutrality.** `npm run neutrality:check` (also in `build`) fails on an e-mail address, a URL,
+**Instance neutrality.** `npm run neutrality:check` (also in the `checks` job) fails on an e-mail address, a URL,
 a domain name or an IPv4 address in `src/lib/themes/**`, the snapshot, `assets/**` and the theme texts
 (`src/lib/components/theme-texts.ts`, `theme-texts-de.ts`; contents and file names). Allowed: the SVG namespace, `claude.ai` (the artifacts named in the asset manifests) and the
 documentation names of RFC 2606/6761 (`example.com`, `*.test`, ...). The operator's own names and
@@ -383,7 +383,7 @@ stickers on that panel (`.st`) is `stage` on `Mascot`/`Sticker` with `--k-stage-
 ### Visual regression
 
 `tests/elements/visual.spec.ts` (part of `npm run test:elements`, so of the
-`build` job) screenshots Button, Input, Select, Textarea (empty, a long unbroken string, invalid, disabled), Checkbox, Card, Tabs, Progress, FileDrop, Modal and the
+`elements` job) screenshots Button, Input, Select, Textarea (empty, a long unbroken string, invalid, disabled), Checkbox, Card, Tabs, Progress, FileDrop, Modal and the
 toasts in `code` and `code-light` at 1280, 375 and 320 px on `tests/elements/pages/visual.html`, with
 the real fonts (`tests/elements/pages/fonts`, OFL), reduced motion and frozen animations. `stuffcloud`
 and `stuffcloud-light` render against the same baselines. Baselines are per platform in

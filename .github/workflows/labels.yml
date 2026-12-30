@@ -10,11 +10,11 @@ name: Labels
 # starts on every issue and PR event plus a daily cron, which only pays off in a
 # repo that actually uses issues, and it is a lot of one-minute jobs in a private
 # repo. To drop the feature entirely, delete this file, .github/labels.json and
-# scripts/ci/ (the `build` job skips the label tests when they are gone).
+# scripts/ci/ (the `checks` job skips the label tests when they are gone).
 #
 # Deliberately without a third-party action (github-label-sync,
 # actions/labeler): the `gh` CLI is preinstalled on ubuntu-latest, the script is
-# pure standard library and tested in CI (`build` job) -- one dependency less to
+# pure standard library and tested in CI (`checks` job) -- one dependency less to
 # pin and keep current.
 
 # pull_request_target is justified below: only code from main runs, the PR is never
