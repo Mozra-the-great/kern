@@ -250,14 +250,16 @@
 	});
 	$effect(() => {
 		const el = input;
-		if (!folders || host || !el) return;
+		// An element resets its files itself.
+		if (host || !el) return;
 		return untrack(() => {
 			const watched = (form = watchForm(
 				el,
 				() => el.form,
 				() => part,
 				flushNow,
-				() => part.discard()
+				// The browser empties the native input: the list must not show files that are not sent any more.
+				reset
 			));
 			return () => watched.destroy();
 		});
@@ -384,11 +386,9 @@
 
 	function commit(next: File[]) {
 		files = next;
-		if (folders) {
-			// Before the handlers: they may submit the form, and the browser validates it before Svelte flushes.
-			syncInput();
-			endReading();
-		}
+		// Before the handlers: they may read or submit the form, and the browser validates it before Svelte flushes.
+		syncInput();
+		if (folders) endReading();
 		report(next);
 	}
 

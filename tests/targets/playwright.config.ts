@@ -22,7 +22,7 @@ export default defineConfig({
 		isMobile: true,
 		hasTouch: true
 	},
-	// CI runs Chromium only. `KERN_FIREFOX=1 ... --project=firefox` runs the hit-target spec (#150) in Firefox as well, by
+	// CI runs Chromium only. `KERN_FIREFOX=1 ... --project=firefox` runs the hit-target spec (#150) and the file drop in a form (#276) in Firefox as well, by
 	// hand (Firefox has no mobile emulation: the phone width stays, touch is off).
 	projects: [
 		{ name: 'chromium' },
@@ -30,7 +30,7 @@ export default defineConfig({
 			? [
 					{
 						name: 'firefox',
-						testMatch: 'hit-target.spec.ts',
+						testMatch: ['hit-target.spec.ts', 'file-drop-form.spec.ts'],
 						use: { ...devices['Desktop Firefox'], viewport: { width: 375, height: 812 }, isMobile: false, hasTouch: false }
 					}
 				]

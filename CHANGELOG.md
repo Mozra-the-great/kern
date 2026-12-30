@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   no copy of the files any more; `el.files`, the form value and the validity are as before.
 
 ### Fixed
+- `FileDrop` as a Svelte component in a native form (#276): `form.reset()` empties the list and `files` like the native input (it
+  kept showing files that were not sent any more; `onfiles` is not called), and `new FormData(form)` inside `onfiles` has the new files.
 - `FileDrop`: control and direction characters in file names are shown as U+FFFD in the list, the button names and the messages, so
   `gpj.exe` behind a U+202E no longer reads like a picture (#273). `file.name` and the events keep the real name.
 - Hints and errors of all fields: a long file name or path without a break wraps instead of widening the page (#273).

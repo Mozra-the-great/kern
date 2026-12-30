@@ -368,18 +368,58 @@ describe('FileDrop details', () => {
 		expect(screen.getByRole('group', { name: 'Drop a file here' })).toBe(zone());
 	});
 
-	it('mirrors the chosen files into the native input through a DataTransfer where the platform has one', async () => {
-		const added: File[] = [];
-		const empty = document.createElement('input');
-		empty.type = 'file';
+	it('mirrors the chosen files into the native input once, before onfiles is called (#276)', async () => {
+		let copies = 0;
 		class FakeDataTransfer {
-			readonly items = { add: (file: File): void => void added.push(file) };
-			readonly files = empty.files;
+			readonly files: File[] = [];
+			readonly items = {
+				add: (file: File): void => {
+					copies++;
+					this.files.push(file);
+				}
+			};
 		}
+		let held: File[] = [];
+		const seen: File[][] = [];
+		render(FileDrop, { label: 'Upload', onfiles: () => void seen.push([...held]) });
+		Object.defineProperty(input(), 'files', { get: () => held, set: (files: File[]) => (held = files) });
 		vi.stubGlobal('DataTransfer', FakeDataTransfer);
 		const pdf = fileOf('a.pdf');
-		render(FileDrop, { label: 'Upload' });
 		await fireEvent.drop(zone(), { dataTransfer: { files: [pdf] } });
-		await vi.waitFor(() => expect(added).toEqual([pdf]));
+		await flush();
+		expect(seen).toEqual([[pdf]]);
+		expect([copies, held]).toEqual([1, [pdf]]);
+	});
+
+	it('form.reset() empties the list, the bound files and the messages without reporting; a cancelled reset does not (#276)', async () => {
+		const form = document.createElement('form');
+		document.body.append(form);
+		try {
+			const onfiles = vi.fn();
+			const props = reactive<{ accept: string; multiple: boolean; onfiles: (files: File[]) => void; files: File[] | undefined }>({
+				accept: '.pdf',
+				multiple: true,
+				onfiles,
+				files: undefined
+			});
+			render(FileDrop, { target: form, props });
+			await fireEvent.drop(zone(), { dataTransfer: { files: [fileOf('a.pdf'), fileOf('b.exe')] } });
+			expect(props.files).toHaveLength(1);
+			expect(screen.getAllByText('b.exe is not an accepted file type.').length).toBeGreaterThan(0);
+
+			form.addEventListener('reset', (e) => e.preventDefault(), { once: true });
+			form.reset();
+			await flush();
+			expect(props.files).toHaveLength(1);
+
+			form.reset();
+			await flush();
+			expect(props.files).toEqual([]);
+			expect(screen.queryByRole('listitem')).toBeNull();
+			expect(screen.queryByText('b.exe is not an accepted file type.')).toBeNull();
+			expect(onfiles).toHaveBeenCalledTimes(1);
+		} finally {
+			form.remove();
+		}
 	});
 });

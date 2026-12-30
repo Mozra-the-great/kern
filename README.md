@@ -496,7 +496,8 @@ und schon beim Tippen. Ein leeres optionales Feld ist gültig. Das gilt für die
   zurückgesetzt wird. Denselben Wert noch einmal zu setzen (`''`, wenn er schon leer ist) ändert nichts, der Text bleibt stehen; sonst
   würde ein Framework, das den gemeldeten Wert zurückschreibt, ihn löschen. Zum Leeren dient dann `form.reset()`.
 - **`form.reset()`** verwirft die Eingabe: Die Svelte-Komponenten zeigen wieder den zuletzt übernommenen Wert (ihn selbst zurückzusetzen ist
-  Sache der App), die Elemente den Anfangswert.
+  Sache der App), die Elemente den Anfangswert. FileDrop leert in beiden Fällen seine Liste und bricht das Lesen eines Ordners ab,
+  weil der Browser die Dateien auch nicht mehr sendet; `files` ist danach `[]`, `onfiles` wird nicht aufgerufen.
 - **Werte der App** prüfen gegen `min`/`max` nur die Elemente; die Svelte-Komponenten prüfen, was der Nutzer tippt.
 - **Mit `novalidate`** prüft niemand: Datum und Farbe werden bei ungültigem Text leer gesendet, NumberInput sendet die letzte Zahl.
 
