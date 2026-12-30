@@ -20,7 +20,7 @@ v8 coverage provider over `src/lib/**/*.{ts,svelte}` (the themes are CSS and not
 npm run test:coverage      # text summary + per-file table in the terminal, coverage/lcov.info, coverage/coverage-summary.json
 ```
 
-CI runs it in the `build` job (Node 22), prints the table in the log and uploads `coverage/` as the artifact
+CI runs it in the `checks` job (Node 22), prints the table in the log and uploads `coverage/` as the artifact
 `coverage`. The floor is 95 % lines, functions, branches and statements (stage 2 of
 [#24](https://github.com/Mozra-the-great/kern/issues/24)). The thresholds in `vitest.config.ts` are a **ratchet** above
 that floor: the stage 2 coverage rounded down, so a PR that lowers coverage fails. Raise them whenever coverage grows;
@@ -91,7 +91,7 @@ touching the table.
 
 ## Strict CSP
 
-[#125](https://github.com/Mozra-the-great/kern/issues/125), in the `build` job (`npm run test:csp`). `tests/fixtures/csp-app` is a
+[#125](https://github.com/Mozra-the-great/kern/issues/125), in the `checks` job (`npm run test:csp`). `tests/fixtures/csp-app` is a
 Vite app that imports the built package and mounts every exported component in a `data-csp-case` section;
 `npm run build:csp-app` builds it into `dist/` and, with `--mode canary`, into `dist-canary/` with a static
 `style="outline: 0"` injected into Badge's template. `tests/csp/server.mjs` serves both under the policy of
@@ -116,7 +116,7 @@ it a `CASES` entry; one that opens something gets a function that opens it, asse
 ## The accessibility suite
 
 [#25](https://github.com/Mozra-the-great/kern/issues/25). It runs in Chromium as part of `npm run test:elements`, which
-is the required `build` job. Every check goes over **every custom element** (and so every component) in the eight
+runs in the `elements` job (part of the required check `build`). Every check goes over **every custom element** (and so every component) in the eight
 theme variants of `THEMES` in `tests/elements/a11y-shared.ts`: `code`, `code-light`, `flower`, `flower-wald`, `pop`,
 `pop-dark`, `line`, `line-light`. Forced colors is [#27](https://github.com/Mozra-the-great/kern/issues/27)
 (`forced-colors.spec.ts`) and is not repeated here.
@@ -152,7 +152,7 @@ banner is `moderate`, and it is what the `<header>` of an overlay used to cause 
 
 The demo itself has a reflow guard of its own ([#116](https://github.com/Mozra-the-great/kern/issues/116)):
 `tests/targets/reflow.spec.ts` asserts `document.documentElement.scrollWidth <= window.innerWidth` at 320 x 640 on the
-built `index.html` and `elements.html` in the same eight variants (it runs with `npm run test:targets`, in the `build`
+built `index.html` and `elements.html` in the same eight variants (it runs with `npm run test:targets`, in the `checks`
 job). The page-level check of `a11y-reflow.spec.ts` covers the components; this one covers the layout around them (a
 long button label, unbreakable code in a paragraph, a grid track that grows with its content).
 

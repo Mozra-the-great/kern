@@ -154,7 +154,7 @@ colour family with the light from the upper left.
 
 Each brand folder has a `manifest.json` that lists every file with its size and sha256, plus the
 pixel grid (code) or the `viewBox` (pop, line, flower). It is the contract with the art's
-source: CI cannot reach the stuffcloud repository or the claude.ai artifacts, so the `build` job runs
+source: CI cannot reach the stuffcloud repository or the claude.ai artifacts, so the `checks` job runs
 `npm run assets:check`. It fails on a missing, extra or changed file, on an SVG without `xmlns` or
 `viewBox`, on an unsafe construct (list above) and on a brand folder it does not know, and it checks
 that `src/lib/components/code-art.ts` (the grid catalogue behind `Mascot`) matches the
