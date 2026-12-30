@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-30
+
 ### Added
 - `ToggleGroup` and `<k-toggle-group>` (#274): several choices from a short list as chips that wrap, native checkboxes in a named group.
   `options` (`{ value, label, disabled?, src? }`, type `ToggleOption`; in Svelte an `icon` snippet instead of `src`), `value` as a
