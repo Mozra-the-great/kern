@@ -136,7 +136,7 @@ banners, which bring their own cream ground.
 
 | Group | Files | Use |
 | --- | --- | --- |
-| `blossoms/` | 30 | Single blossoms (pink, red, purple, ochre, white), blossoms on a stem, buds, lavender, a pink panicle and `bouquet.svg` (a main motif on its own). The white ones need their foliage or a darker ground for contrast. And 14 real plants: poppy, wild rose, hibiscus, garden rose, magnolia, cherry, camellia, chestnut, hydrangea, lily of the valley, cosmos, knapweed, iris, bleeding heart. |
+| `blossoms/` | 29 | Single blossoms (pink, red, purple, ochre, white), blossoms on a stem, buds, lavender, a pink panicle and `bouquet.svg` (a main motif on its own). The white ones need their foliage or a darker ground for contrast. And 13 real plants: wild rose, hibiscus, garden rose, magnolia, cherry, camellia, chestnut, hydrangea, lily of the valley, cosmos, knapweed, iris, bleeding heart. |
 | `leaves/` | 33 | Ten single leaves (olive, green, dark) and ten branches, tendrils and plants. Dark leaves not on a dark green ground. And 13 real plants: maple, ginkgo, hosta and magnolia leaf, fern, ivy, nasturtium, acorn twig, barley, cattail, rose hips, grapes, dandelion clock. |
 | `trees/` | 18 | Trees and bushes on an oval ground shadow (`viewBox="0 0 300 360"`): round dark tree, olive tree, conifer, blossom tree, cypress, fruit tree, young tree, bush with white blossoms, shrub with buds, and `hill-with-trees.svg`, a finished small scene (not mixed with single trees). And eight kinds: cherry in bloom, Japanese maple, weeping willow, birch, lemon tree in a pot, linden, oak, stone pine. |
 | `ornaments/` | 5 | Pieces for whole pages: `wreath` (empty in the middle), `corner` (top left; mirror it for the other corners), `divider` (1200 × 88, centred at its own size, a phone shows its middle), `meadow` (1200 × 160, `repeat-x` along the foot of a page, without a seam) and `jug` (a jug of flowers). |
@@ -146,7 +146,7 @@ banners, which bring their own cream ground.
 Sources: the claude.ai artifact **"Flower-Designs"** (design system); its 46 SVGs are byte-identical
 to the motifs on the canvas **"Mozra Botanik-Bausteine"**. The file names translate the German
 originals (`rosa-bluete.svg` → `blossoms/pink-blossom.svg`, `olivbaum.svg` → `trees/olive-tree.svg`, …).
-The other 68 files are **drawn for kern**, the files here are their source. 67 of them came with #283:
+The other 67 files are **drawn for kern**, the files here are their source. 66 of them came with #283:
 [docs/artwork.md](../docs/artwork.md#the-motifs-and-where-they-do-not-work) names each plant, the grounds on which it is weak, how the
 pieces for whole pages are used, and the rules they were drawn by. The first was `banners/garden-frame.svg` (#110): the design system's `banner.png` is a
 500 kB raster picture with a title and account names in it, so the banner was redrawn as vector art
@@ -182,7 +182,7 @@ assets, or extract the inline `<svg>` from the canvas page (add `xmlns`, keep th
 presentation attributes of the root such as `class`, `width` or `aria-hidden`), keep the kern file
 name, run `npm run assets:manifest` and commit file and manifest together. New art comes from the sources, or is
 drawn for kern when the owner asks for it: so far `flower/banners/garden-frame.svg` (#110), Line's `mascots/`, `outfits/` and
-`illustrations/` and 67 Flower files (#283). For those the file in this repository is the source; change it by the rules in
+`illustrations/` and 66 Flower files (#283). For those the file in this repository is the source; change it by the rules in
 [docs/artwork.md](../docs/artwork.md) and run `npm run assets:manifest`.
 
 ## Licence and attribution

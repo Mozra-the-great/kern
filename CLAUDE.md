@@ -128,7 +128,7 @@ both succeeded (keep the job id `build`, it is the required check; a new job goe
   button) into the slot of its own copy (module state: a component never goes on `globalThis`); for a season another copy set, the
   slot loads it with `import()`. Decoration is `aria-hidden`, never takes focus or pointer input, never covers content (strips are in
   the flow), stands still under reduced motion and is hidden under forced colours.
-- New art is drawn in kern only when the owner asks for it. So far: Line's `mascots/`, `outfits/` and `illustrations/` and 68 Flower files (#110, #283),
+- New art is drawn in kern only when the owner asks for it. So far: Line's `mascots/`, `outfits/` and `illustrations/` and 67 Flower files (#110, #283),
   for which the SVG in `assets/` is the source. Rules, colours and what each piece shows: `docs/artwork.md`. After a change to a Line figure
   run `node scripts/line-rim.mjs <file>` (writes the white rim, checked by `tests/unit/line-art.test.ts`), then `npm run assets:manifest`.
 - Input-only list props and the array fields of exported item types are `readonly X[]` (like SortableList/SelectGrid),

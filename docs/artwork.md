@@ -5,7 +5,7 @@ part of its artwork itself, at the owner's request:
 
 - **Line:** the nine figures in `assets/line/mascots/`, Stuffy's 17 outfits in `assets/line/outfits/` and the six scenes in
   `assets/line/illustrations/`,
-- **Flower:** 67 files, listed [below](#the-motifs-and-where-they-do-not-work).
+- **Flower:** 66 files, listed [below](#the-motifs-and-where-they-do-not-work).
 
 For these files the SVG in this repository is the source. All other Line and Flower art still comes from its design-system
 artifacts ([assets/README.md](../assets/README.md)), and nothing is drawn without the owner asking for it. The new pieces were
@@ -187,7 +187,7 @@ program, no icon look.
 
 Three ways of cutting, one set. Give each plant the hand that suits it, and keep one hand per motif.
 
-1. **The bowl:** one tone per piece, few large calm shapes. For plants with big smooth forms (poppy, magnolia, iris).
+1. **The bowl:** one tone per piece, few large calm shapes. For plants with big smooth forms (magnolia, iris, lily of the valley).
 2. **The scissors:** flat stretches, quick turns, notches. For plants with teeth, notches or lobes (wild rose, oak, ivy).
 3. **The light edge:** every piece dark inside and light outside. For full, layered, round things (garden rose, hydrangea, hosta).
 
@@ -208,7 +208,7 @@ Only these values. The page is cream, `#F6F0E0`.
 | bark | `#6C5D49` `#8A6753` `#9D6D59` |
 
 Frames: blossoms `0 0 240 240`, leaves and twigs `0 0 200 200`, trees `0 0 300 360`, wreaths, corner and jug `0 0 400 400`, divider and
-garland `0 0 1200 88`, meadow `0 0 1200 160`, banner `0 0 1536 650`. No file above 60 kB.
+garland `0 0 1200 88`, meadow `0 0 1200 160`, banner `0 0 1536 650`. No file much above 60 kB.
 
 ### The motifs, and where they do not work
 
@@ -217,7 +217,6 @@ garland `0 0 1200 88`, meadow `0 0 1200 160`, banner `0 0 1536 650`. No file abo
 
 | File | Plant | Hand | Where it does not work, or only partly |
 | --- | --- | --- | --- |
-| `blossoms/poppy` | corn poppy, open, with seed capsule | 1 | works everywhere |
 | `blossoms/wild-rose` | wild rose with a bud and three toothed leaves | 2 | sage: the pink differs in hue only, not in lightness |
 | `blossoms/hibiscus` | hibiscus, single blossom | 3 | sage: the pink differs in hue only |
 | `blossoms/garden-rose` | full garden rose with three leaves | 3 | dark: the leaves almost vanish, the blossom stands |
@@ -262,9 +261,9 @@ All trees stand on the same sage shadow, which vanishes on sage.
 | `ornaments/wreath` | wild rose; ivy, fern and olive leaves, three knapweeds | The free round in the middle is 235 of 400 units wide. Not below 200 px. |
 | `ornaments/corner` | camellia with two buds; fern along the top, ivy down the side | Drawn for the top left corner; mirror it for the others. Two opposite corners look better than four. On a phone not wider than a third of the card. Dark: the dark leaves almost vanish. |
 | `ornaments/divider` | one small wild rose on an olive twig, loose leaves to both sides | Centred and at its own size (88 px high), never squeezed: the twig is complete at 360 px, the loose leaves come in from 450 px on. Dark: only the rose stands out. |
-| `ornaments/meadow` | poppy; knapweed, barley, dandelion clocks, grasses | For the foot of a page: `background: repeat-x bottom` at its own size (1200 × 160 px). It repeats without a seam. |
+| `ornaments/meadow` | cosmos; knapweed, barley, dandelion clocks, grasses | For the foot of a page: `background: repeat-x bottom` at its own size (1200 × 160 px). It repeats without a seam. |
 | `ornaments/jug` | cosmos; knapweed, one ear of barley | An empty state or a welcome. Sage: the jug itself is weak. |
-| `banners/garden-bed` | poppy; knapweed and fern, hosta and dark leaves in front | Has its own cream ground. Free for real text: x 456 to 1096 above y 500, on a phone everything above y 528. In a header lower than 42 % of its width the big poppy is cut off at the top. |
+| `banners/garden-bed` | cosmos; knapweed and fern, hosta and dark leaves in front | Has its own cream ground. Free for real text: x 456 to 1096 above y 500, on a phone everything above y 528. In a header lower than 42 % of its width the big cosmos is cut off at the top. |
 
 **Through the year.** Plants for the season and special-day sets, in `assets/flower/seasonal/`. In each of them something small is just
 happening, and it explains itself: it hangs on something, lies on the ground, or is so light that it floats. If somebody would have to
