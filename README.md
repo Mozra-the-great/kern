@@ -62,8 +62,8 @@ Silkscreen, Flower braucht Figtree, Pop Figtree 400–900 und JetBrains Mono, Li
 Zu jeder Marke gehören Grafiken unter `@mozra-the-great/kern/assets/<marke>/…`, siehe [`assets/README.md`](assets/README.md):
 Code Pixel-Art aus den stuffcloud-Moodboards (Logo, Maskottchen, Tool-Sticker, Zeichen, Saison-Deko, 115 Dateien),
 Pop Vektor-Maskottchen, Outfits, Accessoires, Tool-Icons und Saison-Abzeichen (88), Line Strich-Maskottchen,
-Outfits, Tool-Icons, Saison-Deko und Illustrationen (48), Flower Blüten, Blätter, Bäume, Pflanzen für Winter und Weihnachten, Zierstücke für ganze
-Seiten und zwei Banner ohne Text (100). Die Komponenten
+Outfits, Tool-Icons, Saison-Deko und Illustrationen (48), Flower Blüten, Blätter, Bäume, Pflanzen zu Festen und Jahreszeiten, Zierstücke für ganze
+Seiten und zwei Banner ohne Text (108). Die Komponenten
 laden keine davon; du bindest sie per `<img alt="">` ein. Die Code-Pixel-Art zeigt auch `Mascot`
 (siehe [Mascot](#mascot-pixel-art)). Der Ordner der Pixel-Art heißt `assets/code/` (bis zur Umbenennung #85:
 `assets/stuffcloud/`); `@mozra-the-great/kern/assets/stuffcloud/…` löst bis 1.0 weiter auf dieselben Dateien auf
@@ -973,7 +973,7 @@ Saison-Knopf bleibt, damit man die Deko zurückholen kann. Mit `persist` wird de
 verschwindet sie (die festen Farben würden dort nur stören, Bedeutung trägt sie keine). Der Saison-Knopf ist ein
 benannter Button (Name „{name} (Saison)“, sichtbar nur der Name des Sets) mit Fokusring. Die Grafik hat feste Farben und ist für die violette Bühne des
 Code-Themes gezeichnet; sie erscheint in jedem Theme gleich. Zum Einbau in eigene Seiten gibt es für Pop und Line Outfits und Plaketten
-(`seasonVectorArt`) und für Flower Pflanzen zu den Tagen (`assets/flower/seasonal/`, bisher Winter und Weihnachten), siehe `assets/README.md`.
+(`seasonVectorArt`) und für Flower Pflanzen zu den Tagen (`assets/flower/seasonal/`, bisher Winter bis Sommer), siehe `assets/README.md`.
 
 **Texte.** Die Namen der Sets (`strings().themeToggle.seasons`) und der Schalter (`decorationsLabel`) stehen im
 Textkatalog (`setStrings(de)`), die zwei Fakten je Set in den [Theme-Texten](#theme-texte) (`setThemeTexts(deThemeTexts)`).

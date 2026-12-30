@@ -5,7 +5,7 @@ part of its artwork itself, at the owner's request:
 
 - **Line:** the nine figures in `assets/line/mascots/`, Stuffy's 17 outfits in `assets/line/outfits/` and the six scenes in
   `assets/line/illustrations/`,
-- **Flower:** 53 files, listed [below](#the-motifs-and-where-they-do-not-work).
+- **Flower:** 61 files, listed [below](#the-motifs-and-where-they-do-not-work).
 
 For these files the SVG in this repository is the source. All other Line and Flower art still comes from its design-system
 artifacts ([assets/README.md](../assets/README.md)), and nothing is drawn without the owner asking for it. The new pieces were
@@ -276,6 +276,14 @@ edge. "Set" is the name in the outfits' file names.
 | `seasonal/clover-pot` | `new-year` | lucky clover in a clay pot, a ladybird climbs onto a leaf | dark: the two dark leaves are weak; at 56 px the ladybird is a red dot |
 | `seasonal/snowdrops` | `winter` | three snowdrops in front of dark leaves where the snow has melted, one more bud pushes up | cream: the single bud is faint; sage: the snow is weak |
 | `seasonal/winter-tree` | `winter` | old bare tree, a robin has landed and snow comes down below it | dark: the crown is weak; at 56 px the finest twigs and the falling snow are lost |
+| `seasonal/heart-wreath` | `valentine` | heart wound from brown twigs with small roses, a petal comes down | The empty middle holds a name of about 185 × 44 of 400 units. At 56 px the single twigs close to one band; dark: the brown is weak, the roses stand. |
+| `seasonal/carnival-posy` | `carnival` | bunch with tulip, carnation, daisy, anemone and mimosa in paper, two paper streamers, confetti has landed on the paper | dark: the leaves are weak; at 56 px the confetti is almost lost |
+| `seasonal/mimosa` | `womens-day` | mimosa twig with many small yellow balls and feathery leaves, the tips are still closed | below 96 px the leaflets blur into one tone and the balls are plain dots |
+| `seasonal/nest` | `easter` | nest with four eggs in the fork of a pussy willow, one egg has its first crack | the crack can be seen from about 96 px up; sage: the catkins are weak |
+| `seasonal/daffodils` | `easter` | three daffodils: one from the front, one from the side, one bud coming out of its sheath | dark: the leaves almost vanish, stems and blossoms stand |
+| `seasonal/seedling` | `earth-day` | young oak growing out of its acorn on a round lump of earth, moss lies on it like land on a globe | Tall and narrow, 114 of 240 units wide. Below 96 px the acorn is hard to make out; dark: the roots are weak. |
+| `seasonal/star-ring` | `europe-day` | twelve upright yellow blossoms on a thin ring of twigs, a bee flies to the next one | For light grounds only: on dark the leaves recede and what is left comes close to the flag. The free round in the middle is 228 of 400 units wide. Do not turn it, the blossoms point up. |
+| `seasonal/many-flowers` | `pride` | bunch of sixteen kinds, no two the same, their colours run from red over pink, ochre and green to lilac, a petal falls | at 56 px only the big blossoms can be told apart; dark: the leaves recede |
 | `seasonal/advent-wreath-1` to `-4` | `advent` | fir wreath with cones, berries and orange slices, one to four candles lit, shorter the longer they have burned | The four files differ in the candles only, so a page can swap them in place. Dark: the fir almost vanishes, candles and flames stand. |
 | `seasonal/nicholas-boot` | `st-nicholas` | a child's worn boot with fir, tangerines and a walnut, one of each has rolled out | dark: the fir at the back is weak |
 | `seasonal/olive-twig` | `human-rights-day` | olive twig with narrow leaves and three olives, the middle one has just turned dark | dark: the dark olive and half of the leaves almost vanish; sage: the pale leaves are weak |
