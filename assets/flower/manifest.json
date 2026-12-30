@@ -43,8 +43,8 @@
 			"viewBox": "0 0 240 240"
 		},
 		"blossoms/chestnut-twig.svg": {
-			"bytes": 19993,
-			"sha256": "0f699f6954b40303f42023264b54ba13fed5860a7d226428cad0aad7cef46b95",
+			"bytes": 20672,
+			"sha256": "efd83ed14c287b7e584502e797f2223a88add8f3b483f01a40fac37f38ecf2a5",
 			"viewBox": "0 0 240 240"
 		},
 		"blossoms/cosmos.svg": {
@@ -58,8 +58,8 @@
 			"viewBox": "0 0 240 240"
 		},
 		"blossoms/hibiscus.svg": {
-			"bytes": 8536,
-			"sha256": "2815587055ab985f12988413dcf584216ca60cfee6ca5feff1428f55dfa5bd60",
+			"bytes": 9213,
+			"sha256": "4866495a0ca72e10335d1e3d4db912328590ae1a473d56ffb17dc91f05f635b1",
 			"viewBox": "0 0 240 240"
 		},
 		"blossoms/hydrangea.svg": {
@@ -393,8 +393,8 @@
 			"viewBox": "0 0 240 240"
 		},
 		"seasonal/fir-twig.svg": {
-			"bytes": 26173,
-			"sha256": "0ed73c46e422c091ce7f1d50336e5a4b3744a050f4f1534f965ab87413e8a311",
+			"bytes": 26246,
+			"sha256": "e6b2b60d6ad114c8b58117e94998670612d07f370a982bbd7994618fc1070f0a",
 			"viewBox": "0 0 240 240"
 		},
 		"seasonal/garland-autumn.svg": {
@@ -418,8 +418,8 @@
 			"viewBox": "0 0 400 400"
 		},
 		"seasonal/many-flowers.svg": {
-			"bytes": 60017,
-			"sha256": "6aa593a1c8484eed25ce3a48126e2a0c8937ea5dd779ff195e473845c21ea0dd",
+			"bytes": 60693,
+			"sha256": "77456b1979b63a555bde31b64bad013fb33c085c15faf49f4559d40e55e81e01",
 			"viewBox": "0 0 400 400"
 		},
 		"seasonal/mimosa.svg": {

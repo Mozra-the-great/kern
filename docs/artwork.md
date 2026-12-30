@@ -185,6 +185,9 @@ program, no icon look.
 - **A crown is made of the tree's own leaves or blossoms**, overlapping like roof tiles or standing in clusters, light at the upper
   left and dark at the lower right. Not a cloud or a hill with things stuck on: that is what looked strange. The trunk is slim and a
   little bent, bark `#6C5D49` with a light edge in `#8A6753` or `#9D6D59`.
+- **Nothing hangs in the air.** Leaflets meet in one point behind the stalk, an anther has a thread, a bud sits on its axis, a cone on the
+  branch. A crown of single leaves gets its hold from boughs that reach into every part of it, not from a hairline to every leaf: a web of
+  thin twigs looks like wire. Only what is falling has nothing to hold on to, and then it is far enough away to be seen falling.
 - Trees stand at y 345 on a flat oval ground shadow in `#C2C8AB`.
 
 ### Three hands
