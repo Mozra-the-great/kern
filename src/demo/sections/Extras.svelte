@@ -17,6 +17,7 @@
 	let volume = $state(40);
 	let price = $state(120);
 	let uploads = $state<File[]>([]);
+	let sitePaths = $state<string[]>([]);
 	let slideIndex = $state(0);
 
 	const trail = [
@@ -183,8 +184,30 @@
 			removeLabel="Entfernen:"
 			countError="Es ist nur eine Datei erlaubt."
 		/>
+		<FileDrop
+			label="Website"
+			hint="Ein ganzer Ordner oder einzelne Dateien, höchstens 5 MB je Datei."
+			folders
+			maxSize={5 * 1024 * 1024}
+			dropLabel="Ordner hierher ziehen oder klicken, um Dateien zu wählen"
+			folderLabel="Ordner wählen"
+			removeLabel="Entfernen:"
+			listLabel="Dateien der Website"
+			sizeError={'{name} ist größer als {max}.'}
+			statusLabel={'Ausgewählte Dateien: {count}'}
+			readingLabel="Ordner wird gelesen…"
+			cancelLabel="Abbrechen"
+			cancelledLabel="Abgebrochen, nichts hinzugefügt."
+			pendingError="Der Ordner wird noch gelesen."
+			unreadableError={'{name} lässt sich nicht lesen.'}
+			moreErrors={'Und {count} weitere.'}
+			onentries={(entries) => (sitePaths = entries.map((e) => e.path))}
+		/>
 	</div>
 	<p class="m0 muted">{uploads.length} Foto(s) gewählt.</p>
+	<p class="m0 muted">
+		{sitePaths.length} Datei(en) der Website gewählt{sitePaths[0] ? `, die erste: ${sitePaths[0]}` : ''}.
+	</p>
 </section>
 
 <section>

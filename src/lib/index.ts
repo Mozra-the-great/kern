@@ -35,6 +35,7 @@ export { default as Pagination } from './components/Pagination.svelte';
 export { default as Navbar } from './components/Navbar.svelte';
 export { default as Slider } from './components/Slider.svelte';
 export { default as FileDrop } from './components/FileDrop.svelte';
+export type { FileDropEntry, FileDropReadError } from './components/folder-files.js';
 export { default as Carousel } from './components/Carousel.svelte';
 export { default as Popover } from './components/Popover.svelte';
 export { default as Combobox } from './components/Combobox.svelte';

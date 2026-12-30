@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Forms and content parity (#50–#54, #72): the new props fed with values that may be undefined.
 	import { Button, Card, CopyButton, Field, FileDrop, Input, Select, StatusMessage, Textarea, matchesAccept } from '@mozra-the-great/kern';
-	import type { FieldControlProps, SelectOption } from '@mozra-the-great/kern';
+	import type { FieldControlProps, FileDropEntry, FileDropReadError, SelectOption } from '@mozra-the-great/kern';
 
 	interface Props {
 		maybeString?: string | undefined;
@@ -59,7 +59,20 @@
 	{onfiles}
 	onreject={(refused: File[]) => (result = refused.map((f) => f.name).join())}
 />
-<FileDrop mode={undefined} onreject={undefined} />
+<FileDrop mode={undefined} onreject={undefined} folders={undefined} onentries={undefined} onreaderror={undefined} />
+<FileDrop
+	folders={maybeBoolean}
+	folderLabel={maybeString}
+	readingLabel={maybeString}
+	cancelLabel={maybeString}
+	cancelledLabel={maybeString}
+	unnamedLabel={maybeString}
+	pendingError={maybeString}
+	unreadableError={maybeString}
+	moreErrors={maybeString}
+	onentries={(entries: FileDropEntry[]) => (result = entries.map(({ file, path }) => `${path} ${file.size}`).join())}
+	onreaderror={(errors: FileDropReadError[]) => (result = errors.map((e) => `${e.path}: ${e.error.message}`).join())}
+/>
 <Input bind:value={text} keepHint={maybeBoolean} announce={false} aria-describedby={maybeString} />
 <Textarea bind:value={text} keepHint={maybeBoolean} announce={false} aria-describedby={maybeString} />
 <Select {options} keepHint={maybeBoolean} announce={false} aria-describedby={maybeString} />

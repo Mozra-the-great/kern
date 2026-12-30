@@ -70,6 +70,13 @@ export function Lists() {
 					handled('drop', e.type, e.detail);
 					setPicked(e.detail.map((f) => ({ name: f.name, size: f.size })));
 				}}
+				onentries={(e) =>
+					handled(
+						'drop',
+						e.type,
+						e.detail.map((entry) => entry.path)
+					)
+				}
 				onreject={(e) => handled('drop', e.type, e.detail)}
 			/>
 			<button id="select-from-react" type="button" onClick={() => setSelected([2, 4])}>

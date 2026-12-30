@@ -114,7 +114,25 @@ const catalogue = {
 		dropOne: 'Drop a file here',
 		dropMany: 'Drop files here',
 		dropOneOrChoose: 'Drop a file here or click to choose',
-		dropManyOrChoose: 'Drop files here or click to choose'
+		dropManyOrChoose: 'Drop files here or click to choose',
+		/** The same prompts with `folders`. */
+		dropFolders: 'Drop files or folders here',
+		dropFoldersOrChoose: 'Drop files or folders here or click to choose files',
+		/** Button that opens the folder dialog. */
+		folderLabel: 'Choose folder',
+		/** Shown and announced while a dropped folder is read. */
+		readingLabel: 'Reading folder…',
+		/** Button that stops the reading, and what is announced then. */
+		cancelLabel: 'Cancel',
+		cancelledLabel: 'Reading cancelled. Nothing was added.',
+		/** Shown when the form is submitted meanwhile. */
+		pendingError: 'The folder is still being read. Please wait a moment.',
+		/** `{name}` is replaced by the path of the file or folder. */
+		unreadableError: '{name} could not be read.',
+		/** Stands for the name of a dropped item that the browser gives none for. */
+		unnamedLabel: 'Unknown item',
+		/** After the first messages, when there are more. `{count}` is replaced. */
+		moreErrors: 'And {count} more.'
 	},
 	heatmap: { cellLabel: '{date}: {value}', lessLabel: 'Less', moreLabel: 'More', emptyLabel: 'No data' },
 	historyBar: {

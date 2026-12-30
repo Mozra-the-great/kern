@@ -329,9 +329,16 @@ describe('FileDrop (#53)', () => {
 		expect(one(field, 'input').attrs.name).toBe('docs');
 		expect(tags(field, 'ul')).toHaveLength(1);
 	});
+	it('folders: the server renders no folder button, because only the browser knows whether it has a folder dialog (#273)', () => {
+		const markup = html(FileDrop, { label: 'Site', folders: true, files: [file('a.html')] });
+		expect(tags(markup, 'input')).toHaveLength(1);
+		expect(one(markup, 'input').attrs.multiple).toBeDefined();
+		expect(text(markup)).not.toContain('Choose folder');
+		expect(text(markup)).toContain('Drop files or folders here');
+	});
 	it('never reads file content (no FileReader, arrayBuffer or text in the source)', async () => {
 		const { readFile } = await import('node:fs/promises');
-		for (const path of ['src/lib/components/FileDrop.svelte', 'src/lib/components/accept.ts']) {
+		for (const path of ['src/lib/components/FileDrop.svelte', 'src/lib/components/accept.ts', 'src/lib/components/folder-files.ts']) {
 			expect(await readFile(path, 'utf8')).not.toMatch(/FileReader|\.arrayBuffer\(|\.text\(\)|\.stream\(|\.bytes\(|fetch\(/);
 		}
 	});
