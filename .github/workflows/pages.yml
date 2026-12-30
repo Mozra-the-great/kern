@@ -18,7 +18,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  # Not `build`: that is the required check of ci.yml, and two jobs of that name on one commit would be ambiguous.
+  pages-build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -44,7 +45,7 @@ jobs:
           path: demo-dist
 
   deploy:
-    needs: build
+    needs: pages-build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
