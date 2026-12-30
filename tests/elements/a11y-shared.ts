@@ -379,13 +379,14 @@ export const STATES: Record<string, State> = {
 			'k-rating',
 			'k-segmented-control',
 			'k-slider',
-			'k-tag-input'
+			'k-tag-input',
+			'k-toggle-group'
 		],
 		prepare: async (page) => {
 			// every field that has an `error` shows one, and the required ones are invalid for the browser too
 			await page.evaluate(() => {
 				const fields = document.querySelectorAll(
-					'#form :is(k-input, k-textarea, k-select, k-file-drop, k-combobox, k-date-picker, k-color-picker, k-number-input, k-code-field, k-pin-input, k-radio-group, k-rating, k-segmented-control, k-slider, k-tag-input)'
+					'#form :is(k-input, k-textarea, k-select, k-file-drop, k-combobox, k-date-picker, k-color-picker, k-number-input, k-code-field, k-pin-input, k-radio-group, k-rating, k-segmented-control, k-slider, k-tag-input, k-toggle-group)'
 				);
 				for (const el of fields) el.setAttribute('error', 'This field needs a valid value.');
 				for (const id of ['#input', '#textarea', '#check-off', '#combobox', '#date'])
@@ -481,6 +482,7 @@ export const REACHABLE = [
 	'k-textarea',
 	'k-theme-toggle',
 	'k-tile',
+	'k-toggle-group',
 	'k-tree-view'
 ];
 
@@ -581,6 +583,7 @@ export const KEYBOARD: Record<string, 'keys' | 'overlays' | { static: string }> 
 	'k-tile-grid': { static: 'a layout list; its tiles are k-tile' },
 	'k-timeline': { static: 'a list' },
 	'k-toaster': 'overlays',
+	'k-toggle-group': 'keys',
 	'k-tooltip': 'overlays',
 	'k-tree-view': 'keys',
 	'k-typewriter': { static: 'text' },

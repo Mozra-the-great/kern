@@ -81,6 +81,8 @@ export interface FormControlConfig {
 	probe?: () => { attrs: ProbeAttrs; value: string };
 	/** Reactive reads that should re-check validity when they change (value, required …). */
 	watch?: () => unknown;
+	/** Enter on a checkbox of the element submits the form, as on a native one. */
+	enterSubmits?: boolean;
 	/** The element's own `disabled`. A disabled control, also one in a disabled <fieldset>, is barred from constraint validation. */
 	disabled: () => boolean;
 }
@@ -264,7 +266,7 @@ export function formControl(host: HTMLElement, config: FormControlConfig): { rea
 	);
 	$effect(() => {
 		const root = host.shadowRoot;
-		const onkeypress = (e: Event) => submitOnEnter(host, e as KeyboardEvent);
+		const onkeypress = (e: Event) => submitOnEnter(host, e as KeyboardEvent, config.enterSubmits);
 		// Typing, and attribute changes on the inner control (forwarded `pattern`, `required` …).
 		root?.addEventListener('input', schedule);
 		root?.addEventListener('change', schedule);

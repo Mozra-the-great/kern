@@ -275,6 +275,19 @@ test.describe('fields', () => {
 		expect(await prop(page, '#segmented', 'value')).toBe('grid');
 	});
 
+	test('k-toggle-group: every chip is a tab stop, Space turns it on and off, a disabled one is skipped', async ({ page }) => {
+		await page.locator('#togglegroup input').first().focus();
+		await key(page, 'Space');
+		expect(await prop(page, '#togglegroup', 'value')).toEqual(['matte', 'gel', 'limited']);
+		await key(page, 'Tab', 'Space');
+		expect(await prop(page, '#togglegroup', 'value')).toEqual(['matte', 'limited']);
+		// the last two are disabled
+		await key(page, 'Tab');
+		expect(await page.evaluate(() => document.querySelector('#togglegroup')?.matches(':focus-within'))).toBe(false);
+		await key(page, 'Shift+Tab', 'Shift+Tab', 'Space');
+		expect(await prop(page, '#togglegroup', 'value')).toEqual(['limited']);
+	});
+
 	test('k-slider: arrows, Home, End and PageUp', async ({ page }) => {
 		await page.locator('#slider input').focus();
 		await key(page, 'ArrowRight');

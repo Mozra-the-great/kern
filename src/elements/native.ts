@@ -9,7 +9,7 @@
  * - `form`, `disabled`, `name`: the form-associated host handles them natively (ElementInternals).
  * - IDREF attributes (`aria-labelledby`, `aria-describedby`, `list`): ids do not resolve across
  *   the shadow boundary. Use the `label` / `hint` / `error` props instead.
- * - `multiple` on <k-select>: the value is one string; use <k-tag-input> or checkboxes.
+ * - `multiple` on <k-select>: the value is one string; use <k-toggle-group>, <k-tag-input> or checkboxes.
  */
 
 export type NativeAttr =

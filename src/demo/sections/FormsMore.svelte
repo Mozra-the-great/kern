@@ -8,11 +8,15 @@
 	import SegmentedControl from '../../lib/components/SegmentedControl.svelte';
 	import Stepper from '../../lib/components/Stepper.svelte';
 	import TagInput from '../../lib/components/TagInput.svelte';
+	import ToggleGroup from '../../lib/components/ToggleGroup.svelte';
 	import ColorPicker from '../../lib/components/ColorPicker.svelte';
 	import Button from '../../lib/components/Button.svelte';
 	import { toast } from '../../lib/components/toast.svelte.js';
 	import type { SegmentOption } from '../../lib/components/SegmentedControl.svelte';
+	import type { ToggleOption } from '../../lib/components/ToggleGroup.svelte';
 	import type { StepItem } from '../../lib/components/Stepper.svelte';
+	import blossom from '../../../assets/flower/blossoms/pink-blossom.svg?url';
+	import leaf from '../../../assets/flower/leaves/leaf-olive-wide.svg?url';
 
 	let note = $state('');
 	let amount = $state<number | null>(2);
@@ -24,6 +28,9 @@
 	let stars = $state(4);
 	let view = $state('grid');
 	let period = $state('month');
+	let finishes = $state(['gel', 'limited']);
+	let seasons = $state<string[]>([]);
+	let compared = $state<string[]>([]);
 	let step = $state(1);
 	let labels = $state(['Gel', 'Pastell']);
 	let colors = $state<string[]>([]);
@@ -32,6 +39,11 @@
 	let own = $state('rgb(44, 79, 56)');
 	let formOut = $state('');
 
+	const compareOptions: ToggleOption[] = [
+		{ value: 'rose', label: 'Altrosa' },
+		{ value: 'moss', label: 'Moosgrün' },
+		{ value: 'night', label: 'Nachtblau' }
+	];
 	const views: SegmentOption[] = [
 		{ value: 'grid', label: 'Raster' },
 		{ value: 'list', label: 'Liste' },
@@ -42,6 +54,19 @@
 		{ value: 'week', label: 'Woche' },
 		{ value: 'month', label: 'Monat' },
 		{ value: 'year', label: 'Jahr', disabled: true }
+	];
+	const finishOptions: ToggleOption[] = [
+		{ value: 'matte', label: 'Matt' },
+		{ value: 'gel', label: 'Gel' },
+		{ value: 'glitter', label: 'Glitzer' },
+		{ value: 'holo', label: 'Holografisch mit Farbwechsel' },
+		{ value: 'limited', label: 'Limitiert', disabled: true }
+	];
+	const seasonOptions: ToggleOption[] = [
+		{ value: 'spring', label: 'Frühling', src: blossom },
+		{ value: 'summer', label: 'Sommer' },
+		{ value: 'autumn', label: 'Herbst', src: leaf },
+		{ value: 'winter', label: 'Winter' }
 	];
 	const steps: StepItem[] = [
 		{ id: 'cart', label: 'Warenkorb', description: '3 Artikel' },
@@ -185,6 +210,23 @@
 		<SegmentedControl label="Ansicht" options={views} bind:value={view} />
 		<SegmentedControl label="Zeitraum" options={periods} bind:value={period} block hint="„Jahr“ ist gesperrt." />
 		<p class="muted">Ansicht: {view} · Zeitraum: {period}</p>
+	</div>
+</section>
+
+<section>
+	<h2>ToggleGroup</h2>
+	<div class="grid2">
+		<ToggleGroup label="Eigenschaften" options={finishOptions} bind:value={finishes} hint="Beliebig viele. „Limitiert“ ist gesperrt." />
+		<ToggleGroup
+			label="Jahreszeiten"
+			options={seasonOptions}
+			bind:value={seasons}
+			min={2}
+			hint="Mindestens zwei, nach denen sortiert wird."
+			minText="Mindestens {'{min}'} Jahreszeiten wählen."
+		/>
+		<ToggleGroup label="Lacke für den Vergleich" options={compareOptions} bind:value={compared} min={2} />
+		<p class="muted">Eigenschaften: {finishes.join(', ') || 'keine'} · Jahreszeiten: {seasons.join(', ') || 'keine'}</p>
 	</div>
 </section>
 

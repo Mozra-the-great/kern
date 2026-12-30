@@ -275,7 +275,7 @@ Fixture). Optionale Props nehmen auch `undefined`, das wie eine weggelassene Pro
 
 Listen (`options`, `items`, `tabs`, `columns`, `rows`, `commands`, `nodes`, `expanded`, `steps`,
 `suggestions`, `swatches`, `lines`, `format`, `values`, `data`, `status-labels`, `keys`, `labels`, `themes`, `sizes`,
-`panels`, bei TagInput `value`, bei Typewriter `text`) werden als
+`panels`, bei TagInput und ToggleGroup `value`, bei Typewriter `text`) werden als
 JSON-Attribut übergeben. Attribute mit Vorgabe `true` (`pausable`, `pause-on-hover`, `once`, `in-view`,
 `caret`, `blink` …) schaltet `="false"` ab; bei den Daten-Elementen heißen sie umgekehrt (`no-search`,
 `no-stack`, `no-legend`, `no-last-dot`, `rising-is-bad`, `no-pulse`) und bei den Formularfeldern (`no-announce`,
@@ -289,7 +289,7 @@ Renderns ausgelöst; ein Handler darf also sofort andere kern-Elemente ändern. 
 es meldet das Ende einer Animation.
 
 - `change`: Felder, Tabs, Combobox, DatePicker, Slider, NumberInput (Zahl oder `null`), PinInput, CodeField,
-  Rating, SegmentedControl, ColorPicker (Hex), TagInput (`string[]`), Pagination (Seite), Carousel (Folienindex)
+  Rating, SegmentedControl, ColorPicker (Hex), TagInput und ToggleGroup (`string[]`), Pagination (Seite), Carousel (Folienindex)
 - `complete`: PinInput und CodeField (alle Stellen gefüllt, `detail` = Code), Typewriter (ohne `loop`), Scramble,
   CountUp, Terminal
 - `step`: Stepper mit `clickable`, Klick auf einen erledigten Schritt (`detail` = Index)
@@ -380,7 +380,7 @@ des Buttons). Bei `<k-context-menu>` ist der Standard-Slot die Zielfläche.
 
 Combobox, DatePicker (sendet ISO `yyyy-mm-dd`), Slider, FileDrop, NumberInput, PinInput, CodeField, Rating,
 SegmentedControl und ColorPicker nehmen wie Input über `name` am Formular teil, TagInput mit einem
-Eintrag pro Schlagwort (wiederholter `name`). Marquee, Reveal, Highlight und GridBackground zeigen ihren
+Eintrag pro Schlagwort und ToggleGroup mit einem pro gewähltem Wert (wiederholter `name`). Marquee, Reveal, Highlight und GridBackground zeigen ihren
 Standard-Slot. Alle Effekte zeigen bei „Bewegung reduzieren“ sofort ihren Endzustand. Texte wie `prev-label`, `menu-label` oder `no-results` lassen sich
 per Attribut übersetzen; die Vorgaben sind englisch.
 
@@ -438,7 +438,7 @@ Laden folgen, Entfernen entfernt sie auch innen:
 |---|---|
 | `k-input` | `maxlength`, `minlength`, `pattern`, `readonly`, `autocapitalize`, `spellcheck`, `enterkeyhint`, `min`, `max`, `step`, `size`, `multiple`, `title`, `aria-label`, `aria-description` |
 | `k-textarea` | `maxlength`, `minlength`, `readonly`, `autocomplete`, `autocapitalize`, `spellcheck`, `enterkeyhint`, `cols`, `wrap`, `title`, `aria-label`, `aria-description` (`rows` ist Prop) |
-| `k-select` | `size`, `autocomplete`, `title`, `aria-label`, `aria-description` (`multiple` nicht: der Wert ist ein String; dafür `k-tag-input` oder Checkboxen) |
+| `k-select` | `size`, `autocomplete`, `title`, `aria-label`, `aria-description` (`multiple` nicht: der Wert ist ein String; dafür `k-toggle-group`, `k-tag-input` oder Checkboxen) |
 | `k-checkbox`, `k-slider` | `title`, `aria-label`, `aria-description` |
 | `k-switch` | `required`, `title`, `aria-label`, `aria-description` |
 | NumberInput, DatePicker | `min`, `max`, `readonly` (NumberInput) als Props; NumberInput-`step` ist die Pfeil-Schrittweite, keine Bedingung |
@@ -456,7 +456,7 @@ Die Validierung läuft wie bei nativen Feldern: `required`, `pattern`, `minlengt
 Browsers am inneren Feld. Jedes Formular-Element hat `validity`, `validationMessage`,
 `checkValidity()`, `reportValidity()` und `setCustomValidity()` wie ein natives Feld.
 NumberInput und DatePicker prüfen `min`/`max`, RadioGroup (neu: `required`), Rating, Combobox,
-ColorPicker, TagInput (mindestens ein Schlagwort) und FileDrop `required`; ein halb gefüllter
+ColorPicker, TagInput (mindestens ein Schlagwort) und FileDrop `required`, ToggleGroup `required` und `min` (Anzahl); ein halb gefüllter
 PinInput oder CodeField ist ungültig, ebenso Text, der kein Datum, keine Farbe oder keine Zahl ist (nächster Abschnitt). Nach `el.value = …` sind `el.validity` und `el.checkValidity()` sofort aktuell;
 `form.checkValidity()` im selben Task sieht die Änderung erst nach einem Mikrotask.
 `form.reset()` setzt alle Felder auf ihren Anfangswert zurück. Wird ein Element entfernt und später wieder eingefügt, behält es
@@ -517,6 +517,7 @@ Option wählt oder ein Schlagwort hinzufügt, gleich das halb ausgefüllte Formu
 | `k-combobox` | bei offener Liste oder getipptem Text: übernimmt die Option oder den Text; sonst schickt es ab |
 | `k-tag-input` | mit Text oder markiertem Vorschlag: fügt das Schlagwort hinzu; im leeren Feld schickt es ab |
 | `k-textarea` | neue Zeile |
+| `k-toggle-group` (kein Textfeld) | auf einem Chip: schickt ab, wie auf einer nativen Checkbox; mit der Leertaste wird umgeschaltet |
 
 `k-input`, `k-pin-input` und `k-code-field` spiegeln `value` nicht ins Attribut: Getippter Text steht nicht im Markup, wie bei nativen
 Feldern. Das Attribut setzt weiterhin den Wert; lesen über die Property `el.value` oder `event.detail`, nicht über
@@ -1100,7 +1101,7 @@ eigenes Steuerelement legt, bekommt im Snippet `{ describedby, invalid, required
 schon selbst an (eine eigene `role="status"`-Region), macht `announce={false}` den Fehler stumm: er bleibt
 sichtbar, `aria-describedby` nennt ihn weiter zuerst und das Steuerelement bleibt `aria-invalid`, nur das
 `role="alert"` entfällt. `announce` (Vorgabe `true`) gibt es an `Input`, `Select`, `Textarea`, `Combobox`,
-`NumberInput`, `DatePicker`, `ColorPicker`, `TagInput`, `PinInput`, `CodeField`, `Rating`, `SegmentedControl`, `Slider` und
+`NumberInput`, `DatePicker`, `ColorPicker`, `TagInput`, `PinInput`, `CodeField`, `Rating`, `SegmentedControl`, `ToggleGroup`, `Slider` und
 `FileDrop` (dort nur für den `error`-Prop, die eigenen Meldungen zu abgelehnten Dateien bleiben still). Die
 Elemente schalten es mit dem Attribut `no-announce` (Property `noAnnounce`) ab, wie `no-reject-messages`.
 
@@ -1129,6 +1130,60 @@ in der Gefahrfarbe. Der Text sagt, was passiert ist, die Farbe verstärkt es nur
 <StatusMessage message={result} tone="ok" />
 <StatusMessage message={problem} kind="alert" />
 ```
+
+### Mehrere zur Wahl: ToggleGroup
+
+`ToggleGroup` und `<k-toggle-group>` ([#274](https://github.com/Mozra-the-great/kern/issues/274)) zeigen eine kurze Liste als Chips, von
+denen beliebig viele an sein können. Für genau eine Wahl gibt es `SegmentedControl` und `RadioGroup`, für Bilder `SelectGrid`, für freie
+Schlagwörter `TagInput`.
+
+```svelte
+<script lang="ts">
+	import { ToggleGroup } from '@mozra-the-great/kern';
+	let finishes = $state<string[]>([]);
+</script>
+
+<ToggleGroup
+	label="Eigenschaften"
+	name="finish"
+	min={1}
+	bind:value={finishes}
+	options={[
+		{ value: 'matte', label: 'Matt' },
+		{ value: 'gel', label: 'Gel', src: '/icons/gel.svg' },
+		{ value: 'limited', label: 'Limitiert', disabled: true }
+	]}
+/>
+```
+
+```html
+<k-toggle-group name="finish" label="Eigenschaften" required value='["gel"]'
+	options='[{"value":"matte","label":"Matt"},{"value":"gel","label":"Gel"}]'></k-toggle-group>
+```
+
+- **`options`:** Jeder `value` darf nur einmal vorkommen; von doppelten zählt der erste, Einträge ohne Objekt (`null`) fallen weg.
+- **Bedienung:** Darunter liegen native Checkboxen. Jeder Chip ist ein eigener Tab-Stopp, die Leertaste schaltet um, Enter schickt das
+  Formular ab. Ein Haken im Kästchen zeigt die Wahl, nicht nur die Farbe; der Chip bleibt dabei gleich breit.
+- **`value`** ist ein `string[]` in der Reihenfolge der `options`, egal in welcher geklickt wurde. `onchange` (Element: `change`, `detail` =
+  alle Werte) kommt nur bei Nutzereingaben, einmal pro Umschalten; das Array der App wird nie verändert. Werte ohne passende Option bleiben wie bei `SelectGrid`
+  stehen, bis die Nutzerin etwas ändert, und fallen dann weg; angezeigt, gezählt und gesendet werden sie nicht.
+- **Gesperrte Optionen** (`disabled` an der Option) bleiben an, wenn sie gewählt sind, und stehen weiter in `value`. Gesendet werden sie
+  nicht, wie eine gesperrte native Checkbox: Braucht der Server sie, schickt die App sie selbst mit.
+- **`min`** verlangt eine Mindestzahl, `required` ist dasselbe wie 1. Die letzte Wahl lässt sich trotzdem abwählen, sonst könnte man sie nicht
+  tauschen; das Feld ist dann ungültig (`valueMissing` ohne Wahl, sonst `rangeUnderflow`). Der Text steht im Katalog (`toggleGroup.minOneText`,
+  `toggleGroup.minText`), `minText` (`min-text`) ersetzt beide, `{min}` ist die Zahl. Sichtbar wird er erst, wenn die Nutzerin nach einer
+  Änderung die Gruppe verlässt oder der Browser sie nach einem blockierten Absenden dorthin führt, nicht durch ein `form.checkValidity()` der App.
+  Verlässt sie die Gruppe mit Maus oder Finger, erscheint er erst nach dem Klick, damit der Knopf darunter nicht wegrückt. Ein leerer
+  `minText` gilt als nicht gesetzt.
+- **Mindestzahl ansagen:** Der Stern am Label sagt nur „Pflicht“. Ab `min={2}` steht die Regel deshalb ohne `hint` sichtbar unter den Chips. Mit
+  eigenem `hint` hören sie nur Screenreader: Nenne die Zahl dann im `hint`.
+- **Mehr verlangt als möglich:** `min` zählt höchstens so weit, wie sich Optionen wählen lassen (gesperrte, die schon an sind, zählen
+  mit). Bei zwei wählbaren Optionen verlangt `min={3}` also 2, ohne wählbare Option (auch solange `options` noch leer ist) verlangen `min` und
+  `required` nichts. Wer die Optionen nachlädt, sperrt das Absenden so lange selbst. Ein Maximum gibt es nicht.
+- **Symbol:** `src` an der Option ist die URL eines kleinen Bildes vor dem Text, wie bei `SelectGrid`; in Svelte zeichnet stattdessen das
+  Snippet `icon(option, chosen)`, etwa ein Inline-SVG. Das Symbol ist Dekoration, der Name ist `label`.
+- **`form.reset()`:** Das Element kehrt zu seinem Anfangswert zurück. Die Svelte-Komponente zeigt wie die anderen weiter den gebundenen Wert;
+  ihn zurückzusetzen ist Sache der App.
 
 ### Einmalcode: CodeField oder PinInput
 
@@ -1790,7 +1845,7 @@ fehlgeschlagen“) ist immer sichtbarer Text mit `role="alert"` unter dem Button
 
 Aktionen: Button, IconButton, Link, CopyButton, DownloadButton, ThemeToggle, DropdownMenu, ContextMenu, CommandPalette ·
 Status: Badge, Tag, Avatar, StatusDot, StatusMessage, Spinner, Progress, ProgressRing, Skeleton, Alert, Toaster/`toast()` ·
-Formulare: Field, Label, Input, Textarea, Select, Combobox, DatePicker, NumberInput, CodeField (Einmalcode in einem Feld), PinInput, TagInput, ColorPicker, Slider, Rating, FileDrop, Checkbox, RadioGroup, SegmentedControl, Switch ·
+Formulare: Field, Label, Input, Textarea, Select, Combobox, DatePicker, NumberInput, CodeField (Einmalcode in einem Feld), PinInput, TagInput, ColorPicker, Slider, Rating, FileDrop, Checkbox, RadioGroup, SegmentedControl, ToggleGroup (mehrere als Chips), Switch ·
 Inhalt: Card, Tile/TileGrid, Divider, EmptyState, Table (sortierbar, auf Mobil als Karten), Carousel, Code, CodeBlock, Kbd, RelativeTime,
 Collapsible, ScrollArea, Resizable (Paneele mit tastaturbedienbaren Trennern), SortableList, SelectGrid,
 SelectionFrame (Auswahlrahmen über einem Bild, etwa zum Zuschneiden) ·

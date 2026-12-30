@@ -5,6 +5,7 @@ import type { SelectOption } from '../lib/components/Select.svelte';
 import type { ComboboxOption } from '../lib/components/Combobox.svelte';
 import type { RadioOption } from '../lib/components/RadioGroup.svelte';
 import type { SegmentOption } from '../lib/components/SegmentedControl.svelte';
+import type { ToggleOption } from '../lib/components/ToggleGroup.svelte';
 import type { ColorSwatch } from '../lib/components/ColorPicker.svelte';
 import type { TabItem } from '../lib/components/Tabs.svelte';
 import type { TabLinkItem } from '../lib/components/TabLinks.svelte';
@@ -44,6 +45,7 @@ export type Checks = [
 	Assert<Same<E.ComboboxOption, ComboboxOption>>,
 	Assert<Same<E.RadioOption, RadioOption>>,
 	Assert<Same<E.SegmentOption, SegmentOption>>,
+	Assert<Same<E.ToggleOption, ToggleOption>>,
 	Assert<Same<E.ColorSwatch, ColorSwatch>>,
 	Assert<Same<E.TabItem, TabItem>>,
 	Assert<Same<E.TabLinkItem, TabLinkItem>>,

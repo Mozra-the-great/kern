@@ -460,6 +460,7 @@ describe('announce is forwarded from every Field-based component', () => {
 		{ name: 'CodeField', props: { label: 'Code' } },
 		{ name: 'Rating', props: { label: 'Rating', value: 3 } },
 		{ name: 'SegmentedControl', props: { label: 'View', options } },
+		{ name: 'ToggleGroup', props: { label: 'Finish', options } },
 		{ name: 'Slider', props: { label: 'Volume' } },
 		{ name: 'FileDrop', props: { label: 'Upload' }, invalid: false, first: false }
 	];

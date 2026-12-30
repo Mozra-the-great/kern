@@ -16381,6 +16381,330 @@
 		},
 		{
 			"kind": "javascript-module",
+			"path": "dist-elements/elements/toggle-group.js",
+			"declarations": [
+				{
+					"kind": "class",
+					"customElement": true,
+					"tagName": "k-toggle-group",
+					"name": "KToggleGroupElement",
+					"description": "Any number of choices as chips that wrap. `group-label`: accessible name when there is no visible label. The form gets one entry per chosen value under `name`, like a multi-select, without those of disabled options.",
+					"superclass": {
+						"name": "HTMLElement"
+					},
+					"members": [
+						{
+							"kind": "field",
+							"name": "label",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "label"
+						},
+						{
+							"kind": "field",
+							"name": "groupLabel",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "group-label"
+						},
+						{
+							"kind": "field",
+							"name": "hint",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "hint"
+						},
+						{
+							"kind": "field",
+							"name": "error",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "error"
+						},
+						{
+							"kind": "field",
+							"name": "noAnnounce",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "no-announce",
+							"description": "The error is not announced (no `role=\"alert\"`); use it when the page announces the message itself. The error stays visible and keeps describing the control."
+						},
+						{
+							"kind": "field",
+							"name": "options",
+							"type": {
+								"text": "readonly ToggleOption[]"
+							},
+							"default": "[]",
+							"attribute": "options",
+							"description": "`{ value, label, disabled?, src? }`, every `value` once; `src` is the URL of a small picture before the label (inline SVG: the Svelte component's `icon` snippet)."
+						},
+						{
+							"kind": "field",
+							"name": "value",
+							"type": {
+								"text": "string[]"
+							},
+							"default": "[]",
+							"attribute": "value",
+							"description": "Values of the chosen options, in the order of `options`. A value without an option is ignored and dropped with the next change by the user."
+						},
+						{
+							"kind": "field",
+							"name": "name",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "name",
+							"reflects": true
+						},
+						{
+							"kind": "field",
+							"name": "required",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "required"
+						},
+						{
+							"kind": "field",
+							"name": "min",
+							"type": {
+								"text": "number | undefined"
+							},
+							"attribute": "min",
+							"description": "How many options must be chosen at least, never more than can be chosen. `required` is the same as 1."
+						},
+						{
+							"kind": "field",
+							"name": "minText",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "min-text"
+						},
+						{
+							"kind": "field",
+							"name": "disabled",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"attribute": "disabled",
+							"reflects": true
+						},
+						{
+							"kind": "field",
+							"name": "form",
+							"type": {
+								"text": "HTMLFormElement | null"
+							},
+							"readonly": true,
+							"description": "The form the element belongs to."
+						},
+						{
+							"kind": "field",
+							"name": "validity",
+							"type": {
+								"text": "ValidityState"
+							},
+							"readonly": true,
+							"description": "Constraint validation state, mirrored from the inner control."
+						},
+						{
+							"kind": "field",
+							"name": "validationMessage",
+							"type": {
+								"text": "string"
+							},
+							"readonly": true,
+							"description": "The browser's validation message."
+						},
+						{
+							"kind": "field",
+							"name": "willValidate",
+							"type": {
+								"text": "boolean"
+							},
+							"readonly": true,
+							"description": "Whether the element takes part in constraint validation."
+						},
+						{
+							"kind": "method",
+							"name": "checkValidity",
+							"description": "Like the native method; fires `invalid` when the value is invalid.",
+							"return": {
+								"type": {
+									"text": "boolean"
+								}
+							}
+						},
+						{
+							"kind": "method",
+							"name": "reportValidity",
+							"description": "Like the native method; also shows the message at the inner control.",
+							"return": {
+								"type": {
+									"text": "boolean"
+								}
+							}
+						},
+						{
+							"kind": "method",
+							"name": "setCustomValidity",
+							"description": "A non-empty message makes the element invalid (customError).",
+							"parameters": [
+								{
+									"name": "message",
+									"type": {
+										"text": "string"
+									}
+								}
+							],
+							"return": {
+								"type": {
+									"text": "void"
+								}
+							}
+						}
+					],
+					"attributes": [
+						{
+							"name": "label",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "label"
+						},
+						{
+							"name": "group-label",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "groupLabel"
+						},
+						{
+							"name": "hint",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "hint"
+						},
+						{
+							"name": "error",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "error"
+						},
+						{
+							"name": "no-announce",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "noAnnounce"
+						},
+						{
+							"name": "options",
+							"type": {
+								"text": "readonly ToggleOption[] (JSON)"
+							},
+							"default": "[]",
+							"fieldName": "options"
+						},
+						{
+							"name": "value",
+							"type": {
+								"text": "string[] (JSON)"
+							},
+							"default": "[]",
+							"fieldName": "value"
+						},
+						{
+							"name": "name",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "name"
+						},
+						{
+							"name": "required",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "required"
+						},
+						{
+							"name": "min",
+							"type": {
+								"text": "number"
+							},
+							"fieldName": "min"
+						},
+						{
+							"name": "min-text",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "minText"
+						},
+						{
+							"name": "disabled",
+							"type": {
+								"text": "boolean"
+							},
+							"default": "false",
+							"fieldName": "disabled"
+						},
+						{
+							"name": "autofocus",
+							"type": {
+								"text": "boolean"
+							},
+							"description": "Focuses the inner control when the element is connected."
+						},
+						{
+							"name": "form",
+							"type": {
+								"text": "string"
+							},
+							"description": "Id of the form owner (native form association)."
+						}
+					],
+					"events": [
+						{
+							"name": "change",
+							"type": {
+								"text": "CustomEvent<string[]>"
+							},
+							"description": "All chosen values after the user turned an option on or off."
+						}
+					],
+					"slots": []
+				}
+			],
+			"exports": [
+				{
+					"kind": "custom-element-definition",
+					"name": "k-toggle-group",
+					"declaration": {
+						"name": "KToggleGroupElement",
+						"module": "dist-elements/elements/toggle-group.js"
+					}
+				}
+			]
+		},
+		{
+			"kind": "javascript-module",
 			"path": "dist-elements/elements/tooltip.js",
 			"declarations": [
 				{
@@ -17618,6 +17942,14 @@
 					"declaration": {
 						"name": "KToasterElement",
 						"module": "dist-elements/elements/toaster.js"
+					}
+				},
+				{
+					"kind": "custom-element-definition",
+					"name": "k-toggle-group",
+					"declaration": {
+						"name": "KToggleGroupElement",
+						"module": "dist-elements/elements/toggle-group.js"
 					}
 				},
 				{

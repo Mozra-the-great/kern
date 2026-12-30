@@ -84,6 +84,8 @@
 			<k-table id="plain-table" caption="Leer" columns='[{"key":"name","label":"Name"}]' rows='[]'></k-table>
 			<k-tag id="tag" removable>Pastell</k-tag>
 			<k-tag-input id="tags" label="Schlagwörter" max="2" value='["Gel","Matt"]'></k-tag-input>
+			<k-toggle-group id="togglegroup" label="Finish" min="2" options='[{"value":"matt","label":"Matt"},{"value":"gel","label":"Glänzend"}]'></k-toggle-group>
+			<k-toggle-group id="togglegroup-one" label="Farbton" required options='[{"value":"hell","label":"Hell"},{"value":"dunkel","label":"Dunkel"}]'></k-toggle-group>
 			<k-terminal id="terminal" copy lines='[{"text":"ls","output":"a b"}]'></k-terminal>
 			<k-terminal id="terminal-named" lines='[{"text":"ls"}]'></k-terminal>
 			<k-theme-toggle id="toggle"></k-theme-toggle>

@@ -14,6 +14,7 @@ import '@mozra-the-great/kern/elements/code-field';
 import '@mozra-the-great/kern/elements/pin-input';
 import '@mozra-the-great/kern/elements/segmented-control';
 import '@mozra-the-great/kern/elements/tag-input';
+import '@mozra-the-great/kern/elements/toggle-group';
 import '@mozra-the-great/kern/elements/modal';
 import '@mozra-the-great/kern/elements/drawer';
 import '@mozra-the-great/kern/elements/popover';

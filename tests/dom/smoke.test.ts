@@ -146,6 +146,11 @@ const SMOKE: Record<string, Smoke> = {
 		},
 		root: '.k-segmented'
 	},
+	ToggleGroup: {
+		props: { label: 'Finish', options: [{ value: 'a', label: 'Gel' }] },
+		root: '.k-toggle-group',
+		role: { role: 'group', name: 'Finish' }
+	},
 	Select: {
 		props: { label: 'Country', options: [{ value: 'de', label: 'Germany' }] },
 		root: '.k-select',

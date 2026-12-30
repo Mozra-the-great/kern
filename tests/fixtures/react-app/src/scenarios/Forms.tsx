@@ -17,6 +17,7 @@ interface Values {
 	qty: number | null;
 	view: string;
 	tags: string[];
+	finish: string[];
 }
 const INITIAL: Values = {
 	user: '',
@@ -30,7 +31,8 @@ const INITIAL: Values = {
 	day: '',
 	qty: null,
 	view: 'grid',
-	tags: []
+	tags: [],
+	finish: []
 };
 /** What the "Fill from React" button writes. */
 const FILLED: Values = {
@@ -45,7 +47,8 @@ const FILLED: Values = {
 	day: '2026-03-04',
 	qty: 3,
 	view: 'list',
-	tags: ['red', 'blue']
+	tags: ['red', 'blue'],
+	finish: ['matte', 'holo']
 };
 
 /** A form of kern elements, every field controlled by React state. */
@@ -161,6 +164,19 @@ export function Forms() {
 					onchange={change('view', 'view')}
 				/>
 				<k-tag-input id="tags" name="tag" label="Tags" value={values.tags} onchange={change('tags', 'tags')} />
+				<k-toggle-group
+					id="finish"
+					name="finish"
+					label="Finish"
+					min={0}
+					options={[
+						{ value: 'matte', label: 'Matte' },
+						{ value: 'gel', label: 'Gel' },
+						{ value: 'holo', label: 'Holo' }
+					]}
+					value={values.finish}
+					onchange={change('finish', 'finish')}
+				/>
 				<k-button id="submit" type="submit">
 					Send
 				</k-button>

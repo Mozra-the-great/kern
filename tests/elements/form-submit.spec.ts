@@ -103,6 +103,7 @@ test.describe('form value and validity inside the events (#248)', () => {
 		'k-color-picker': { html: '<k-color-picker id="a" name="n" required></k-color-picker>', act: type('#ff0000'), entry: 'n=#ff0000' },
 		'k-combobox': { html: `<k-combobox id="a" name="n" required ${options}></k-combobox>`, act: type('yam', 'Enter'), entry: 'n=y' },
 		'k-tag-input': { html: '<k-tag-input id="a" name="n" required></k-tag-input>', act: type('red', 'Enter'), entry: 'n=red' },
+		'k-toggle-group': { html: `<k-toggle-group id="a" name="n" required ${options}></k-toggle-group>`, act: press('Space'), entry: 'n=x' },
 		'k-pin-input': {
 			html: '<k-pin-input id="a" name="n" required length="3"></k-pin-input>',
 			act: type('123'),
@@ -556,6 +557,7 @@ test.describe('removed and inserted again', () => {
 		'k-select': [`value="x" ${options}`, ['n=x'], async (page) => void (await page.locator('#a select').selectOption('y')), ['n=y']],
 		'k-radio-group': [`value="x" ${options}`, ['n=x'], (page) => page.locator('#a input').first().press('ArrowDown'), ['n=y']],
 		'k-segmented-control': [`value="x" ${options}`, ['n=x'], (page) => page.locator('#a input').first().press('ArrowRight'), ['n=y']],
+		'k-toggle-group': [`value='["y"]' ${options}`, ['n=y'], (page) => field(page).press('Space'), ['n=x', 'n=y']],
 		'k-slider': ['value="40"', ['n=40'], (page) => field(page).press('ArrowRight'), ['n=41']],
 		'k-rating': ['value="1"', ['n=1'], (page) => page.locator('#a input').first().press('ArrowRight'), ['n=2']],
 		'k-checkbox': ['label="L"', [], (page) => field(page).press('Space'), ['n=on']],

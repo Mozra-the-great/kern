@@ -60,6 +60,7 @@ import KRating from './KRating.svelte';
 import KSegmentedControl from './KSegmentedControl.svelte';
 import KStepper from './KStepper.svelte';
 import KTagInput from './KTagInput.svelte';
+import KToggleGroup from './KToggleGroup.svelte';
 import KColorPicker from './KColorPicker.svelte';
 import KDataTable from './KDataTable.svelte';
 import KStat from './KStat.svelte';
@@ -195,6 +196,7 @@ export const elements = {
 	KSegmentedControl,
 	KStepper,
 	KTagInput,
+	KToggleGroup,
 	KColorPicker,
 	KDataTable,
 	KStat,
