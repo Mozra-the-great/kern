@@ -24,13 +24,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  # Everything except the element tests. The required check is `build` at the end of this file, which needs every job here.
+  checks:
     # Public repo: hosted runner, free. Private repo: see docs/TEMPLATE-SETUP.md
     # (decision D1) before you rely on this - hosted minutes may be exhausted, and
     # a required check that cannot start blocks every PR (convention C4).
     runs-on: ubuntu-latest
-    # The job takes 13-15 min since the Firefox keyboard project (#153) and the a11y suites
-    # grew; 15 cancelled main four times in a row. Raise again only with a measured reason.
+    # About 8 min. The element tests took 12-13 of the 19-21 min this was in one job, and a slow runner reached the
+    # limit of 25, so they run in the job `elements`.
     timeout-minutes: 25
     steps:
       - name: Checkout repository
@@ -104,28 +105,10 @@ jobs:
         run: npm run test:types
       - name: Size budget (custom elements and a bundled Sticker)
         run: npm run size
-      - name: Install Chromium and Firefox for Playwright
-        # Firefox only for tests/elements/a11y-tab-strip.spec.ts (#153: Firefox adds a scrolling strip as a Tab stop) and the
-        # pill-strip test of a11y-reflow.spec.ts (#159: only Firefox widened the page).
-        run: npx playwright install --with-deps chromium firefox
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
       - name: Touch targets (Playwright, built demo)
         run: npm run test:targets
-      - name: Element tests (Playwright, built dist-elements/)
-        # Includes the visual regression of the Code theme (tests/elements/visual.spec.ts, Linux baselines) and the
-        # React 19 bridge tests (react-*.spec.ts, #35): the script builds tests/fixtures/react-app first.
-        run: npm run test:elements
-      - name: Upload the actual screenshots of a failed visual test
-        # The way to new Linux baselines: `gh run download <run> -n visual-results -D <dir>`, then
-        # `node scripts/ci/visual-baselines.mjs <dir>`; review every image before committing (docs/themes.md).
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: visual-results
-          path: |
-            tests/elements/test-results/
-            tests/elements/visual.spec.ts-snapshots/*-linux.png
-          if-no-files-found: ignore
-          retention-days: 14
       - name: Mascot runtime (Playwright, built k-mascot under a strict CSP)
         run: npm run test:mascot
       - name: Strict CSP, Svelte build path (Playwright, every component under style-src 'self', #125)
@@ -134,9 +117,7 @@ jobs:
         run: npm run test:csp
 
       # ── Node 24 (current LTS) ─────────────────────────────────────────────────
-      # Same job on purpose: the required check `build` then means "green on Node 22
-      # and 24" and keeps its name (a matrix would rename it to `build (22)` ...).
-      # `npm ci` wipes node_modules and builds dist/ again via `prepare`.
+      # Same job on purpose: it needs no second runner. `npm ci` wipes node_modules and builds dist/ again via `prepare`.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
@@ -168,3 +149,64 @@ jobs:
           npm run package
           npm run build:elements
           node scripts/ci/compile-dist.mjs
+
+  # The browser tests of the custom elements, the longest part by far: split over two runners.
+  elements:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      # Both halves report, so one run shows every failure.
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Install
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Install Chromium and Firefox for Playwright
+        # Firefox only for tests/elements/a11y-tab-strip.spec.ts (#153: Firefox adds a scrolling strip as a Tab stop) and the
+        # pill-strip test of a11y-reflow.spec.ts (#159: only Firefox widened the page).
+        run: npx playwright install --with-deps chromium firefox
+      - name: Element tests (Playwright, built dist-elements/)
+        # Includes the visual regression of the Code theme (tests/elements/visual.spec.ts, Linux baselines) and the
+        # React 19 bridge tests (react-*.spec.ts, #35): the script builds tests/fixtures/react-app first.
+        # `--shard` splits the test files over the runners; together they run every test once.
+        run: npm run test:elements -- --shard="$SHARD"
+        env:
+          SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+      - name: Upload the actual screenshots of a failed visual test
+        # The way to new Linux baselines: `gh run download <run> -p 'visual-results-*' -D <dir>`, then
+        # `node scripts/ci/visual-baselines.mjs <dir>`; review every image before committing (docs/themes.md).
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-results-${{ matrix.shard }}
+          path: |
+            tests/elements/test-results/
+            tests/elements/visual.spec.ts-snapshots/*-linux.png
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # The required status check: keep the id. It passes only when every job above succeeded.
+  build:
+    needs: [checks, elements]
+    # Always: a skipped job counts as passed for a required check, so a failed or cancelled part must fail this one.
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every part succeeded
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+          jq -e 'length == 2 and all(. == "success")' <<< "$RESULTS"

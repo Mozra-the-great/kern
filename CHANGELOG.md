@@ -35,6 +35,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 - `<k-file-drop>`: thousands of files no longer block the page for seconds after every change (#273). The inner native input keeps
   no copy of the files any more; `el.files`, the form value and the validity are as before.
+- CI: the element tests run on two runners next to the other checks (jobs `elements` and `checks`), because one job came close to
+  its limit of 25 minutes. `build` stays the required check and passes only when all of them did. No test was dropped.
 
 ### Fixed
 - `FileDrop` as a Svelte component in a native form (#276): `form.reset()` empties the list and `files` like the native input (it

@@ -21,7 +21,7 @@ docs-only PRs too):
 
 | Check | What it does |
 |---|---|
-| `build` | Stack lint/test from `.github/workflows/ci.yml` (plus the label-script tests while `scripts/ci/` exists) |
+| `build` | Stack lint/test from `.github/workflows/ci.yml`: passes when its jobs `checks` and `elements` (the element tests, on two runners) passed |
 | `workflow-lint` | actionlint + zizmor over the workflows and `dependabot.yml` |
 | `gitleaks` | Secret scan over the PR range, using `.gitleaks.toml` |
 | `claude-review` | Optional Claude Code review; needs the `CLAUDE_CODE_OAUTH_TOKEN` secret and is **skipped (green)** without it |
