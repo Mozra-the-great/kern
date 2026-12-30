@@ -143,9 +143,9 @@ Canvas `0 -14 468 418`: the same coordinates, 34 more air on top. Everything abo
 A scene is a small picture for a page: one or more figures and the thing the page is about. One ink group and its rim, as in every
 figure, and only a `viewBox`: no size, no label.
 
-1. **Give the figure a job in the picture.** It is the cabinet, the hook of the sign, a block of the page, the flame on the letter,
-   and does not just stand beside the thing. Four or five things, one of them the joke, and half of the frame stays paper. A small web
-   page is always the same one: a picture with one green hill, two or three grey bars.
+1. **Give the figure a job in the picture.** It is the hook of the sign, a block of the page, the flame on the letter, the box the cat
+   sits in, and does not just stand beside the thing. Four or five things, one of them the joke, and half of the frame stays paper. A
+   small web page is always the same one: a picture with one green hill, two or three grey bars.
 2. **Scale the shapes, never the line.** Down to 0.6 of the size in `mascots/` the faces stay open. If there is less room, hide half of
    the figure (behind a letter, in a box) instead of shrinking it further; what is hidden runs on behind the edge. The species mark
    stays in sight: a cat under a lid has no ears, and then nobody knows her.
@@ -158,7 +158,7 @@ figure, and only a `viewBox`: no size, no label.
 
 | Scene | Frame | What you see |
 | --- | --- | --- |
-| `stuffy-folder` | `0 20 468 384` | Stuffy with an open drawer in his belly, in it a yellow folder |
+| `stuffy-folder` | `0 20 468 384` | Stuffy, and behind him a yellow folder as wide as he is, it looks out above his head |
 | `host-site` | `0 0 440 300` | Cumulo carries a small website through the air, hanging from his legs |
 | `site-live` | `0 0 520 320` | Cumulo has given his sun away: it rises behind a finished page, he floats beside it |
 | `burn-letter` | `0 0 440 300` | Ember looks out from behind a sealed letter, the tip of the tail smokes |
