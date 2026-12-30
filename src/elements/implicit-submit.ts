@@ -54,12 +54,14 @@ function implicitSubmit(form: HTMLFormElement): void {
  *
  * Stricter than a native field: the key repeat of a held Enter is ignored. The first press may choose an option or add a
  * tag, and the repeat would then submit the half-filled form.
+ *
+ * `checkboxes`: also from the checkboxes of the element (<k-toggle-group>), which browsers treat the same way.
  */
-export function submitOnEnter(host: FormHost, e: KeyboardEvent): void {
+export function submitOnEnter(host: FormHost, e: KeyboardEvent, checkboxes = false): void {
 	if (e.key !== 'Enter' || e.isComposing || e.repeat || e.ctrlKey || e.metaKey) return;
 	const field = e.target as Candidate;
 	// Slotted content is not in the shadow root and submits on its own.
-	if (!isTextField(field) || field.getRootNode() !== host.shadowRoot) return;
+	if (!(isTextField(field) || (checkboxes && field.type === 'checkbox')) || field.getRootNode() !== host.shadowRoot) return;
 	setTimeout(() => {
 		const form = host.internals?.form;
 		// In a disabled <fieldset> the inner field can still have the focus; a native one could not.

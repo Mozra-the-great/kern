@@ -75,6 +75,7 @@
 		Tabs,
 		Tag,
 		TagInput,
+		ToggleGroup,
 		Terminal,
 		Textarea,
 		ThemeToggle,
@@ -399,6 +400,25 @@
 	{#snippet panel(id)}{id}{/snippet}
 </Tabs>
 <Tag selected={maybeBoolean} removeLabel={maybeString} onremove={undefined}>Tag</Tag>
+<ToggleGroup
+	options={[{ value: 'a', label: 'A', disabled: maybeBoolean, src: maybeString }]}
+	bind:value={list}
+	label={maybeString}
+	ariaLabel={maybeString}
+	hint={maybeString}
+	error={maybeString}
+	announce={maybeBoolean}
+	name={maybeString}
+	required={maybeBoolean}
+	min={maybeNumber}
+	minText={maybeString}
+	disabled={maybeBoolean}
+	icon={undefined}
+	onchange={(value: string[]) => (list = value)}
+/>
+<ToggleGroup options={[{ value: 'a', label: 'A' }]} value={undefined}>
+	{#snippet icon(option, chosen)}{chosen ? option.label : ''}{/snippet}
+</ToggleGroup>
 <TagInput bind:value={list} max={maybeNumber} suggestions={undefined} placeholder={maybeString} announce={maybeBoolean} />
 <Terminal {lines} title={maybeString} prompt={maybeString} typewriter={maybeBoolean} speed={maybeNumber} />
 <Textarea bind:value={text} label={maybeString} autosize={maybeBoolean} announce={maybeBoolean} />

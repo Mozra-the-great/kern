@@ -392,6 +392,7 @@ const ANNOUNCE_ELEMENTS: [tag: string, attrs: Record<string, string>][] = [
 	['k-code-field', {}],
 	['k-rating', {}],
 	['k-segmented-control', { options: '[{"value":"a","label":"List"}]' }],
+	['k-toggle-group', { options: '[{"value":"a","label":"Gel"}]' }],
 	['k-slider', {}],
 	['k-file-drop', {}]
 ];

@@ -87,6 +87,7 @@
 		Tabs,
 		Tag,
 		TagInput,
+		ToggleGroup,
 		Terminal,
 		Textarea,
 		ThemeToggle,
@@ -447,6 +448,16 @@
 		</Tabs>
 	</section>
 	<section data-csp-case="Tag"><Tag onremove={() => undefined}>Tag</Tag></section>
+	<section data-csp-case="ToggleGroup">
+		<ToggleGroup
+			label="Finish"
+			required
+			options={[
+				{ value: 'gel', label: 'Gel' },
+				{ value: 'matte', label: 'Matte' }
+			]}
+		/>
+	</section>
 	<section data-csp-case="TagInput">
 		<TagInput label="Tags" bind:value={tags} suggestions={['svelte', 'vite', 'typescript', 'csp']} />
 	</section>

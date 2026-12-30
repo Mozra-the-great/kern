@@ -29,6 +29,7 @@ const OUTPUTS = new Set([
 	'dist/components/FileDrop.svelte.d.ts#Props.files',
 	'dist/components/Resizable.svelte.d.ts#Props.sizes',
 	'dist/components/TagInput.svelte.d.ts#Props.value',
+	'dist/components/ToggleGroup.svelte.d.ts#Props.value',
 	'dist/components/TreeView.svelte.d.ts#Props.expanded',
 	// The same values on the custom elements: attribute/property typings (`K<Name>Props`) and the element itself.
 	'dist-elements/kern-elements.d.ts#KDataTableProps.selected',
@@ -38,6 +39,8 @@ const OUTPUTS = new Set([
 	'dist-elements/kern-elements.d.ts#KResizableElement.sizes',
 	'dist-elements/kern-elements.d.ts#KTagInputProps.value',
 	'dist-elements/kern-elements.d.ts#KTagInputElement.value',
+	'dist-elements/kern-elements.d.ts#KToggleGroupProps.value',
+	'dist-elements/kern-elements.d.ts#KToggleGroupElement.value',
 	'dist-elements/kern-elements.d.ts#KTreeViewProps.expanded',
 	'dist-elements/kern-elements.d.ts#KTreeViewElement.expanded',
 	// Result of the exported splitFiles(), handed to the caller.

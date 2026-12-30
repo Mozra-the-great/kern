@@ -405,6 +405,10 @@ const CASES: Record<string, Case> = {
 		await expect(s.getByText('Panel two')).toBeVisible();
 	},
 	Tag: 'static',
+	ToggleGroup: async (_page, s) => {
+		await s.getByRole('checkbox', { name: 'Gel' }).click();
+		await expect(s.getByRole('checkbox', { name: 'Gel' })).toBeChecked();
+	},
 	TagInput: async (page, s) => {
 		await s.getByRole('combobox').click();
 		await s.getByRole('combobox').pressSequentially('ty');

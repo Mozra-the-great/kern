@@ -209,5 +209,6 @@ export const de: KernBundle = {
 		}
 	},
 	timeline: { statuses: { done: 'Erledigt', current: 'Aktuell', upcoming: 'Anstehend', error: 'Fehlgeschlagen' } },
-	toaster: { dismissLabel: 'Schließen', undoLabel: 'Rückgängig', label: 'Benachrichtigungen' }
+	toaster: { dismissLabel: 'Schließen', undoLabel: 'Rückgängig', label: 'Benachrichtigungen' },
+	toggleGroup: { minOneText: 'Mindestens eine Option wählen.', minText: 'Mindestens {min} Optionen wählen.' }
 };

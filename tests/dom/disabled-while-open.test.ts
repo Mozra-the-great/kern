@@ -15,6 +15,7 @@ import PinInput from '../../src/lib/components/PinInput.svelte';
 import RadioGroup from '../../src/lib/components/RadioGroup.svelte';
 import Rating from '../../src/lib/components/Rating.svelte';
 import SegmentedControl from '../../src/lib/components/SegmentedControl.svelte';
+import ToggleGroup from '../../src/lib/components/ToggleGroup.svelte';
 import TagInput from '../../src/lib/components/TagInput.svelte';
 import { dragEvent, fileOf, flush } from './helpers.js';
 import { reactive } from './reactive.svelte.js';
@@ -119,6 +120,7 @@ describe('a disabled component submits nothing in a native form', () => {
 		['ColorPicker without field', ColorPicker, { value: '#ff0000', field: false }],
 		['RadioGroup', RadioGroup, { value: 'a', options }],
 		['SegmentedControl', SegmentedControl, { value: 'a', options }],
+		['ToggleGroup', ToggleGroup, { value: ['a'], options }],
 		['Rating', Rating, { value: 3 }]
 	])('%s', async (_, component, extra) => {
 		const form = document.body.appendChild(document.createElement('form'));

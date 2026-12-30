@@ -1,6 +1,6 @@
 // Type-level fixture (never run): the list properties of the custom elements take `readonly` arrays and
 // `as const` literals (#142), as a strict React 19 app that keeps its data readonly passes them. Mutable
-// arrays still work (app.tsx). Bindable outputs (`value` of <k-tag-input>, `selected` of <k-data-table>,
+// arrays still work (app.tsx). Bindable outputs (`value` of <k-tag-input> and <k-toggle-group>, `selected` of <k-data-table>,
 // `expanded` of <k-tree-view>, `sizes` of <k-resizable>) stay mutable and are not used here.
 // Checked by `npm run test:types`.
 import '@mozra-the-great/kern/elements';
@@ -24,6 +24,7 @@ export function ReadonlyArrays() {
 			<k-combobox options={[{ value: 'a', label: 'A' }] as const} />
 			<k-radio-group options={[{ value: 'a', label: 'A', hint: 'first' }] as const} />
 			<k-segmented-control options={[{ value: 'a', label: 'A' }] as const} />
+			<k-toggle-group options={[{ value: 'a', label: 'A', src: '/a.svg' }] as const} value={['a']} min={1} />
 			<k-color-picker swatches={['#ff0000', { value: '#00ff00', label: 'Green' }] as const} />
 			<k-tab-links links={[{ href: '/a', label: 'A', current: true }] as const} />
 			<k-breadcrumb items={[{ label: 'Home', href: '/' }] as const} />

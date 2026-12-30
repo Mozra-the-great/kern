@@ -32,6 +32,16 @@ export interface SegmentOption {
 	label: string;
 	disabled?: boolean | undefined;
 }
+/** Option of <k-toggle-group>. */
+export interface ToggleOption {
+	value: string;
+	/** Visible text and accessible name of the chip. */
+	label: string;
+	/** The user cannot change it: chosen it stays chosen, but it is not submitted. */
+	disabled?: boolean | undefined;
+	/** URL of a picture before the label. Decoration: the label is the name. */
+	src?: string | undefined;
+}
 export interface ColorSwatch {
 	/** Any accepted hex form. */
 	value: string;

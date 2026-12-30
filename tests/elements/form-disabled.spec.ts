@@ -25,6 +25,7 @@ const CASES: Record<string, { attrs: string; value?: string }> = {
 	'k-color-picker': { attrs: 'value="#ff0000"', value: '#ff0000' },
 	'k-combobox': { attrs: `value="x" ${options}`, value: 'x' },
 	'k-tag-input': { attrs: `value='["red"]'`, value: 'red' },
+	'k-toggle-group': { attrs: `value='["x"]' ${options}`, value: 'x' },
 	'k-pin-input': { attrs: 'value="12" length="2"', value: '12' },
 	'k-code-field': { attrs: 'value="12" length="2"', value: '12' },
 	'k-file-drop': { attrs: 'button-label="Choose"' },
@@ -261,6 +262,7 @@ test.describe('enabled and submitted in the same task', () => {
 		'k-color-picker': '<k-color-picker id="a" name="n" required></k-color-picker>',
 		'k-combobox': `<k-combobox id="a" name="n" required ${options}></k-combobox>`,
 		'k-tag-input': '<k-tag-input id="a" name="n" required></k-tag-input>',
+		'k-toggle-group': `<k-toggle-group id="a" name="n" required ${options}></k-toggle-group>`,
 		'k-file-drop': '<k-file-drop id="a" name="n" required></k-file-drop>'
 	};
 	for (const [name, html] of Object.entries(INVALID)) {
@@ -297,7 +299,7 @@ test.describe('enabled and submitted in the same task', () => {
 	}
 
 	test('the message can take the focus', async ({ page }) => {
-		for (const name of ['k-input', 'k-code-field', 'k-pin-input partly filled', 'k-date-picker', 'k-checkbox']) {
+		for (const name of ['k-input', 'k-code-field', 'k-pin-input partly filled', 'k-date-picker', 'k-checkbox', 'k-toggle-group']) {
 			await mount(page, `<fieldset id="fs" disabled>${INVALID[name]}</fieldset>`);
 			await page.evaluate(() => {
 				(document.getElementById('fs') as HTMLFieldSetElement).disabled = false;

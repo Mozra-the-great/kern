@@ -7,10 +7,10 @@ Elements, erzeugt aus den Quellen. Wie man die Tabellen liest (Attribut oder Pro
 bei Nutzereingaben, Katalogtexte), steht in [`docs/api/README.md`](README.md). Die Beschreibungen stammen aus den
 Quelltext-Kommentaren und sind deshalb englisch.
 
-93 Komponenten, 92 Custom Elements, 43 Datentypen der Svelte-Komponenten und 36 der
+94 Komponenten, 93 Custom Elements, 44 Datentypen der Svelte-Komponenten und 37 der
 Elemente.
 
-[Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [CodeField](#codefield) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SeasonDecor](#seasondecor) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [SelectionFrame](#selectionframe) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
+[Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [CodeField](#codefield) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SeasonDecor](#seasondecor) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [SelectionFrame](#selectionframe) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [ToggleGroup](#togglegroup) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
 
 ## Accordion
 
@@ -4651,6 +4651,73 @@ Keine Slots.
 
 `--k-toaster-offset`, `--k-toaster-offset-mobile`, `--k-toaster-width`
 
+## ToggleGroup
+
+Svelte: `import { ToggleGroup } from '@mozra-the-great/kern'` · Element: `<k-toggle-group>` aus `@mozra-the-great/kern/elements/toggle-group`
+
+Quelle: [`ToggleGroup.svelte`](../../src/lib/components/ToggleGroup.svelte), [`KToggleGroup.svelte`](../../src/elements/KToggleGroup.svelte)
+
+Any number of choices as chips that wrap. `group-label`: accessible name when there is no visible label. The form gets one entry per chosen value under `name`, like a multi-select, without those of disabled options.
+
+### Svelte: Props
+
+| Prop | Typ | Vorgabe | Beschreibung |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Name of the group; omit only when the context names it (then pass `ariaLabel`). |
+| `ariaLabel` | `string` |  | Accessible name without a visible label. |
+| `hint` | `string` |  |  |
+| `error` | `string` |  |  |
+| `announce` | `boolean` |  | Announce the error as `role="alert"` (the default); turn off when the page announces it itself. |
+| `options` (Pflicht) | `readonly ToggleOption[]` |  |  |
+| `value` (`bind:`) | `string[]` |  | Values of the chosen options, in the order of `options`. A value without an option is ignored (not shown, counted or submitted) and dropped with the next change by the user. |
+| `name` | `string` |  | Form field name; one entry per chosen value. |
+| `required` | `boolean` | `false` | At least one option must be chosen, like `min={1}`. |
+| `min` | `number` |  | How many options must be chosen at least. With fewer the group is invalid for its form; the user can still go below it for a moment. Never more than can be chosen: with two selectable options a `min` of 3 asks for 2, with none for nothing. |
+| `minText` | `string` |  | Message when too few are chosen; `{min}` is replaced. |
+| `disabled` | `boolean` | `false` |  |
+| `class` | `string` | `''` |  |
+
+### Svelte: Callbacks
+
+| Prop | Typ | Beschreibung |
+| --- | --- | --- |
+| `onchange` | `(value: string[]) => void` | Called with all chosen values when the user turns an option on or off. |
+
+### Svelte: Snippets
+
+| Snippet | Typ | Beschreibung |
+| --- | --- | --- |
+| `icon` | `Snippet<[option: ToggleOption, chosen: boolean]>` | Decoration before the label of each option, instead of its `src`. |
+
+### Element: Attribute und Properties
+
+| Attribut | Property | Typ | Vorgabe | Beschreibung |
+| --- | --- | --- | --- | --- |
+| `label` | `label` | `string` |  | Name of the group; omit only when the context names it (then pass `ariaLabel`). |
+| `group-label` | `groupLabel` | `string` |  |  |
+| `hint` | `hint` | `string` |  |  |
+| `error` | `error` | `string` |  |  |
+| `no-announce` | `noAnnounce` | `boolean` | `false` | The error is not announced (no `role="alert"`); use it when the page announces the message itself. The error stays visible and keeps describing the control. |
+| `options` (JSON) | `options` | `readonly ToggleOption[]` | `[]` | `{ value, label, disabled?, src? }`; `src` is the URL of a small picture before the label (inline SVG: the Svelte component's `icon` snippet). |
+| `value` (JSON) | `value` | `string[]` | `[]` | Values of the chosen options, in the order of `options`. A value without an option is ignored and dropped with the next change by the user. |
+| `name` | `name` (gespiegelt) | `string` |  | Form field name; one entry per chosen value. |
+| `required` | `required` | `boolean` | `false` | At least one option must be chosen, like `min={1}`. |
+| `min` | `min` | `number` |  | How many options must be chosen at least, never more than can be chosen. `required` is the same as 1. |
+| `min-text` | `minText` | `string` |  | Message when too few are chosen; `{min}` is replaced. |
+| `disabled` | `disabled` (gespiegelt) | `boolean` | `false` |  |
+
+Formular-assoziiert (`ElementInternals`), wie ein natives Feld: `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()`, `setCustomValidity()` und die Attribute `form` (Id des Formulars) und `autofocus`.
+
+### Element: Ereignisse
+
+| Ereignis | `detail` | Beschreibung |
+| --- | --- | --- |
+| `change` | `string[]` | All chosen values after the user turned an option on or off. |
+
+### Element: Slots
+
+Keine Slots.
+
 ## Tooltip
 
 Svelte: `import { Tooltip } from '@mozra-the-great/kern'` · Element: `<k-tooltip>` aus `@mozra-the-great/kern/elements/tooltip`
@@ -5247,6 +5314,17 @@ Aus [`Timeline.svelte`](../../src/lib/components/Timeline.svelte).
 type TimelineStatus = 'done' | 'current' | 'upcoming' | 'error';
 ```
 
+### ToggleOption
+
+Aus [`ToggleGroup.svelte`](../../src/lib/components/ToggleGroup.svelte).
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `value` (Pflicht) | `string` |  |
+| `label` (Pflicht) | `string` | Visible text and accessible name of the chip. |
+| `disabled` | `boolean` | The user cannot change it: chosen it stays chosen, but it is not submitted. |
+| `src` | `string` | URL of a picture before the label. Decoration: the label is the name. |
+
 ### TreeItemState
 
 Aus [`TreeView.svelte`](../../src/lib/components/TreeView.svelte).
@@ -5631,6 +5709,17 @@ Aus [`types.ts`](../../src/elements/types.ts): Detail of the `dismiss`, `undo` a
 | --- | --- | --- |
 | `id` (Pflicht) | `number` |  |
 | `key` (Pflicht) | `string` |  |
+
+### ToggleOption (Element)
+
+Aus [`types.ts`](../../src/elements/types.ts): Option of &lt;k-toggle-group>.
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `value` (Pflicht) | `string` |  |
+| `label` (Pflicht) | `string` | Visible text and accessible name of the chip. |
+| `disabled` | `boolean` | The user cannot change it: chosen it stays chosen, but it is not submitted. |
+| `src` | `string` | URL of a picture before the label. Decoration: the label is the name. |
 
 ### TreeNode (Element)
 

@@ -17,6 +17,7 @@ interface Values {
 	qty: number | null;
 	view: string;
 	tags: string[];
+	finish: string[];
 }
 const INITIAL: Values = {
 	user: '',
@@ -30,7 +31,8 @@ const INITIAL: Values = {
 	day: '',
 	qty: null,
 	view: 'grid',
-	tags: []
+	tags: [],
+	finish: []
 };
 const FILLED: Values = {
 	user: 'alice',
@@ -44,7 +46,8 @@ const FILLED: Values = {
 	day: '2026-03-04',
 	qty: 3,
 	view: 'list',
-	tags: ['red', 'blue']
+	tags: ['red', 'blue'],
+	finish: ['matte', 'holo']
 };
 
 test.beforeEach(async ({ app }) => {
@@ -120,7 +123,8 @@ test('state written from React reaches every element without an event or a secon
 		['view', 'value'],
 		['terms', 'checked'],
 		['news', 'checked'],
-		['tags', 'value']
+		['tags', 'value'],
+		['finish', 'value']
 	] as const) {
 		expect(await app.prop(id, key), `${id}.${key}`).toEqual(FILLED[id]);
 	}
@@ -180,7 +184,8 @@ test('every field reports its value through its React handler, and only once per
 		['plan', () => page.locator('#plan').getByText('Pro').click(), 'pro'],
 		['view', () => page.locator('#view').getByRole('radio', { name: 'List' }).click(), 'list'],
 		['qty', () => commit(page.locator('#qty input[role="spinbutton"]'), '4'), 4],
-		['tags', () => commit(page.locator('#tags input[type="text"]'), 'x', 'Enter'), ['x']]
+		['tags', () => commit(page.locator('#tags input[type="text"]'), 'x', 'Enter'), ['x']],
+		['finish', () => page.locator('#finish').getByRole('checkbox', { name: 'Gel' }).click(), ['gel']]
 	];
 	for (const [source, act, detail] of interactions) {
 		await test.step(source, async () => {
@@ -204,7 +209,8 @@ test('every field reports its value through its React handler, and only once per
 		plan: 'pro',
 		view: 'list',
 		qty: 4,
-		tags: ['x']
+		tags: ['x'],
+		finish: ['gel']
 	});
 });
 
@@ -282,6 +288,8 @@ test('required fields block the submit through ElementInternals; a valid form su
 		['view', 'list'],
 		['tag', 'red'],
 		['tag', 'blue'],
+		['finish', 'matte'],
+		['finish', 'holo'],
 		['outside', 'far']
 	]);
 });
@@ -300,7 +308,8 @@ test('form reset puts every element back to its initial value, React follows thr
 		['city', 'value'],
 		['view', 'value'],
 		['terms', 'checked'],
-		['news', 'checked']
+		['news', 'checked'],
+		['finish', 'value']
 	] as const) {
 		expect(await app.prop(id, key), `${id}.${key}`).toEqual(INITIAL[id]);
 	}

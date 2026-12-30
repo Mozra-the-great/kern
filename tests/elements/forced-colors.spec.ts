@@ -646,6 +646,18 @@ const CASES: Record<string, Case> = {
 		edge: ['#taginput .k-tags', '#taginput .tag', '#taginput .x'],
 		focus: [['#taginput input[role=combobox]', '#taginput .k-tags'], '#taginput .x']
 	},
+	'k-toggle-group': {
+		edge: ['#togglegroup .chip', '#togglegroup .box'],
+		focus: [['#togglegroup input:not(:disabled)', '#togglegroup .chip:has(input:focus-visible)']],
+		states: [
+			{ name: 'chosen vs other box', a: '#togglegroup .chip.on .box', b: '#togglegroup .chip:not(.on) .box' },
+			{ name: 'chosen vs other disabled box', a: '#togglegroup .chip:last-child .box', b: '#togglegroup .chip:nth-child(3) .box' }
+		],
+		uses: [
+			['#togglegroup .chip.on .box', 'background-color', 'Highlight'],
+			['#togglegroup .chip:has(input:disabled)', 'color', 'GrayText']
+		]
+	},
 	'k-terminal': { edge: ['#terminal .k-terminal', '#terminal .copy'], focus: ['#terminal .copy'] },
 	'k-textarea': {
 		edge: ['#textarea textarea'],

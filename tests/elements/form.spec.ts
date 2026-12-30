@@ -184,6 +184,7 @@ test('a form of kern elements submits all values', async ({ page }) => {
 		['pin', '1234'],
 		['stars', '4'],
 		['view', 'grid'],
+		['finish', 'gel'],
 		['outside', 'far']
 	]);
 
@@ -193,7 +194,7 @@ test('a form of kern elements submits all values', async ({ page }) => {
 		.poll(() =>
 			page.evaluate(() => [...new FormData(document.getElementById('f') as HTMLFormElement).entries()].map(([k, v]) => `${k}=${String(v)}`))
 		)
-		.toEqual(['user=', 'age=', 'bio=', 'size=', 'day=', 'vol=40', 'city=', 'otp=', 'pin=', 'view=grid', 'outside=far']);
+		.toEqual(['user=', 'age=', 'bio=', 'size=', 'day=', 'vol=40', 'city=', 'otp=', 'pin=', 'view=grid', 'finish=gel', 'outside=far']);
 });
 
 test('autofocus focuses the inner control', async ({ page }) => {

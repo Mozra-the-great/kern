@@ -2,7 +2,7 @@
 	// #142: every input-only list prop (and every array field of an exported item type) takes a
 	// `readonly X[]` and an `as const` literal under `strict` + `exactOptionalPropertyTypes`, so a consumer
 	// that keeps its data readonly needs no copy at the call site. A mutable array still works
-	// (AllComponents.svelte). Bindable outputs (FileDrop.files, TagInput.value, DataTable.selected,
+	// (AllComponents.svelte). Bindable outputs (FileDrop.files, TagInput.value, ToggleGroup.value, DataTable.selected,
 	// TreeView.expanded, Resizable.sizes) stay mutable and are not part of this file.
 	// scripts/ci/readonly-arrays-dts.mjs (npm run check:dts) fails when a new list prop is mutable.
 	import {
@@ -29,6 +29,7 @@
 		TabLinks,
 		Tabs,
 		TagInput,
+		ToggleGroup,
 		Terminal,
 		ThemeToggle,
 		Timeline,
@@ -196,6 +197,8 @@
 <TabLinks links={constLinks} label="Const sections" />
 <Tabs {tabs} bind:value={text} />
 <Tabs tabs={constTabs} />
+<ToggleGroup options={segments} />
+<ToggleGroup options={constOptions} />
 <TagInput {suggestions} />
 <TagInput suggestions={constSuggestions} />
 <Terminal {lines} />

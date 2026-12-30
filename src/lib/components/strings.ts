@@ -279,7 +279,12 @@ const catalogue = {
 		}
 	},
 	timeline: { statuses: { done: 'Done', current: 'Current', upcoming: 'Upcoming', error: 'Failed' } },
-	toaster: { dismissLabel: 'Dismiss', undoLabel: 'Undo', label: 'Notifications' }
+	toaster: { dismissLabel: 'Dismiss', undoLabel: 'Undo', label: 'Notifications' },
+	toggleGroup: {
+		/** Why a group with too few choices is invalid: for one, and for more (`{min}` is replaced). */
+		minOneText: 'Choose at least one option.',
+		minText: 'Choose at least {min} options.'
+	}
 };
 
 /** Every default text, by component and name. All values are strings. */

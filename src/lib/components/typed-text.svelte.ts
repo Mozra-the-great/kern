@@ -10,11 +10,11 @@ import { flushSync, getContext, setContext, untrack } from 'svelte';
 
 export interface TextProblem {
 	/** The flag of the native `ValidityState`; the elements set it, a native input can only set `customError`. */
-	flag: 'badInput' | 'rangeUnderflow' | 'rangeOverflow';
+	flag: 'badInput' | 'rangeUnderflow' | 'rangeOverflow' | 'valueMissing';
 	message: string;
 }
 
-/** What a field tells the form around it: `TypedText`, and FileDrop while it reads a folder (#273). */
+/** What a field tells the form around it: `TypedText`, FileDrop while it reads a folder (#273), and ToggleGroup with too few choices (#274). */
 export interface FormPart {
 	/** Why the shown text cannot be submitted; undefined when it can. */
 	readonly problem: TextProblem | undefined;
@@ -123,7 +123,8 @@ export function watchForm(
 		if (onreset && e.target === form() && !e.defaultPrevented) onreset();
 	};
 	const invalid = (e: Event) => {
-		if (e.target === node) field()?.blocked?.();
+		// A group of controls: whichever of them carries the message.
+		if (node.contains(e.target as Node)) field()?.blocked?.();
 	};
 	function destroy() {
 		root?.removeEventListener('submit', submit, true);
