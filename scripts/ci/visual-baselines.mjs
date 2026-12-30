@@ -1,8 +1,8 @@
-// Copies the actual screenshots of a failed visual run (the CI artifact `visual-results`, or a local
+// Copies the actual screenshots of a failed visual run (the CI artifacts `visual-results-*`, or a local
 // tests/elements/test-results folder) into the baselines of tests/elements/visual.spec.ts.
 //
 // Usage: node scripts/ci/visual-baselines.mjs <dir> [--platform linux|win32|darwin]
-//   <dir>  where `gh run download <run id> -n visual-results -D <dir>` put the artifact
+//   <dir>  where `gh run download <run id> -p 'visual-results-*' -D <dir>` put the artifacts
 // Each `<name>-actual.png` (and each new `<name>-chromium-<platform>.png` the run wrote) becomes `tests/elements/visual.spec.ts-snapshots/<name>-chromium-<platform>.png`
 // (default linux, the CI platform). The stuffcloud alias tests write the same names as the code tests;
 // two different actuals for one name are reported, since the aliases must render identically.

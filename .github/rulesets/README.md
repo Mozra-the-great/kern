@@ -49,7 +49,7 @@ The check context is the **job id** of the workflow (none of these jobs sets a
 
 | Context | Workflow | Notes |
 |---|---|---|
-| `build` | `ci.yml` | stack lint/test; runs on every PR (no `paths:` filter, convention C1) |
+| `build` | `ci.yml` | stack lint/test (passes when the jobs `checks` and `elements` passed); runs on every PR (no `paths:` filter, convention C1) |
 | `workflow-lint` | `workflow-lint.yml` | actionlint + zizmor |
 | `gitleaks` | `secret-scan.yml` | PR-range secret scan |
 | `CodeQL` | CodeQL default setup (repo setting, no workflow file) | code-scanning result check, reported by GitHub Advanced Security, not by Actions |

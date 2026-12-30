@@ -10,7 +10,7 @@
  * and nothing on the page depends on time or data. Baselines are per platform
  * (`visual.spec.ts-snapshots/<name>-chromium-<platform>.png`): Linux for CI, win32 for local runs.
  * A missing baseline is written but fails the test in CI, and this file is never retried; a failed CI
- * run uploads the new and the actual screenshots (artifact `visual-results`). Refresh: docs/themes.md.
+ * run uploads the new and the actual screenshots (artifact `visual-results-*`). Refresh: docs/themes.md.
  */
 import { existsSync } from 'node:fs';
 import { expect, test, type Locator, type Page } from '@playwright/test';
@@ -29,7 +29,7 @@ test.describe.configure({ retries: 0 });
 
 /**
  * One screenshot against its baseline. A missing baseline is written (so a CI run produces the Linux
- * files for the `visual-results` artifact), but in CI the test still fails: a check that has nothing
+ * files for the `visual-results-*` artifact), but in CI the test still fails: a check that has nothing
  * to compare against must not pass.
  */
 async function shot(target: Page | Locator, name: string, missing: string[]): Promise<void> {

@@ -394,8 +394,8 @@ is never retried. New baselines after an intended change:
 
 1. Windows: `npm run build`, then
    `npx playwright test -c tests/elements/playwright.config.ts visual.spec.ts --update-snapshots`.
-2. Linux: push; the failed `build` job uploads the artifact `visual-results` (the actual screenshots of
-   changed baselines and the files it wrote for missing ones). `gh run download <run id> -n visual-results -D <dir>`,
+2. Linux: push; the failed `elements` job uploads the artifact `visual-results-1` or `-2` (the actual screenshots of
+   changed baselines and the files it wrote for missing ones). `gh run download <run id> -p 'visual-results-*' -D <dir>`,
    then `node scripts/ci/visual-baselines.mjs <dir>` copies each to its Linux baseline (and reports an
    alias that rendered differently from `code`).
 3. Look at every changed image before committing it.
