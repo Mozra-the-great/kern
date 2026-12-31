@@ -997,8 +997,9 @@ Saison-Knopf bleibt, damit man die Deko zurückholen kann. Mit `persist` wird de
 **Komponenten.**
 
 - `SeasonDecor` / `<k-season-decor>`: ohne `edge` die Kulisse (`position: fixed`, `z-index: -1`, `pointer-events: none`):
-  Sie liegt auf dem Seitenhintergrund und unter allem im Fluss. `contained` hält sie in einer positionierten Box
-  (Vorschau). Mit `edge="top"`/`"bottom"` die Leiste des Sets, **im Fluss** der Seite: Sie nimmt ihre eigene Höhe ein und
+  Sie liegt auf dem Seitenhintergrund und unter allem im Fluss. Das Eck-Motiv beginnt 80 px unter dem oberen Rand (Platz
+  für den Header), bei einem Set mit Leiste unter dem Header um deren Höhe tiefer; was an einem Faden hängt, kommt von
+  ganz oben. `contained` hält die Kulisse in einer positionierten Box (Vorschau). Mit `edge="top"`/`"bottom"` die Leiste des Sets, **im Fluss** der Seite: Sie nimmt ihre eigene Höhe ein und
   liegt nie über Text oder Bedienelementen.
 - `ThemeToggle` / `<k-theme-toggle>`: zeigt neben dem Schalter den Saison-Knopf, solange ein Set aktiv ist (ein normales
   Popover: Enter oder Leertaste öffnet, Escape schließt und gibt den Fokus zurück). `seasonal={false}` (`seasonal="false"`)

@@ -70,6 +70,8 @@ Every style was tested this way, some pictures several times. Nobody has to find
 | an `L` without serifs | an angle piece, a block of a game |
 | a slash over something thin | a needle. A gap of ground colour along the slash keeps the two apart |
 | people arm in arm on nothing | a public sign, a page about the community. They need ground, or hands that hold on to something |
+| hands that grow like blossoms | "community", and a little creepy. Two different things that weigh the same say "equal" |
+| two lines of text on a sheet that lies on its side | a pause sign. Three lines, the last one short |
 | an oak leaf whose bays are all alike | a cogwheel |
 
 And what people named at once, in whatever style: a padlock on a page, a page cut along a dashed line, crop marks around a photo, the three

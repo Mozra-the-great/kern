@@ -72,8 +72,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - The 52 season decorations of Code are drawn anew (#283), larger and easier to recognise. The strips of `SeasonDecor` are 45 px high (before
   25 to 40; the two lines of Pride and Unity Day stay at 12) and repeat after 240 to 480 px (before 80 to 180), so there is more to look at.
 - Halloween's spider hangs from the upper edge of the page on the end side (#283; before at the start side, 64 px down, where it hid behind
-  a mascot). `SeasonCorner.hangs` marks a piece that does. Every other corner piece starts below the strip under the header of its set, so
-  the wreath of Advent does not touch the lights of the garland.
+  a mascot). `SeasonCorner.hangs` marks a piece that does. Behind a page every other corner piece starts below the strip under the header
+  of its set, so the wreath of Advent does not touch the lights of the garland; in a `contained` box nothing moves.
 - Code's stickers and marks and Line's area tiles are drawn anew (#283). The file names are the same.
   `line/tool-icons/dev-extras` is the older name of `dev`, `code/marks/doc`, `mtn`, `conv`, `globe` and `letter` those of `pdf`, `images`,
   `convert`, `network` and `text`; `code/marks/qr` now scans.

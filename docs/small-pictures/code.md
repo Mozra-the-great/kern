@@ -4,8 +4,9 @@ The subjects, and what counts before any style, are in [small-pictures.md](../sm
 
 The thing itself, in the colour it has in life, in clean steps from light to dark. White paper with a blue edge. Sixteen by sixteen pixels,
 seen from the front. All numbers are pixels of that grid, columns and rows counted from 0. The set has 77 pictures: 42 tools, 9 areas, 6
-marks, 17 badges and 3 more wreaths. Stuffy's 17 costumes follow the same steps in a frame of their own (section 10), and so do the
-decorations of the special days (section 11).
+marks, 17 badges and 3 more wreaths. Stuffy's 17 costumes follow the same steps in a frame of their own
+([artwork.md](../artwork.md#outfits-he-wears-it-holds-it-or-looks-out-of-it)), and so do the 52 decorations of the special days
+([artwork.md](../artwork.md#decorations-what-the-page-wears)).
 
 ## 1. The frame
 
@@ -62,13 +63,15 @@ It is always the same sheet, 14 × 16:
   · **blue** ice `#a6e6ff`, sky `#6fd0ff`, blue `#4f8cff`, deep blue `#1f6fa8` · **green** mint `#b8f5d3`, green `#3ddc84`, leaf `#1fae63`,
   deep green `#0b3d22` · **pink** pink `#ffa6c4`, hot pink `#ff4f8b`, deep pink `#8a1f4a` · **wood and skin** cream `#fff2dc`, tan
   `#f4bf90`, brown `#7a5246`, deep brown `#2b1a14`. The sky of a photo, water and one brick are azure `#48a6ef`. Violet `#5a2fb0` exists
-  only in the rainbow and in the banner of Women's Day, there between two light poles, because the ground is violet, and in the bats and the
-  spider of Halloween, which never lie on that ground.
+  only in the rainbow, in the banner of Women's Day, there between two light poles, because the ground is violet, and in the decorations,
+  there with an edge of lilac wherever it can lie on that ground.
 - They follow the form. Something that stands: level bands, light on top, dark at the foot. Something that lies across or runs around a
   corner: along column + row (the crop marks: up to 11 amber, 12 to 21 orange, from 22 red). Something round: bands along its own form (the
   lobes of the pumpkin, the heat of the flame: hottest low in the middle).
 - Flat stays: paper, letters, text, hands of a clock, everything thinner than 4 pixels, every sign that is read.
 - Two or three steps are enough. A step that does not say "round", "hot" or "this way" is left out.
+- Deep pink, deep brown and deep green go out on the dark page. In the 77 pictures they lie inside a thing, are one last row under it or the
+  shaded side of the die. They are never the foot of a letter (the `L` would become an `I`), a wick, a stalk or the feet of a clock.
 
 ## 4. How many colours
 
@@ -100,8 +103,8 @@ in common:
 | pdf | the sheet with the red band across it, nothing happens | white and red |
 | images | a photo in a white frame | blue and green |
 | convert | two thick arrows, there and back: 16 × 8 each, 4 thick, head 8 | warm above, blue below |
-| time | an alarm clock: a ring of 2 or 3, bells that lean outwards, a hammer, two feet. Never round bells | red and amber |
-| network | the fan of the wireless network: arcs of 3 and 2, 3 rows of air between them, a point of 6 × 4 | sky, blue, deep blue |
+| time | an alarm clock, as high as it is wide: body 12 × 12 with stairs 3·2·1 (the bells beside it need a gap of 1), dial 8 × 8, a ring of 2 or 3, bells that lean outwards, a hammer, two feet set wide apart; bells and feet are amber with an orange lower edge. Never round bells | red and amber |
+| network | the fan of the wireless network: arcs of 3 and 2 and a round dot of 5 × 5 without its corners, 3 rows of air between them in the middle. It is 15 wide for the sake of the dot: one of 4 is a plus sign, one of 6 as heavy as its arc | sky, blue, deep blue |
 | text | `Aa`, 12 and 9 high, on one line | hot pink and blue |
 | dev | a window with a black screen and `>_` | black and green |
 | hosting | a cloud, flat at the foot, the shoulder on the left 1 row lower than the one on the right | ice with a blue foot |
@@ -120,15 +123,16 @@ They stand in a button at 22 to 32 pixels beside the name of the day. So: one th
 - **Of one hand:** the three flags have the same pole and the same wave. The wreath is always the same and lies flat: rows 12 to 15, as wide
   as the frame, the lower edge broken by needles, its far side in leaf green in rows 10 and 11 between the candles. Higher or with a smooth
   edge it is a salad bowl. Four red candles, 3 wide, in columns 0–2, 4–6, 9–11 and 13–15, the two in the middle 3 rows higher. In the middle
-  of each a wick of 1 pixel, directly on it the flame: a tip of 1 pixel for two rows, then three rows of 3 with a yellow heart and an orange
-  foot. The candles burn from the left, and one that does not burn keeps its wick. The four pictures differ in the flames only.
+  of each a brown wick of 1 pixel, directly on it the flame: a tip of 1 pixel for two rows, then three rows of 3 with a yellow heart and an
+  orange foot. The candles burn from the left, and one that does not burn shows its wick, on the dark page too. The four pictures differ in
+  the flames only.
 - **The sign of Venus:** a round ring of 10 × 10 with a stroke of 2, a stem of 2 × 6, the bar of 8 × 2 in the middle of the stem. The ring
   never runs to a point (a map pin).
 - **Far apart, in black too:** winter is a bobble hat, Christmas the tree, St Nicholas the mitre. Autumn is a leaf, harvest a full basket.
 - **Facts:** twelve stars; the rainbow and the German flag in their order; the Brandenburg Gate has six columns, and the flag hangs in its
-  five passages. The black of the flag is `#33333b`, used for nothing else: `#101012` is the colour of the dark page, there the stripe would
-  be a hole.
-- **Three people** say human rights: other hair, other skin, other clothes, the same height, hand in hand, on the Earth.
+  five passages. The black of the flag is `#33333b`, because `#101012` is the colour of the dark page: there the stripe would be a hole.
+- **Three people** say human rights: other hair, other skin, other clothes, the same height, hand in hand, on the Earth. The black hair is
+  the black of the flag, and the set uses that colour for nothing else.
 
 ## 6. The plain signs
 
@@ -139,11 +143,11 @@ They stand in a button at 22 to 32 pixels beside the name of the day. So: one th
 | --- | --- | --- |
 | `{ }` JSON | orange on the sheet | strokes of 2, 9 high |
 | `</>` XML | blue brackets, orange slash | brackets of 3 that stay open at their ends, slash 14 high |
-| `YAML` | rose, hot pink, deep pink, a step per row of letters | four letters two by two, strokes of 2, 7 high, 2 rows of air |
+| `YAML` | rose over hot pink: the step lies in the upper two letters, the lower two are hot pink down to the foot | four letters two by two, strokes of 2, 7 high, 2 rows of air |
 | `64` Base64 | green over leaf | 14 high, strokes of 2, digits 7 wide |
 | the colour ring | six colours in the order of the rainbow | 16 × 16, ring 5 thick |
 | ruler and thermometer | amber with an orange edge, red in a blue glass | 14 to 16 high |
-| `#` hash | rose, hot pink, deep pink from top to bottom | 16 × 16, strokes of 3 |
+| `#` hash | rose over hot pink, the step right under the upper bar | 16 × 16, strokes of 3 |
 | `.*` search pattern | star amber, orange, red; dot blue | star 10 × 12 with strokes of 2, dot 4 × 4 on the line |
 | `://` address | slashes sky, blue, deep blue; colon orange | 16 × 16, slashes of 3 with a step every 4 rows, dots 3 × 3 |
 | three pieces and a key, JWT | red, hot pink, azure; beads amber; key yellow, amber, orange | pieces 8 × 4, beads 2 × 2, key 6 × 16 |

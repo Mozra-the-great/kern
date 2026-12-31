@@ -22,7 +22,7 @@ const catalogueFile = join(root, 'src', 'lib', 'components', 'code-art.ts');
 
 /** The brands and where their art comes from (the `source` line of each manifest). */
 const BRANDS = {
-	code: { source: 'drawn for kern (#283, docs/artwork.md)', pixel: true },
+	code: { source: 'drawn for kern (#283, docs/artwork.md, docs/small-pictures.md)', pixel: true },
 	pop: {
 		source:
 			'drawn for kern (#283, docs/artwork.md, docs/small-pictures.md); from a claude.ai artifact: logo and the figures that mascots/ refines ("Pop-Designsystem")',
@@ -34,7 +34,7 @@ const BRANDS = {
 	},
 	flower: {
 		source:
-			'drawn for kern (#110, #283, docs/artwork.md); from claude.ai artifacts: 46 of blossoms, leaves and trees ("Flower-Designs" and "Mozra Botanik-Bausteine", identical files)',
+			'drawn for kern (#110, #283, docs/artwork.md, docs/small-pictures.md); from claude.ai artifacts: 46 of blossoms, leaves and trees ("Flower-Designs" and "Mozra Botanik-Bausteine", identical files)',
 		pixel: false
 	}
 };

@@ -600,7 +600,7 @@ because `#101012` is a hole on the dark page.
 | `flagband` | black, red and gold, 1 row each, and a small flag stuck into the band |
 | `apple` | 8 wide with a stalk and a leaf, red, three white pixels of glint on the left, deep pink on the right |
 | `witch` | the tip bent over to the right, hot pink on the light side, deep pink on the dark one, an orange band with a yellow middle |
-| `mitre` | red, 2, 4, 6, 8 and 10 wide, a golden cross that ends above the golden band |
+| `mitre` | red, 2, 4, 8 and 10 wide, on a band of amber. A golden cross: the upright five rows high, the bar 6 wide in its middle, so that it is no arrow |
 | `dove` | it sits and looks to the left, white in an outline of sky, a beak of 1 pixel, from it an olive twig with three leaves hangs down |
 | `santa` | red, the tip falls to the right, the bobble hangs free. The brim is white over ice and ends in sky |
 | `flowers` | a large blossom in hot pink with a yellow heart, a small one on each side, a wreath in two greens |
@@ -632,7 +632,7 @@ because `#101012` is a hole on the dark page.
 | `violets` | a large one from the front, three small ones at three heights, broad leaves at the foot |
 | `grass` | a line of ground, on it a seedling, a bud and a sunflower between tufts of grass |
 | `eggs` | five eggs: hot pink with a yellow zigzag, blue with white dots, striped and leaning, green with a yellow wave, violet with lilac bands. A chick in its shell. Two rows of ground |
-| `leafpile` | a red maple leaf and a yellow one that leans on it, a toadstool and an acorn, a hedgehog with a leaf on its back, two leaves with crossed stalks, an oak leaf |
+| `leafpile` | a red maple leaf with an amber rib and a yellow beech leaf beside it, one stalk each, a toadstool and an acorn, a hedgehog with a leaf on its back, two leaves with crossed stalks, an oak leaf |
 | `harvest` | pumpkin and corn cob, a carrot, cabbage and apple, pear and grapes |
 | `pumpkins` | six characters: the wicked grin with two teeth, the small smile, the tongue, the surprised one, the sleeper, the tall one |
 | `boots` | five with heel and sole: candy cane and tangerine, a star, apple and fir, a present, a bear. Nuts and a tangerine beside them |
@@ -644,17 +644,17 @@ because `#101012` is a hole on the dark page.
 
 80 × 80, five and six times its size at 70 %, two layers.
 
-- Five to seven pieces, 3 to 9 big, the big ones far from each other. Check it at 1500 × 800 with both layers.
+- Five to nine pieces, 3 to 9 big, the big ones far from each other. Check it at 1500 × 800 with both layers.
 - The outer tone shows on near-black and on light at 70 %: sky, violet, red, hot pink, amber. White and ice only inside, white in one pixel.
   A white heart is a hole on light.
 - Seen from the front or tilted, never upside down. The bats fly down to the right.
 - `petals` and `bubbles` are 32 × 32 with three pieces on a slanting lattice: each one about 10 pixels further right and further down than
-  the one before, so that no two share a row.
+  the one before, so that no two share a row. They are close together, so one layer of them is enough.
 
 | Piece | What one sees |
 | --- | --- |
 | `snow` | a flake of 9, two of 7, two of 5, a small ball. The body in ice, outside sky, which holds the shape on light |
-| `confetti` | five scraps, bent or slanting, four of them in two steps, and two twisted streamers of 9 × 7 in sky and in amber |
+| `confetti` | seven scraps, bent or slanting, six of them in two steps, and two paper streamers of 9 × 9 in pink and in sky: three open bows each, with a light front and a dark back that change at every bow |
 | `heartdrift` | hearts 9, 7 and 5 wide in hot pink, red and rose. Only the large one has a glint |
 | `leaves` | maple, oak and beech in amber, red, orange, tan and yellow, each with its brown stalk |
 | `bats` | five in violet with yellow eyes, 9 and 7 wide: wings up, wings down, one tilted |
@@ -667,17 +667,17 @@ Up to 17 × 13, six times its size (`fireworks` seven, `euflag` five). One thing
 
 - What hangs has its thread from row 0, 1 wide, in the middle. The spider is 15 × 24: it hangs from the top of the window, 14 rows are only
   thread.
-- The four wreaths leave rows 0 to 3 empty. There hang the lights of the garland, and the flames begin just below the longest one. If the
-  header of a page is higher, the corner moves down with it.
+- It starts 80 px below the top of the window, room for a header. Where an edge hangs under the header it starts below that: `SeasonDecor`
+  adds the height of the edge and 16 px.
 
 | Piece | What one sees |
 | --- | --- |
 | `fireworks` | a large burst from white over yellow and amber to hot pink, a small one in green beside it, eight thin arms each |
-| `venus` | the sign of Venus in rose over hot pink, a violet at its foot |
+| `venus` | the sign of Venus in rose over hot pink: a round ring of 8 × 8 with a rounded hole of 4 × 4, below it a stem of five rows and a bar 6 wide. A violet at its foot |
 | `earth` | 13 × 13, the Americas on the left, Africa and Europe on the right, the shade in blue on the lower right |
 | `euflag` | 16 × 13, the pole tan and brown, twelve stars of 1 pixel in a ring, the middle of the cloth hangs 1 row lower |
 | `spider` | hangs on its thread, four legs on each side, large eyes, a grin |
-| `advent-1` to `advent-4` | red candles in the fir, short, tall, tall, short. The flame of 3 × 3 stands free above its wick. They burn from the left, and only the flames differ |
+| `advent-1` to `advent-4` | a ring of fir seen a little from above, with an oval hole. Two red candles stand behind on the dark edge, two in front: these are nearer, so candle and flame are larger (3 × 4 instead of 3 × 3). They burn from the left, and only the flames differ |
 | `sun` | a round disc with sunglasses and a smile, four thin rays and four square ones in turn |
 
 #### A new day
@@ -695,20 +695,23 @@ that one is drawn again.
   gaps between its petals (a bat), a seedling in soil (a flower pot) or with round leaves (clover), a star of four rows (it squats), many
   small stars (noise), six arcs (no room), a maple leaf with its stalk on top (a pumpkin), a flag band alone (a stripe), with a bow (cat
   ears) or with two tails (prongs), an apple 10 wide (a tomato), grapes on their tip (they do not stand), a mitre split at the top (horns),
-  a dove without a twig or with a beak of 2 (a rubber duck), with a straight twig (a comb), a dashed brim (teeth), dark red in the fold of a
-  red hat (a hole), a yellow bar in a blossom (a mouth), a pointed straw hat (a sombrero) or one with fringe (a skirt).
+  with the bar of its cross near the tip (an arrow) or with a yellow tip (a rocket), a dove without a twig or with a beak of 2 (a rubber
+  duck), with a straight twig (a comb), a dashed brim (teeth), dark red in the fold of a red hat (a hole), a yellow bar in a blossom (a
+  mouth), a pointed straw hat (a sombrero) or one with fringe (a skirt).
 - **Along an edge:** icicles with wide tips (slime), an egg with its foot in the grass (a beehive, a gumdrop), a band at the widest place of
   an egg (an acorn), an orange egg with yellow stripes (a beehive), a red one with white dots (a ladybird), a thin zigzag on a pale one
   (sunglasses), a wide beak (a duckling), a mouth down to the last row of the pumpkin (a bite out of its outline), a pumpkin that winks (a
   muddle), hearts on a sagging string (they lose their tops), a sparkler alone (a dandelion), a striped rocket (an ice lolly), one thick jet
   (a potted tree), jets to the sides (a goblet), blades of grass everywhere (noise), a chequered dandelion (a corn cob), leaves that lie
-  flat (bread), boots without a heel (stairs), a gingerbread man (a person), arms of single pixels (loose dots), a bare wire for the lights
-  (thin), a poppy from the side (a toadstool), hanging bells (a lamp), lines of swell (roof tiles).
+  flat (bread), a maple leaf upright on its stalk with a second stalk beside it (a pumpkin on legs), boots without a heel (stairs), a
+  gingerbread man (a person), arms of single pixels (loose dots), a bare wire for the lights (thin), a poppy from the side (a toadstool),
+  hanging bells (a lamp), lines of swell (roof tiles).
 - **Falling:** a bat whose ears are as high as its wing tips (a crown), flakes with white tips or a white heart (a ring of dots, the page
-  seems to load), a cross of 3 × 3 (a plus sign), a dot of 2 × 2 (dirt), round confetti (beans), an upright streamer (the letter S), hearts
-  5 × 4 (birds), an oak leaf that lies (a biscuit), a petal with a notch (a heart) or without a tip (a pill), a plain ring (the letter O),
-  two pieces in one row of a small tile (a line across the page).
+  seems to load), a cross of 3 × 3 (a plus sign), a dot of 2 × 2 (dirt), round confetti (beans), an upright streamer (the letter S), one
+  that is only twisted (the stroke of a brush), with two wide bows (the number 2), with a loop (a pretzel), with a roll at its end (a
+  snail), in amber or red (brown on the dark page), hearts 5 × 4 (birds), an oak leaf that lies (a biscuit), a petal with a notch (a heart)
+  or without a tip (a pill), a plain ring (the letter O), two pieces in one row of a small tile (a line across the page).
 - **In a corner:** a spider with three legs on each side (an insect) or with fangs (an owl), fireworks with thick arms (a flower), with
   squares in a ring (tiles) or in sky (a snowflake), the globe between leaves (a cabbage), a flag without a pole (a button), a narrow sun (a
-  lemon), a wreath with bristles on its lower edge (feet), with a near-black wick (gone on the dark page), one that fills all 13 rows (its
-  flames burn in the lights of the garland).
+  lemon), a wreath with bristles on its lower edge (feet), with a near-black wick (gone on the dark page), seen from the side (a boat), with
+  a hole that is round only below (a grin), a sign of Venus wider than high (squashed) or with a dark foot (cut off on the dark page).

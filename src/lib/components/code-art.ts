@@ -124,7 +124,7 @@ export const CODE_ART = {
 	'seasonal/deco-sprout': { cols: 10, rows: 7 },
 	'seasonal/deco-sun': { cols: 13, rows: 13 },
 	'seasonal/deco-sunhat': { cols: 10, rows: 6 },
-	'seasonal/deco-venus': { cols: 17, rows: 13 },
+	'seasonal/deco-venus': { cols: 16, rows: 13 },
 	'seasonal/deco-violet': { cols: 10, rows: 7 },
 	'seasonal/deco-violets': { cols: 48, rows: 9 },
 	'seasonal/deco-waves': { cols: 28, rows: 9 },
