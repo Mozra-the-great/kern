@@ -33,8 +33,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `star-ring` (Europe Day), `many-flowers` (Pride), `conker-twig`, `toadstools`, `harvest`, `two-trunks` (German Unity Day), `pumpkin-lantern`
   (Halloween), `advent-wreath-1` to `-4`, `nicholas-boot`, `olive-twig` (Human Rights Day), `fir-twig`, `christmas-tree` and the garlands
   `garland-autumn` and `garland-christmas` (repeat sideways without a seam). `assets/flower/` now has 113 files; the 47 earlier ones are unchanged.
-- `docs/artwork.md` (#283): how Line and Flower art is drawn (rules, colours, frames), what each outfit shows, and on which grounds a Flower
-  motif is weak. `scripts/line-rim.mjs` writes the white rim of a Line figure.
+- `docs/artwork.md` (#283): how Line, Flower and Pop art is drawn (rules, colours, frames), what each outfit shows, and on which grounds a
+  Flower motif is weak. `scripts/line-rim.mjs` writes the white rim of a Line figure.
+- Pop's small pictures are complete (#283): 11 more tool icons, a picture for each of the nine areas (`pop/tool-icons/pdf` …), six marks for other
+  pages (`pop/marks/`: `build`, `tmpl`, `dice`, `folder`, `mail`, `lock`) and `badge-advent-1` to `-3` for the first three Sundays of Advent.
+- `docs/small-pictures.md` (#283): what each of the 77 small pictures stands for, how a new one is tested on people who do not know it, and how
+  Pop draws them.
 
 ### Changed
 - The nine Line mascots, Stuffy's 17 Line outfits and the six Line illustrations are drawn anew (#283): every figure is one box with a
@@ -43,6 +47,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   Check an `alt` text that describes a picture (`docs/artwork.md` says what each one shows). The frames of the mascots other than
   Stuffy are new (cut to the drawing, all at one scale): if you set `width` and `height`, take the ratio from the `viewBox` again (Cumulo
   was 400 × 300 and is 323 × 271).
+- Pop's art is drawn with more care (#283). The nine mascots are the same figures in the same poses; Stuffy waves a little lower, so that all
+  three gills of that side sit on the head, above the arm. Stuffy's 18 outfits, the five accessories, the 31 tool icons, the 17 badges, the
+  Advent wreaths and the small tree are drawn anew. File names are the same, and so are the frames of the mascots, outfits, accessories and
+  tool icons. The badges are 40 × 40 (before 20 × 20, same shape). **New ratio:** the wreaths are 160 × 120 (before 84 × 58) and the tree is
+  120 × 160 (before 52 × 78): if you set `width` and `height`, take them from the `viewBox` again. Check an `alt` text that describes a picture.
 
 ## [0.21.0] - 2026-12-30
 

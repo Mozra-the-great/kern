@@ -83,28 +83,26 @@ app groups its tools. The data lives in `src/lib/components/sticker-art.ts` (nam
 
 ## pop
 
-Vector art from the Pop design system: chubby cartoon mascots with an even `#151714` outline, for
-Pop's light (`#F3F4F1`) or near-black (`#0E100D`) ground. The outline of the standing mascots
-disappears into the dark ground; the source intends that. Mascots, outfits and accessories share one
+Vector art: chubby cartoon mascots with an even `#151714` outline, for Pop's light (`#F3F4F1`) or
+near-black (`#0E100D`) ground. The outline of the standing mascots disappears into the dark ground,
+and that is intended. Mascots, outfits and accessories share one
 square 316-unit grid (`viewBox="-16 -6 316 316"`), so a dressed-up Stuffy swaps with the plain one
 without a layout change.
 
 | Group | Files | Use |
 | --- | --- | --- |
 | `logo/` | 1 | The green cloud mark (40 × 28). Set the word "stuffcloud" next to it; not on a green surface. |
-| `mascots/` | 11 | Stuffy (axolotl, main mascot), Cumulo (cloud), Hop (frog), Boo (ghost), Mochi (cat), Bun (bunny), Bloop (jellyfish), Waddle (penguin), Ember (fox). `cumulo-dark.svg` and `boo-dark.svg` are the twins of the two floaters with a shadow for a dark ground: the plain file in light, the twin in dark. One mascot per view. |
-| `outfits/` | 18 | Stuffy dressed up for each seasonal set (`stuffy-<set>.svg`: new-year, winter, valentine, carnival, womens-day, easter, earth-day, europe-day, pride, autumn, unity-day, harvest, halloween, advent, christmas, st-nicholas, human-rights-day) plus `stuffy-pdf.svg` (Stuffy holding a PDF stack). Use the active set's file wherever plain Stuffy would stand. |
-| `accessories/` | 5 | What the other mascots wear in a set: Santa hat, witch hat, bunny ears, headband (for Bun, who has ears) and rainbow. Drawn where they sit on Stuffy, on the same grid; move and scale them onto another mascot's head. |
-| `tool-icons/` | 31 | One icon per tool, named `<category>-<tool>` (pdf, images, convert, time, network, text, dev, hosting), 40 × 40, `#151714` ink at stroke 3, white fills, one accent. Made for a pastel tile, not for the dark ground. |
-| `seasonal/` | 22 | `badge-<set>.svg`: one round badge per seasonal set (20 × 20, show it larger); `advent-wreath-1` to `-4`: the Advent wreath with one to four candles lit; `christmas-tree.svg`: the small tree of the Christmas footer. One set at a time. |
+| `mascots/` | 11 | Stuffy (axolotl, main mascot), Cumulo (cloud), Hop (frog), Boo (ghost), Mochi (cat), Bun (bunny), Bloop (jellyfish), Waddle (penguin), Ember (fox). One floor shadow serves light and dark grounds; `cumulo-dark.svg` and `boo-dark.svg` are copies of the plain files, kept for pages that still ask for them. One mascot per view. |
+| `outfits/` | 18 | Stuffy dressed up for each seasonal set (`stuffy-<set>.svg`: new-year, winter, valentine, carnival, womens-day, easter, earth-day, europe-day, pride, autumn, unity-day, harvest, halloween, advent, christmas, st-nicholas, human-rights-day) plus `stuffy-pdf.svg` (Stuffy showing a PDF page). Use the active set's file wherever plain Stuffy would stand. |
+| `accessories/` | 5 | What the other mascots wear in a set, the same hats as in `outfits/`: Santa hat, witch hat, bunny ears, headband (for Bun, who has ears) and rainbow. Drawn where they sit on Stuffy, on the same grid; where they sit on the other eight is in [docs/artwork.md](../docs/artwork.md#outfits-one-idea-a-day). |
+| `tool-icons/` | 51 | One icon per tool, named `<area>-<tool>`, and one per area, named `<area>`; 40 × 40, `#151714` ink. Made for a pastel tile, not for the dark ground. What each one stands for: [docs/small-pictures.md](../docs/small-pictures.md). |
+| `marks/` | 6 | `build`, `tmpl` (a template), `dice`, `folder`, `mail`, `lock`, drawn like the tool icons. |
+| `seasonal/` | 25 | `badge-<set>.svg`: the badge of each seasonal set, and `badge-advent-1` to `-3`; `advent-wreath-1` to `-4`: the Advent wreath with one to four candles lit; `christmas-tree.svg`: the small tree of the Christmas footer. One set at a time. |
 
-Sources: the claude.ai artifact **"Pop-Designsystem"** (logo, mascots, outfits, accessories, tool
-icons; for the first four groups kern ships the drawings in their original serialisation from the
-moodboard, which the design system holds re-serialised) and the moodboard **"stuffcloud Design
-Explorations (ENTE Trys)"**, page "Pop (neu)", for the art the design system does not have
-(`seasonal/`: badges and wreaths from "Pop 61 · Seasonal decorations", the tree from "Pop 65 · All
-tools in Christmas"). One stroke of `badge-autumn.svg` lost a page class whose rule only applied to
-the dark page; its own stroke colour is unchanged.
+Sources: everything but the logo is **drawn for kern** or refined here (#283), the files are its source and the rules are in
+[docs/artwork.md](../docs/artwork.md) and [docs/small-pictures.md](../docs/small-pictures.md): the outfits, accessories, tool icons, marks,
+badges, wreaths and the tree are new, the mascots are the ones of the claude.ai artifact **"Pop-Designsystem"**, cleaned up. The logo is the
+one of that artifact. The design system still shows the earlier drawings.
 
 ## line
 
@@ -182,7 +180,7 @@ assets, or extract the inline `<svg>` from the canvas page (add `xmlns`, keep th
 presentation attributes of the root such as `class`, `width` or `aria-hidden`), keep the kern file
 name, run `npm run assets:manifest` and commit file and manifest together. New art comes from the sources, or is
 drawn for kern when the owner asks for it: so far `flower/banners/garden-frame.svg` (#110), Line's `mascots/`, `outfits/` and
-`illustrations/` and 66 Flower files (#283). For those the file in this repository is the source; change it by the rules in
+`illustrations/`, 66 Flower files and everything in `pop/` but the logo (#283). For those the file in this repository is the source; change it by the rules in
 [docs/artwork.md](../docs/artwork.md) and run `npm run assets:manifest`.
 
 ## Licence and attribution

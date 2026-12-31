@@ -6,8 +6,8 @@
 // docs/design/tools/mascots.py and stickers.py) and its manifest also records the pixel grid; the
 // pop, line and flower art is vector art from their design-system artifacts and moodboards, and its
 // manifest records the SVG viewBox. CI cannot reach any of these sources, so the manifests are the
-// contract. Line's figures and outfits and 42 flower files are drawn for kern (#110, #283,
-// docs/artwork.md): for them the file in assets/ is the source.
+// contract. Line's figures, outfits and scenes, 67 flower files and all of pop but the logo are drawn for kern
+// (#110, #283, docs/artwork.md, docs/small-pictures.md): for them the file in assets/ is the source.
 //
 // Usage:
 //   node scripts/ci/assets-drift.mjs                    check every brand against its manifest, the
@@ -32,7 +32,7 @@ const BRANDS = {
 	code: { source: 'Mozra-the-great/stuffcloud docs/design/prototypes', pixel: true },
 	pop: {
 		source:
-			'claude.ai artifacts "Pop-Designsystem" (logo, mascots, outfits, accessories, tool icons) and "stuffcloud Design Explorations (ENTE Trys)", page Pop (seasonal)',
+			'drawn for kern (#283, docs/artwork.md, docs/small-pictures.md); from a claude.ai artifact: logo and the figures that mascots/ refines ("Pop-Designsystem")',
 		pixel: false
 	},
 	line: {

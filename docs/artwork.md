@@ -1,22 +1,25 @@
-# Drawing Line and Flower artwork
+# Drawing Line, Flower and Pop artwork
 
 For whoever draws the next figure, outfit or plant. Since [#283](https://github.com/Mozra-the-great/kern/pull/283) kern draws
-part of its artwork itself, at the owner's request:
+these parts of its artwork itself, at the owner's request:
 
-- **Line:** the nine figures in `assets/line/mascots/`, Stuffy's 17 outfits in `assets/line/outfits/` and the six scenes in
+- **[Line](#line):** the nine figures in `assets/line/mascots/`, Stuffy's 17 outfits in `assets/line/outfits/` and the six scenes in
   `assets/line/illustrations/`,
-- **Flower:** 66 files, listed [below](#the-motifs-and-where-they-do-not-work).
+- **[Flower](#flower):** 66 files, listed [below](#the-motifs-and-where-they-do-not-work),
+- **[Pop](#pop):** the nine figures, the same as before but drawn with more care, Stuffy's 18 outfits and the five hats of the others.
 
-For these files the SVG in this repository is the source. All other Line and Flower art still comes from its design-system
-artifacts ([assets/README.md](../assets/README.md)), and nothing is drawn without the owner asking for it. The new pieces were
-drawn from written rules alone, without a look at the older drawings. These are the rules.
+Pop's 77 small pictures (tools, areas, marks, season badges) have a page of their own: [small-pictures.md](small-pictures.md).
+
+For these files the SVG in this repository is the source. What still comes from a design-system artifact is listed in
+[assets/README.md](../assets/README.md), and nothing is drawn without the owner asking for it. Everything but the figures of Pop
+was drawn from written rules alone, without a look at the older drawings. These are the rules.
 
 **What counts, in this order:**
 
 1. You like it at once. Would somebody stop at this one and want to use it?
 2. It belongs to the set.
 3. It is simple: few, large, sure shapes. When in doubt, leave it out.
-4. You know at once what it is, small too (Line at 64 px, Flower at 56 px).
+4. You know at once what it is, small too (figures at 64 px, Flower at 56 px).
 5. The file rules.
 
 Then ask of every piece: does it look strange to anybody? Draw several ideas before you choose, and judge a piece next to its
@@ -27,7 +30,7 @@ touched, nothing ends just beside the thing it belongs to. What stands in a pot,
 behind it. Paint in this order: back rim and opening, then the stems, then the front of the vessel over their lower ends.
 
 **Every file** has `xmlns` and a `viewBox` and fixed colours from the palette as attributes. No `<style>`, script, gradient, filter,
-opacity, text or external reference. After a change run `npm run assets:manifest` and commit file and manifest together.
+opacity (only the floor shadow of a floating Pop figure has one), text or external reference. After a change run `npm run assets:manifest` and commit file and manifest together.
 
 ## Line
 
@@ -302,3 +305,137 @@ edge. "Set" is the name in the outfits' file names.
 | `seasonal/fir-twig` | `christmas` | fir branch with two hanging cones and holly | dark: the shoots behind are weak, cones and berries stand |
 | `seasonal/christmas-tree` | `christmas` | tree with apples, candles and straw stars, one apple has fallen | below 96 px the candles are only light strokes; dark: the outer branches are weak |
 | `seasonal/garland-christmas` | `advent`, `christmas` | three uneven swags of fir with cones and berries, a small cone dangles on a thread | For the top edge of a page: `background: repeat-x top` at its own size (1200 × 88 px). It repeats without a seam. Dark: mostly cones and berries stand out. |
+
+## Pop
+
+A squishy bath toy printed as a sticker: one plain gumdrop of a body, a tiny contented face in its upper half, a few stubby parts tucked
+on, thick even ink, large empty areas of flat colour, and one lamp at the upper left. The tenth figure has to look like one of the nine.
+When a detail is in doubt, leave it out.
+
+Sizes are units of the frame all nine share (`viewBox="-16 -6 316 316"`), measured along the path; the line comes on top. Left and right are
+the viewer's.
+
+### One lump: how a figure is built
+
+1. **Body.** Head and body are one closed shape without neck, shoulders or waist: a broad dome, almost straight flanks that open
+   downwards, widest at 70 to 90 % of the way down, a nearly flat base with big round corners. Upright bodies are 184 to 206 wide and 192
+   to 224 high without ears, squat or floating ones 1.2 to 1.4 times as wide as high. 9 to 17 curves in one go, no kinks. The flanks
+   differ by a few units: that is the wobble. The base ends at y 281 to 293, ink included.
+2. **Parts** are closed shapes of 2 to 6 curves in one flat colour with round tips, tucked behind the body or laid on top. No joints,
+   fingers or toes. Pairs are alike. An arm is one mitten, 73 to 101 long and 30 to 45 wide. A paw that holds something is a dab of about
+   37 × 30 on the edge of the thing, and the arm disappears. A foot is a flat bean behind the body of which the lowest 10 to 16 units show.
+   An ear, a gill or another mark of the animal is 58 to 83 long, one simple shape with at most one inner patch. **The body has to make
+   sense:** ears and gills sit on the head, arms and tail begin below them, and nothing that belongs to the head comes out under an arm.
+3. **Hems and paws in a row** (ghost, cloud, jellyfish, cat) are even arcs: same width, same depth, tips slightly rounded.
+4. **Face.** One module for all, do not redesign it: together 94 to 103 wide, about half the body, and never more than 17 units off the
+   middle. Eyes shut, two small arcs like an "n", centres 46 to 54 apart, line 7 to 7.5, on a line that rises 3 to 10° to the right and
+   lies 30 to 39 % of the body height below the crown. An open smile, a beak or a nose with a small "w", 18 to 23 under the eyes, line 4
+   to 5. Two cheeks, tilted by -8°, 22 × 13 and 16 × 11, 14 to 29 below the eyes and further out, opaque pink. Only the ghost has his eyes
+   open. From the crown to the mouth it is half of the body; the rest stays empty or carries the thing he holds.
+5. **Line.** Body 7, parts behind it 6.5, things, paws and feet 6, all in ink `#151714`, even from end to end with round caps and joins. The
+   only lines inside a body are one to three creases: they start in a notch or at a joint and run out to nothing after 20 to 60 units.
+6. **Pose.** Front view, upright, still, the whole figure tilted by 5° at most (a floating one by 14°). One small gesture is plenty.
+   Content, not cheeky.
+
+### The lamp
+
+One lamp at the upper left, always the same four things, all with hard edges:
+
+1. **Gloss:** one round stroke and one dot at the upper left, parallel to the outline, 7.5 wide and about 35 long, 15 inside the path;
+   the dot continues the curve. White on coloured bodies, a pale tint on white and dark ones. None on paws, feet or tail.
+2. **Shade:** one strip down the right flank, 8 to 18 wide, the same hue 5 to 10 points darker. **It follows the form:** it widens with
+   the hip, runs along inside a curled tail, and above a hem it follows every wave at an even distance. It never cuts straight across. A
+   white animal has to look white at first sight, so its shade is pale and covers a ninth of it at most.
+3. **Contact shadow:** where one part lies on another, the shape in front once more, moved by 5 to 9 units to the lower right, clipped to
+   what lies behind and in its shade tone. A band that would show only as a splinter is left out.
+4. **Floor shadow** under the floating ones: a flat ellipse, `#4C5A50` at 34 %. It serves light and dark grounds; `boo-dark.svg` and
+   `cumulo-dark.svg` are copies of the plain files for pages that still ask for them.
+
+Stuffy, Hop and Mochi have a belly: one light dome on the base, two thirds of the body wide, without an outline.
+
+| | Body | Shade | | Body | Shade |
+| --- | --- | --- | --- | --- | --- |
+| Stuffy | `#FF9CC2` | `#F07CA9` | Bun | `#FFFDF8` | `#E1DAF1` |
+| Cumulo | `#FFFFFF` | `#CFE6FF` | Bloop | `#A6DCFF` | `#8ACDF6` |
+| Hop | `#9BE15D` | `#6CC646` | Waddle | `#34476A` | `#293858` |
+| Boo | `#FFFFFF` | `#DCD5F8` | Ember | `#FF9548` | `#F07F37` |
+| Mochi | `#FFDDA0` | `#F8C47C` | | | |
+
+Six to twelve flat tones per figure. **The order in the file** is parts behind the body, body, belly, shade, gloss, outline of the body, the
+thing it holds, paws, face; everything inside a body is clipped to it. Ids begin with the name of the figure (`hop-body`), so that two
+figures can stand inline on one page. **Look at it** next to its neighbours, large and at 64 px, on green, white, near-black and light blue.
+
+### Outfits: one idea a day
+
+A thing everybody knows, big, and nothing else. He himself never changes: his parts are the ones of `mascots/stuffy.svg`, an outfit only
+leaves some out and adds things. Two questions decide: **does it work on a real body, and do you know the day at 64 px?** Half of the days
+he is dressed, on the other half he has one big thing, and no two neighbours in the year look alike.
+
+**He has no neck.** A band of cloth under his chin becomes a skirt, a bib or a swimming ring. What works sits on his head, is held, or stands
+in front of him or beside him. Cloth that goes round him is a whole garment with an end you can see (jumper, bed sheet, tree), or a narrow
+scarf that lies close and is knotted at one side.
+
+**What everybody knows keeps its proportions.** The heart is a little wider than high (1.08 : 1), with two full lobes, a clear notch and
+sides that swell before they run to the tip. The bobble hat goes straight up from its edge into a round dome no wider than his head, and its
+few ribs meet under the bobble. Rainbows and flags have six stripes of equal width. Rather smaller than squashed.
+
+**From back to front:** the back rim of a boot or basket, the leaves behind him; right gills, tail, right arm with its sleeve, feet, left
+gills; body, with clothes that lie flat on it painted inside its shape; the shadows of everything that follows; his outline, then the left
+arm (the globe goes between the two); cloth that hangs over his outline and things in front of him, with the paws on top; the face, and last
+the hat.
+
+- **Paws.** What holds something is always the same dab (37 × 31), half over an edge: the side of the heart, the top of the rainbow, the
+  corner of a flag, the rim of the boot, a handle, the band of a ring. It replaces his arm, there is never a third one. An arm that does
+  something (hugs the egg, lies on the globe, holds people by the hand) comes from the shoulder with one bend, and its upper edge ends as a
+  crease on his body: with a line all round it is a loose drop. Mouth and cheeks stay free.
+- **What is heavy stands** on one line with his feet (ink ends at y 290): egg, globe, sign, wreath, boot, basket, drum, the clouds of the
+  rainbow.
+- **A hat** covers the crown between y 68 and 96, its lower edge sags in the middle. It hides the upper gill on each side clearly, and what
+  still shows of a gill points back to where it grows.
+- **A garment** is open at the bottom, so a strip of belly and both feet show, and it ends in an edge of its own: the jumper has the same
+  ribbed band at collar, cuffs and hem. It keeps 5 away from the lowest left gill.
+- **What he sits in** has a dark inside behind him and a front edge before him. What lies in it with him lies in front of his belly, cut off
+  by that front edge.
+- **Lines:** his body and every arm drawn anew 7, cloth and big things 6.5, paws, hats, the scarf and smaller things 6, baubles, berries and
+  the ribs of a hat 5 to 5.5, drawing on a thing (ribs of the jumper, veins, small faces) 3.5 to 4.5. Two outlines cross at 35° or more or
+  keep 5 apart, they never run side by side as one thick bar.
+- **Light:** the lamp of the figures. A thing is filled in its dark tone and the base tone lies on it, moved 3 to 15 to the left and a little
+  up. Its shadow on him is the same shape moved by 6 and 7, `#F07CA9`, on the belly `#FBA9C8`.
+- **Colours:** two or three per outfit, base and dark tone: red `#E5484D` `#C5323B`, sun `#FFCE2E` `#F0AE12`, orange `#FF9548` `#F07F37`,
+  violet `#9B7BFF` `#7F5DE8`, blue `#5E9BE0` `#4680C6`, fir `#2F8A2C` `#226B22`, white things with a cool shade. Germany `#151714` `#DD0000`
+  `#FFCE00`, black on top. Europe `#3B5BDB` with twelve upright stars. The rainbow from the top or the outside `#E5484D` `#FF8A1F` `#FFD43B`
+  `#4CAF50` `#3B82F6` `#8B5CF6`.
+
+| Outfit | He … |
+| --- | --- |
+| `stuffy-new-year` | wears a party hat and holds a rocket |
+| `stuffy-winter` | wears a knitted bobble hat and a narrow scarf, knotted at one side, and waves. No Santa hat |
+| `stuffy-valentine` | holds a red heart in front of his belly |
+| `stuffy-carnival` | wears a fool's cap with three bells and beats a little drum |
+| `stuffy-womens-day` | stands beside the violet Venus sign, one paw on it |
+| `stuffy-easter` | hugs an egg nearly as tall as he is |
+| `stuffy-earth-day` | has the globe under his arm like a friend, and waves |
+| `stuffy-europe-day` | wears a blue jumper with the twelve stars, and waves |
+| `stuffy-pride` | looks over a rainbow that stands on two clouds, both paws on it |
+| `stuffy-autumn` | sits up to the belly in leaves, one on his head |
+| `stuffy-harvest` | holds the handle of a basket with three apples |
+| `stuffy-unity-day` | holds up the flag by its two corners |
+| `stuffy-halloween` | is a ghost in a bed sheet, one paw up under the cloth |
+| `stuffy-advent` | holds a fir wreath with a red bow, and no candles to count: the picture stands for four weeks |
+| `stuffy-st-nicholas` | sits in a red boot between tangerines and nuts |
+| `stuffy-human-rights-day` | holds three people by the hand, who hold each other |
+| `stuffy-christmas` | is the tree, with a window for his face |
+| `stuffy-pdf` | shows a page with the red label that says PDF. For the pages of the PDF tools, every ordinary day |
+
+**The hats of the others** (`accessories/`) are drawn where they sit on Stuffy. On another head the point 144, 48 moves to x, y and the hat is
+scaled: `<g transform="translate(x y) scale(s) translate(-144 -48)">` in the frame of the figure. Every hat stays inside that
+frame.
+
+| | x, y | s | | x, y | s |
+| --- | --- | --- | --- | --- | --- |
+| Bun | 139, 62 | 0.84 | Ember | 150, 54 | 0.76 |
+| Boo | 146, 52 | 0.9 | Hop | 146, 96 | 0.5 |
+| Bloop | 143, 55 | 0.92 | Mochi | 147, 62 | 0.72 |
+| Cumulo | 153, 62 | 0.86 | Waddle | 136, 54 | 0.88 |
+
+Bun has ears, so at Easter he wears the `headband` instead of the `bunny-ears`.

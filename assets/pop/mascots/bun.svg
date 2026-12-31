@@ -1,25 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -6 316 316" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<defs><path id="bu" d="M88 266C54 266 42 238 46 206C50 176 56 150 62 128C70 92 98 64 136 62C178 60 210 90 220 130C228 162 230 190 240 214C250 246 226 270 188 270C158 272 118 272 88 266Z"/><clipPath id="buc"><use href="#bu"/></clipPath></defs>
-<path d="M96 72C82 48 78 20 86 6C94 -6 110 2 116 18C122 36 122 56 124 70Z" fill="#FFFDF8" stroke="#151714" stroke-width="6.5"/>
-<path d="M101 62C93 44 91 24 95 14C101 9 108 18 110 31C112 43 113 54 114 62Z" fill="#FFB8CF"/>
-<path d="M150 66C160 44 176 22 192 16C204 12 210 24 202 36C192 50 178 64 168 76Z" fill="#F4F1FA" stroke="#151714" stroke-width="6.5"/>
-<path d="M160 62C168 46 180 32 190 26C195 27 194 33 190 39C182 49 174 58 168 66Z" fill="#FFB8CF"/>
-<path d="M226 214C238 202 258 204 264 220C270 236 258 250 242 250C232 250 224 244 222 236Z" fill="#FFFDF8" stroke="#151714" stroke-width="6.5"/>
-<path d="M64 260C50 272 74 284 110 282C128 281 134 268 120 261Z" fill="#FFFDF8" stroke="#151714" stroke-width="6"/>
-<path d="M168 262C156 274 180 284 214 282C232 281 236 268 222 262Z" fill="#F4F1FA" stroke="#151714" stroke-width="6"/>
-<use href="#bu" fill="#FFFDF8"/>
-<g clip-path="url(#buc)">
-<path d="M200 70C232 104 238 160 230 200C224 232 232 254 212 290L320 290L320 70Z" fill="#ECE8F4"/>
-<path d="M96 104C104 92 114 85 126 82" stroke="#ECE8F4" stroke-width="7"/></g>
-<use href="#bu" stroke="#151714" stroke-width="7"/>
-<path d="M102 138C105 125 119 125 122 137" stroke="#151714" stroke-width="7.5"/><path d="M152.8 131.68C155.56 119.72 168.44 119.72 171.2 130.76" stroke="#151714" stroke-width="6.94"/>
-<path d="M131 146C135 143 143 143 147 146C145 151 141 154 139 154C137 154 133 151 131 146Z" fill="#F07CA9" stroke="#151714" stroke-width="4"/>
+<defs><path id="bun-body" d="M45 216C45 199.8 48.4 183.8 52 168C55.1 154.3 58.3 140.6 62 127C66.5 110.6 72.1 94.1 84 82C98 67.8 118 62 138 62C159.3 62 180.2 69.2 195.5 84C208.3 96.3 216 112.8 220.5 130C224.2 143.8 225.8 158.1 229 172C232.2 186.3 237 200.1 241.5 214C243.5 220.2 245.5 226.5 245.5 233C245.5 244.2 238.5 253.9 229 260C217.5 267.4 203.6 269 190 270C161.2 272.2 128.7 272.3 100 269.5C84.7 268 68.8 265 58 254C48.3 244.1 45 229.9 45 216Z"/><clipPath id="bun-in"><use href="#bun-body"/></clipPath><path id="bun-tail" d="M230 212C242.5 198.5 266 207.4 266 226C266 246.3 242.1 257.4 226 246Z"/><clipPath id="bun-tail-in"><use href="#bun-tail"/></clipPath><path id="bun-carrot" d="M169.1 171.6C179.8 162.6 198.8 176.2 191.5 190.4C174.8 215.6 145.4 238.2 115.9 248.6C107.4 251.6 101.9 243.4 107.1 237.5C128.4 211.9 148.9 188.7 169.1 171.6Z"/><clipPath id="bun-carrot-in"><use href="#bun-carrot"/></clipPath><path id="bun-paw" d="M105.6 223.6C101 204.9 133 197.2 137.5 215.1C142.1 233.8 110.1 241.5 105.6 223.6ZM157.9 197.9C162.4 179.4 194.4 187.3 190.1 205.4C185.3 223.9 153.4 215.8 157.9 197.9Z"/></defs>
+<g stroke="#151714" stroke-width="6.5"><path d="M101 84C90.8 66.9 77.3 35.4 82 15C86.9 -5.9 106.1 -3.1 115 16C122.3 31.6 124.2 60.7 125 78Z" fill="#FFFDF8"/><path d="M146 76C152.8 53.6 168.3 29 189 17C199.6 10.8 214 25.3 202 40.5C190.1 55.7 177.1 69.9 164 84Z" fill="#F4F1FA"/></g>
+<path d="M108 84C97.7 65.8 91.1 42.1 93 21C93.8 9.7 103.4 10.5 107 22C111.7 36.5 114.6 64.6 116 80ZM156 78C160.7 59.6 172.4 37.8 188.5 27C193.4 23.6 201.4 30.2 194 40C183.4 53.6 172.6 67.2 161 80Z" fill="#FFB8CF"/>
+<use href="#bun-tail" fill="#FFFDF8"/>
+<g clip-path="url(#bun-tail-in)"><use href="#bun-body" x="9" y="4" fill="#E1DAF1"/></g>
+<use href="#bun-tail" stroke="#151714" stroke-width="6.5"/>
+<g fill="#FFFDF8" stroke="#151714" stroke-width="6"><path d="M80.5 254C71.2 252 62.5 259 62.5 268.5C62.5 281 78.9 282 93.5 282C109.2 282 127.5 282.7 127.5 269C127.5 262.7 124 257 118.5 254Z"/><path d="M212 254C221.3 252 230 259 230 268.5C230 281 213.6 282 199 282C183.3 282 165 282.7 165 269C165 262.7 168.5 257 174 254Z" fill="#F4F1FA"/></g>
+<use href="#bun-body" fill="#FFFDF8"/>
+<g clip-path="url(#bun-in)">
+<path d="M190 54C206.1 83.5 208.7 107.5 212.5 140C214.2 155.4 216.2 170.8 219 186C221.4 199.3 224.4 212.5 225 226C225.9 248.6 220 270.9 208 290L320 290L320 50Z" fill="#E1DAF1"/>
+<g fill="#E1DAF1"><use href="#bun-carrot" x="6" y="7"/><use href="#bun-paw" x="5" y="6"/></g>
+<path d="M87 105C92.5 95.5 101 88 111.5 83.5" stroke="#E8E3F5" stroke-width="7.5"/>
+<circle cx="81.5" cy="118.5" r="4" fill="#E8E3F5"/>
+</g>
+<use href="#bun-body" stroke="#151714" stroke-width="7"/>
+<path d="M102 138C105 125 119 125 122 137" stroke="#151714" stroke-width="7.5"/>
+<path d="M152.8 131.7C155.6 119.7 168.4 119.7 171.2 130.8" stroke="#151714" stroke-width="7"/>
+<path d="M131 146C135 143 143 143 147 146C142.9 156.4 135.1 156.4 131 146Z" fill="#F07CA9" stroke="#151714" stroke-width="4"/>
 <path d="M126 160C130 166 135 166 139 158C143 166 148 166 152 160" stroke="#151714" stroke-width="4.5"/>
-<ellipse cx="98" cy="154" rx="11" ry="6.5" fill="#FF8DB5" opacity="0.7" transform="rotate(-8 98 154)"/><ellipse cx="178" cy="148" rx="8" ry="5.5" fill="#FF8DB5" opacity="0.65" transform="rotate(-8 178 148)"/>
-<path d="M170 163C171 147 179 132 192 122C197 136 193 151 181 165Z" fill="#3FBF4A" stroke="#151714" stroke-width="5"/>
-<path d="M175 165C185 150 197 141 210 138C207 152 197 163 184 169Z" fill="#34A83F" stroke="#151714" stroke-width="5"/>
-<path d="M158 160C170 152 186 160 182 176C168 204 142 230 114 244C106 248 100 240 104 234C122 206 140 180 158 160Z" fill="#FF9440" stroke="#151714" stroke-width="6"/>
-<path d="M162 170C166 166 170 166 172 170" stroke="#FFC08A" stroke-width="4"/>
-<path d="M153.8 208.3Q146.7 207.4 144.5 200.6Q150 203.4 153.8 208.3ZM142.7 219.1Q136.4 218.8 135 212.7Q139.8 214.8 142.7 219.1ZM130.2 229.1Q124.7 229.5 124 224Q128 225.5 130.2 229.1Z" fill="#E2702A"/>
-<path d="M100 214C100 204.2 107.2 200 116 200C125.6 200 132 205.6 132 214C132 223.1 124.8 228 116 228C106.4 228 100 222.4 100 214Z" fill="#FFFDF8" stroke="#151714" stroke-width="6"/><path d="M107.2 213.3C108 207.7 112.8 205.32 117.6 205.32" stroke="#ECE8F4" stroke-width="4"/><path d="M151 190C151 180.9 157.75 177 166 177C175 177 181 182.2 181 190C181 198.45 174.25 203 166 203C157 203 151 197.8 151 190Z" fill="#FFFDF8" stroke="#151714" stroke-width="6"/>
+<ellipse cx="98" cy="154" rx="11" ry="6.5" fill="#FFA6C6" transform="rotate(-8 98 154)"/>
+<ellipse cx="178" cy="148" rx="8" ry="5.5" fill="#FFA6C6" transform="rotate(-8 178 148)"/>
+<g stroke="#151714" stroke-width="5"><path d="M181.2 176.1C181.5 153.1 203.1 133.8 205.8 143.4C209.3 157.1 203.6 171.5 191.9 179.4Z" fill="#3FBF4A"/><path d="M184.7 180.5C193.3 162.9 218.2 155 215.5 164.1C212.5 175.2 202.5 183.8 191.1 185.3Z" fill="#34A83F"/></g>
+<use href="#bun-carrot" fill="#FF9440"/>
+<g clip-path="url(#bun-carrot-in)"><use href="#bun-paw" x="5" y="6" fill="#F58533"/></g>
+<path d="M141 200.5C142 203.5 144 206.5 147 208.5M157 225.5C156 222.5 154 219.5 151 217.5" stroke="#E2702A" stroke-width="4.5"/>
+<use href="#bun-carrot" stroke="#151714" stroke-width="6"/>
+<use href="#bun-paw" fill="#FFFDF8" stroke="#151714" stroke-width="6"/>
 </svg>

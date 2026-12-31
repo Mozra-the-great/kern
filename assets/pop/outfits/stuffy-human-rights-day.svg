@@ -1,28 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -6 316 316" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<defs><path id="sb" d="M90 266C52 266 40 236 46 204C50 180 62 164 62 140C60 100 82 60 128 50C176 42 216 70 226 112C234 146 232 176 244 206C256 244 230 270 188 270C158 272 120 272 90 266Z"/><clipPath id="sc"><use href="#sb"/></clipPath></defs>
-<path d="M203.3 79.5C212.5 62 215.4 45.9 223.7 37.3C228.9 31.9 238 34.3 235.8 39.7C242.1 35.4 248.7 41.2 244 48.1C238.9 58.4 224 68.1 212.7 84.5Z" fill="#C9336B" stroke="#151714" stroke-width="6"/><path d="M219.7 99.7C237.2 90.4 248.8 79.2 260.4 76.6C267.8 75 273.6 81.5 268.8 84.5C276.3 84.3 278.2 92.2 270.4 95.3C260.3 100.7 242.7 100.9 224.3 108.3Z" fill="#C9336B" stroke="#151714" stroke-width="6"/><path d="M230.3 129.7C245.7 137.9 260 140.5 267.4 148C272.2 152.9 269.8 161.2 265.2 159.2C268.9 164.9 263.5 171 257.5 166.7C248.5 162 240.1 148.4 225.7 138.3Z" fill="#C9336B" stroke="#151714" stroke-width="6"/>
-<path d="M228 204C254 196 276 202 286 222C292 236 282 248 266 248C252 248 240 244 230 240Z" fill="#F07CA9" stroke="#151714" stroke-width="6.5"/>
-<path d="M252 214Q272 214 278 230Q266 220 252 214Z" fill="#FFB8D2" stroke="#FFB8D2" stroke-width="3"/>
-<path d="M66 262C54 274 80 282 108 280C126 279 130 268 120 260Z" fill="#F07CA9" stroke="#151714" stroke-width="5.5"/>
-<path d="M168 263C160 275 180 282 206 280C222 279 226 268 214 261Z" fill="#F07CA9" stroke="#151714" stroke-width="5.5"/>
-<path d="M74.8 96.1C58.7 78.8 38.9 70.6 30 60.3C23.8 54 30.4 45.8 37.6 48.8C33.2 42 44.2 36.6 52.7 42.5C65.1 50.1 71.4 68.8 85.2 87.9Z" fill="#E9467F" stroke="#151714" stroke-width="6"/><path d="M64.1 117.9C39.5 112.3 17.4 116.3 3.2 113.1C-6.1 111.8 -5.7 102 2.4 100.4C-5.7 97.7 0.3 87.7 11.5 87.6C27 86.7 44.2 97.9 67.9 106.1Z" fill="#E9467F" stroke="#151714" stroke-width="6"/><path d="M65.4 139.6C45.2 146.5 31.2 159.8 19.4 163.5C12.1 166.5 7.8 158.4 12.9 153.6C5.7 154.9 5.4 144.3 13.4 139.3C24.2 131.8 41.8 132.9 62.6 128.4Z" fill="#E9467F" stroke="#151714" stroke-width="6"/>
-<use href="#sb" fill="#FF9CC2"/>
-<g clip-path="url(#sc)">
-<path d="M58 274C54 228 80 188 126 184C172 180 200 222 196 274Z" fill="#FFC9DC"/>
-<path d="M170 36C214 66 224 130 216 178C210 216 222 248 202 286L320 286L320 36Z" fill="#F07CA9"/>
-<path d="M86 97C81 107 79 116 80 124" stroke="#fff" stroke-width="7"/>
-<path d="M110 68C122 61 136 58 148 59" stroke="#fff" stroke-width="6.5"/>
+<defs><path id="stuffy-human-rights-day-body" d="M43 220C43 203.5 49.9 188 54 172C57.9 156.9 59.3 141.3 62 126C65.4 107 71.1 88 84 73.5C99 56.6 121.3 48.4 144 48.4C167.1 48.4 189.5 57.4 205 74.5C217.4 88.2 224.2 105.9 228 124C232 143.2 232.9 163 238 182C242 196.6 248.5 210.8 248.5 226C248.5 239.5 241.2 251.8 230 259.5C218.4 267.5 204.1 269.8 190 271C175.4 272.3 160.7 272.6 146 272.6C130 272.6 113.9 272.4 98 270.4C82.8 268.5 67.4 264.7 56.5 254C47.5 245.1 43 232.7 43 220Z"/><clipPath id="stuffy-human-rights-day-in"><use href="#stuffy-human-rights-day-body"/></clipPath><path id="stuffy-human-rights-day-tail" d="M224 208C237.6 202.5 265 193.3 279 200C300.7 210.3 294 243.2 260 248.5C248.5 250.3 236.7 248.7 226 244Z"/><clipPath id="stuffy-human-rights-day-tail-in"><use href="#stuffy-human-rights-day-tail"/></clipPath><path id="stuffy-human-rights-day-chain" d="M49 206C52.8 208 57.5 210.4 63 211C75.5 212.3 84.5 210 97 211C102.9 211.5 106.6 215 112.5 215C118.4 215 122.1 211.5 128 211C140.5 210 149.5 210 162 211C167.9 211.5 171.6 215 177.5 215C183.4 215 187.1 211.5 193 211C205.5 210 214.5 212.3 227 211C232.5 210.4 237.2 208 241 206L241 220L230 230C228.9 234.2 227.5 239.4 228 245C229.5 260.5 232.8 274.8 235.5 286.5L219 286.5L210 259L201 286.5L184.5 286.5C187.2 274.8 190.5 260.5 192 245C192.5 239.4 191.1 234.2 190 230C186.5 230.9 182.2 232 177.5 232C172.8 232 168.5 230.9 165 230C163.9 234.2 162.5 239.4 163 245C164.5 260.5 167.8 274.8 170.5 286.5L154 286.5L145 259L136 286.5L119.5 286.5C122.2 274.8 125.5 260.5 127 245C127.5 239.4 126.1 234.2 125 230C121.5 230.9 117.2 232 112.5 232C107.8 232 103.5 230.9 100 230C98.9 234.2 97.5 239.4 98 245C99.5 260.5 102.8 274.8 105.5 286.5L89 286.5L80 259L71 286.5L54.5 286.5C57.2 274.8 60.5 260.5 62 245C62.5 239.4 61.1 234.2 60 230L49 220L49 206Z"/><clipPath id="stuffy-human-rights-day-chain-in"><use href="#stuffy-human-rights-day-chain"/></clipPath><clipPath id="stuffy-human-rights-day-belly-in"><path d="M62 284C57 228 85 184 131 184C176 184 203 228 199 284Z"/></clipPath><g id="stuffy-human-rights-day-hold"><path d="M58.1 151.1C52.7 154.1 46.1 157.8 40.5 163.5C34.7 169.4 31.6 174.6 28 182C24.8 188.6 22.7 193.7 22.5 201C22.3 207.1 23.1 212.2 27 217C30.6 221.5 35.2 223.6 41 224C46.8 224.4 51.1 222.2 56 219C61.4 215.4 64.7 211.7 68 206C71.3 200.3 72 195.4 73.5 189C74.3 185.8 74.8 183.3 74.2 180C73 173.7 71.2 169.4 68.5 163.5C66.4 159.1 63.7 155.4 61.4 152.4L58.1 151.1Z" fill="#FF9CC2"/><path d="M58.1 151.1C52.7 154.1 46.1 157.8 40.5 163.5C34.7 169.4 31.6 174.6 28 182C24.8 188.6 22.7 193.7 22.5 201C22.3 207.1 23.1 212.2 27 217C30.6 221.5 35.2 223.6 41 224C46.8 224.4 51.1 222.2 56 219C61.4 215.4 64.7 211.7 68 206C71.3 200.3 72.5 194.1 73.5 189" stroke="#151714" stroke-width="7"/></g></defs>
+<g id="stuffy-human-rights-day-1-right-gills" fill="#C9336B" stroke="#151714" stroke-width="6">
+<path d="M190 79C200.5 57.2 191 43.8 196.4 29.1C201.6 14.8 211.1 18.3 211.9 28.5C217.3 22 226.3 26.7 222 37.4C215.3 53.9 204.6 59.8 199.2 82Z"/>
+<path d="M205.5 88.6C225.7 75 224.3 58.4 236.4 48.1C248.4 38.2 254.7 46.2 250.2 55.5C258.5 52.5 263.7 61.3 254.6 68.4C240.6 79.3 227.8 79.3 212.1 95.9Z"/>
+<path d="M218.3 106.7C242.7 102 248.2 85.7 263.4 81C278.7 76.2 281.4 86.8 273.5 93.4C282.3 93.9 284 104.1 272.5 107.4C254.7 112 244.1 106.7 221.5 116.2Z"/>
 </g>
-<use href="#sb" stroke="#151714" stroke-width="7"/>
-<path d="M176 206L212 188L208 203L216 214L180 222Z" fill="#fff" stroke="#151714" stroke-width="5.5"/><path d="M120 197C119 183 129 172 142 172C153 172 161 180 162 190C176 189 190 196 195 207C196 224 178 238 156 238C137 238 122 222 120 197Z" fill="#fff" stroke="#151714" stroke-width="6"/><path d="M150 205C160 195 178 195 191 204C188 219 173 228 159 224C152 220 149 212 150 205Z" fill="#fff" stroke="#151714" stroke-width="5"/><path d="M162 209C169 206 177 206 183 208M161 216C167 215 173 215 178 217" stroke="#D8DCD3" stroke-width="3"/><path d="M128 199C128 191 131 185 136 181" stroke="#EEF1EA" stroke-width="3.5"/><circle cx="138" cy="188" r="3.6" fill="#151714"/><path d="M114 196C98 192 82 202 82 218C82 234 98 240 112 232C122 226 126 214 122 204Z" fill="#FF9CC2" stroke="#151714" stroke-width="6"/>
-<path d="M90 214C92 206 98 202 104 200" stroke="#FFC9DC" stroke-width="4"/>
-<path d="M188 190C204 184 222 192 224 208C226 224 210 232 196 226C186 222 182 210 184 200Z" fill="#FF9CC2" stroke="#151714" stroke-width="6"/>
-<path d="M108 191C100 185 96 177 96 169" stroke="#2F8A2C" stroke-width="4"/><path d="M99 179C90 177 86 171 88 165C95 167 99 173 99 179ZM97 171C98 163 104 159 110 161C108 167 103 171 97 171Z" fill="#3FD13A" stroke="#151714" stroke-width="3"/><path d="M124 186L107 192L124 199Z" fill="#FFCE2E" stroke="#151714" stroke-width="3.5"/>
+<g id="stuffy-human-rights-day-2-tail">
+<use href="#stuffy-human-rights-day-tail" fill="#F07CA9"/>
+<g clip-path="url(#stuffy-human-rights-day-tail-in)"><use href="#stuffy-human-rights-day-body" transform="translate(9 4)" fill="#DE6596"/></g>
+<use href="#stuffy-human-rights-day-tail" stroke="#151714" stroke-width="6.5"/>
+</g>
+<g id="stuffy-human-rights-day-4-feet" fill="#F07CA9" stroke="#151714" stroke-width="6">
+<path d="M76 254C67 254.5 60 262 60 271C60 283.5 75.5 287 90 287C106.9 287 126.5 287.8 127 273C127.3 265.1 123 257.7 116 254Z"/>
+<path d="M176 254C169.9 258.5 166.3 265.5 166 273C165.5 287.5 185.1 287 202 287C244.1 287 233.4 252.7 214 254Z"/>
+</g>
+<g id="stuffy-human-rights-day-5-left-gills" fill="#E9467F" stroke="#151714" stroke-width="6">
+<path d="M91.9 91C69.5 73.5 72.7 54.6 59.3 41.5C46.4 29.2 38.2 37.7 42.6 49C33.4 44.8 26.4 54.5 36.5 63.6C52 77.6 65.8 77.8 83.7 99Z"/>
+<path d="M76.9 104.5C46.5 103.6 36.4 84.8 17.2 82C-2.3 79.4 -3.4 92.4 7.3 99C-3.3 101.5 -3.4 114 11.2 115.7C22.7 116.9 34.2 114.3 45.7 113.8C55.5 113.3 65.3 114.3 74.8 116.6Z"/>
+<path d="M66.4 122.9C42.8 136.6 26.7 127 10.5 134.1C-5.5 141.5 -0.1 151.7 11.1 151.7C4.1 158.4 10.1 168.2 21.9 162.4C39.9 153.7 45.2 141.3 70.5 133.1Z"/>
+</g>
+<g id="stuffy-human-rights-day-6-body">
+<use href="#stuffy-human-rights-day-body" fill="#FF9CC2"/>
+</g>
+<g id="stuffy-human-rights-day-8-belly" clip-path="url(#stuffy-human-rights-day-in)">
+<path d="M62 284C57 228 85 184 131 184C176 184 203 228 199 284Z" fill="#FFC9DC"/>
+</g>
+<g id="stuffy-human-rights-day-9-flank-shade" clip-path="url(#stuffy-human-rights-day-in)">
+<path d="M190 40C198.3 56.3 204.1 73.9 207 92C210 110.5 210 129.4 212 148C215.8 182.7 224.5 210.8 216 246C212.2 261.8 205.4 276.8 196 290L320 300L320 40Z" fill="#F07CA9"/>
+</g>
+<g id="stuffy-human-rights-day-10-gloss" clip-path="url(#stuffy-human-rights-day-in)">
+<path d="M90.1 90.2C96.4 80.4 105.9 72.8 116.7 68.5" stroke="#fff" stroke-width="7.5"/>
+<circle cx="83.4" cy="103.5" r="4" fill="#fff"/>
+</g>
+<g clip-path="url(#stuffy-human-rights-day-in)"><use href="#stuffy-human-rights-day-chain" transform="translate(6 7)" fill="#F07CA9"/><g clip-path="url(#stuffy-human-rights-day-belly-in)"><use href="#stuffy-human-rights-day-chain" transform="translate(6 7)" fill="#FBA9C8"/></g></g>
+<g id="stuffy-human-rights-day-11-outline">
+<use href="#stuffy-human-rights-day-body" stroke="#151714" stroke-width="7"/>
+</g>
+<g clip-path="url(#stuffy-human-rights-day-chain-in)"><rect x="47.5" y="196" width="65" height="95" fill="#FF9548"/><path d="M89 204C92 222 88 238 91 255L96 290H110L100 228V204Z" fill="#F07F37"/><rect x="112.5" y="196" width="65" height="95" fill="#FFCE2E"/><path d="M154 204C157 222 153 238 156 255L161 290H175L165 228V204Z" fill="#F0AE12"/><rect x="177.5" y="196" width="65" height="95" fill="#5E9BE0"/><path d="M219 204C222 222 218 238 221 255L226 290H240L230 228H290V204Z" fill="#4680C6"/></g><path d="M112.5 215V232M177.5 215V232" stroke="#151714" stroke-width="5"/><use href="#stuffy-human-rights-day-chain" stroke="#151714" stroke-width="6"/>
+<use href="#stuffy-human-rights-day-hold"/><use href="#stuffy-human-rights-day-hold" transform="matrix(-1 0 0 1 290 -3)"/>
+<circle cx="80" cy="192" r="19" fill="#FF9548" stroke="#151714" stroke-width="6"/><circle cx="145" cy="192" r="19" fill="#FFCE2E" stroke="#151714" stroke-width="6"/><circle cx="210" cy="192" r="19" fill="#5E9BE0" stroke="#151714" stroke-width="6"/><path d="M68.5 193.5q3.3 -7 6.8 0M84.7 193.5q3.3 -7 6.8 0M74.3 200q5.7 7 11.4 0M133.5 193.5q3.3 -7 6.8 0M149.7 193.5q3.3 -7 6.8 0M139.3 200q5.7 7 11.4 0M198.5 193.5q3.3 -7 6.8 0M214.7 193.5q3.3 -7 6.8 0M204.3 200q5.7 7 11.4 0" stroke="#151714" stroke-width="3.5"/>
+<g id="stuffy-human-rights-day-13-face">
 <path d="M93 124C96 111 110 109 115 121" stroke="#151714" stroke-width="7.5"/>
 <path d="M146 117C149 105 161 104 166 114" stroke="#151714" stroke-width="7"/>
-<path d="M119 131C127 135 140 135 148 129C147 141 140 148 132 148C125 148 120 141 119 131Z" fill="#7A1E3F"/>
-<path d="M124 143C128 139 137 139 143 141C140 146 136 148 132 148C128 148 126 146 124 143Z" fill="#FF6E9F"/>
-<path d="M119 131C127 135 140 135 148 129C147 141 140 148 132 148C125 148 120 141 119 131Z" stroke="#151714" stroke-width="5"/>
-<ellipse cx="94" cy="143" rx="11" ry="6.5" fill="#F0538C" opacity=".55" transform="rotate(-8 94 143)"/>
-<ellipse cx="171" cy="133" rx="8" ry="5.5" fill="#E04A85" opacity=".5" transform="rotate(-8 171 133)"/>
+<path d="M119 131C127 135 140 135 148 129C146.1 151.7 121.5 155.9 119 131Z" fill="#7A1E3F"/>
+<path d="M124 143C128 139 137 139 143 141C138.5 148.5 129.6 151.4 124 143Z" fill="#FF6E9F"/>
+<path d="M119 131C127 135 140 135 148 129C146.1 151.7 121.5 155.9 119 131Z" stroke="#151714" stroke-width="5"/>
+<ellipse cx="94" cy="143" rx="11" ry="6.5" fill="#F573A3" transform="rotate(-8 94 143)"/>
+<ellipse cx="171" cy="133" rx="8" ry="5.5" fill="#F573A3" transform="rotate(-8 171 133)"/>
+</g>
 </svg>
