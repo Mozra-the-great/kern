@@ -137,6 +137,43 @@ describe('Mascot with a season set', () => {
 		expect(sources()).toEqual(['/hashed/axo.svg', '/old/seasonal/deco-bunnyears.svg']);
 	});
 
+	it('gives every costume an image of its own, so the old picture never stands in the new box, and keeps the image otherwise', async () => {
+		const { container, rerender } = render(Mascot, { name: 'stuffy', src: '/one.svg', base: BASE });
+		const image = (): HTMLImageElement | null => container.querySelector('img');
+		const plain = image();
+		await rerender({ src: '/two.svg' });
+		expect(image()).toBe(plain); // no season involved: the same image shows the other file
+		expect(plain?.getAttribute('src')).toBe('/two.svg');
+		const seen = new Set([plain]);
+		for (const change of [
+			() => setSeason('advent', { base: BASE }),
+			() => setSeason('christmas', { base: BASE }),
+			() => setSeasonDecorations(false),
+			() => setSeasonDecorations(true)
+		]) {
+			change();
+			await flush();
+			expect(container.querySelectorAll('img')).toHaveLength(1);
+			expect(seen.has(image())).toBe(false);
+			seen.add(image());
+		}
+	});
+
+	it('leaves a picture of your own under the name of a mascot alone: no costume, no hat', async () => {
+		setSeason('christmas', { base: BASE });
+		for (const name of ['stuffy', 'mochi'] as const) {
+			const { container } = render(Mascot, { name, src: `/pop/${name}.svg`, cols: 160, rows: 120, scale: 1 });
+			const [img, ...more] = container.querySelectorAll('img');
+			expect(more).toHaveLength(0);
+			expect([img?.getAttribute('src'), img?.width, img?.height]).toEqual([`/pop/${name}.svg`, 160, 120]);
+			expect(container.querySelector<HTMLElement>('.k-mascot')?.style.getPropertyValue('--lift')).toBe('');
+		}
+		// The shipped picture from a bundler, with its size written out, is still the shipped one.
+		const { cols, rows } = CODE_ART['mascots/axo'];
+		const { container } = render(Mascot, { name: 'stuffy', src: '/hashed/axo.svg', cols, rows });
+		expect(container.querySelector('img')?.getAttribute('src')).toBe(`${BASE}/${SEASON_ART.christmas.outfit}.svg`);
+	});
+
 	it('dresses nobody who has no picture, and ignores the size given for the plain picture', () => {
 		setSeason('pride', { base: BASE });
 		const nobody = render(Mascot, { name: 'stuffy' });

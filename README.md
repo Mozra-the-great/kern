@@ -719,10 +719,11 @@ umgebenden Text; sonst bleibt es dekorativ. Easter Eggs nehmen nie den Fokus und
 
 `name` ist ein Maskottchen-Name oder ein Pfad unter `assets/code/` ohne `.svg`; daraus kommt
 das Pixelraster (`CODE_ART`). Die URL kommt aus `src` oder aus `base` (wo du den Ordner
-`assets/code/` ausspielst) plus Pfad. Für Art außerhalb des Katalogs `cols`/`rows` angeben.
+`assets/code/` ausspielst) plus Pfad. Für Art außerhalb des Katalogs `cols`/`rows` angeben. Ein eigenes Bild unter dem Namen eines
+Maskottchens (`src` mit anderen `cols`/`rows` als die mitgelieferte Figur) bleibt auch in der Saison, wie es ist.
 
 **CSP:** Die Bilder müssen Dateien vom eigenen Origin sein (`img-src 'self'`), keine `data:`-URIs.
-Vite inlined kleine Assets per Standard als `data:` – die SVGs sind alle unter 4 kB. Deshalb entweder
+Vite inlined kleine Assets per Standard als `data:` – fast alle SVGs sind unter 4 kB. Deshalb entweder
 SVGs nie inlinen:
 
 ```js
@@ -910,7 +911,7 @@ Saison, `elements/season` bringt sie mit.
 **Mit Bundler** (jede Datei bekommt ihre eigene URL) ist `base` eine Funktion vom Pfad unter `assets/code/` zur URL:
 
 ```ts
-const art = import.meta.glob<string>('/node_modules/@mozra-the-great/kern/assets/code/seasonal/*.svg', {
+const art = import.meta.glob<string>('/node_modules/@mozra-the-great/kern/assets/code/{seasonal,outfits}/*.svg', {
   eager: true,
   query: '?url',
   import: 'default'
@@ -918,7 +919,8 @@ const art = import.meta.glob<string>('/node_modules/@mozra-the-great/kern/assets
 setSeason('auto', { base: (path) => art[`/node_modules/@mozra-the-great/kern/assets/code/${path}.svg`] });
 ```
 
-Liefert die Funktion für ein Teil `undefined`, fehlt nur dieses Teil. Ohne `base` zeigt der Theme-Button den Namen ohne
+In `outfits/` liegen Stuffys Kostüme. Liefert die Funktion für ein Teil `undefined`, fehlt nur dieses Teil (ohne Kostüm trägt Stuffy den
+Hut des Sets). Ohne `base` zeigt der Theme-Button den Namen ohne
 Symbol, und Deko und Accessoires bleiben weg.
 
 **Das Abzeichen im eigenen Stil.** Jeder Stil hat für jedes Set ein Abzeichen, im Advent mit einer Kerze mehr je Sonntag. `badges`
@@ -932,7 +934,7 @@ setSeason('auto', { base: '/art/code', badges: '/art' });
 ```
 
 ```ts
-const files = import.meta.glob<string>('/node_modules/@mozra-the-great/kern/assets/*/seasonal/*.svg', {
+const files = import.meta.glob<string>('/node_modules/@mozra-the-great/kern/assets/{*/seasonal,code/outfits}/*.svg', {
   eager: true,
   query: '?url',
   import: 'default'
@@ -990,7 +992,8 @@ ein Datum übersetzt, ein String `YYYY-MM-DD` gilt als dieses Datum (nie als UTC
 ganze Seite, beide Builds eingeschlossen (`globalThis[Symbol.for('kern.season')]`, wie die Texte). `getSeason()` liest
 den Zustand, `season()` reaktiv in Svelte, `resetSeason()` schaltet ab. Der Tag wird beim Aufruf bestimmt; wer eine
 Seite über Mitternacht offen hält, ruft `setSeason` noch einmal auf. Im Server-Render gilt der Zustand für alle Anfragen:
-dort `setSeason` nur mit denselben Argumenten für jede Anfrage aufrufen (oder erst im Browser). `setSeasonDecorations(false)`
+dort `setSeason` nur mit denselben Argumenten für jede Anfrage aufrufen (oder erst im Browser). Weicht der Browser vom Server ab (Deko
+ausgeblendet, Saison erst im Browser gesetzt, eine Seite von gestern aus dem Cache), stehen nach dem Hydrieren trotzdem die richtigen Bilder da. `setSeasonDecorations(false)`
 ist der Schalter der Besucher (der Theme-Button ruft ihn): Partikel, Leisten, Eck-Motiv und Accessoires verschwinden, der
 Saison-Knopf bleibt, damit man die Deko zurückholen kann. Mit `persist` wird der Schalter in `localStorage` gemerkt.
 

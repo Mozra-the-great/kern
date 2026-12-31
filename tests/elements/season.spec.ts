@@ -98,6 +98,22 @@ test.describe('the season button with the badges of all styles (#283)', () => {
 		await expect.poll(shown).toEqual(['flower']);
 	});
 
+	test('shows the badge of the theme it stands in: a box with another theme, and a theme of your own', async ({ page }) => {
+		await open(page, '?theme=code&badges=/assets&set=easter');
+		const shown = async (): Promise<(string | undefined)[]> => (await badges(page)).filter((b) => b.shown && b.loaded).map((b) => b.style);
+		await expect.poll(shown).toEqual(['code']);
+		await page.evaluate(() => {
+			const box = document.createElement('div');
+			box.dataset['theme'] = 'line-dark';
+			const toggle = document.querySelector('#toggle');
+			toggle?.before(box);
+			if (toggle) box.append(toggle);
+		});
+		await expect.poll(shown).toEqual(['line']);
+		await page.evaluate(() => document.querySelector('#toggle')?.parentElement?.setAttribute('data-theme', 'my-brand'));
+		await expect.poll(shown).toEqual(['code']);
+	});
+
 	test('keeps the pixel art in every theme without a badges source', async ({ page }) => {
 		await open(page, '?theme=line');
 		expect(await badges(page)).toMatchObject([{ style: 'any', shown: true, width: 32, rendering: 'pixelated' }]);

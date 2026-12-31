@@ -2221,7 +2221,7 @@ Code pixel art (a mascot or any shipped SVG) through &lt;img>, at whole-number s
 | Prop | Typ | Vorgabe | Beschreibung |
 | --- | --- | --- | --- |
 | `name` | `MascotArt` |  | Shipped art: a mascot name (`stuffy`), an alias (`axo`) or a path under `assets/code/` (`mascots/axo`). Gives the pixel grid, and the URL together with `base`. |
-| `src` | `string` |  | URL of the SVG file (same origin, a file, not a `data:` URI). Wins over `base`. |
+| `src` | `string` |  | URL of the SVG file (same origin, a file, not a `data:` URI). Wins over `base`. A picture of your own under the name of a mascot, with `cols` and `rows` that are not those of the shipped one, never dresses for the season. |
 | `base` | `string` |  | URL where the `assets/code/` folder is served; with `name` it gives the file URL. |
 | `cols` | `number` |  | Art pixels across (the SVG `viewBox` width). Needed for art outside the catalogue. |
 | `rows` | `number` |  | Art pixels down (the SVG `viewBox` height). |

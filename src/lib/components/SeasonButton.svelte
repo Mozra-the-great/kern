@@ -2,7 +2,7 @@
 	import Popover from './Popover.svelte';
 	import { ART_STYLES, type ArtStyle } from './art-styles.js';
 	import { fill } from './data-utils.js';
-	import { seasonArtUrl, seasonBadgeUrl } from './season-art.js';
+	import { seasonArtUrl, seasonBadgeUrl, seasonSrc } from './season-art.js';
 	import { setSeasonDecorations } from './season-state.js';
 	import { season } from './season.svelte.js';
 	import { seasonArtOf, seasonBadgePath, type SeasonDay } from './seasons.js';
@@ -75,12 +75,14 @@
 	triggerVariant="secondary"
 >
 	{#snippet trigger()}
+		<!-- svelte-ignore hydration_attribute_changed -->
 		{#each icons as { style, src, pixel } (style)}<img
 				class="season-icon"
 				data-style={style}
 				data-pixel={pixel ? '' : undefined}
 				loading={style === 'any' ? undefined : 'lazy'}
 				{src}
+				use:seasonSrc={src}
 				alt=""
 				width={pixel ? 32 : 24}
 				height={pixel ? 32 : 24}

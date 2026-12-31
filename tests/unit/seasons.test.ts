@@ -403,6 +403,29 @@ describe('the art', () => {
 		}
 	});
 
+	it('never covers an eye: the darkest colour of each figure is that of its eyes', () => {
+		const pixels = (path: string): PixelGrid => pixelGrid(readFileSync(join(assets, 'code', `${path}.svg`), 'utf8'));
+		const light = (fill: string): number => [1, 3, 5].reduce((sum, at) => sum + parseInt(fill.slice(at, at + 2), 16), 0);
+		for (const mascot of MASCOT_NAMES) {
+			const figure = pixels(MASCOT_SOURCES[mascot].art);
+			const dark = figure
+				.flat()
+				.filter((fill) => fill !== null)
+				.reduce((a, b) => (light(b) < light(a) ? b : a));
+			const eyes = figure.flatMap((line, row) => line.flatMap((fill, col) => (fill === dark ? [{ row, col }] : [])));
+			// Two eyes of the same size, one in each half; otherwise the rule in the title no longer holds for this figure.
+			const left = eyes.filter(({ col }) => col < MASCOT_HEADS[mascot].middle);
+			expect([left.length, eyes.length - left.length], mascot).toEqual([eyes.length / 2, eyes.length / 2]);
+			for (const set of SEASON_SETS) {
+				const box = accessoryBox(mascot, set);
+				const piece = pixels(box.art);
+				const first = figure.length - box.bottom - box.height;
+				const covered = eyes.filter(({ row, col }) => (piece[row - first]?.[col - box.x] ?? null) !== null);
+				expect(covered, `${mascot} ${set}`).toEqual([]);
+			}
+		}
+	});
+
 	it('names the badge of a day in each style, and counts the Advent candles', () => {
 		expect(ART_STYLES).toEqual(['code', 'pop', 'line', 'flower']);
 		expect(seasonBadgePath({ set: 'easter', candles: 0 }, 'pop')).toBe('pop/seasonal/badge-easter');

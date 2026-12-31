@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { CODE_ART, type CodeArt } from './code-art.js';
-	import { cssUrl, seasonArtUrl } from './season-art.js';
+	import { cssUrl, seasonArtUrl, seasonSrc } from './season-art.js';
 	import { season } from './season.svelte.js';
 	import { seasonArtOf } from './seasons.js';
 
@@ -54,12 +54,14 @@
 			{/each}
 		{/if}
 		{#if corner !== undefined}
+			<!-- svelte-ignore hydration_attribute_changed -->
 			<img
 				class="corner"
 				data-side={corner.side}
 				data-hangs={corner.hangs === true ? '' : undefined}
 				style:--under={under === 0 ? undefined : `${String(under)}px`}
 				src={corner.url}
+				use:seasonSrc={corner.url}
 				alt=""
 				width={CODE_ART[corner.art].cols * corner.scale}
 				height={CODE_ART[corner.art].rows * corner.scale}

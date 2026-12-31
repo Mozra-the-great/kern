@@ -10,7 +10,7 @@ import SeasonDecor from '../../src/lib/components/SeasonDecor.svelte';
 import ThemeToggle from '../../src/lib/components/ThemeToggle.svelte';
 import { resetSeason, setSeason, setSeasonDecorations } from '../../src/lib/components/season.js';
 import { CODE_ART } from '../../src/lib/components/code-art.js';
-import { MASCOT_SOURCES } from '../../src/lib/components/mascots.js';
+import { artPath, MASCOT_NAMES, MASCOT_SOURCES } from '../../src/lib/components/mascots.js';
 import { accessoryBox, SEASON_ART, SEASON_SETS } from '../../src/lib/components/seasons.js';
 import { html, one, snippet, tags, text } from './html.js';
 
@@ -225,13 +225,15 @@ describe('the mascot accessory on the server', () => {
 	});
 
 	it('stays plain for other art, with seasonal={false}, before setSeason and when the decoration is off', () => {
-		expect(tags(html(Mascot, { name: 'stuffy', base: BASE }), 'img')).toHaveLength(1);
+		// One <img> alone says nothing: the costume is one, too. So the whole markup has to be the one without a season.
+		const people = MASCOT_NAMES.map((name) => ({ name, base: BASE }));
+		const plain = people.map((props) => html(Mascot, props));
+		expect(plain.map((markup) => one(markup, 'img').attrs['src'])).toEqual(MASCOT_NAMES.map((name) => `${BASE}/${artPath(name)}.svg`));
 		setSeason('christmas', { base: BASE });
 		expect(tags(html(Mascot, { name: 'tool-stickers/sticker-qr', base: BASE }), 'img')).toHaveLength(1);
-		expect(tags(html(Mascot, { name: 'stuffy', base: BASE, seasonal: false }), 'img')).toHaveLength(1);
+		expect(people.map((props) => html(Mascot, { ...props, seasonal: false }))).toEqual(plain);
+		for (const [i, props] of people.entries()) expect(html(Mascot, props), props.name).not.toBe(plain[i]);
 		setSeasonDecorations(false);
-		const plain = html(Mascot, { name: 'stuffy', base: BASE });
-		expect(tags(plain, 'img')).toHaveLength(1);
-		expect(plain).not.toContain('--lift');
+		expect(people.map((props) => html(Mascot, props))).toEqual(plain);
 	});
 });

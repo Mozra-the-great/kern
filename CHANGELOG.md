@@ -49,7 +49,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   eight keep the hats. `SEASON_ART[set].outfit` is the path.
 - The same 77 small pictures in every style (#283): 42 tools, nine areas, six marks (`build`, `tmpl`, `dice`, `folder`, `mail`, `lock`), 17 season
   badges and `badge-advent-1` to `-3` for the first three Sundays of Advent. New are Line's and Flower's tool icons and badges, 11 of Pop's tool icons,
-  the area `time`, the marks outside Code and the pixel badges and area pictures of Code (`code/marks/pdf`, `images`, `convert` …).
+  the area pictures of Pop, Flower and Code (`code/marks/pdf`, `images`, `convert` …) and Line's `time`, the marks outside Code and Code's
+  pixel badges.
 - `scripts/pixel-art.mjs` (#283) turns a pixel picture of `assets/code/` into rows of characters and back, so it can be edited as text.
 - `docs/small-pictures.md` (#283): what each of the 77 small pictures stands for, how a new one is tested on people who do not know it, and how
   each style draws them.
@@ -71,9 +72,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   Stuffy wears the hat.
 - The 52 season decorations of Code are drawn anew (#283), larger and easier to recognise. The strips of `SeasonDecor` are 45 px high (before
   25 to 40; the two lines of Pride and Unity Day stay at 12) and repeat after 240 to 480 px (before 80 to 180), so there is more to look at.
+  43 of the `seasonal/deco-*` files have another grid: a page that places one itself takes `cols` and `rows` from `CODE_ART` instead of fixed
+  numbers.
 - Halloween's spider hangs from the upper edge of the page on the end side (#283; before at the start side, 64 px down, where it hid behind
   a mascot). `SeasonCorner.hangs` marks a piece that does. Behind a page every other corner piece starts below the strip under the header
   of its set, so the wreath of Advent does not touch the lights of the garland; in a `contained` box nothing moves.
+- **BREAKING:** the marks of Code are 16 × 16 art pixels each (#283; before 7 to 12 wide and 7 to 11 high: `build`, `conv`, `dice`, `doc`, `folder`,
+  `globe`, `letter`, `lock`, `mtn`, `tmpl`; `qr` keeps its 25 × 25). `<Mascot name="marks/folder" scale={4}>` is 64 × 64 px now, before 40 × 28: take
+  a smaller `scale`. An `<img>` with `width` and `height` needs two equal sides.
 - Code's stickers and marks and Line's area tiles are drawn anew (#283). The file names are the same.
   `line/tool-icons/dev-extras` is the older name of `dev`, `code/marks/doc`, `mtn`, `conv`, `globe` and `letter` those of `pdf`, `images`,
   `convert`, `network` and `text`; `code/marks/qr` now scans.
@@ -96,6 +102,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Line's four Advent wreaths and its two header garlands are drawn anew too (#283): a green ring with a bow, whose candles are shorter the
   longer they have burned, and strings with things to look at instead of plain shapes. File names and frames are the same (160 × 120 and
   1200 × 88).
+
+### Fixed
+- Season pictures after hydration (#283): the hats of the mascots, the corner piece of `SeasonDecor` and the badge of the season button are
+  those of the browser's season. Svelte keeps the `src` of the server, so a page that was rendered on another day (prerendered, or from a cache)
+  kept the picture of that day.
+- `Mascot`: a picture of your own under the name of a mascot (`src` with `cols` or `rows` that are not those of the shipped one) is left alone
+  when a season is active (#283); it got a hat that is placed for the shipped figure.
+- The hats of the mascots are gone in print, like the rest of the season decoration (#283).
 
 ## [0.21.0] - 2026-12-30
 

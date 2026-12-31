@@ -35,6 +35,22 @@ export function seasonBadgeUrl(source: SeasonBadgeSource | undefined, path: stri
 }
 
 /**
+ * Action for the `<img>` of a season picture: `src` is right after hydration too. Svelte keeps the `src` of the server there, but a page
+ * that was rendered on another day than it is opened (prerendered, or from a cache) has the picture of that day. Two spellings of the same
+ * URL (relative on the server, absolute in the browser) are left alone, so nothing loads twice. The `<img>` needs the comment
+ * `svelte-ignore hydration_attribute_changed`: the difference is expected.
+ */
+export function seasonSrc(img: HTMLImageElement, src: string): { update(src: string): void } {
+	const update = (now: string): void => {
+		const link = document.createElement('a');
+		link.href = now;
+		if (img.src !== link.href) img.setAttribute('src', now);
+	};
+	update(src);
+	return { update };
+}
+
+/**
  * A CSS `url()` for a URL string: quoted, with quotes, backslashes and line breaks escaped, so a URL from the
  * consumer can never end the value (used for the background tiles of the season art).
  */
