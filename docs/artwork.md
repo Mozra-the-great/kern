@@ -188,11 +188,15 @@ program, no icon look.
   near side are about a third shorter, neighbours overlap by about a quarter.
 - **White petals** vanish on cream. Give them dark leaves behind or enough shade of their own.
 - **A crown is made of the tree's own leaves or blossoms**, overlapping like roof tiles or standing in clusters, light at the upper
-  left and dark at the lower right. Not a cloud or a hill with things stuck on: that is what looked strange. The trunk is slim and a
-  little bent, bark `#6C5D49` with a light edge in `#8A6753` or `#9D6D59`.
+  left and dark at the lower right. Not a cloud or a hill with things stuck on: that is what looked strange. The trunk has the girth
+  and the bend of its kind, bark `#6C5D49` with a light edge in `#8A6753` or `#9D6D59` (stone pine the other way round).
 - **Nothing hangs in the air.** Leaflets meet in one point behind the stalk, an anther has a thread, a bud sits on its axis, a cone on the
   branch. A crown of single leaves gets its hold from boughs that reach into every part of it, not from a hairline to every leaf: a web of
   thin twigs looks like wire. Only what is falling has nothing to hold on to, and then it is far enough away to be seen falling.
+- **A tree grows the way its kind grows.** Crown, boughs, leaves, foot and season are the ones of that species. This is what was wrong most
+  often before the eleven trees were right: a foot that ends in blunt toes instead of running into the ground; boughs that stop bare or as a
+  spike instead of dividing into twigs; halves that mirror each other, boughs in pairs, tiers like the rungs of a ladder; hanging shoots like
+  hooks of wire; a bough that lies on the trunk like a sliver instead of growing out of it with a thick base; leaves with no twig behind them.
 - Trees stand at y 345 on a flat oval ground shadow in `#C2C8AB`.
 
 ### Three hands
@@ -256,14 +260,14 @@ garland `0 0 1200 88`, meadow `0 0 1200 160`, banner `0 0 1536 650`. No file muc
 | `leaves/rose-hips` | dog rose in autumn, three hanging hips and two feathered leaves | 3 | at 56 px the small brown stars are barely visible |
 | `leaves/grapes` | vine, bunch of grapes with leaf and tendril | 3 | works everywhere |
 | `leaves/dandelion-clock` | dandelion clock, two seeds on the wind | 2 | sage and dark: weak; not below 96 px |
-| `trees/cherry-tree` | cherry in full bloom, a few petals coming down | 1 | sage: the pink differs in hue only; dark: the trunk is a little weak |
-| `trees/birch` | birch, three pale stems from one root, leaves as a veil | 2 | sage: the pale stems are weak; strongest on dark |
-| `trees/weeping-willow` | weeping willow, hanging strands over a bent trunk | 1 | dark: the strands behind almost vanish, the front ones stand |
-| `trees/japanese-maple` | Japanese maple in coral, flat storeys of single leaves | 2 | works everywhere |
-| `trees/stone-pine` | stone pine, leaning trunk, flat umbrella of needle tufts | 2 | dark: the crown is weak |
-| `trees/lemon-tree` | small lemon tree in a terracotta pot | 3 | dark: the leaves behind are weak, lemons and pot stand |
-| `trees/linden` | linden, high crown of heart-shaped leaves, five hanging bunches of blossom | 1 | dark: the lower right of the crown is weak; at 56 px the blossoms are only light dots |
-| `trees/oak` | oak, knotted trunk, thick low branches, clusters of lobed leaves | 2 | dark: the leaves in the shade and the trunk are weak |
+| `trees/cherry-tree` | cherry in full bloom, blossoms in bunches along the boughs down to the trunk, petals come down | 1 | sage: the pink differs in hue only; dark: the trunk is a little weak |
+| `trees/birch` | clump of three white birch stems on dark, cracked feet, leaves on hanging shoots, the first yellow ones come down | 2 | sage: the white stems are weak, at 56 px they almost vanish; strongest on dark |
+| `trees/weeping-willow` | weeping willow, short stout trunk with crooked limbs, long shoots hang all round and in front of it | 1 | dark: the shoots behind almost vanish, the front ones stand |
+| `trees/japanese-maple` | Japanese maple in coral, flat storeys of single leaves on a forked trunk, two leaves come down | 2 | works everywhere |
+| `trees/stone-pine` | old stone pine, leaning trunk in plates of bark, flat umbrella of needle cushions with a few cones | 2 | dark: the shaded half of the crown is weak |
+| `trees/lemon-tree` | small lemon tree in a terracotta pot, eight ripe lemons | 3 | dark: the leaves behind are weak, lemons and pot stand |
+| `trees/linden` | linden in early summer, round crown of heart-shaped leaves, bunches of blossom hang below them, young shoots at the foot | 1 | sage: the bunches at the edge of the crown are weak; dark: the lower right of the crown is weak; at 56 px the blossoms are only light dots |
+| `trees/oak` | old oak standing free, thick trunk, low crooked limbs, clusters of lobed leaves | 2 | dark: the leaves in the shade and the trunk are weak |
 
 All trees stand on the same sage shadow, which vanishes on sage.
 
@@ -280,14 +284,14 @@ All trees stand on the same sage shadow, which vanishes on sage.
 
 **Through the year.** Plants for the season and special-day sets, in `assets/flower/seasonal/`. In each of them something small is just
 happening, and it explains itself: it hangs on something, lies on the ground, or is so light that it floats. If somebody would have to
-ask what it is, it stays out. Fir is drawn the same way everywhere: a closed body folded in the middle like a leaf, needles only as its
-edge. "Set" is the name in the outfits' file names.
+ask what it is, it stays out. Fir twigs are drawn the same way everywhere: a closed body folded in the middle like a leaf, needles only as
+their edge (`christmas-tree` is a whole spruce, there every twig carries its needles). "Set" is the name in the outfits' file names.
 
 | File | Set | What you see | Where it does not work, or only partly |
 | --- | --- | --- | --- |
 | `seasonal/clover-pot` | `new-year` | lucky clover in a clay pot, a ladybird climbs onto a leaf | dark: the two dark leaves are weak; at 56 px the ladybird is a red dot |
 | `seasonal/snowdrops` | `winter` | three snowdrops in front of dark leaves where the snow has melted, one more bud pushes up | cream: the single bud is faint; sage: the snow is weak |
-| `seasonal/winter-tree` | `winter` | old bare tree, a robin has landed and snow comes down below it | dark: the crown is weak; at 56 px the finest twigs and the falling snow are lost |
+| `seasonal/winter-tree` | `winter` | old bare tree with snow on its limbs, a robin has landed and has knocked some of it down | sage: the snow on the limbs is weak; dark: the finest twigs are weak; at 56 px they and the falling snow are lost |
 | `seasonal/heart-wreath` | `valentine` | heart wound from brown twigs with small roses, a petal comes down | The empty middle holds a name of about 185 × 44 of 400 units. At 56 px the single twigs close to one band; dark: the brown is weak, the roses stand. |
 | `seasonal/carnival-posy` | `carnival` | bunch with tulip, carnation, daisy, anemone and mimosa in paper, two paper streamers, confetti has landed on the paper | dark: the leaves are weak; at 56 px the confetti is almost lost |
 | `seasonal/mimosa` | `womens-day` | mimosa twig with many small yellow balls and feathery leaves, the tips are still closed | below 96 px the leaflets blur into one tone and the balls are plain dots |
@@ -300,13 +304,13 @@ edge. "Set" is the name in the outfits' file names.
 | `seasonal/toadstools` | `autumn` | three red toadstools in moss, one still closed like an egg, one open, one flat with its edge turned up, a beech leaf has landed on a cap | no fly agaric: the caps have no dots on purpose; sage: the stems are weak |
 | `seasonal/garland-autumn` | `autumn` | thirteen leaves from thirteen different trees on one string, a birch leaf has just come off | Used like `garland-christmas`, no leaf crosses the seam. Dark: the string almost vanishes, the leaves stand; at 56 px high the willow leaf is only a stroke |
 | `seasonal/harvest` | `harvest` | big pumpkin on a plank, wheat leans on it from behind, grapes and two apples lie in front, one grape has rolled away | sage: the wheat is a little weak; dark: the pumpkin leaf recedes |
-| `seasonal/two-trunks` | `unity-day` | an oak and a birch with their own roots wind round each other and carry one crown, one leaf of each comes down | sage: the foot of the birch is weak; at 56 px the two falling leaves are dots |
+| `seasonal/two-trunks` | `unity-day` | an oak and a birch, each on its own foot, wind round each other and have grown together into one tree, the birch is turning yellow, one leaf of each comes down | sage: the white bark is a little weak; at 56 px the two falling leaves are dots |
 | `seasonal/pumpkin-lantern` | `halloween` | carved pumpkin with laughing eyes and one tooth, the light comes out below the lid, fallen leaves round its foot | dark: it glows best there, but its leaf recedes |
 | `seasonal/advent-wreath-1` to `-4` | `advent` | fir wreath with cones, berries and orange slices, one to four candles lit, shorter the longer they have burned | The four files differ in the candles only, so a page can swap them in place. Dark: the fir almost vanishes, candles and flames stand. |
 | `seasonal/nicholas-boot` | `st-nicholas` | a child's worn boot with fir, tangerines and a walnut, one of each has rolled out | dark: the fir at the back is weak |
 | `seasonal/olive-twig` | `human-rights-day` | olive twig with narrow leaves and three olives, the middle one has just turned dark | dark: the dark olive and half of the leaves almost vanish; sage: the pale leaves are weak |
 | `seasonal/fir-twig` | `christmas` | fir branch with two hanging cones and holly | dark: the shoots behind are weak, cones and berries stand |
-| `seasonal/christmas-tree` | `christmas` | tree with apples, candles and straw stars, one apple has fallen | below 96 px the candles are only light strokes; dark: the outer branches are weak |
+| `seasonal/christmas-tree` | `christmas` | spruce with apples, candles and straw stars, one apple has fallen | below 96 px the candles are only light strokes; dark: the boughs are weak, candles, apples and stars stand |
 | `seasonal/garland-christmas` | `advent`, `christmas` | three uneven swags of fir with cones and berries, a small cone dangles on a thread | For the top edge of a page: `background: repeat-x top` at its own size (1200 × 88 px). It repeats without a seam. Dark: mostly cones and berries stand out. |
 
 ## Pop

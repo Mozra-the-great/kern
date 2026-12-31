@@ -503,8 +503,8 @@
 			"viewBox": "0 0 240 240"
 		},
 		"seasonal/christmas-tree.svg": {
-			"bytes": 51971,
-			"sha256": "df933c01150c052f99569be5f7ce26ee2faf86cbce0ce8c2377a9da6b95f4c42",
+			"bytes": 59246,
+			"sha256": "9297280232d4772a892b2c9f9f6d0ccef486a10f4627a4ac1f454b5cf17e0438",
 			"viewBox": "0 0 300 360"
 		},
 		"seasonal/clover-pot.svg": {
@@ -598,13 +598,13 @@
 			"viewBox": "0 0 240 240"
 		},
 		"seasonal/two-trunks.svg": {
-			"bytes": 44553,
-			"sha256": "ff0d51738a46cd3192feb58b9be7308cb99486a8d91e0405f65d5f6c2a163997",
+			"bytes": 59750,
+			"sha256": "4c21ec196757076af7aabaeb108c4fd407130e588616efb7a868ab1a20cafbc9",
 			"viewBox": "0 0 300 360"
 		},
 		"seasonal/winter-tree.svg": {
-			"bytes": 42269,
-			"sha256": "87ec12c70e07008e138474c3fffd4ad5cb8eca5f5101261124ff96a65cfce870",
+			"bytes": 58302,
+			"sha256": "573a2be0759719c7fb244e44a5f6735e889a882156aed15c8f4bc93d5b436e26",
 			"viewBox": "0 0 300 360"
 		},
 		"tool-icons/account.svg": {
@@ -863,8 +863,8 @@
 			"viewBox": "0 0 96 96"
 		},
 		"trees/birch.svg": {
-			"bytes": 22212,
-			"sha256": "11ae4a98edc97bf7562837be47b339e0cf8ea77364c1c5175f78aaa8637a13e9",
+			"bytes": 59792,
+			"sha256": "a0f2ce35e1c89fefb63ccc08603686c32bd58f3dd34dd887d5c6142619343a45",
 			"viewBox": "0 0 300 360"
 		},
 		"trees/blossom-tree.svg": {
@@ -878,8 +878,8 @@
 			"viewBox": "0 0 300 360"
 		},
 		"trees/cherry-tree.svg": {
-			"bytes": 14556,
-			"sha256": "852dc9f29fff59c74b81d0e56ed28cc2f49fb8569d2d06f31ebf5ea5132de473",
+			"bytes": 58940,
+			"sha256": "4a9d18b19589bb5eba1a2c699aca0ce7f0191cd801ab2c2b63b4dc5b3ca0d0c5",
 			"viewBox": "0 0 300 360"
 		},
 		"trees/conifer.svg": {
@@ -903,23 +903,23 @@
 			"viewBox": "0 0 300 360"
 		},
 		"trees/japanese-maple.svg": {
-			"bytes": 15464,
-			"sha256": "39a6ef60cb30240871b90e1de5a80992adfba372b8a50ff21902fd21da57c6dd",
+			"bytes": 58630,
+			"sha256": "872187bd6958a6aef1eb18aef30654fc20ad6c726b0cf03af584d1029bb0cd23",
 			"viewBox": "0 0 300 360"
 		},
 		"trees/lemon-tree.svg": {
-			"bytes": 20102,
-			"sha256": "8dabee64a7e317328876f913c65dd434197ef993b424f0eb69ddab311750c6ac",
+			"bytes": 34470,
+			"sha256": "5a8247a1ebab5c2a131dd8fedd17af614fa8b2693ae827278d94d2fed8193ab7",
 			"viewBox": "0 0 300 360"
 		},
 		"trees/linden.svg": {
-			"bytes": 22740,
-			"sha256": "0ca6f313787ed94a1153c9048b9d7d0d9e07a5ae0e4ab01ee0bb025541b2204f",
+			"bytes": 57892,
+			"sha256": "342bd267cacf28826b9b2ec1e11934b823c2178c92223e2460fb3551f42bc16f",
 			"viewBox": "0 0 300 360"
 		},
 		"trees/oak.svg": {
-			"bytes": 28993,
-			"sha256": "4fe1146c82b5fa8198e373babb4c57e47c79371ce571cd916c18320e991d3ad0",
+			"bytes": 58683,
+			"sha256": "c03e89b67fc761030c23a844101451bb2291f4146f5216fc5fb5692e74f87315",
 			"viewBox": "0 0 300 360"
 		},
 		"trees/olive-tree.svg": {
@@ -933,8 +933,8 @@
 			"viewBox": "0 0 300 360"
 		},
 		"trees/stone-pine.svg": {
-			"bytes": 15299,
-			"sha256": "f443698f96c7a744f6ad7934f49489e5cfa4382da66838c889f7ce2abe843d6b",
+			"bytes": 59688,
+			"sha256": "deb9eda8bc5a6d737131182141d43ce22fada7facfc908c2c6bad2bc72ed3652",
 			"viewBox": "0 0 300 360"
 		},
 		"trees/tree-round-dark.svg": {
@@ -943,8 +943,8 @@
 			"viewBox": "0 0 300 360"
 		},
 		"trees/weeping-willow.svg": {
-			"bytes": 23527,
-			"sha256": "b37aa72500f4c5d8c30ad84a68b429f46976234c3a1d95a946746510ede4756a",
+			"bytes": 57669,
+			"sha256": "4a5ed5ca5d9e688ca71687db5b6799193195480722cfaa2fcf8b847b2931dabc",
 			"viewBox": "0 0 300 360"
 		},
 		"trees/young-tree.svg": {
