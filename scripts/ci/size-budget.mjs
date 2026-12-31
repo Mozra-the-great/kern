@@ -134,12 +134,20 @@ async function bundled(source, absent = [], page = undefined, upfrontOnly = fals
 	}
 }
 
-// The 10 % tolerance is wider than the category tables (about 2 kB raw), so the bundle is also checked for a
-// string only they contain (the category id "hosting"): it must not appear in a bundle that only draws a sticker.
-const sticker = await bundled((pkg) => `import { Sticker } from ${JSON.stringify(pkg)};\nconsole.log(Sticker);\n`, ['hosting']);
+// The 10 % tolerance is wider than the category tables (about 2 kB raw), so the bundle is also checked for the
+// module that holds them: it must not be in a bundle that only draws a sticker. By module and not by text: the
+// category ids are also names in the art catalogue (`marks/hosting`, #283), which every sticker needs.
+const CATEGORY_MODULE = 'sticker-categories.js';
+const sticker = await bundled((pkg) => `import { Sticker } from ${JSON.stringify(pkg)};\nconsole.log(Sticker);\n`);
 result['Sticker (bundled)'] = sticker;
-let leakedFailed = sticker.leaked.length > 0;
-if (leakedFailed) console.error(`The bundled Sticker contains the sticker category tables (found: ${sticker.leaked.join(', ')}).`);
+let leakedFailed = sticker.modules.has(CATEGORY_MODULE);
+if (leakedFailed) console.error(`The bundled Sticker contains the sticker category tables (${CATEGORY_MODULE}).`);
+// The counter-check: an app that asks for the categories has the module, so its name above is the right one.
+const categories = await bundled((pkg) => `import { stickersOfCategory } from ${JSON.stringify(pkg)};\nconsole.log(stickersOfCategory);\n`);
+if (!categories.modules.has(CATEGORY_MODULE)) {
+	leakedFailed = true;
+	console.error(`No ${CATEGORY_MODULE} in a bundle that uses the sticker categories: the check above looks for the wrong module.`);
+}
 
 // An app whose shell already has `Mascot` and `CODE_ART` and loads a page with `Sticker` lazily (#208): the files of
 // that page are what `Sticker` costs there. The grids must come from the shell's `CODE_ART`, not from a copy in the

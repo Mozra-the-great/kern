@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Human Rights Day">
+<g class="hl" fill="#fff" stroke="#fff" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26.5 56.5V20V11A2.5 2.5 0 0 1 31.3 11V9A2.5 2.5 0 0 1 36.3 9V11.4A2.4 2.4 0 0 1 41.1 11.4V24.5L36.9 30V56.5Z"/>
+<path d="M11 56.5V40.1L5.2 33.2A2.7 2.7 0 0 1 9.4 29.8L10.8 31.2V21.6A2.5 2.5 0 0 1 15.8 21.6V19.6A2.5 2.5 0 0 1 20.8 19.6V22A2.4 2.4 0 0 1 25.6 22V35.1L21.4 40.6V56.5Z"/>
+<path d="M53 56.5V40.1L58.8 33.2A2.7 2.7 0 0 0 54.6 29.8L53.2 31.2V21.6A2.5 2.5 0 0 0 48.2 21.6V19.6A2.5 2.5 0 0 0 43.2 19.6V22A2.4 2.4 0 0 0 38.4 22V35.1L42.6 40.6V56.5Z"/>
+</g>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#F0C4A8" d="M26.5 56.5V20V11A2.5 2.5 0 0 1 31.3 11V9A2.5 2.5 0 0 1 36.3 9V11.4A2.4 2.4 0 0 1 41.1 11.4V24.5L36.9 30V56.5Z"/>
+<path fill="none" d="M31.3 11V18M36.3 11V18"/>
+<path fill="#C9541A" d="M11 56.5V40.1L5.2 33.2A2.7 2.7 0 0 1 9.4 29.8L10.8 31.2V21.6A2.5 2.5 0 0 1 15.8 21.6V19.6A2.5 2.5 0 0 1 20.8 19.6V22A2.4 2.4 0 0 1 25.6 22V35.1L21.4 40.6V56.5Z"/>
+<path fill="none" d="M15.8 21.6V28.6M20.8 21.6V28.6"/>
+<path d="M53 56.5V40.1L58.8 33.2A2.7 2.7 0 0 0 54.6 29.8L53.2 31.2V21.6A2.5 2.5 0 0 0 48.2 21.6V19.6A2.5 2.5 0 0 0 43.2 19.6V22A2.4 2.4 0 0 0 38.4 22V35.1L42.6 40.6V56.5Z"/>
+<path fill="none" d="M48.2 21.6V28.6M43.2 21.6V28.6"/>
+</g>
+</svg>

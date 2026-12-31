@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Site">
+<rect class="tile" width="64" height="64" rx="17" fill="#D5E3EA"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8.5 17.5A7 7 0 0 1 15.5 10.5L48.5 10.5A7 7 0 0 1 55.5 17.5L55.5 46.5A7 7 0 0 1 48.5 53.5L15.5 53.5A7 7 0 0 1 8.5 46.5ZM9.25 21.5H54.75"/>
+<circle cx="16" cy="16" r="1.8" fill="#18181A" stroke="none"/>
+<circle cx="22.2" cy="16" r="1.8" fill="#18181A" stroke="none"/>
+<circle cx="32" cy="37.5" r="10.5"/>
+<path fill="none" d="M22.25 37.5H41.75M32 27.75A4.73 9.75 0 0 0 32 47.25A4.73 9.75 0 0 0 32 27.75"/>
+</g>
+</svg>

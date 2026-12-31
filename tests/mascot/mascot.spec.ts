@@ -93,8 +93,8 @@ test.describe('markup', () => {
 			draggable: 'false',
 			text: ''
 		});
-		// stuffy is 16 x 11 art pixels; scale 16 → 256 x 176, reserved by attributes and CSS.
-		expect([s.imgWidth, s.imgHeight, s.width, s.height]).toEqual(['256', '176', 256, 176]);
+		// stuffy is 18 x 12 art pixels; scale 16 → 288 x 192, reserved by attributes and CSS.
+		expect([s.imgWidth, s.imgHeight, s.width, s.height]).toEqual(['288', '192', 288, 192]);
 		const far = await snap(page, 'far');
 		expect(far.src).toBe('/assets/code/mascots/mascot-ghost.svg');
 	});
@@ -152,8 +152,8 @@ test.describe('markup', () => {
 		await open(page);
 		const sticker = await snap(page, await add(page, { name: 'tool-stickers/sticker-qr', base: '/assets/code', scale: '3' }));
 		expect(sticker.src).toBe('/assets/code/tool-stickers/sticker-qr.svg');
-		const own = await snap(page, await add(page, { src: '/assets/code/seasonal/deco-sun.svg', cols: '11', rows: '11', scale: '2' }));
-		expect([own.src, own.width, own.height]).toEqual(['/assets/code/seasonal/deco-sun.svg', 22, 22]);
+		const own = await snap(page, await add(page, { src: '/assets/code/seasonal/deco-sun.svg', cols: '13', rows: '13', scale: '2' }));
+		expect([own.src, own.width, own.height]).toEqual(['/assets/code/seasonal/deco-sun.svg', 26, 26]);
 	});
 
 	test('cuts fractional and invalid scales to whole pixels', async ({ page }) => {
@@ -163,15 +163,15 @@ test.describe('markup', () => {
 		const invalid = await snap(page, await add(page, { name: 'cumulo', base: '/assets/code', scale: '-2' }));
 		expect([invalid.imgWidth, invalid.width]).toEqual(['14', 14]);
 		const fallback = await snap(page, await add(page, { name: 'bun', base: '/assets/code' }));
-		expect(fallback.width).toBe(96); // default scale 8
+		expect(fallback.width).toBe(80); // default scale 8
 	});
 
 	test('uses the compact scale on phones', async ({ page }) => {
 		await page.setViewportSize({ width: 375, height: 812 });
 		await open(page);
 		const s = await snap(page, 'main');
-		// compact-scale 10 → 160 x 110; the attributes keep the desktop size, CSS draws the box.
-		expect([s.width, s.height]).toEqual([160, 110]);
+		// compact-scale 10 → 180 x 120; the attributes keep the desktop size, CSS draws the box.
+		expect([s.width, s.height]).toEqual([180, 120]);
 		const same = await snap(page, await add(page, { name: 'hop', base: '/assets/code', scale: '6' }));
 		expect(same.width).toBe(84);
 	});
@@ -424,9 +424,9 @@ test.describe('on the stage (#194)', () => {
 				animations: img.getAnimations().length
 			};
 		}, id);
-		// stuffy is 16 x 11 art pixels → 64 x 44 at scale 4; 12 px room + 2 px outline around, 4 px more above for the bob.
-		expect(l.art).toEqual([64, 44]);
-		expect(l.box).toEqual([64 + 28, 44 + 28 + 4]);
+		// stuffy is 18 x 12 art pixels → 72 x 48 at scale 4; 12 px room + 2 px outline around, 4 px more above for the bob.
+		expect(l.art).toEqual([72, 48]);
+		expect(l.box).toEqual([72 + 28, 48 + 28 + 4]);
 		expect(l.offset).toEqual([14, 18]);
 		expect(l.background).toBe('rgb(139, 92, 246)');
 		// A 2px outline in two steps per direction (width-1 and 1): eight white shadows of 1px.
@@ -486,7 +486,7 @@ test.describe('on the stage (#194)', () => {
 			return [box.querySelector('.art') === null, getComputedStyle(box).backgroundColor, getComputedStyle(box).filter];
 		});
 		expect(plain).toEqual([true, 'rgba(0, 0, 0, 0)', 'none']);
-		expect([s.width, s.height]).toEqual([256, 176]);
+		expect([s.width, s.height]).toEqual([288, 192]);
 	});
 
 	test('uses the compact scale on phones for the art box inside the stage', async ({ page }) => {
@@ -500,7 +500,7 @@ test.describe('on the stage (#194)', () => {
 			const outer = box?.getBoundingClientRect();
 			return [rect?.width, rect?.height, outer?.width];
 		}, id);
-		expect(size).toEqual([48, 33, 48 + 28]);
+		expect(size).toEqual([54, 36, 54 + 28]);
 	});
 });
 

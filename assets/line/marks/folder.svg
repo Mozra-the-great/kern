@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Folder">
+<rect class="tile" width="64" height="64" rx="17" fill="#7C5CFF"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7.5 48.5V16.5A5 5 0 0 1 12.5 11.5H23.5L30 18.5H51.5A5 5 0 0 1 56.5 23.5V48.5A5 5 0 0 1 51.5 53.5H12.5A5 5 0 0 1 7.5 48.5Z"/>
+<path fill="none" d="M8.25 26.5H55.75"/>
+</g>
+</svg>

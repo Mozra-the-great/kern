@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Dice">
+<rect class="tile" width="64" height="64" rx="17" fill="#7C5CFF"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10.06 24.59A7 7 0 0 1 15.15 16.1L39.41 10.06A7 7 0 0 1 47.9 15.15L53.94 39.41A7 7 0 0 1 48.85 47.9L24.59 53.94A7 7 0 0 1 16.1 48.85Z"/>
+<circle cx="19.39" cy="24.42" r="3.6" fill="#18181A" stroke="none"/>
+<circle cx="39.58" cy="19.39" r="3.6" fill="#18181A" stroke="none"/>
+<circle cx="32" cy="32" r="3.6" fill="#18181A" stroke="none"/>
+<circle cx="24.42" cy="44.61" r="3.6" fill="#18181A" stroke="none"/>
+<circle cx="44.61" cy="39.58" r="3.6" fill="#18181A" stroke="none"/>
+</g>
+</svg>

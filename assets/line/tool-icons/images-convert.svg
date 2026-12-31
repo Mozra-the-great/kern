@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Convert an image">
+<rect class="tile" width="64" height="64" rx="17" fill="#8EE3FF"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7.5 16.5A6 6 0 0 1 13.5 10.5L44.5 10.5A6 6 0 0 1 50.5 16.5L50.5 35.5A6 6 0 0 1 44.5 41.5L13.5 41.5A6 6 0 0 1 7.5 35.5Z"/>
+<path fill="none" d="M8.25 34.25L17.5 25L27 34L31.5 30L36 34"/>
+<circle cx="39.5" cy="19" r="3.1" fill="#18181A" stroke="none"/>
+<circle cx="43.5" cy="43" r="12.5"/>
+<path fill="none" d="M37.5 38.6L49.5 38.6M46.7 41.4L49.5 38.6L46.7 35.8"/>
+<path fill="none" d="M49.5 47.4L37.5 47.4M40.3 44.6L37.5 47.4L40.3 50.2"/>
+</g>
+</svg>

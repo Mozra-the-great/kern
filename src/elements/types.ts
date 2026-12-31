@@ -501,9 +501,13 @@ export interface SeasonDay {
 }
 /** The URL of the `assets/code/` folder, or a function from a path under it (`seasonal/deco-snow`) to a file URL. */
 export type SeasonArtSource = string | ((path: string) => string | undefined);
+/** The URL of the `assets/` folder, or a function from a path under it (`pop/seasonal/badge-easter`) to a file URL. */
+export type SeasonBadgeSource = string | ((path: string) => string | undefined);
 export interface SeasonOptions {
 	/** Where the art is served; without it nothing is drawn (the theme button still shows). */
 	base?: SeasonArtSource | undefined;
+	/** Where the badges of all four styles are served; with it the season button shows the badge of the active theme. */
+	badges?: SeasonBadgeSource | undefined;
 	/** The day to show (default: today): a `Date`, a `YYYY-MM-DD` string or a `CalendarDate`. */
 	date?: Date | string | CalendarDate | undefined;
 	/** IANA time zone in which "today" is read; default the device's zone. */
@@ -515,6 +519,7 @@ export interface SeasonState {
 	readonly choice: SeasonChoice;
 	readonly day: SeasonDay | undefined;
 	readonly base: SeasonArtSource | undefined;
+	readonly badges: SeasonBadgeSource | undefined;
 	readonly decorations: boolean;
 	readonly persist: string | undefined;
 }

@@ -360,6 +360,31 @@
 					"value": "2px",
 					"from": "kern:#194",
 					"note": "the reference's 2px sticker border, the same at every scale"
+				},
+				"--k-season-badge-code": {
+					"value": "block",
+					"from": "kern:#283",
+					"note": "the season button shows the pixel badge"
+				},
+				"--k-season-badge-pop": {
+					"value": "none",
+					"from": "kern:#283",
+					"note": "the badge of another style"
+				},
+				"--k-season-badge-line": {
+					"value": "none",
+					"from": "kern:#283",
+					"note": "the badge of another style"
+				},
+				"--k-season-badge-flower": {
+					"value": "none",
+					"from": "kern:#283",
+					"note": "the badge of another style"
+				},
+				"--k-season-badge-size": {
+					"value": "32px",
+					"from": "kern:#283",
+					"note": "the pixel badges are 16 art pixels wide: two whole CSS pixels each, sharp"
 				}
 			}
 		},

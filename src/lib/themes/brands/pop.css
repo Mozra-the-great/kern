@@ -54,6 +54,11 @@
 	--k-focus-w: 3px;
 	--k-focus-offset: 3px;
 	--k-dur: 150ms;
+	/* the season button shows this style's own badge (#283) */
+	--k-season-badge-code: none;
+	--k-season-badge-pop: block;
+	--k-season-badge-line: none;
+	--k-season-badge-flower: none;
 }
 [data-theme='pop'],
 [data-theme='pop-light'] {

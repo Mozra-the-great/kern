@@ -77,8 +77,8 @@ test('draws the svg file decoratively at an integer scale, crisp and still', asy
 		focusable: 0,
 		animations: 0
 	});
-	// qr is 9 x 9 art pixels; scale 6 → 54 x 54, reserved by attributes and CSS.
-	expect([s.imgWidth, s.imgHeight, s.width, s.height]).toEqual(['54', '54', 54, 54]);
+	// A sticker is 16 x 16 art pixels; scale 6 → 96 x 96, reserved by attributes and CSS.
+	expect([s.imgWidth, s.imgHeight, s.width, s.height]).toEqual(['96', '96', 96, 96]);
 	expect(s.rendering).toMatch(/pixelated|crisp-edges/);
 });
 
@@ -91,23 +91,23 @@ test('a label makes it a named image', async ({ page }) => {
 	await expect(page.getByRole('img')).toHaveCount(1);
 });
 
-test('cuts fractional and invalid scales to whole pixels, default scale 4', async ({ page }) => {
+test('cuts fractional and invalid scales to whole pixels, default scale 3', async ({ page }) => {
 	await open(page);
 	const fractional = await snap(page, await add(page, { name: 'qr', base: '/assets/code', scale: '5.8' }));
-	expect([fractional.imgWidth, fractional.width]).toEqual(['45', 45]);
+	expect([fractional.imgWidth, fractional.width]).toEqual(['80', 80]);
 	const invalid = await snap(page, await add(page, { name: 'qr', base: '/assets/code', scale: '-2' }));
-	expect([invalid.imgWidth, invalid.width]).toEqual(['9', 9]);
+	expect([invalid.imgWidth, invalid.width]).toEqual(['16', 16]);
 	const fallback = await snap(page, await add(page, { name: 'qr', base: '/assets/code' }));
-	expect(fallback.width).toBe(36);
+	expect(fallback.width).toBe(48);
 });
 
 test('uses the compact scale on phones', async ({ page }) => {
 	await page.setViewportSize({ width: 375, height: 812 });
 	await open(page);
 	const s = await snap(page, 'main');
-	// compact-scale 3 → 27 x 27; the attributes keep the desktop size, CSS draws the box.
-	expect([s.width, s.height]).toEqual([27, 27]);
-	expect(s.imgWidth).toBe('54');
+	// compact-scale 3 → 48 x 48; the attributes keep the desktop size, CSS draws the box.
+	expect([s.width, s.height]).toEqual([48, 48]);
+	expect(s.imgWidth).toBe('96');
 });
 
 test('draws nothing for an unknown name and nothing without a source', async ({ page }) => {
@@ -161,10 +161,10 @@ test.describe('on the stage (#194)', () => {
 		const id = await add(page, { name: 'qr', base: '/assets/code', scale: '6', stage: '' });
 		await loaded(page, id);
 		const s = await snap(page, id);
-		// qr at scale 6 is 54 px; the stage adds 12 px of room plus the 2 px outline on each side.
-		expect([s.imgWidth, s.imgHeight]).toEqual(['54', '54']);
+		// A sticker at scale 6 is 96 px; the stage adds 12 px of room plus the 2 px outline on each side.
+		expect([s.imgWidth, s.imgHeight]).toEqual(['96', '96']);
 		const l = await look(page, id);
-		expect([l.width, l.height]).toEqual([54 + 2 * 14, 54 + 2 * 14]);
+		expect([l.width, l.height]).toEqual([96 + 2 * 14, 96 + 2 * 14]);
 		expect(l.background).toBe('rgb(139, 92, 246)');
 		expect(l.radius).toBe('0px');
 		// A 2px outline in two steps per direction (width-1 and 1): eight white shadows of 1px.
@@ -210,8 +210,8 @@ test.describe('on the stage (#194)', () => {
 			await page.evaluate((w) => document.documentElement.style.setProperty('--k-stage-outline-w', `${String(w)}px`), width);
 			const pixels = await stagePixels(page, page.locator(`#${id}`).locator('.k-sticker'), VIOLET, WHITE);
 			expect(pixels.touching, `${String(width)}px: ${pixels.samples.join(' | ')}`).toBe(0);
-			// json is 12 x 7: the box grows by the width on each side.
-			expect((await look(page, id)).width).toBe(12 + 2 * (12 + width));
+			// 16 art pixels at scale 1: the box grows by the width on each side.
+			expect((await look(page, id)).width).toBe(16 + 2 * (12 + width));
 		}
 	});
 
@@ -224,7 +224,7 @@ test.describe('on the stage (#194)', () => {
 			if (!box || !img) throw new Error('no sticker');
 			return [getComputedStyle(box).backgroundColor, getComputedStyle(img).filter, box.getBoundingClientRect().width];
 		});
-		expect(l).toEqual(['rgba(0, 0, 0, 0)', 'none', 54]);
+		expect(l).toEqual(['rgba(0, 0, 0, 0)', 'none', 96]);
 	});
 
 	test('the other themes: their stage colour and no outline (their designs have none)', async ({ page }) => {
@@ -243,7 +243,7 @@ test.describe('on the stage (#194)', () => {
 			expect(l.background, theme).toBe(background);
 			// A 0px outline: the shadows lie under the art and paint nothing; the box is art plus the 12 px room.
 			expect(l.filter, theme).not.toMatch(/[1-9]\d*px/);
-			expect(l.width, theme).toBe(36 + 2 * 12);
+			expect(l.width, theme).toBe(64 + 2 * 12);
 		}
 		// Line has no stage of its own: the sunken ground.
 		await page.evaluate(() => (document.documentElement.dataset['theme'] = 'line-light'));

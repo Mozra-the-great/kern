@@ -8,7 +8,7 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 import { stagePixels, VIOLET, WHITE } from '../mascot/stage-pixels.js';
-import { load } from './a11y-shared.js';
+import { load, THEMES } from './a11y-shared.js';
 
 interface SeasonWindow {
 	errors: string[];
@@ -49,11 +49,76 @@ async function decor(page: Page) {
 			// Svelte prefixes the keyframes of a component with its scope class: compare the end of the name.
 			animations: layers.map((l) => getComputedStyle(l).animationName.replace(/^svelte-\w+-/, '')),
 			corner: backdrop?.querySelector('img.corner')?.getAttribute('src') ?? null,
-			hats: { stuffy: shown(hat('stuffy')), mochi: shown(hat('mochi')), plain: hat('plain') !== null },
-			stuffyHat: hat('stuffy')?.getAttribute('src') ?? null
+			hats: { stuffy: hat('stuffy') !== null, mochi: shown(hat('mochi')), plain: hat('plain') !== null },
+			stuffy: document.querySelector('#stuffy')?.shadowRoot?.querySelector('img')?.getAttribute('src') ?? null
 		};
 	});
 }
+
+/** The badges in the season button: the style of each picture, whether it shows, and its size on the page. */
+async function badges(page: Page) {
+	return page.evaluate(() =>
+		[...(document.querySelector('#toggle')?.shadowRoot?.querySelectorAll<HTMLImageElement>('img.season-icon') ?? [])].map((img) => ({
+			style: img.dataset['style'],
+			shown: getComputedStyle(img).display !== 'none',
+			loaded: img.complete && img.naturalWidth > 0,
+			width: img.getBoundingClientRect().width,
+			rendering: getComputedStyle(img).imageRendering
+		}))
+	);
+}
+
+test.describe('the season button with the badges of all styles (#283)', () => {
+	for (const theme of THEMES) {
+		test(`shows and loads only the badge of its style in ${theme}`, async ({ page }) => {
+			const requested: string[] = [];
+			page.on('request', (request) => {
+				const path = new URL(request.url()).pathname;
+				if (path.includes('/badge-')) requested.push(path);
+			});
+			await open(page, `?theme=${theme}&badges=/assets`);
+			const style = theme.split('-')[0];
+			await expect.poll(async () => (await badges(page)).filter((b) => b.shown && b.loaded).map((b) => b.style)).toEqual([style]);
+			const all = await badges(page);
+			expect(all.map((b) => b.style)).toEqual(['code', 'pop', 'line', 'flower']);
+			expect(all.filter((b) => b.shown)).toEqual([
+				{ style, shown: true, loaded: true, width: style === 'code' ? 32 : 24, rendering: style === 'code' ? 'pixelated' : 'auto' }
+			]);
+			expect(requested).toEqual([`/assets/${String(style)}/seasonal/badge-advent-3.svg`]);
+		});
+	}
+
+	test('follows a theme change without a new render', async ({ page }) => {
+		await open(page, '?theme=code&badges=/assets&set=easter');
+		const shown = async (): Promise<(string | undefined)[]> => (await badges(page)).filter((b) => b.shown && b.loaded).map((b) => b.style);
+		await expect.poll(shown).toEqual(['code']);
+		await page.evaluate(() => (document.documentElement.dataset['theme'] = 'pop-dark'));
+		await expect.poll(shown).toEqual(['pop']);
+		await page.evaluate(() => (document.documentElement.dataset['theme'] = 'flower'));
+		await expect.poll(shown).toEqual(['flower']);
+	});
+
+	test('shows the badge of the theme it stands in: a box with another theme, and a theme of your own', async ({ page }) => {
+		await open(page, '?theme=code&badges=/assets&set=easter');
+		const shown = async (): Promise<(string | undefined)[]> => (await badges(page)).filter((b) => b.shown && b.loaded).map((b) => b.style);
+		await expect.poll(shown).toEqual(['code']);
+		await page.evaluate(() => {
+			const box = document.createElement('div');
+			box.dataset['theme'] = 'line-dark';
+			const toggle = document.querySelector('#toggle');
+			toggle?.before(box);
+			if (toggle) box.append(toggle);
+		});
+		await expect.poll(shown).toEqual(['line']);
+		await page.evaluate(() => document.querySelector('#toggle')?.parentElement?.setAttribute('data-theme', 'my-brand'));
+		await expect.poll(shown).toEqual(['code']);
+	});
+
+	test('keeps the pixel art in every theme without a badges source', async ({ page }) => {
+		await open(page, '?theme=line');
+		expect(await badges(page)).toMatchObject([{ style: 'any', shown: true, width: 32, rendering: 'pixelated' }]);
+	});
+});
 
 test.describe('season sets', () => {
 	test('draw the active set: particles and corner behind, the strip under the header, the mascots dressed', async ({ page }) => {
@@ -61,8 +126,9 @@ test.describe('season sets', () => {
 		const d = await decor(page);
 		expect(d).toMatchObject({ backdrop: true, top: true, bottom: false, set: 'advent', layers: 2 });
 		expect(d.corner).toBe('/assets/code/seasonal/deco-advent-3.svg');
-		expect(d.hats).toEqual({ stuffy: true, mochi: true, plain: false });
-		expect(d.stuffyHat).toBe('/assets/code/seasonal/deco-santa.svg');
+		// Stuffy is a picture of his own in the costume of the set, the others wear its hat
+		expect(d.hats).toEqual({ stuffy: false, mochi: true, plain: false });
+		expect(d.stuffy).toBe('/assets/code/outfits/stuffy-advent.svg');
 		// every piece of art loaded from the own origin
 		const broken = await page.evaluate(() =>
 			[...document.querySelectorAll('k-season-decor, k-mascot, k-theme-toggle')]
@@ -118,11 +184,13 @@ test.describe('season sets', () => {
 		const boxes = await page.evaluate(() => {
 			const rect = (sel: string) => document.querySelector(sel)?.getBoundingClientRect();
 			const strip = document.querySelector('#top')?.shadowRoot?.querySelector('.k-season-decor')?.getBoundingClientRect();
-			return { header: rect('#page-header'), strip, main: rect('#main') };
+			const wreath = document.querySelector('#backdrop')?.shadowRoot?.querySelector('img.corner')?.getBoundingClientRect();
+			return { header: rect('#page-header'), strip, main: rect('#main'), wreath };
 		});
-		expect(boxes.strip?.height).toBe(40); // the garland: 8 art pixels at scale 5
+		expect(boxes.strip?.height).toBe(45); // the garland: 9 art pixels at scale 5
 		expect(boxes.strip?.top).toBeCloseTo(boxes.header?.bottom ?? -1, 0);
 		expect(boxes.main?.top).toBeCloseTo(boxes.strip?.bottom ?? -1, 0);
+		expect(boxes.wreath?.top).toBeGreaterThanOrEqual(boxes.strip?.bottom ?? Infinity); // the flames do not touch the lights
 	});
 
 	test('a bottom strip set draws above the footer and nothing under the header', async ({ page }) => {
@@ -132,9 +200,11 @@ test.describe('season sets', () => {
 		expect(d.corner).toBe('/assets/code/seasonal/deco-spider.svg');
 		const boxes = await page.evaluate(() => ({
 			strip: document.querySelector('#bottom')?.shadowRoot?.querySelector('.k-season-decor')?.getBoundingClientRect(),
-			footer: document.querySelector('#page-footer')?.getBoundingClientRect()
+			footer: document.querySelector('#page-footer')?.getBoundingClientRect(),
+			spider: document.querySelector('#backdrop')?.shadowRoot?.querySelector('img.corner')?.getBoundingClientRect()
 		}));
 		expect(boxes.footer?.top).toBeCloseTo(boxes.strip?.bottom ?? -1, 0);
+		expect(boxes.spider?.top).toBe(0); // its thread comes from the upper edge of the window, not from somewhere below it
 	});
 
 	test('moves only without reduced motion, and stands still with it', async ({ page }) => {
@@ -144,7 +214,7 @@ test.describe('season sets', () => {
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		expect((await decor(page)).animations).toEqual(['none', 'none']);
 		const hatMoves = await page.evaluate(
-			() => document.querySelector('#stuffy')?.shadowRoot?.querySelector('img.accessory')?.getAnimations().length ?? -1
+			() => document.querySelector('#mochi')?.shadowRoot?.querySelector('img.accessory')?.getAnimations().length ?? -1
 		);
 		expect(hatMoves).toBe(0);
 	});
@@ -153,7 +223,7 @@ test.describe('season sets', () => {
 		await page.emulateMedia({ reducedMotion: 'no-preference' });
 		await open(page);
 		const timing = await page.evaluate(() => {
-			const imgs = [...(document.querySelector('#stuffy')?.shadowRoot?.querySelectorAll('img') ?? [])];
+			const imgs = [...(document.querySelector('#mochi')?.shadowRoot?.querySelectorAll('img') ?? [])];
 			return imgs.map((img) => {
 				const a = img.getAnimations()[0];
 				return a ? Math.round(Number(a.currentTime ?? 0) / 50) : null;
@@ -189,13 +259,43 @@ test.describe('season sets', () => {
 		expect(pixels.touching, 'art pixels on the stage').toBe(0);
 	});
 
+	test('Stuffy in costume (#283): the box and the panel grow with the picture, the outline goes around it', async ({ page }) => {
+		await open(page);
+		const sizes = await page.evaluate(() => {
+			const box = (id: string) => document.querySelector(id)?.shadowRoot?.querySelector<HTMLElement>('.k-mascot');
+			const [free, staged] = [box('#stuffy'), box('#staged-stuffy')];
+			const [picture, onStage] = [free?.querySelector('img'), staged?.querySelector<HTMLImageElement>('.art > img')];
+			if (!free || !staged || !picture || !onStage) throw new Error('no mascot in costume');
+			const rect = (el: Element) => el.getBoundingClientRect();
+			return {
+				outfits: [free.dataset['outfit'], staged.dataset['outfit']],
+				loaded: [picture, onStage].every((img) => img.complete && img.naturalWidth > 0),
+				// art pixels: the box is as large as the picture, at a whole scale
+				picture: [rect(picture).width / 6, rect(picture).height / 6],
+				box: [rect(free).width / 6, rect(free).height / 6],
+				grid: [Number(free.style.getPropertyValue('--cols')), Number(free.style.getPropertyValue('--rows'))],
+				room: [rect(onStage).left - rect(staged).left, rect(staged).right - rect(onStage).right, rect(onStage).top - rect(staged).top]
+			};
+		});
+		expect(sizes.outfits).toEqual(['outfits/stuffy-advent', 'outfits/stuffy-advent']);
+		expect(sizes.loaded).toBe(true);
+		expect(sizes.picture).toEqual(sizes.grid);
+		expect(sizes.box).toEqual(sizes.grid);
+		for (const room of sizes.room) expect(room, 'the outline and the room of the panel').toBeGreaterThanOrEqual(12 + 2);
+		const pixels = await stagePixels(page, page.locator('#staged-stuffy').locator('.k-mascot'), VIOLET, WHITE);
+		expect(pixels.outline).toBeGreaterThan(0);
+		expect(pixels.touching, 'art pixels on the stage').toBe(0);
+	});
+
 	test('forced colours: the decoration and the accessories go, the season button stays with a visible edge', async ({ page }) => {
 		await page.emulateMedia({ forcedColors: 'active' });
 		await open(page);
 		const d = await decor(page);
 		expect(d.backdrop).toBe(false);
 		expect(d.top).toBe(false);
-		expect(d.hats.stuffy).toBe(false);
+		expect(d.hats.mochi).toBe(false);
+		// a costume is the picture of the mascot itself: it stays, like all art
+		expect(d.stuffy).toBe('/assets/code/outfits/stuffy-advent.svg');
 		const trigger = await page.evaluate(() => {
 			const t = document.querySelector('#toggle')?.shadowRoot?.querySelector<HTMLElement>('.k-theme-season .trigger');
 			return t ? { display: getComputedStyle(t).display, border: getComputedStyle(t).borderTopStyle } : null;
@@ -229,7 +329,8 @@ test.describe('season sets', () => {
 		const d = await decor(page);
 		expect(d.backdrop).toBe(false);
 		expect(d.top).toBe(false);
-		expect(d.hats.stuffy).toBe(false);
+		expect(d.hats.mochi).toBe(false);
+		expect(d.stuffy).toBe('/assets/code/mascots/axo.svg');
 		expect(await page.evaluate(() => (window as unknown as SeasonWindow).decorationEvents)).toEqual([false]);
 		// The button stays, so the visitor can bring the decoration back.
 		await page.keyboard.press('Escape');

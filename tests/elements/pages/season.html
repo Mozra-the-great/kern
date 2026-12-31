@@ -6,7 +6,8 @@
 		<title>kern elements: season sets</title>
 		<script>
 			// ?theme=flower picks the theme before the CSS applies; ?set=halloween and ?date=2026-10-31 pick the set and the
-			// day (default: Advent on 2026-12-14, three candles); ?persist=key remembers the decorations switch.
+			// day (default: Advent on 2026-12-14, three candles); ?persist=key remembers the decorations switch; ?badges=/assets
+			// gives the season button the badges of all four styles.
 			const params = new URLSearchParams(location.search);
 			document.documentElement.dataset.theme = params.get('theme') || 'code';
 			window.errors = [];
@@ -19,7 +20,9 @@
 			// Runs after the bundle above (module scripts run in order): window.kern.season is there.
 			const params = new URLSearchParams(location.search);
 			const persist = params.get('persist') ?? undefined;
-			window.kern.season.set(params.get('set') || 'advent', { base: '/assets/code', date: params.get('date') || '2026-12-14', persist });
+			const badges = params.get('badges') ?? undefined;
+			const date = params.get('date') || '2026-12-14';
+			window.kern.season.set(params.get('set') || 'advent', { base: '/assets/code', badges, date, persist });
 			document.querySelector('#toggle').addEventListener('decorations', (e) => window.decorationEvents.push(e.detail));
 		</script>
 		<style>
@@ -79,7 +82,8 @@
 				<k-mascot id="mochi" name="mochi" base="/assets/code" scale="5"></k-mascot>
 				<k-mascot id="bun" name="bun" base="/assets/code" scale="5"></k-mascot>
 				<k-mascot id="plain" name="hop" base="/assets/code" scale="5" seasonal="false"></k-mascot>
-				<k-mascot id="staged" name="stuffy" base="/assets/code" scale="5" stage></k-mascot>
+				<k-mascot id="staged" name="mochi" base="/assets/code" scale="5" stage></k-mascot>
+				<k-mascot id="staged-stuffy" name="stuffy" base="/assets/code" scale="5" stage></k-mascot>
 			</div>
 		</main>
 		<k-season-decor id="bottom" edge="bottom"></k-season-decor>

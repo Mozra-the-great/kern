@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Convert"><rect width="64" height="64" rx="17" fill="#FFB81C"></rect><g transform="translate(13.44 13.44) scale(1.547)" fill="none" stroke="#18181A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.500-3.500M20 16H7l3.500 3.500"></path></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Convert">
+<rect class="tile" width="64" height="64" rx="17" fill="#FFB81C"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7.5 17.75A2 2 0 0 1 9.5 15.75L42 15.75L42 12.75A2 2 0 0 1 45.28 11.21L54.64 18.96A2 2 0 0 1 54.64 22.04L45.28 29.79A2 2 0 0 1 42 28.25L42 25.25L9.5 25.25A2 2 0 0 1 7.5 23.25Z"/>
+<path d="M56.5 40.75A2 2 0 0 0 54.5 38.75L22 38.75L22 35.75A2 2 0 0 0 18.72 34.21L9.36 41.96A2 2 0 0 0 9.36 45.04L18.72 52.79A2 2 0 0 0 22 51.25L22 48.25L54.5 48.25A2 2 0 0 0 56.5 46.25Z"/>
+</g>
+</svg>

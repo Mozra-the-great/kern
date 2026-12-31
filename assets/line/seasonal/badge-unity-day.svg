@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Unity Day">
+<g class="hl" fill="#fff" stroke="#fff" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M11 12.5H28.5V27.1A6.2 6.2 0 1 1 28.5 33.9V51.5H11A4.5 4.5 0 0 1 6.5 47V17A4.5 4.5 0 0 1 11 12.5Z" fill="none"/>
+<path d="M53 12.5H33.9V18.9A11.6 11.6 0 0 1 33.9 42.1V51.5H53A4.5 4.5 0 0 0 57.5 47V17A4.5 4.5 0 0 0 53 12.5Z" fill="none"/>
+</g>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#DD0000" stroke="none" d="M11 12.5H28.5V27.1A6.2 6.2 0 1 1 28.5 33.9V51.5H11A4.5 4.5 0 0 1 6.5 47V17A4.5 4.5 0 0 1 11 12.5Z"/>
+<path fill="#DD0000" stroke="none" d="M53 12.5H33.9V18.9A11.6 11.6 0 0 1 33.9 42.1V51.5H53A4.5 4.5 0 0 0 57.5 47V17A4.5 4.5 0 0 0 53 12.5Z"/>
+<path fill="#18181A" stroke="none" d="M11 12.5H28.5V24H6.5V17A4.5 4.5 0 0 1 11 12.5ZM33.9 12.5H53A4.5 4.5 0 0 1 57.5 17V24H43.29A11.6 11.6 0 0 0 33.9 18.9Z"/>
+<path fill="#FFCE00" stroke="none" d="M6.5 37H28.5V51.5H11A4.5 4.5 0 0 1 6.5 47ZM43.29 37H57.5V47A4.5 4.5 0 0 1 53 51.5H33.9V42.1A11.6 11.6 0 0 0 43.29 37Z"/>
+<path fill="none" d="M11 12.5H28.5V27.1A6.2 6.2 0 1 1 28.5 33.9V51.5H11A4.5 4.5 0 0 1 6.5 47V17A4.5 4.5 0 0 1 11 12.5Z"/>
+<path fill="none" d="M53 12.5H33.9V18.9A11.6 11.6 0 0 1 33.9 42.1V51.5H53A4.5 4.5 0 0 0 57.5 47V17A4.5 4.5 0 0 0 53 12.5Z"/>
+</g>
+</svg>

@@ -133,7 +133,8 @@
 	}
 	.cast {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+		/* Wide and high enough for Stuffy's largest costume (24 × 21 art pixels), two columns on a phone. */
+		grid-template-columns: repeat(auto-fill, minmax(min(144px, calc(50% - var(--k-space-3))), 1fr));
 		gap: var(--k-space-3);
 		margin: 0;
 		padding: 0;
@@ -161,7 +162,7 @@
 	li .tile {
 		width: 100%;
 		box-sizing: border-box;
-		height: 96px;
+		height: 128px;
 		padding: var(--k-space-2);
 	}
 	.wide {

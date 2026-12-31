@@ -50,7 +50,7 @@ describe('art catalogue', () => {
 			.map((path) => path.replace(/\.svg$/, ''))
 			.sort();
 		expect([...artKeys].sort()).toEqual(svgs);
-		expect(artKeys).toHaveLength(115);
+		expect(artKeys).toHaveLength(162);
 	});
 
 	it.each(artKeys)('%s: the pixel grid equals the viewBox of its SVG file', (key) => {
@@ -62,7 +62,15 @@ describe('art catalogue', () => {
 
 	it('ships the Code groups with the expected counts', () => {
 		const count = (group: string): number => artKeys.filter((key) => key.startsWith(`${group}/`)).length;
-		expect([count('logo'), count('mascots'), count('marks'), count('tool-stickers'), count('seasonal')]).toEqual([1, 9, 11, 42, 52]);
+		const groups = ['logo', 'mascots', 'outfits', 'marks', 'tool-stickers', 'seasonal'];
+		expect(Object.fromEntries(groups.map((group) => [group, count(group)]))).toEqual({
+			logo: 1,
+			mascots: 9,
+			outfits: 17,
+			marks: 21,
+			'tool-stickers': 42,
+			seasonal: 72
+		});
 	});
 });
 
@@ -101,9 +109,9 @@ describe('mascot cast (stuffcloud names → kern files)', () => {
 			boo: 'mascot-ghost',
 			cumulo: 'mascot-cloudy'
 		});
-		// Grids as in stuffcloud's MASCOT_SOURCES.
-		expect(MASCOT_SOURCES.stuffy).toMatchObject({ animal: 'axolotl', cols: 16, rows: 11 });
-		expect(MASCOT_SOURCES.cumulo).toMatchObject({ animal: 'cloud', cols: 14, rows: 8 });
+		// The grids are kern's own since #283 (Stuffy was 16 x 11).
+		expect(MASCOT_SOURCES.stuffy).toMatchObject({ animal: 'axolotl', cols: 18, rows: 12 });
+		expect(MASCOT_SOURCES.cumulo).toMatchObject({ animal: 'cloud' });
 	});
 
 	it.each(MASCOT_NAMES)('%s: points at a shipped mascot file with its grid', (name) => {
@@ -230,9 +238,15 @@ describe('integer scaling', () => {
 		expect(mascotSize({ cols: 12, rows: 12 }, 0)).toEqual({ width: 12, height: 12 });
 	});
 
-	it('keeps the design size of the main mascot: 256 px wide is 0.6875 of the width high', () => {
-		const { width, height } = mascotSize(MASCOT_SOURCES.stuffy, 16);
-		expect(height / width).toBe(0.6875);
+	it('keeps the whole cast close in size: 10 to 18 art pixels wide, 8 to 13 high, Stuffy the widest', () => {
+		for (const name of MASCOT_NAMES) {
+			const { cols, rows } = MASCOT_SOURCES[name];
+			expect(cols, name).toBeGreaterThanOrEqual(10);
+			expect(cols, name).toBeLessThanOrEqual(MASCOT_SOURCES.stuffy.cols);
+			expect(rows, name).toBeGreaterThanOrEqual(8);
+			expect(rows, name).toBeLessThanOrEqual(13);
+			expect(cols % 2, `${name}: an odd width has no middle for a hat`).toBe(0);
+		}
 	});
 });
 

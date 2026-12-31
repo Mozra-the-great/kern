@@ -121,13 +121,19 @@ both succeeded (keep the job id `build`, it is the required check; a new job goe
 - Season sets (#184, optional): `seasons.ts` (pure date rules on calendar dates, never instants; the art of each set),
   `season.ts` (the page state on `globalThis[Symbol.for('kern.season')]`: off until `setSeason`, art source, the visitor's
   decorations switch), `season.svelte.ts` (reactive `season()`). `SeasonDecor` (backdrop or `edge` strip), the season button of
-  `ThemeToggle` (set names in `strings.ts` under `themeToggle.seasons`) and the accessory of `Mascot` read it; nothing shows
+  `ThemeToggle` (set names in `strings.ts` under `themeToggle.seasons`) and `Mascot` (Stuffy's costume, the hats of the others) read it; nothing shows
   before `setSeason`. An app with a ThemeToggle and no `setSeason` must not load the season code (#257, checked by `npm run size`):
   of the season modules, ThemeToggle reaches only `season.svelte.ts`, `season-state.ts` (the store), `season-sets.ts` (the ids) and
   `season-kit-slot.svelte.ts`, never `season.ts`, `seasons.ts` or `SeasonButton.svelte`. `setSeason` puts `season-kit.ts` (the season
   button) into the slot of its own copy (module state: a component never goes on `globalThis`); for a season another copy set, the
   slot loads it with `import()`. Decoration is `aria-hidden`, never takes focus or pointer input, never covers content (strips are in
-  the flow), stands still under reduced motion and is hidden under forced colours. kern draws no new art (`assets/README.md`).
+  the flow), stands still under reduced motion and is hidden under forced colours.
+- New art is drawn in kern only when the owner asks for it. Almost all of `assets/` is (#110, #283), and there the SVG in `assets/` is the
+  source. Rules, colours and what each piece shows: `docs/artwork.md` (figures, outfits, plants) and `docs/small-pictures.md` (icons, badges,
+  marks); what comes from an artifact: `assets/README.md`. After a change to a Line figure run `node scripts/line-rim.mjs <file>` (writes
+  the white rim, checked by `tests/unit/line-art.test.ts`), edit a Code picture as text with `node scripts/pixel-art.mjs` (round trip checked
+  by `tests/unit/pixel-art.test.ts`), then `npm run assets:manifest`. The 77 small pictures (tools, areas, marks, season badges) exist in
+  all four styles (`tests/unit/tool-icons.test.ts`): a new subject needs all four.
 - Input-only list props and the array fields of exported item types are `readonly X[]` (like SortableList/SelectGrid),
   so a consumer's `readonly` or `as const` data is accepted (#142); copy before `sort`/`splice`/`reverse`. Only bindable
   outputs (`FileDrop.files`, `TagInput.value`, `ToggleGroup.value`, `DataTable.selected`, `TreeView.expanded`, `Resizable.sizes`) and callback

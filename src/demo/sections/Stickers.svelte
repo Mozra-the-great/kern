@@ -56,7 +56,7 @@
 		<ul class="cast">
 			{#each stickersOfCategory(category) as name (name)}
 				<li>
-					<span class="tile"><Sticker {name} src={urlOf(name)} scale={4} /></span>
+					<span class="tile"><Sticker {name} src={urlOf(name)} /></span>
 					<span class="name">{name}</span>
 				</li>
 			{/each}

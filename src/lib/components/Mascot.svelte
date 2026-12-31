@@ -10,14 +10,17 @@
 <script lang="ts">
 	import { artPath, artUrl, mascotSize, normaliseScale, resolveMascotName, CODE_ART } from './mascots.js';
 	import { observeInView } from './motion.svelte.js';
-	import { seasonArtUrl } from './season-art.js';
+	import { seasonArtUrl, seasonSrc } from './season-art.js';
 	import { season } from './season.svelte.js';
-	import { accessoryBox } from './seasons.js';
+	import { accessoryBox, SEASON_ART } from './seasons.js';
 
 	interface Props {
 		/** Shipped art: a mascot name (`stuffy`), an alias (`axo`) or a path under `assets/code/` (`mascots/axo`). Gives the pixel grid, and the URL together with `base`. */
 		name?: MascotArt | undefined;
-		/** URL of the SVG file (same origin, a file, not a `data:` URI). Wins over `base`. */
+		/**
+		 * URL of the SVG file (same origin, a file, not a `data:` URI). Wins over `base`. A picture of your own under the name
+		 * of a mascot, with `cols` and `rows` that are not those of the shipped one, never dresses for the season.
+		 */
 		src?: string | undefined;
 		/** URL where the `assets/code/` folder is served; with `name` it gives the file URL. */
 		base?: string | undefined;
@@ -34,14 +37,15 @@
 		/** Text alternative; leave unset for the usual decorative art (hidden from assistive tech). */
 		label?: string | undefined;
 		/**
-		 * Wear the accessory of the active season set (#184) when one of the nine mascots is drawn and `setSeason`
-		 * made a set active (Santa hat, bunny ears …). Default `true`; nothing changes before `setSeason` is called
-		 * or after the visitor switched the decorations off. `false` keeps the plain art.
+		 * Dress for the active season set (#184) when one of the nine mascots is drawn and `setSeason` made a set
+		 * active: Stuffy shows his costume of the set (#283, a larger picture, so the box grows with it), the other
+		 * eight wear its accessory (Santa hat, bunny ears …). Default `true`; nothing changes before `setSeason` is
+		 * called or after the visitor switched the decorations off. `false` keeps the plain art.
 		 */
 		seasonal?: boolean | undefined;
 		/**
 		 * Stand on the stage (#194): paint `--k-bg-stage` behind the art and draw the theme's outline
-		 * (`--k-stage-outline`, `--k-stage-outline-w`; Code: 2px white) around its silhouette, the season
+		 * (`--k-stage-outline`, `--k-stage-outline-w`; Code: 2px white) around its silhouette, costume or season
 		 * accessory included. Default `false`.
 		 */
 		stage?: boolean | undefined;
@@ -66,10 +70,31 @@
 	const path = $derived(name === undefined ? undefined : artPath(name));
 	/** `data-mascot`: the canonical name for a mascot or an alias, the given path otherwise. */
 	const mark = $derived(name === undefined ? undefined : (resolveMascotName(name) ?? name));
-	const grid = $derived(path === undefined ? undefined : CODE_ART[path]);
-	const width = $derived(normaliseScale(cols ?? grid?.cols ?? 0));
-	const height = $derived(normaliseScale(rows ?? grid?.rows ?? 0));
-	const url = $derived(src ?? (base !== undefined && path !== undefined ? artUrl(base, path) : undefined));
+	const plainUrl = $derived(src ?? (base !== undefined && path !== undefined ? artUrl(base, path) : undefined));
+	const shipped = $derived(path === undefined ? undefined : CODE_ART[path]);
+	/** Another picture than the shipped one: its own file with its own grid. Costume and hat are drawn for the shipped one. */
+	const own = $derived(src !== undefined && ((cols ?? shipped?.cols) !== shipped?.cols || (rows ?? shipped?.rows) !== shipped?.rows));
+
+	// The season (#184): one of the nine mascots, a set active and the decorations on. The art comes from the own `base`
+	// first, else from the source given to setSeason.
+	const page = $derived(season());
+	const cast = $derived(name === undefined ? undefined : resolveMascotName(name));
+	const set = $derived(
+		// eslint-disable-next-line @typescript-eslint/no-unnecessary-boolean-literal-compare -- plain-JS callers may pass null, which keeps the default
+		seasonal !== false && !own && cast !== undefined && page.decorations ? page.day?.set : undefined
+	);
+	const artSource = $derived(base ?? page.base);
+
+	// Stuffy's costume (#283) replaces the picture. It has a grid of its own, larger than the plain one, so the box grows with
+	// it and nothing around the mascot is covered; Stuffy stands in the middle of its lower edge. Without a picture to replace,
+	// or when the source has no costume, there is none.
+	const costume = $derived(cast === 'stuffy' && set !== undefined && plainUrl !== undefined ? SEASON_ART[set].outfit : undefined);
+	const costumeUrl = $derived(costume === undefined ? undefined : seasonArtUrl(artSource, costume));
+	const outfit = $derived(costumeUrl === undefined ? undefined : costume);
+
+	const grid = $derived(outfit === undefined ? { cols: cols ?? shipped?.cols ?? 0, rows: rows ?? shipped?.rows ?? 0 } : CODE_ART[outfit]);
+	const width = $derived(normaliseScale(grid.cols));
+	const height = $derived(normaliseScale(grid.rows));
 	const factor = $derived(normaliseScale(scale));
 	const compactFactor = $derived(compactScale === undefined ? factor : normaliseScale(compactScale));
 	// Intrinsic size: reserves the box before any CSS or image arrives (no layout shift).
@@ -77,16 +102,10 @@
 	// eslint-disable-next-line @typescript-eslint/no-unnecessary-boolean-literal-compare -- plain-JS callers may pass null, which keeps the motion
 	const moving = $derived(animated !== false);
 
-	// The season accessory: one of the nine mascots, a set active, decorations on and a URL for the art (own `base`
-	// first, else the one given to setSeason). Placed in art pixels; space above the art is reserved for the part of
-	// it that rises over the head, so it never covers what stands above the mascot.
-	const page = $derived(season());
-	const cast = $derived(name === undefined ? undefined : resolveMascotName(name));
-	const accessory = $derived(
-		// eslint-disable-next-line @typescript-eslint/no-unnecessary-boolean-literal-compare -- plain-JS callers may pass null, which keeps the default
-		seasonal !== false && cast !== undefined && page.day !== undefined && page.decorations ? accessoryBox(cast, page.day.set) : undefined
-	);
-	const accessoryUrl = $derived(accessory === undefined ? undefined : seasonArtUrl(base ?? page.base, accessory.art));
+	// The season accessory, for every mascot without a costume. Placed in art pixels; space above the art is reserved for
+	// the part of it that rises over the head, so it never covers what stands above the mascot.
+	const accessory = $derived(outfit === undefined && set !== undefined && cast !== undefined ? accessoryBox(cast, set) : undefined);
+	const accessoryUrl = $derived(accessory === undefined ? undefined : seasonArtUrl(artSource, accessory.art));
 	const lift = $derived(
 		accessory === undefined || accessoryUrl === undefined ? 0 : Math.max(0, Math.ceil(accessory.bottom + accessory.height - height))
 	);
@@ -133,6 +152,7 @@
 	style:--scale-compact={compactFactor}
 	style:--lift={lift === 0 ? undefined : lift}
 	data-accessory={accessory === undefined || accessoryUrl === undefined ? undefined : accessory.art}
+	data-outfit={outfit}
 	data-stage={stage === true ? '' : undefined}
 >
 	{#if stage === true}
@@ -145,23 +165,21 @@
 </span>
 
 {#snippet pictures()}
-	<!-- Keyed by the accessory, so art and accessory start their bob together and stay in step. -->
-	{#key accessoryUrl}
-		{#if url !== undefined}
-			<img
-				src={url}
-				alt={label ?? ''}
-				aria-hidden={label === undefined ? 'true' : undefined}
-				width={size.width}
-				height={size.height}
-				decoding="async"
-				draggable="false"
-			/>
+	<!-- Keyed by what the season puts on: art and accessory start their bob together and stay in step, and no picture stands
+	     in the box of the next one until that is loaded. The costume has a branch of its own, because hydration keeps the
+	     `src` of an image: a visitor who has switched the decorations off gets another image, not the costume of the server. -->
+	{#key costumeUrl ?? accessoryUrl}
+		{#if costumeUrl !== undefined}
+			{@render picture(costumeUrl)}
+		{:else if plainUrl !== undefined}
+			{@render picture(plainUrl)}
 		{/if}
 		{#if accessory !== undefined && accessoryUrl !== undefined}
+			<!-- svelte-ignore hydration_attribute_changed -->
 			<img
 				class="accessory"
 				src={accessoryUrl}
+				use:seasonSrc={accessoryUrl}
 				alt=""
 				aria-hidden="true"
 				style:--x={accessory.x}
@@ -173,6 +191,20 @@
 			/>
 		{/if}
 	{/key}
+{/snippet}
+
+{#snippet picture(url: string)}
+	<!-- svelte-ignore hydration_attribute_changed -->
+	<img
+		src={url}
+		use:seasonSrc={url}
+		alt={label ?? ''}
+		aria-hidden={label === undefined ? 'true' : undefined}
+		width={size.width}
+		height={size.height}
+		decoding="async"
+		draggable="false"
+	/>
 {/snippet}
 
 <style>
@@ -277,9 +309,9 @@
 		}
 	}
 
-	/* Forced colours: the accessory is season decoration and goes, like the rest of it (SeasonDecor). The
-	   stage turns into Canvas and the art keeps its colours, so the outline takes the system text colour,
-	   which always stands out from Canvas. */
+	/* Forced colours: the accessory is season decoration and goes, like the rest of it (SeasonDecor); a
+	   costume is the picture of the mascot itself and stays. The stage turns into Canvas and the art keeps
+	   its colours, so the outline takes the system text colour, which always stands out from Canvas. */
 	@media (forced-colors: active) {
 		.accessory {
 			display: none;
@@ -294,8 +326,13 @@
 		}
 	}
 
-	/* Print: no panel and no outline (a white border means nothing on paper); the art prints as it is. */
+	/* Print: no panel and no outline (a white border means nothing on paper), and no accessory, which is season decoration; the art
+	   prints as it is. */
 	@media print {
+		.accessory {
+			display: none;
+		}
+
 		.k-mascot[data-stage] {
 			background: none;
 		}

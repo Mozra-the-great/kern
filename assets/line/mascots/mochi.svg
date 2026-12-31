@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="468" height="255" viewBox="16 70 440 240" role="img" aria-label="Mochi the cat"><g class="hl" fill="#fff" stroke="#fff" stroke-width="14.559999999999999" stroke-linecap="round" stroke-linejoin="round"><path d="M30 290H428" fill="none"></path><path d="M340 264C380 266 392 236 384 200a12.5 12.5 0 0 1 24 -7C424 246 404 290 340 290Z"></path><path d="M160 170H308a62 62 0 0 1 62 62V278a12 12 0 0 1 -12 12H132a12 12 0 0 1 -12 -12V210a40 40 0 0 1 40 -40Z"></path><path d="M82 150L90 86L130 124Z"></path><path d="M146 124L180 86L192 150Z"></path><path d="M82 196L48 188" fill="none"></path><path d="M82 206L50 212" fill="none"></path><path d="M192 196L216 190" fill="none"></path><path d="M192 206L214 211" fill="none"></path><path d="M102 120H172a30 30 0 0 1 30 30V188a44 44 0 0 1 -44 44H116a44 44 0 0 1 -44 -44V150a30 30 0 0 1 30 -30Z"></path></g><g fill="#fff" stroke="#18181A" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 290H428" fill="none"></path><path d="M340 264C380 266 392 236 384 200a12.5 12.5 0 0 1 24 -7C424 246 404 290 340 290Z" fill="#FF6B1A"></path><path d="M160 170H308a62 62 0 0 1 62 62V278a12 12 0 0 1 -12 12H132a12 12 0 0 1 -12 -12V210a40 40 0 0 1 40 -40Z"></path><path d="M236 170L246 202L256 170Z" fill="#FF6B1A"></path><path d="M264 170L274 202L284 170Z" fill="#FF6B1A"></path><path d="M292 170L302 202L312 170Z" fill="#FF6B1A"></path><path d="M214 290v-9a14 14 0 0 1 28 0v9" fill="none"></path><path d="M254 290v-9a14 14 0 0 1 28 0v9" fill="none"></path><path d="M82 150L90 86L130 124Z"></path><path d="M146 124L180 86L192 150Z"></path><path d="M82 196L48 188" fill="none"></path><path d="M82 206L50 212" fill="none"></path><path d="M192 196L216 190" fill="none"></path><path d="M192 206L214 211" fill="none"></path><path d="M102 120H172a30 30 0 0 1 30 30V188a44 44 0 0 1 -44 44H116a44 44 0 0 1 -44 -44V150a30 30 0 0 1 30 -30Z"></path><path d="M96 170a12 12 0 0 0 24 0" fill="none"></path><path d="M152 170a12 12 0 0 0 24 0" fill="none"></path><path d="M129 188h14l-7 8Z" fill="#18181A"></path><path d="M136 196v5M136 201q-9 9 -17 2M136 201q9 9 17 2" fill="none"></path></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="443" height="201" viewBox="12 175 443 201" role="img" aria-label="Mochi the cat">
+<g class="hl" fill="#fff" stroke="#fff" stroke-width="14.56" stroke-linecap="round" stroke-linejoin="round">
+<path d="M102.49 361.7A44 44 0 0 1 81 323.89V262A12 12 0 0 1 105 262V322A16 16 0 0 0 121 338H163V360"/>
+<path d="M143 360V190L197 236H299L353 190V360"/>
+<path d="M186 292A12 12 0 0 1 210 292" fill="none"/>
+<path d="M286 292A12 12 0 0 1 310 292" fill="none"/>
+<path d="M216 324H262Q277 324 280 309" fill="none"/>
+<path d="M27 362H441" fill="none"/>
+</g>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#FF6B1A" d="M102.49 361.7A44 44 0 0 1 81 323.89V262A12 12 0 0 1 105 262V322A16 16 0 0 0 121 338H163V360"/>
+<path d="M143 360V190L197 236H299L353 190V360"/>
+<path fill="none" d="M186 292A12 12 0 0 1 210 292"/>
+<path fill="none" d="M286 292A12 12 0 0 1 310 292"/>
+<path fill="none" d="M216 324H262Q277 324 280 309"/>
+<path fill="none" d="M27 362H441"/>
+</g>
+</svg>

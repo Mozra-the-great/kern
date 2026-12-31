@@ -98,14 +98,13 @@ stage itself, that the colours on the art's silhouette (the pixels that touch th
 - **Pop:** the ink outline `#151714` of every mascot is 5.76:1 on `#10a916`. Passes.
 - **Flower:** the motifs are filled shapes without any outline, drawn for the cream the stage is. There is nothing to
   measure; the test fails if an outline is ever added.
-- **Code on `#8b5cf6`:** this **fails for most of the art**. Of the 9 mascots and 42 stickers, 43 have a silhouette
-  colour below 3:1 (the pink of Stuffy 2.32:1 and its red tufts 1.36:1, the blue of many stickers 1.32:1, the purple
-  of `sticker-qr` 1.30:1, the red of `sticker-img-exif` 1.01:1); 8 pass (Mochi, Boo and the stickers drawn with the
-  dark `#2b2b38` frame: cron, lorem, textops, timestamp, useragent, uuid). `sticker-diff` misses by a hair (2.997:1).
-  The colour was not changed for this. The design reference solves it on the consumer side: stickers on the panel
-  get a 2px white outline (`pixel-art-and-mascots.md`; white on `#8b5cf6` is 4.23:1), which the art files do not
-  contain. The test records the 43 pieces and fails in both directions: a new piece that fails, or one that starts
-  to pass, changes the list on purpose. The list is about the bare stage; with `stage` on (below) all 51 pass.
+- **Code on `#8b5cf6`:** on the bare stage this **fails for all of the art**. Each of the 9 mascots and 42 stickers has a
+  silhouette colour below 3:1 (the pink of Stuffy 2.32:1 and its red tufts 1.36:1, the blue edge of many stickers 1.32:1,
+  the lilac hem of the white ghost 2.52:1): the art is drawn for the dark page. The colour was not changed for this. The
+  design reference solves it on the consumer side: stickers on the panel get a 2px white outline
+  (`pixel-art-and-mascots.md`; white on `#8b5cf6` is 4.23:1), which the art files do not contain. The test records the
+  pieces and fails in both directions: a new piece that fails, or one that starts to pass, changes the list on purpose.
+  The list is about the bare stage; with `stage` on (below) all 51 pass.
 
 ### Stage outline (#194)
 
@@ -243,6 +242,7 @@ Flower, Pop and Line.
 | Modal, Toaster close | `--k-close-fg`, `--k-close-hover-bg`, `--k-close-border-w`, `--k-close-stroke` | the app's ghost icon button: `line2` edge (`--k-fg` on hover), ink cross 12 px wide, 2 px stroke |
 | Progress | `--k-progress-track`, `--k-progress-track-border-w` | `line` track without an edge |
 | Toaster | `--k-toaster-width` (includes the offset on both sides), `--k-toast-pad`, `--k-toast-msg-size`, `--k-toast-ok-border`, `--k-toast-warn-border`, `--k-toast-dot` (`display`), `--k-toast-align`, `--k-toast-text-offset`, `--k-toast-close-size`, `--k-toast-close-icon`, `--k-toast-enter-dur` | 420 px of toasts, 8/8/8/16 px, 15 px, green and amber edges, no tone dot, text centred, 48 px dismiss, no entrance animation |
+| Season button of ThemeToggle (#283) | `--k-season-badge-code`, `-pop`, `-line`, `-flower` (`display`: the badge of each style, one is on), `--k-season-badge-size` | the pixel badge, 32 px (16 art pixels, two CSS pixels each) |
 | FileDrop | `--k-filedrop-bg`, `--k-filedrop-pad`, `--k-filedrop-prompt-font`, `-size`, `-weight`, `-transform`, `-tracking`, `--k-filedrop-icon` (`display`), `--k-filedrop-drag-ring`, `--k-filedrop-split-gap`, `--k-filedrop-prompt-basis` | transparent, 24/28 px, mono 14 px sentence case, no icon, no inset ring while dragging, 16 px gap, the button wraps as soon as prompt and button do not fit side by side |
 
 **Textarea (#149)** reads the field tokens of Input and Select (background, font, size, horizontal padding, hover and
@@ -339,9 +339,9 @@ same patterns.
 
 **Season and special-day sets (#184, met).** The reference (`stuff.css`, `s-*` classes on `<html>`, the `deco-*.svg`
 sprites, pages `BQ` and `BW`) is ported as an optional feature that does nothing until the consumer calls
-`setSeason('auto' | 'off' | <set>, { base, date, timeZone, persist })`. No art had to be added or drawn: the 52 files of
-`assets/code/seasonal/` are byte for byte the reference's `deco-*.svg`, and the pop and line outfits and badges were
-already there for all 17 sets. What kern does differently, and why:
+`setSeason('auto' | 'off' | <set>, { base, badges, date, timeZone, persist })`. The 52 `deco-*.svg` of
+`assets/code/seasonal/` have the reference's names; since #283 they are drawn anew, like the badges and costumes of all 17 sets in
+every style. What kern does differently, and why:
 
 - **Pure date rules on calendar dates.** `seasonOn`, `easterSunday`, `carnival`, `adventSunday`, `harvestSunday`,
   `seasonWindows` take a `{ year, month, day }` (or `YYYY-MM-DD`), never an instant, so a rule cannot shift by a time
@@ -358,7 +358,8 @@ already there for all 17 sets. What kern does differently, and why:
 - **Backdrop behind the content:** `position: fixed; z-index: -1; pointer-events: none`, the particles moved with
   `transform` (the reference animates `background-position`, which repaints the page every frame); the larger particle
   layer is 480 px (6 CSS px per art pixel) instead of 530 px, a whole-number scale like all pixel art in kern.
-- **Gone under forced colours and in print**, still under reduced motion. The accessory of the mascots goes with it.
+- **Gone under forced colours and in print**, still under reduced motion. The accessory of the mascots goes with it; Stuffy's costume is
+  the picture of the mascot itself and stays, like all art.
 - **The theme button** is a button next to the light/dark toggle of `ThemeToggle` that opens a non-modal popover (the
   reference uses `<details>` in a fixed corner of the page): a page decides where the toggle sits. The switch is "Show
   decorations" (on by default) instead of a "Hide decorations" checkbox, so the switch is on while the art shows.
@@ -367,9 +368,18 @@ already there for all 17 sets. What kern does differently, and why:
   own kern copy, so an app that never calls it does not load the date rules, the art table, the facts, `Popover` and `Switch`, and an app
   that does has the button in the same render (server and hydration too). Only a season set by another kern copy makes
   the toggle load it as a chunk. The price: an app with `setSeason` and no `ThemeToggle` carries the button as well.
-- **The accessory** sits on the mascot inside `Mascot`, with the reference's placement (`accessoryBox`), and the space
-  above the head that a hat needs is reserved, so it covers nothing above the mascot.
-- The art keeps its fixed colours in every theme (it is drawn for the violet stage of `code`); flower has no season art.
+- **Stuffy has costumes** (#283), the reference has only hats: `outfits/stuffy-<set>` is a picture of its own, up to 24 × 21 art pixels,
+  with Stuffy in the middle of its lower edge. `Mascot` shows it in place of the plain one and its box grows with it, so it covers nothing.
+- **The accessory** sits on the other eight inside `Mascot`, pixel on pixel in the middle of the head (`accessoryBox`, #283; the reference
+  shrinks a hat to 0.45 to 0.8 of its size, which makes its pixels smaller than those of the head), and the space above the head that a
+  hat needs is reserved, so it covers nothing above the mascot.
+- The decoration keeps its fixed colours in every theme (it is drawn for the violet stage of `code`). Flower's season plants
+  (`assets/flower/seasonal/`) are pictures for a page to place itself, `SeasonDecor` does not use them.
+- **The season button shows the badge of the active style** (#283) when `badges` says where the four sets are served; without it the
+  pixel art stands in every theme. It renders one lazy `<img>` per style and the theme turns on its own by token
+  (`--k-season-badge-<style>`), so the right one is there on the server, in a nested theme and in a shadow root, no script has to know the
+  theme, and the hidden ones are never loaded. A theme of your own shows Code's until it sets the tokens. Code's picture takes at least
+  32 px wherever it stands (two CSS pixels for each of its 16), the others `--k-season-badge-size`.
 
 Both are parts of [#181](https://github.com/Mozra-the-great/kern/issues/181), the issue that made kern the
 design source. A token that stuffcloud still defines locally and kern lacks is not on the list: stuffcloud#199 files

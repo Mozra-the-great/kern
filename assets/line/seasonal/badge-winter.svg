@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Winter">
+<g class="hl" fill="#fff" stroke="#fff" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M19.5 49.5L6.5 42M12.6 45.5L6 48.5M44.5 49.5L57.5 42M51.4 45.5L58 48.5" fill="none"/>
+<circle cx="32" cy="46.6" r="13.2"/>
+<circle cx="32" cy="29" r="14.6"/>
+<path d="M19.6 17A13 13 0 0 1 44.4 17Z"/>
+<circle cx="32" cy="7.1" r="3.2"/>
+<path d="M15.5 16.8A2.8 2.8 0 0 1 18.3 14L45.7 14A2.8 2.8 0 0 1 48.5 16.8L48.5 16.8A2.8 2.8 0 0 1 45.7 19.6L18.3 19.6A2.8 2.8 0 0 1 15.5 16.8Z"/>
+<path d="M29.26 31.52A2 2 0 0 1 31.5 29.66L49.73 31.96A2 2 0 0 1 49.72 35.93L31.19 38.12A2 2 0 0 1 28.96 36Z"/>
+</g>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="none" d="M19.5 49.5L6.5 42M12.6 45.5L6 48.5M44.5 49.5L57.5 42M51.4 45.5L58 48.5"/>
+<circle cx="32" cy="46.6" r="13.2"/>
+<circle cx="32" cy="29" r="14.6"/>
+<path fill="#C9BFFF" d="M19.6 17A13 13 0 0 1 44.4 17Z"/>
+<circle cx="32" cy="7.1" r="3.2" fill="#8EE3FF"/>
+<path fill="#C9BFFF" d="M15.5 16.8A2.8 2.8 0 0 1 18.3 14L45.7 14A2.8 2.8 0 0 1 48.5 16.8L48.5 16.8A2.8 2.8 0 0 1 45.7 19.6L18.3 19.6A2.8 2.8 0 0 1 15.5 16.8Z"/>
+<path fill="#FF8A1F" d="M29.26 31.52A2 2 0 0 1 31.5 29.66L49.73 31.96A2 2 0 0 1 49.72 35.93L31.19 38.12A2 2 0 0 1 28.96 36Z"/>
+<path fill="#18181A" stroke="none" d="M23.4 25.4a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0ZM36.8 25.4a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0ZM30.1 49a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0ZM30.1 54.6a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0Z"/>
+</g>
+</svg>

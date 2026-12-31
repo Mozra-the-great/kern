@@ -182,6 +182,16 @@
 	--k-stage-outline: #ffffff;
 	/* the reference's 2px sticker border, the same at every scale */
 	--k-stage-outline-w: 2px;
+	/* the season button shows the pixel badge */
+	--k-season-badge-code: block;
+	/* the badge of another style */
+	--k-season-badge-pop: none;
+	/* the badge of another style */
+	--k-season-badge-line: none;
+	/* the badge of another style */
+	--k-season-badge-flower: none;
+	/* the pixel badges are 16 art pixels wide: two whole CSS pixels each, sharp */
+	--k-season-badge-size: 32px;
 }
 @media (max-width: 760px) {
 	[data-theme^='code'],

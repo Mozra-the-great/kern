@@ -23,7 +23,7 @@
 		class?: string | undefined;
 	}
 
-	let { name, src, base, scale = 4, compactScale, label, stage, class: cls = '' }: Props = $props();
+	let { name, src, base, scale = 3, compactScale, label, stage, class: cls = '' }: Props = $props();
 
 	// A plain-JS caller may pass a name that is not a sticker: nothing is drawn, nothing throws.
 	const known = $derived(isStickerName(name));

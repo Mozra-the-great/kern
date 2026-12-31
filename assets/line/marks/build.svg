@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Page builder">
+<rect class="tile" width="64" height="64" rx="17" fill="#7C5CFF"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7.5 14.5A7 7 0 0 1 14.5 7.5L40.5 7.5A7 7 0 0 1 47.5 14.5L47.5 36.5A7 7 0 0 1 40.5 43.5L14.5 43.5A7 7 0 0 1 7.5 36.5ZM8.25 18.5H46.75"/>
+<circle cx="15" cy="13" r="1.8" fill="#18181A" stroke="none"/>
+<circle cx="21.2" cy="13" r="1.8" fill="#18181A" stroke="none"/>
+<path fill="#FFD43B" d="M23.5 42A2.5 2.5 0 0 1 26 39.5L28.5 39.5L28.5 36.3A1.8 1.8 0 0 1 30.3 34.5L35.7 34.5A1.8 1.8 0 0 1 37.5 36.3L37.5 39.5L42.5 39.5L42.5 36.3A1.8 1.8 0 0 1 44.3 34.5L49.7 34.5A1.8 1.8 0 0 1 51.5 36.3L51.5 39.5L54 39.5A2.5 2.5 0 0 1 56.5 42L56.5 54A2.5 2.5 0 0 1 54 56.5L26 56.5A2.5 2.5 0 0 1 23.5 54Z"/>
+</g>
+</svg>

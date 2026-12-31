@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Expiry">
+<rect class="tile" width="64" height="64" rx="17" fill="#D5E3EA"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M11.5 13A5.5 5.5 0 0 1 17 7.5L43.5 7.5L52.5 16.5L52.5 51A5.5 5.5 0 0 1 47 56.5L17 56.5A5.5 5.5 0 0 1 11.5 51ZM51.75 16.5L45 16.5A1.5 1.5 0 0 1 43.5 15L43.5 8.25"/>
+<path fill="#E5484D" stroke="none" d="M21.75 28A10.99 10.99 0 0 0 28.8 36H35.2A10.99 10.99 0 0 0 42.25 28ZM21.5 49.35A13.53 13.53 0 0 1 42.5 49.35Z"/>
+<path fill="none" d="M21.5 23.4V25.65A10.99 10.99 0 0 0 28.8 36A10.99 10.99 0 0 0 21.5 46.35V48.6M42.5 23.4V25.65A10.99 10.99 0 0 1 35.2 36A10.99 10.99 0 0 1 42.5 46.35V48.6M18.5 22.65H45.5M18.5 49.35H45.5"/>
+</g>
+</svg>

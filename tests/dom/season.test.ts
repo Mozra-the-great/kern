@@ -6,10 +6,13 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ART_STYLES } from '../../src/lib/components/art-styles.js';
+import { CODE_ART } from '../../src/lib/components/code-art.js';
 import Mascot from '../../src/lib/components/Mascot.svelte';
 import SeasonDecor from '../../src/lib/components/SeasonDecor.svelte';
 import ThemeToggle from '../../src/lib/components/ThemeToggle.svelte';
 import { getSeason, resetSeason, setSeason, setSeasonDecorations, sharedSeasonStore } from '../../src/lib/components/season.js';
+import { SEASON_ART } from '../../src/lib/components/seasons.js';
 import { resetStrings, setStrings } from '../../src/lib/components/strings.js';
 import { de } from '../../src/lib/components/strings-de.js';
 import { resetThemeTexts, setThemeTexts } from '../../src/lib/components/theme-texts.js';
@@ -45,6 +48,16 @@ describe('SeasonDecor', () => {
 		await flush();
 		expect(container.querySelectorAll('.layer')).toHaveLength(0);
 		expect(container.querySelector('img.corner')?.getAttribute('src')).toBe(`${BASE}/seasonal/deco-euflag.svg`);
+		expect(container.querySelector('img.corner')?.hasAttribute('data-hangs')).toBe(false);
+		setSeason('halloween', { base: BASE });
+		await flush();
+		expect(container.querySelector('img.corner')?.hasAttribute('data-hangs')).toBe(true); // the spider, on its thread
+		const under = (): string | undefined => container.querySelector<HTMLElement>('img.corner')?.style.getPropertyValue('--under');
+		expect(under()).toBe('');
+		setSeason('advent', { base: BASE });
+		await flush();
+		const { strip } = SEASON_ART.advent;
+		expect(parseInt(under() ?? '', 10)).toBeGreaterThan(CODE_ART['seasonal/deco-garland'].rows * (strip?.scale ?? Infinity)); // the wreath, below the garland
 		setSeason('off');
 		await flush();
 		expect(decor(container)).toBeNull();
@@ -84,6 +97,92 @@ describe('Mascot with a season set', () => {
 		await flush();
 		expect(hat()).toBeNull();
 	});
+
+	it('shows Stuffy in his costume of the set, a picture of its own size, and the plain one again without decorations (#283)', async () => {
+		const { container } = render(Mascot, { name: 'axo', base: BASE, scale: 4 });
+		const box = container.querySelector<HTMLElement>('.k-mascot');
+		if (!box) throw new Error('no mascot');
+		const picture = (): [string | null, number, number] => {
+			const [img, ...more] = container.querySelectorAll('img');
+			expect(more).toHaveLength(0);
+			return [img?.getAttribute('src') ?? null, img?.width ?? 0, img?.height ?? 0];
+		};
+		const own = CODE_ART['mascots/axo'];
+		const plain = [`${BASE}/mascots/axo.svg`, own.cols * 4, own.rows * 4];
+		expect(picture()).toEqual(plain);
+		expect(box.dataset['outfit']).toBeUndefined();
+		for (const set of ['christmas', 'humanRightsDay'] as const) {
+			setSeason(set, { base: '/somewhere-else' });
+			await flush();
+			const { cols, rows } = CODE_ART[SEASON_ART[set].outfit];
+			expect(picture(), set).toEqual([`${BASE}/${SEASON_ART[set].outfit}.svg`, cols * 4, rows * 4]);
+			expect(box.dataset['outfit']).toBe(SEASON_ART[set].outfit);
+			expect(box.dataset['mascot']).toBe('stuffy');
+			expect([box.style.getPropertyValue('--cols'), box.style.getPropertyValue('--rows')]).toEqual([String(cols), String(rows)]);
+			expect(box.style.getPropertyValue('--lift')).toBe('');
+		}
+		setSeasonDecorations(false);
+		await flush();
+		expect(picture()).toEqual(plain);
+		expect(box.dataset['outfit']).toBeUndefined();
+	});
+
+	it('takes the costume from the source of setSeason, and the hat where the source has no costume', async () => {
+		setSeason('easter', { base: (path: string) => `/hashed/${path}.svg` });
+		const { container } = render(Mascot, { name: 'stuffy', src: '/hashed/axo.svg' });
+		const sources = (): (string | null)[] => [...container.querySelectorAll('img')].map((img) => img.getAttribute('src'));
+		expect(sources()).toEqual(['/hashed/outfits/stuffy-easter.svg']);
+		setSeason('easter', { base: (path: string) => (path.startsWith('seasonal/') ? `/old/${path}.svg` : undefined) });
+		await flush();
+		expect(sources()).toEqual(['/hashed/axo.svg', '/old/seasonal/deco-bunnyears.svg']);
+	});
+
+	it('gives every costume an image of its own, so the old picture never stands in the new box, and keeps the image otherwise', async () => {
+		const { container, rerender } = render(Mascot, { name: 'stuffy', src: '/one.svg', base: BASE });
+		const image = (): HTMLImageElement | null => container.querySelector('img');
+		const plain = image();
+		await rerender({ src: '/two.svg' });
+		expect(image()).toBe(plain); // no season involved: the same image shows the other file
+		expect(plain?.getAttribute('src')).toBe('/two.svg');
+		const seen = new Set([plain]);
+		for (const change of [
+			() => setSeason('advent', { base: BASE }),
+			() => setSeason('christmas', { base: BASE }),
+			() => setSeasonDecorations(false),
+			() => setSeasonDecorations(true)
+		]) {
+			change();
+			await flush();
+			expect(container.querySelectorAll('img')).toHaveLength(1);
+			expect(seen.has(image())).toBe(false);
+			seen.add(image());
+		}
+	});
+
+	it('leaves a picture of your own under the name of a mascot alone: no costume, no hat', async () => {
+		setSeason('christmas', { base: BASE });
+		for (const name of ['stuffy', 'mochi'] as const) {
+			const { container } = render(Mascot, { name, src: `/pop/${name}.svg`, cols: 160, rows: 120, scale: 1 });
+			const [img, ...more] = container.querySelectorAll('img');
+			expect(more).toHaveLength(0);
+			expect([img?.getAttribute('src'), img?.width, img?.height]).toEqual([`/pop/${name}.svg`, 160, 120]);
+			expect(container.querySelector<HTMLElement>('.k-mascot')?.style.getPropertyValue('--lift')).toBe('');
+		}
+		// The shipped picture from a bundler, with its size written out, is still the shipped one.
+		const { cols, rows } = CODE_ART['mascots/axo'];
+		const { container } = render(Mascot, { name: 'stuffy', src: '/hashed/axo.svg', cols, rows });
+		expect(container.querySelector('img')?.getAttribute('src')).toBe(`${BASE}/${SEASON_ART.christmas.outfit}.svg`);
+	});
+
+	it('dresses nobody who has no picture, and ignores the size given for the plain picture', () => {
+		setSeason('pride', { base: BASE });
+		const nobody = render(Mascot, { name: 'stuffy' });
+		expect(nobody.container.querySelectorAll('img[src*="outfits"]')).toHaveLength(0);
+		const { container } = render(Mascot, { name: 'stuffy', base: BASE, cols: 16, rows: 11, scale: 2 });
+		const { cols, rows } = CODE_ART[SEASON_ART.pride.outfit];
+		const img = container.querySelector('img');
+		expect([img?.width, img?.height]).toEqual([cols * 2, rows * 2]);
+	});
 });
 
 describe('ThemeToggle with a season set', () => {
@@ -105,7 +204,7 @@ describe('ThemeToggle with a season set', () => {
 		render(ThemeToggle, { ondecorations });
 		const trigger = screen.getByRole('button', { name: 'Advent (season)' });
 		expect(trigger.getAttribute('aria-expanded')).toBe('false');
-		expect(trigger.querySelector('img')?.getAttribute('src')).toBe(`${BASE}/seasonal/deco-advent-3.svg`);
+		expect(trigger.querySelector('img')?.getAttribute('src')).toBe(`${BASE}/seasonal/badge-advent-3.svg`);
 		await user.click(trigger);
 		const dialog = screen.getByRole('dialog', { name: 'Advent (season)' });
 		expect([...dialog.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
@@ -126,6 +225,20 @@ describe('ThemeToggle with a season set', () => {
 		await user.keyboard('{Escape}');
 		expect(screen.queryByRole('dialog')).toBeNull();
 		expect(document.activeElement).toBe(trigger);
+	});
+
+	it('swaps the badges of all styles when the set or the source changes', async () => {
+		setSeason('easter', { base: BASE });
+		render(ThemeToggle, {});
+		const icons = (): [string | undefined, string | null][] =>
+			[...document.querySelectorAll<HTMLImageElement>('img.season-icon')].map((img) => [img.dataset['style'], img.getAttribute('src')]);
+		expect(icons()).toEqual([['any', `${BASE}/${SEASON_ART.easter.icon}.svg`]]);
+		setSeason('easter', { base: BASE, badges: '/assets' });
+		await flush();
+		expect(icons()).toEqual(ART_STYLES.map((style) => [style, `/assets/${style}/seasonal/badge-easter.svg`]));
+		setSeason('stNicholas', { base: BASE, badges: '/assets/' });
+		await flush();
+		expect(icons()).toEqual(ART_STYLES.map((style) => [style, `/assets/${style}/seasonal/badge-st-nicholas.svg`]));
 	});
 
 	it('names the set and fills the facts in the chosen language', async () => {

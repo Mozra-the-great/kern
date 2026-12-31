@@ -19,7 +19,7 @@
 	 * @prop name The sticker (qr, pdf-merge, json, ...); the 42 names of STICKER_NAMES.
 	 * @prop src URL of the SVG file (same origin); wins over base.
 	 * @prop base URL where the assets/code/ folder is served; with name it gives the file URL.
-	 * @prop scale Whole CSS pixels per art pixel (default 4).
+	 * @prop scale Whole CSS pixels per art pixel (default 3: 48 px).
 	 * @prop compactScale Scale at max-width 760px; defaults to scale.
 	 * @prop label Text alternative; without it the sticker is decorative (alt="", aria-hidden).
 	 * @prop stage The sticker stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette.

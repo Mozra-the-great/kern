@@ -7,15 +7,14 @@ import { readFileSync } from 'node:fs';
 /** Number of art pixels per colour. */
 export type ColourCount = ReadonlyMap<string, number>;
 
+/** The pixels of a piece of Code art, row by row: the colour of each (`#rrggbb`, lower case), `null` where it is empty. */
+export type PixelGrid = readonly (readonly (string | null)[])[];
+
 /**
- * The colours of the pixels on the silhouette of Code pixel art: every art pixel that has a side
- * on the outside of the art or on a transparent pixel. Those are the pixels that meet the stage,
- * so they are the "outline" of a piece that has no drawn outline of its own.
- *
- * Code art is a grid of `<path fill="#rrggbb" d="Mx yhWvHh-Wz…">` squares (assets/README.md,
- * "code"); anything else in the file is a mistake that `npm run assets:check` reports first.
+ * Reads Code pixel art back into its pixels. Code art is a grid of `<path fill="#rrggbb" d="Mx yhWvHh-Wz…">` squares
+ * (assets/README.md, "code"); anything else in the file is a mistake that `npm run assets:check` reports first.
  */
-export function pixelSilhouette(svg: string): ColourCount {
+export function pixelGrid(svg: string): PixelGrid {
 	const box = /viewBox="0 0 (\d+) (\d+)"/.exec(svg);
 	if (!box) throw new Error('No integer viewBox "0 0 W H"');
 	const cols = Number(box[1]);
@@ -28,6 +27,16 @@ export function pixelSilhouette(svg: string): ColourCount {
 			for (let row = y; row < y + h; row++) for (let col = x; col < x + w; col++) grid[row][col] = fill;
 		}
 	}
+	return grid;
+}
+
+/**
+ * The colours of the pixels on the silhouette of Code pixel art: every art pixel that has a side
+ * on the outside of the art or on a transparent pixel. Those are the pixels that meet the stage,
+ * so they are the "outline" of a piece that has no drawn outline of its own.
+ */
+export function pixelSilhouette(svg: string): ColourCount {
+	const grid = pixelGrid(svg);
 	const edge = new Map<string, number>();
 	const sides: readonly (readonly [number, number])[] = [
 		[1, 0],
@@ -35,14 +44,13 @@ export function pixelSilhouette(svg: string): ColourCount {
 		[0, 1],
 		[0, -1]
 	];
-	for (let row = 0; row < rows; row++) {
-		for (let col = 0; col < cols; col++) {
-			const fill = grid[row][col];
-			if (fill === null) continue;
+	grid.forEach((line, row) => {
+		line.forEach((fill, col) => {
+			if (fill === null) return;
 			const open = sides.some(([dx, dy]) => grid[row + dy]?.[col + dx] == null);
 			if (open) edge.set(fill, (edge.get(fill) ?? 0) + 1);
-		}
-	}
+		});
+	});
 	return edge;
 }
 

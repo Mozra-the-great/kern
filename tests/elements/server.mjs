@@ -1,5 +1,5 @@
 // Minimal static server for the element tests: serves the built dist-elements/ and
-// dist/themes/, the Code art (assets/code/, for the season page) plus the test pages. Started and stopped by Playwright (webServer).
+// dist/themes/, the brand art (assets/, for the season page) plus the test pages. Started and stopped by Playwright (webServer).
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
@@ -8,8 +8,8 @@ const root = resolve(import.meta.dirname, '../..');
 const allowed = [
 	'dist-elements',
 	join('dist', 'themes'),
-	// the Code art for the season page (season.html, #184)
-	join('assets', 'code'),
+	// the art of all brands for the season page (season.html, #184, #283)
+	'assets',
 	join('tests', 'elements', 'pages'),
 	join('tests', 'fixtures', 'react-app', 'dist')
 ].map((p) => join(root, p) + sep);

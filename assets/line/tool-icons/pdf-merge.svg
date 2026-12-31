@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Merge PDFs">
+<rect class="tile" width="64" height="64" rx="17" fill="#F0C4A8"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9.5 19A4.5 4.5 0 0 1 14 14.5L20 14.5L28.5 23L28.5 41A4.5 4.5 0 0 1 24 45.5L14 45.5A4.5 4.5 0 0 1 9.5 41ZM27.75 23L21.5 23A1.5 1.5 0 0 1 20 21.5L20 15.25"/>
+<path d="M35.5 19A4.5 4.5 0 0 1 40 14.5L46 14.5L54.5 23L54.5 41A4.5 4.5 0 0 1 50 45.5L40 45.5A4.5 4.5 0 0 1 35.5 41ZM53.75 23L47.5 23A1.5 1.5 0 0 1 46 21.5L46 15.25"/>
+<circle cx="32" cy="43" r="8"/>
+<path fill="none" d="M28.4 43H35.6M32 39.4V46.6"/>
+</g>
+</svg>

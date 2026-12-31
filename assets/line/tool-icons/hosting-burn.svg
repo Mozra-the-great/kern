@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Burn after reading">
+<rect class="tile" width="64" height="64" rx="17" fill="#D5E3EA"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#E5484D" d="M23.6 22.6A21.6 21.6 0 0 1 32.6 7A13.2 13.2 0 0 0 37.04 16.36A6 6 0 0 0 38.96 14.2A15.6 15.6 0 0 1 40.4 22.6A8.4 8.4 0 1 1 23.6 22.6Z"/>
+<path d="M12.5 35.5A7 7 0 0 1 19.5 28.5L44.5 28.5A7 7 0 0 1 51.5 35.5L51.5 47.5A7 7 0 0 1 44.5 54.5L19.5 54.5A7 7 0 0 1 12.5 47.5ZM48.81 30.97L32 42L15.19 30.97"/>
+</g>
+</svg>

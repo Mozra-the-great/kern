@@ -15,6 +15,9 @@
 
 	const files = import.meta.glob<string>('../../../assets/code/*/*.svg', { eager: true, query: '?url', import: 'default' });
 	const art = (path: string): string | undefined => files[`../../../assets/code/${path}.svg`];
+	/** The badges of all four styles (#283): the season button shows the one of the active theme. */
+	const badgeFiles = import.meta.glob<string>('../../../assets/*/seasonal/badge-*.svg', { eager: true, query: '?url', import: 'default' });
+	const badges = (path: string): string | undefined => badgeFiles[`../../../assets/${path}.svg`];
 
 	const today = new Date();
 	const iso = (d: Date): string =>
@@ -31,7 +34,7 @@
 	const byDate = $derived(seasonOn(day));
 
 	$effect(() => {
-		setSeason(choice as SeasonChoice, { base: art, date: day, persist: 'kern-demo-season' });
+		setSeason(choice as SeasonChoice, { base: art, badges, date: day, persist: 'kern-demo-season' });
 	});
 	// Leaving the demo page (hot reload) turns the sets off again.
 	$effect(() => () => setSeason('off'));
@@ -43,8 +46,9 @@
 	<h2>Saison- und Sondertag-Sets</h2>
 	<p class="lead">
 		17 Sets vom Winter bis Weihnachten, optional: <code>setSeason('auto')</code> wählt das Set des Tages (bewegliche Tage wie Ostern und
-		Karneval werden berechnet), <code>setSeason('christmas')</code> fest ein Set, <code>'off'</code> keins. Ohne den Aufruf passiert nichts. Die
-		Deko liegt hinter dem Inhalt, nimmt keinen Fokus, steht bei reduzierter Bewegung still und verschwindet bei erzwungenen Farben.
+		Karneval werden berechnet), <code>setSeason('christmas')</code> fest ein Set, <code>'off'</code> keins. Ohne den Aufruf passiert nichts.
+		Die Deko liegt hinter dem Inhalt, nimmt keinen Fokus, steht bei reduzierter Bewegung still und verschwindet bei erzwungenen Farben. Der
+		Saison-Knopf zeigt mit <code>badges</code> das Abzeichen des aktiven Stils.
 	</p>
 	<div class="controls">
 		<Select label="Set" {options} bind:value={() => choice, (v) => (choice = v ?? 'off')} />

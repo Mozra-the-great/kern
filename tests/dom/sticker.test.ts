@@ -84,14 +84,14 @@ describe('Sticker markup', () => {
 		expect(sticker(container).style.getPropertyValue('--rows')).toBe(String(rows));
 	});
 
-	it('cuts fractional and invalid scales to whole pixels, default 4', () => {
+	it('cuts fractional and invalid scales to whole pixels, default 3', () => {
 		const { cols } = stickerGrid('mac');
 		const fractional = render(Sticker, { name: 'mac', base: BASE, scale: 3.8 });
 		expect(image(fractional.container).getAttribute('width')).toBe(String(cols * 3));
 		const invalid = render(Sticker, { name: 'mac', base: BASE, scale: Number.NaN });
 		expect(sticker(invalid.container).style.getPropertyValue('--scale')).toBe('1');
 		const defaults = render(Sticker, { name: 'mac', base: BASE });
-		expect(sticker(defaults.container).style.getPropertyValue('--scale')).toBe('4');
+		expect(sticker(defaults.container).style.getPropertyValue('--scale')).toBe('3');
 	});
 
 	it('uses the same scale on phones unless a compact scale is given (also whole)', () => {

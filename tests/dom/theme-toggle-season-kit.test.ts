@@ -80,7 +80,7 @@ describe('ThemeToggle when another kern copy sets the season', () => {
 		const control = container.querySelector('button[aria-pressed]');
 		foreignSeason('advent');
 		const trigger = await screen.findByRole('button', { name: 'Advent (Saison)' });
-		expect(trigger.querySelector('img')?.getAttribute('src')).toBe('/assets/code/seasonal/deco-advent-3.svg');
+		expect(trigger.querySelector('img')?.getAttribute('src')).toBe('/assets/code/seasonal/badge-advent-3.svg');
 		// The theme control keeps its element (and the focus) when the button arrives.
 		expect(container.querySelector('button[aria-pressed]')).toBe(control);
 		await user.click(trigger);

@@ -1,13 +1,9 @@
 // Drift check of the shipped brand artwork (#56, #84).
 //
-// Every brand under assets/<brand>/<group>/ has a checked-in manifest.json that lists each file with
-// its size and sha256: the contract with the art's source. The Code pixel art (called stuffcloud before the rename) is drawn in the
-// stuffcloud repository (docs/design/prototypes, a frozen reference since #181; generated from ASCII sources by
-// docs/design/tools/mascots.py and stickers.py) and its manifest also records the pixel grid; the
-// pop, line and flower art is vector art from their design-system artifacts and moodboards (plus the
-// flower banner, drawn for kern in #110 because its source is a raster picture with text), and its
-// manifest records the SVG viewBox. CI cannot reach any of these sources, so the manifests are the
-// contract.
+// Every brand under assets/<brand>/<group>/ has a checked-in manifest.json that lists each file with its size and
+// sha256, the pixel grid for the Code pixel art and the SVG viewBox for the vector art of pop, line and flower, so that
+// no file changes by accident. Almost all of the art is drawn for kern (#110, #283, docs/artwork.md) and the file in
+// assets/ is its source; the rest comes from design-system artifacts CI cannot reach (assets/README.md).
 //
 // Usage:
 //   node scripts/ci/assets-drift.mjs                    check every brand against its manifest, the
@@ -15,13 +11,10 @@
 //                                                       (CI, `checks` job)
 //   node scripts/ci/assets-drift.mjs --write            rewrite the manifests and the catalogue
 //                                                       (src/lib/components/code-art.ts) from the tree
-//   node scripts/ci/assets-drift.mjs --against <dir>    also compare the Code art's names and bytes with a
-//                                                       stuffcloud checkout's docs/design/prototypes folder
-//                                                       (usable from stuffcloud's CI with a kern checkout)
 // Exit code 1 on any drift: a missing, extra or changed file, a missing viewBox or an unsafe SVG.
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { basename, join, relative, resolve } from 'node:path';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '../..');
 const assetsDir = join(root, 'assets');
@@ -29,20 +22,19 @@ const catalogueFile = join(root, 'src', 'lib', 'components', 'code-art.ts');
 
 /** The brands and where their art comes from (the `source` line of each manifest). */
 const BRANDS = {
-	code: { source: 'Mozra-the-great/stuffcloud docs/design/prototypes', pixel: true },
+	code: { source: 'drawn for kern (#283, docs/artwork.md, docs/small-pictures.md)', pixel: true },
 	pop: {
 		source:
-			'claude.ai artifacts "Pop-Designsystem" (logo, mascots, outfits, accessories, tool icons) and "stuffcloud Design Explorations (ENTE Trys)", page Pop (seasonal)',
+			'drawn for kern (#283, docs/artwork.md, docs/small-pictures.md); from a claude.ai artifact: logo and the figures that mascots/ refines ("Pop-Designsystem")',
 		pixel: false
 	},
 	line: {
-		source:
-			'claude.ai artifacts "Line-Designsystem" (logo, mascots, outfits, tool icons) and the stuffcloud Line design canvas (seasonal, illustrations)',
+		source: 'drawn for kern (#283, docs/artwork.md, docs/small-pictures.md); from a claude.ai artifact: logo ("Line-Designsystem")',
 		pixel: false
 	},
 	flower: {
 		source:
-			'claude.ai artifacts "Flower-Designs" and "Mozra Botanik-Bausteine" (identical files: blossoms, leaves, trees); banners/ is drawn for kern after the Flower banner (#110)',
+			'drawn for kern (#110, #283, docs/artwork.md, docs/small-pictures.md); from claude.ai artifacts: 46 of blossoms, leaves and trees ("Flower-Designs" and "Mozra Botanik-Bausteine", identical files)',
 		pixel: false
 	}
 };
@@ -62,12 +54,6 @@ const UNSAFE = [
 
 const args = process.argv.slice(2);
 const write = args.includes('--write');
-const againstAt = args.indexOf('--against');
-const against = againstAt === -1 ? undefined : args[againstAt + 1];
-if (againstAt !== -1 && (against === undefined || against.startsWith('--'))) {
-	console.error('--against needs the path of a stuffcloud docs/design/prototypes folder');
-	process.exit(2);
-}
 
 /** Every file under a brand folder except the manifest itself, as posix paths relative to it. */
 function listTree(dir, prefix = '') {
@@ -241,34 +227,6 @@ if (write && problems.length > 0) {
 	for (const key of named) {
 		if (!keys.has(key)) problems.push(`mascot cast: MASCOT_SOURCES names ${key}, which has no SVG`);
 		if (named.indexOf(key) !== named.lastIndexOf(key)) problems.push(`mascot cast: ${key} is named twice in MASCOT_SOURCES`);
-	}
-}
-
-// 3. Optional: Code art names and bytes against a stuffcloud prototypes folder (flat, *.svg).
-if (against !== undefined) {
-	const files = described.code ?? {};
-	const dir = resolve(against);
-	if (!existsSync(dir) || !statSync(dir).isDirectory()) {
-		problems.push(`--against: ${dir} is not a directory`);
-	} else {
-		const theirs = new Map(
-			readdirSync(dir)
-				.filter((f) => f.endsWith('.svg'))
-				.map((f) => [f, join(dir, f)])
-		);
-		const ours = new Map();
-		for (const rel of Object.keys(files).filter((r) => r.endsWith('.svg'))) {
-			const name = basename(rel);
-			if (ours.has(name)) problems.push(`stuffcloud: ${name} exists twice in kern (${ours.get(name)}, ${rel})`);
-			ours.set(name, rel);
-		}
-		for (const [name, path] of theirs) {
-			const rel = ours.get(name);
-			if (!rel) problems.push(`stuffcloud: ${name} is not shipped by kern (copy it into the right assets/code/<group>/)`);
-			else if (sha256(readFileSync(path)) !== files[rel].sha256) problems.push(`stuffcloud: ${name} differs from kern's ${rel}`);
-		}
-		for (const [name, rel] of ours) if (!theirs.has(name)) problems.push(`stuffcloud: kern's ${rel} does not exist in ${dir}`);
-		if (problems.length === 0) console.log(`Same ${theirs.size} SVG files (names and bytes) as ${dir}.`);
 	}
 }
 

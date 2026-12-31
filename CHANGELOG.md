@@ -23,6 +23,94 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- 40 Flower motifs (#283): 13 blossoms (wild rose, hibiscus, garden rose, magnolia, cherry, camellia, chestnut, hydrangea, lily of the
+  valley, cosmos, knapweed, iris, bleeding heart), 13 leaves, twigs and grasses, eight trees (cherry in bloom, Japanese maple, weeping
+  willow, birch, lemon tree, linden, oak, stone pine), the banner `banners/garden-bed.svg` and, new, `flower/ornaments/` with pieces for whole
+  pages: `wreath`, `corner`, `divider`, `meadow` (repeats sideways without a seam) and `jug`.
+- Flower's first season art (#283), `flower/seasonal/` with 26 files, at least one for each of the 17 sets: `clover-pot` (New Year), `snowdrops`,
+  `winter-tree`, `heart-wreath` (Valentine), `carnival-posy`, `mimosa` (Women's Day), `nest` and `daffodils` (Easter), `seedling` (Earth Day),
+  `star-ring` (Europe Day), `many-flowers` (Pride), `conker-twig`, `toadstools`, `harvest`, `two-trunks` (German Unity Day), `pumpkin-lantern`
+  (Halloween), `advent-wreath-1` to `-4`, `nicholas-boot`, `olive-twig` (Human Rights Day), `fir-twig`, `christmas-tree` and the garlands
+  `garland-autumn` and `garland-christmas` (repeat sideways without a seam). With the small pictures below `assets/flower/` now has 190
+  files; the 47 earlier ones are unchanged.
+- `docs/artwork.md` (#283): how the art of the four styles is drawn (rules, colours, frames), what each outfit shows, and on which grounds a
+  Flower motif is weak. `scripts/line-rim.mjs` writes the white rim of a Line figure.
+- `setSeason('auto', { base, badges })` (#283): `badges` says where the `assets/` folder is served (a URL, or a function from
+  `pop/seasonal/badge-easter` to a URL), and the season button of `ThemeToggle` shows the badge of the active style instead of Code's pixel art in
+  every theme. It follows a theme change by CSS alone, is right in the server markup, and only the visible badge is loaded. Without `badges`
+  nothing changes. `seasonBadgePath(day, style)` names the file (Advent with one more candle each Sunday), `SeasonBadgeSource` is the type,
+  `getSeason().badges` the current source, `seasonVectorArt()` has `lineBadge` and `flowerBadge` too. New theme tokens:
+  `--k-season-badge-code`, `-pop`, `-line`, `-flower` (`display`) and `--k-season-badge-size`; a theme of your own shows Code's until it sets them.
+- `toolIconPath(name, style)` and `areaIconPath(area, style)` (#283) name the picture of a tool or an area in each style (`ART_STYLES`, `TOOL_AREAS`), so an
+  app that follows the theme needs no table of its own: `toolIconPath('img-crop', 'pop')` is `pop/tool-icons/images-crop`.
+- Stuffy's costumes in Code (#283): `code/outfits/stuffy-<set>.svg`, one for each of the 17 sets, up to 24 × 21 art pixels. With an active
+  set `Mascot` and `<k-mascot>` show Stuffy in his costume instead of the plain figure with a hat (`data-outfit` names the file); the other
+  eight keep the hats. `SEASON_ART[set].outfit` is the path.
+- The same 77 small pictures in every style (#283): 42 tools, nine areas, six marks (`build`, `tmpl`, `dice`, `folder`, `mail`, `lock`), 17 season
+  badges and `badge-advent-1` to `-3` for the first three Sundays of Advent. New are Line's and Flower's tool icons and badges, 11 of Pop's tool icons,
+  the area pictures of Pop, Flower and Code (`code/marks/pdf`, `images`, `convert` …) and Line's `time`, the marks outside Code and Code's
+  pixel badges.
+- `scripts/pixel-art.mjs` (#283) turns a pixel picture of `assets/code/` into rows of characters and back, so it can be edited as text.
+- `docs/small-pictures.md` (#283): what each of the 77 small pictures stands for, how a new one is tested on people who do not know it, and how
+  each style draws them.
+
+### Changed
+- **BREAKING:** the 42 tool stickers of Code are 16 × 16 art pixels each (#283; before 7 to 12 wide and 4 to 12 high, each with a size of its own).
+  The default `scale` of `Sticker` and `<k-sticker>` is 3 instead of 4, so a sticker is 48 px, about as large as before; with a `scale` of your own
+  it grows, take one step less. `stickerGrid(name)` still gives the size.
+- **BREAKING:** Stuffy in season takes more room (#283): the box of `Mascot` has the size of the costume (up to 24 × 21 instead of 18 × 12 art
+  pixels, before up to 16 × 15 with a hat). Check the places where he stands at a fixed size, use a smaller `scale` there, or keep the plain
+  figure with `seasonal={false}`.
+- **BREAKING:** the hats of the other eight have the pixels of the figure (#283; before 0.45 to 0.8 of it), so they are larger and lie on the
+  same grid at every scale. `SeasonAccessory` has `sink` (how many rows of the head the piece covers) and `on` (another `sink` for single
+  mascots) instead of `lift`, `MASCOT_HEADS` has all nine with `top` and `middle` instead of `top` and `scale`. `accessoryBox()` is the same
+  call and returns whole numbers.
+- **BREAKING:** the season button shows the badge of the set (`seasonal/badge-<set>`, in Advent `badge-advent-1` to `-3`, then
+  `badge-advent`) instead of the hat (#283): `seasonArtOf(day).icon` and `SEASON_ART[set].icon` have the new paths. A `base` folder needs the
+  new files of `assets/code/`; a `base` function has to return their URLs, and those of `outfits/`, otherwise the button has no picture and
+  Stuffy wears the hat.
+- The 52 season decorations of Code are drawn anew (#283), larger and easier to recognise. The strips of `SeasonDecor` are 45 px high (before
+  25 to 40; the two lines of Pride and Unity Day stay at 12) and repeat after 240 to 480 px (before 80 to 180), so there is more to look at.
+  43 of the `seasonal/deco-*` files have another grid: a page that places one itself takes `cols` and `rows` from `CODE_ART` instead of fixed
+  numbers.
+- Halloween's spider hangs from the upper edge of the page on the end side (#283; before at the start side, 64 px down, where it hid behind
+  a mascot). `SeasonCorner.hangs` marks a piece that does. Behind a page every other corner piece starts below the strip under the header
+  of its set, so the wreath of Advent does not touch the lights of the garland; in a `contained` box nothing moves.
+- **BREAKING:** the marks of Code are 16 × 16 art pixels each (#283; before 7 to 12 wide and 7 to 11 high: `build`, `conv`, `dice`, `doc`, `folder`,
+  `globe`, `letter`, `lock`, `mtn`, `tmpl`; `qr` keeps its 25 × 25). `<Mascot name="marks/folder" scale={4}>` is 64 × 64 px now, before 40 × 28: take
+  a smaller `scale`. An `<img>` with `width` and `height` needs two equal sides.
+- Code's stickers and marks and Line's area tiles are drawn anew (#283). The file names are the same.
+  `line/tool-icons/dev-extras` is the older name of `dev`, `code/marks/doc`, `mtn`, `conv`, `globe` and `letter` those of `pdf`, `images`,
+  `convert`, `network` and `text`; `code/marks/qr` now scans.
+- **BREAKING:** the mascots of Code are refined (#283): the same nine figures in the same poses, drawn with more care. They need a little more
+  room, so the box of `Mascot` is one or two art pixels larger at the same `scale` (Stuffy is 18 × 12 instead of 16 × 11). Only Bun and Boo are
+  narrower (10 instead of 12 columns): they are drawn as wide as before, but the empty column on each side is gone. If you set a width instead
+  of a `scale`, take the columns from `MASCOT_SOURCES`.
+- Pop's art is drawn with more care (#283). The nine mascots are the same figures in the same poses; Stuffy waves a little lower, so that all
+  three gills of that side sit on the head, above the arm. Stuffy's 18 outfits, the five accessories, the 31 tool icons, the 17 badges, the
+  Advent wreaths and the small tree are drawn anew. File names are the same, and so are the frames of the mascots, outfits, accessories and
+  tool icons. The badges are 40 × 40 (before 20 × 20, same shape). **New ratio:** the wreaths are 160 × 120 (before 84 × 58) and the tree is
+  120 × 160 (before 52 × 78): if you set `width` and `height`, take them from the `viewBox` again. Check an `alt` text that describes a picture.
+- `scripts/ci/assets-drift.mjs` (#283) has no `--against <dir>` any more: Code's art is drawn in kern, so there is no other folder it has to match.
+- The nine Line mascots, Stuffy's 17 Line outfits and the six Line illustrations are drawn anew (#283): every figure is one box with a
+  species mark, everybody looks at you, and in the illustrations each figure has a job (Cumulo carries the website, Bun is a block of the
+  page). File names, `aria-label`s and the frames of the outfits and the illustrations are the same, so `seasonVectorArt()` needs no change.
+  Check an `alt` text that describes a picture (`docs/artwork.md` says what each one shows). The frames of the mascots other than
+  Stuffy are new (cut to the drawing, all at one scale): if you set `width` and `height`, take the ratio from the `viewBox` again (Cumulo
+  was 400 × 300 and is 323 × 271).
+- Line's four Advent wreaths and its two header garlands are drawn anew too (#283): a green ring with a bow, whose candles are shorter the
+  longer they have burned, and strings with things to look at instead of plain shapes. File names and frames are the same (160 × 120 and
+  1200 × 88).
+
+### Fixed
+- Season pictures after hydration (#283): the hats of the mascots, the corner piece of `SeasonDecor` and the badge of the season button are
+  those of the browser's season. Svelte keeps the `src` of the server, so a page that was rendered on another day (prerendered, or from a cache)
+  kept the picture of that day.
+- `Mascot`: a picture of your own under the name of a mascot (`src` with `cols` or `rows` that are not those of the shipped one) is left alone
+  when a season is active (#283); it got a hat that is placed for the shipped figure.
+- The hats of the mascots are gone in print, like the rest of the season decoration (#283).
+
 ## [0.21.0] - 2026-12-30
 
 ### Added

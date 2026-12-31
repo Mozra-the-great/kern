@@ -1,7 +1,7 @@
 /**
  * Server-rendered markup of the season sets (svelte/server, #184): nothing before setSeason, the parts of every
  * set in the first paint (decorative, nothing focusable, strips on their own edge), the theme button's season
- * trigger, and the mascots' accessory with the space reserved above the art.
+ * trigger, Stuffy in his costume, and the other mascots' accessory with the space reserved above the art.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import Mascot from '../../src/lib/components/Mascot.svelte';
@@ -9,7 +9,9 @@ import Popover from '../../src/lib/components/Popover.svelte';
 import SeasonDecor from '../../src/lib/components/SeasonDecor.svelte';
 import ThemeToggle from '../../src/lib/components/ThemeToggle.svelte';
 import { resetSeason, setSeason, setSeasonDecorations } from '../../src/lib/components/season.js';
-import { SEASON_ART, SEASON_SETS } from '../../src/lib/components/seasons.js';
+import { CODE_ART } from '../../src/lib/components/code-art.js';
+import { artPath, MASCOT_NAMES, MASCOT_SOURCES } from '../../src/lib/components/mascots.js';
+import { accessoryBox, SEASON_ART, SEASON_SETS } from '../../src/lib/components/seasons.js';
 import { html, one, snippet, tags, text } from './html.js';
 
 const BASE = '/assets/code';
@@ -62,7 +64,8 @@ describe('season art on the server', () => {
 		const img = one(html(SeasonDecor, {}), 'img');
 		expect(img.attrs['src']).toBe(`${BASE}/seasonal/deco-advent-4.svg`);
 		expect(img.attrs['alt']).toBe('');
-		expect([img.attrs['width'], img.attrs['height']]).toEqual(['102', '66']);
+		const { cols, rows } = CODE_ART['seasonal/deco-advent-4'];
+		expect([img.attrs['width'], img.attrs['height']]).toEqual([String(cols * 6), String(rows * 6)]);
 	});
 
 	it('draws nothing without an art source, and leaves out the pieces a function has no URL for', () => {
@@ -95,9 +98,41 @@ describe('the theme button on the server', () => {
 		expect(trigger.attrs['aria-label']).toBe('Advent (season)');
 		expect(trigger.attrs['aria-expanded']).toBe('false');
 		const icon = one(markup, 'img');
-		expect(icon.attrs['src']).toBe(`${BASE}/seasonal/deco-advent-3.svg`);
+		expect(icon.attrs['src']).toBe(`${BASE}/seasonal/badge-advent-3.svg`);
 		expect(icon.attrs['alt']).toBe('');
 		expect(text(markup)).toContain('Advent');
+	});
+
+	it('has the badge of every style with a badges source, so the theme can show its own without a script (#283)', () => {
+		setSeason('auto', { base: BASE, badges: '/assets', date: '2026-12-14' });
+		const icons = tags(html(ThemeToggle, { value: 'pop' }), 'img');
+		expect(icons.map((img) => [img.attrs['data-style'], img.attrs['src']])).toEqual([
+			['code', '/assets/code/seasonal/badge-advent-3.svg'],
+			['pop', '/assets/pop/seasonal/badge-advent-3.svg'],
+			['line', '/assets/line/seasonal/badge-advent-3.svg'],
+			['flower', '/assets/flower/seasonal/badge-advent-3.svg']
+		]);
+		for (const img of icons) expect(img.attrs).toMatchObject({ alt: '', loading: 'lazy' });
+		// Code's pixel art takes 32 px, two for each of its 16 pixels
+		expect(icons.map((img) => [img.attrs['width'], 'data-pixel' in img.attrs])).toEqual([
+			['32', true],
+			['24', false],
+			['24', false],
+			['24', false]
+		]);
+	});
+
+	it('falls back to the Code picture for a style the badges source does not have', () => {
+		const badges = (path: string): string | undefined => (path.startsWith('pop/') ? `/pop.svg` : undefined);
+		setSeason('pride', { base: BASE, badges });
+		const icons = (): ReturnType<typeof tags> => tags(html(ThemeToggle, { value: 'line' }), 'img');
+		const sources = (): (string | undefined)[] => icons().map((img) => img.attrs['src']);
+		const code = `${BASE}/${SEASON_ART.pride.icon}.svg`;
+		expect(sources()).toEqual([code, '/pop.svg', code, code]);
+		expect(icons().map((img) => 'data-pixel' in img.attrs)).toEqual([true, false, true, true]);
+		// without a base there is nothing to fall back to: the name stands alone in the other themes
+		setSeason('pride', { badges });
+		expect(sources()).toEqual(['/pop.svg']);
 	});
 
 	it('shows the name without an icon when there is no art source, and nothing with seasonal={false}', () => {
@@ -148,16 +183,39 @@ describe('the popover of the season button on the server', () => {
 describe('the mascot accessory on the server', () => {
 	it('puts the accessory on a mascot and reserves the space above it', () => {
 		setSeason('christmas', { base: BASE });
-		const markup = html(Mascot, { name: 'stuffy', base: BASE, scale: 4 });
+		const markup = html(Mascot, { name: 'mochi', base: BASE, scale: 4 });
 		const [art, hat] = tags(markup, 'img');
-		expect(art?.attrs['src']).toBe(`${BASE}/mascots/axo.svg`);
+		expect(art?.attrs['src']).toBe(`${BASE}/mascots/mascot-cat.svg`);
 		expect(hat?.attrs['src']).toBe(`${BASE}/seasonal/deco-santa.svg`);
 		expect(hat?.attrs['alt']).toBe('');
 		expect(hat?.attrs['aria-hidden']).toBe('true');
 		const box = one(markup, 'span');
 		expect(box.attrs['data-accessory']).toBe('seasonal/deco-santa');
-		// The hat's top is 8.6 + 6 = 14.6 art pixels above Stuffy's lower edge, 3.6 over its 11 rows: 4 rows reserved.
-		expect(box.attrs['style']).toContain('--lift: 4');
+		// The hat rises over the rows of the cat: as many whole rows are reserved as it needs.
+		const { bottom, height } = accessoryBox('mochi', 'christmas');
+		const above = bottom + height - MASCOT_SOURCES.mochi.rows;
+		expect(above).toBeGreaterThan(0);
+		expect(box.attrs['style']).toContain(`--lift: ${String(above)}`);
+	});
+
+	it('puts Stuffy into his costume of the set in the first paint, with the size of that picture (#283)', () => {
+		for (const set of SEASON_SETS) {
+			setSeason(set, { base: BASE });
+			const markup = html(Mascot, { name: 'stuffy', base: BASE, scale: 4 });
+			const img = one(markup, 'img');
+			const { cols, rows } = CODE_ART[SEASON_ART[set].outfit];
+			expect(img.attrs).toMatchObject({
+				src: `${BASE}/${SEASON_ART[set].outfit}.svg`,
+				alt: '',
+				'aria-hidden': 'true',
+				width: String(cols * 4),
+				height: String(rows * 4)
+			});
+			const box = one(markup, 'span');
+			expect(box.attrs['data-outfit']).toBe(SEASON_ART[set].outfit);
+			expect(box.attrs['data-accessory']).toBeUndefined();
+			expect(box.attrs['style']).not.toContain('--lift');
+		}
 	});
 
 	it('uses the art source of setSeason when the mascot has only a src', () => {
@@ -167,13 +225,15 @@ describe('the mascot accessory on the server', () => {
 	});
 
 	it('stays plain for other art, with seasonal={false}, before setSeason and when the decoration is off', () => {
-		expect(tags(html(Mascot, { name: 'stuffy', base: BASE }), 'img')).toHaveLength(1);
+		// One <img> alone says nothing: the costume is one, too. So the whole markup has to be the one without a season.
+		const people = MASCOT_NAMES.map((name) => ({ name, base: BASE }));
+		const plain = people.map((props) => html(Mascot, props));
+		expect(plain.map((markup) => one(markup, 'img').attrs['src'])).toEqual(MASCOT_NAMES.map((name) => `${BASE}/${artPath(name)}.svg`));
 		setSeason('christmas', { base: BASE });
 		expect(tags(html(Mascot, { name: 'tool-stickers/sticker-qr', base: BASE }), 'img')).toHaveLength(1);
-		expect(tags(html(Mascot, { name: 'stuffy', base: BASE, seasonal: false }), 'img')).toHaveLength(1);
+		expect(people.map((props) => html(Mascot, { ...props, seasonal: false }))).toEqual(plain);
+		for (const [i, props] of people.entries()) expect(html(Mascot, props), props.name).not.toBe(plain[i]);
 		setSeasonDecorations(false);
-		const plain = html(Mascot, { name: 'stuffy', base: BASE });
-		expect(tags(plain, 'img')).toHaveLength(1);
-		expect(plain).not.toContain('--lift');
+		expect(people.map((props) => html(Mascot, props))).toEqual(plain);
 	});
 });

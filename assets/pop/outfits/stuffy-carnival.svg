@@ -1,29 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -6 316 316" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<defs><path id="sb" d="M90 266C52 266 40 236 46 204C50 180 62 164 62 140C60 100 82 60 128 50C176 42 216 70 226 112C234 146 232 176 244 206C256 244 230 270 188 270C158 272 120 272 90 266Z"/><clipPath id="sc"><use href="#sb"/></clipPath></defs>
-<path d="M203.3 79.5C212.5 62 215.4 45.9 223.7 37.3C228.9 31.9 238 34.3 235.8 39.7C242.1 35.4 248.7 41.2 244 48.1C238.9 58.4 224 68.1 212.7 84.5Z" fill="#C9336B" stroke="#151714" stroke-width="6"/><path d="M219.7 99.7C237.2 90.4 248.8 79.2 260.4 76.6C267.8 75 273.6 81.5 268.8 84.5C276.3 84.3 278.2 92.2 270.4 95.3C260.3 100.7 242.7 100.9 224.3 108.3Z" fill="#C9336B" stroke="#151714" stroke-width="6"/><path d="M230.3 129.7C245.7 137.9 260 140.5 267.4 148C272.2 152.9 269.8 161.2 265.2 159.2C268.9 164.9 263.5 171 257.5 166.7C248.5 162 240.1 148.4 225.7 138.3Z" fill="#C9336B" stroke="#151714" stroke-width="6"/>
-<path d="M228 204C254 196 276 202 286 222C292 236 282 248 266 248C252 248 240 244 230 240Z" fill="#F07CA9" stroke="#151714" stroke-width="6.5"/>
-<path d="M252 214Q272 214 278 230Q266 220 252 214Z" fill="#FFB8D2" stroke="#FFB8D2" stroke-width="3"/>
-<path d="M208 166C220 150 228 130 232 110C234 94 250 84 262 92C274 100 272 118 264 132C254 150 240 164 222 178Z" fill="#FF9CC2" stroke="#151714" stroke-width="6"/>
-<path d="M66 262C54 274 80 282 108 280C126 279 130 268 120 260Z" fill="#F07CA9" stroke="#151714" stroke-width="5.5"/>
-<path d="M168 263C160 275 180 282 206 280C222 279 226 268 214 261Z" fill="#F07CA9" stroke="#151714" stroke-width="5.5"/>
-<path d="M74.8 96.1C58.7 78.8 38.9 70.6 30 60.3C23.8 54 30.4 45.8 37.6 48.8C33.2 42 44.2 36.6 52.7 42.5C65.1 50.1 71.4 68.8 85.2 87.9Z" fill="#E9467F" stroke="#151714" stroke-width="6"/><path d="M64.1 117.9C39.5 112.3 17.4 116.3 3.2 113.1C-6.1 111.8 -5.7 102 2.4 100.4C-5.7 97.7 0.3 87.7 11.5 87.6C27 86.7 44.2 97.9 67.9 106.1Z" fill="#E9467F" stroke="#151714" stroke-width="6"/><path d="M65.4 139.6C45.2 146.5 31.2 159.8 19.4 163.5C12.1 166.5 7.8 158.4 12.9 153.6C5.7 154.9 5.4 144.3 13.4 139.3C24.2 131.8 41.8 132.9 62.6 128.4Z" fill="#E9467F" stroke="#151714" stroke-width="6"/>
-<use href="#sb" fill="#FF9CC2"/>
-<g clip-path="url(#sc)">
-<path d="M58 274C54 228 80 188 126 184C172 180 200 222 196 274Z" fill="#FFC9DC"/>
-<path d="M170 36C214 66 224 130 216 178C210 216 222 248 202 286L320 286L320 36Z" fill="#F07CA9"/>
-<path d="M86 97C81 107 79 116 80 124" stroke="#fff" stroke-width="7"/>
+<defs><path id="stuffy-carnival-body" d="M43 220C43 203.5 49.9 188 54 172C57.9 156.9 59.3 141.3 62 126C65.4 107 71.1 88 84 73.5C99 56.6 121.3 48.4 144 48.4C167.1 48.4 189.5 57.4 205 74.5C217.4 88.2 224.2 105.9 228 124C232 143.2 232.9 163 238 182C242 196.6 248.5 210.8 248.5 226C248.5 239.5 241.2 251.8 230 259.5C218.4 267.5 204.1 269.8 190 271C175.4 272.3 160.7 272.6 146 272.6C130 272.6 113.9 272.4 98 270.4C82.8 268.5 67.4 264.7 56.5 254C47.5 245.1 43 232.7 43 220Z"/><clipPath id="stuffy-carnival-in"><use href="#stuffy-carnival-body"/></clipPath><path id="stuffy-carnival-tail" d="M224 208C237.6 202.5 265 193.3 279 200C300.7 210.3 294 243.2 260 248.5C248.5 250.3 236.7 248.7 226 244Z"/><clipPath id="stuffy-carnival-tail-in"><use href="#stuffy-carnival-tail"/></clipPath><path id="stuffy-carnival-horn-left" d="M86 78C84.6 70 82.9 60.3 77 52C71.7 44.4 65.7 40.1 57 37C49.3 34.3 42.5 33.8 35 37C27.6 40.2 23.4 47.2 20 53L8 53C4.6 47.1 0.5 39.9 2 32C3.7 22.8 8.3 16.3 16 11C25.6 4.5 34.4 2.5 46 2C61 1.4 71.9 2.9 86 8C102.8 14.1 116.7 24 128 32L86 78Z"/><clipPath id="stuffy-carnival-horn-left-in"><use href="#stuffy-carnival-horn-left"/></clipPath><path id="stuffy-carnival-horn-right" d="M207 76C208.4 68 210.1 58.3 216 50C221.3 42.4 227.3 38.1 236 35C243.7 32.3 250.5 31.8 258 35C265.4 38.2 269.6 45.2 273 51L285 51C288.4 45.1 292.5 37.9 291 30C289.3 20.8 284.7 14.3 277 9C267.4 2.5 258.6 0.5 247 0C232 -0.6 221.1 0.9 207 6C190.2 12.1 176.3 22 165 30L207 76Z"/><clipPath id="stuffy-carnival-horn-right-in"><use href="#stuffy-carnival-horn-right"/></clipPath><path id="stuffy-carnival-horn" d="M98 78C97.4 69.9 96.7 60.1 101 51C105 42.5 112.5 39.8 119 33C126.6 25 133.4 17.3 139 11L153 11C158.6 17 165.4 24.4 173 32C179.5 38.5 186.9 40.8 191 49C195.5 58 195.2 67.9 195 76L98 78Z"/><clipPath id="stuffy-carnival-horn-in"><use href="#stuffy-carnival-horn"/></clipPath><path id="stuffy-carnival-rim" d="M76 64C88.2 64 95.9 70.1 108 72C121.9 74.2 131.9 75.1 146 75C160.1 74.9 170.1 74.1 184 71.5C196.5 69.1 204.3 62.3 217 61.5C220.5 61.3 223 65.4 223 69C223 72.7 220.4 75.5 217 77C205.4 82.2 196.5 84.2 184 86.5C170.1 89 160.1 89.9 146 90C131.9 90.1 122 89.1 108 87C96.7 85.3 88.6 84.1 78 80C74 78.4 70 76.3 69.5 72C69 68.2 72.2 64 76 64Z"/><clipPath id="stuffy-carnival-rim-in"><use href="#stuffy-carnival-rim"/></clipPath><path id="stuffy-carnival-paw" d="M-18.4 4.2C-22.8 -16.6 13.4 -23.8 17.6 -3.8C22.2 17 -14.2 24.2 -18.4 4.2Z"/><path id="stuffy-carnival-drum" d="M83 201V273A63 15 0 0 0 209 273V201Z"/><clipPath id="stuffy-carnival-drum-in"><use href="#stuffy-carnival-drum"/></clipPath><path id="stuffy-carnival-hoops" d="M83 201A63 15 0 0 0 209 201V214.5A63 15 0 0 1 83 214.5ZM83 259.5A63 15 0 0 0 209 259.5V273A63 15 0 0 1 83 273Z"/><path id="stuffy-carnival-cord" d="M83.9 217L95.4 268.4L117.7 227.9L146 274.5L174.3 227.9L196.6 268.4L208.1 217"/><clipPath id="stuffy-carnival-side"><path d="M192 192H214V290H192Z"/></clipPath><clipPath id="stuffy-carnival-belly-in"><path d="M62 284C57 228 85 184 131 184C176 184 203 228 199 284Z"/></clipPath></defs>
+<g id="stuffy-carnival-1-right-gills" fill="#C9336B" stroke="#151714" stroke-width="6">
+<path d="M205.5 88.6C225.7 75 224.3 58.4 236.4 48.1C248.4 38.2 254.7 46.2 250.2 55.5C258.5 52.5 263.7 61.3 254.6 68.4C240.6 79.3 227.8 79.3 212.1 95.9Z"/>
+<path d="M218.3 106.7C242.7 102 248.2 85.7 263.4 81C278.7 76.2 281.4 86.8 273.5 93.4C282.3 93.9 284 104.1 272.5 107.4C254.7 112 244.1 106.7 221.5 116.2Z"/>
 </g>
-<use href="#sb" stroke="#151714" stroke-width="7"/>
-<path d="M62 146C44 156 30 178 30 198C30 216 44 224 58 216C68 210 74 196 72 180C71 166 68 154 62 146Z" fill="#FF9CC2"/>
-<path d="M44 196C44 186 48 176 54 170C50 180 48 188 48 196Z" fill="#fff" opacity=".85"/>
-<path d="M62 146C44 156 30 178 30 198C30 214 41 222 54 219" stroke="#151714" stroke-width="7"/>
-<path d="M53.4 215.5C64 212 70 200 71 186C71 178 70 172 68 166C73 174 76 184 75 194C74 208 66 218 54.6 222.5Z" fill="#151714"/>
+<g id="stuffy-carnival-2-tail">
+<use href="#stuffy-carnival-tail" fill="#F07CA9"/>
+<g clip-path="url(#stuffy-carnival-tail-in)"><use href="#stuffy-carnival-body" transform="translate(9 4)" fill="#DE6596"/></g>
+<use href="#stuffy-carnival-tail" stroke="#151714" stroke-width="6.5"/>
+</g>
+<g id="stuffy-carnival-4-feet" fill="#F07CA9" stroke="#151714" stroke-width="6">
+<path d="M76 254C67 254.5 60 262 60 271C60 283.5 75.5 287 90 287C106.9 287 126.5 287.8 127 273C127.3 265.1 123 257.7 116 254Z"/>
+<path d="M176 254C169.9 258.5 166.3 265.5 166 273C165.5 287.5 185.1 287 202 287C244.1 287 233.4 252.7 214 254Z"/>
+</g>
+<g id="stuffy-carnival-5-left-gills" fill="#E9467F" stroke="#151714" stroke-width="6">
+<path d="M76.9 104.5C46.5 103.6 36.4 84.8 17.2 82C-2.3 79.4 -3.4 92.4 7.3 99C-3.3 101.5 -3.4 114 11.2 115.7C22.7 116.9 34.2 114.3 45.7 113.8C55.5 113.3 65.3 114.3 74.8 116.6Z"/>
+<path d="M66.4 122.9C42.8 136.6 26.7 127 10.5 134.1C-5.5 141.5 -0.1 151.7 11.1 151.7C4.1 158.4 10.1 168.2 21.9 162.4C39.9 153.7 45.2 141.3 70.5 133.1Z"/>
+</g>
+<g id="stuffy-carnival-6-body">
+<use href="#stuffy-carnival-body" fill="#FF9CC2"/>
+</g>
+<g id="stuffy-carnival-8-belly" clip-path="url(#stuffy-carnival-in)">
+<path d="M62 284C57 228 85 184 131 184C176 184 203 228 199 284Z" fill="#FFC9DC"/>
+</g>
+<g id="stuffy-carnival-9-flank-shade" clip-path="url(#stuffy-carnival-in)">
+<path d="M190 40C198.3 56.3 204.1 73.9 207 92C210 110.5 210 129.4 212 148C215.8 182.7 224.5 210.8 216 246C212.2 261.8 205.4 276.8 196 290L320 300L320 40Z" fill="#F07CA9"/>
+</g>
+<g clip-path="url(#stuffy-carnival-in)"><use href="#stuffy-carnival-rim" transform="translate(6 7)" fill="#F07CA9"/></g><g clip-path="url(#stuffy-carnival-in)"><use href="#stuffy-carnival-drum" transform="translate(6 7)" fill="#F07CA9"/><g clip-path="url(#stuffy-carnival-belly-in)"><use href="#stuffy-carnival-drum" transform="translate(6 7)" fill="#FBA9C8"/></g></g><g clip-path="url(#stuffy-carnival-in)"><path d="M209 190H244V290H199Z" fill="#F07CA9"/></g>
+<g id="stuffy-carnival-11-outline">
+<use href="#stuffy-carnival-body" stroke="#151714" stroke-width="7"/>
+</g>
+<g clip-path="url(#stuffy-carnival-drum-in)"><use href="#stuffy-carnival-drum" fill="#E5484D"/><use href="#stuffy-carnival-cord" stroke="#fff" stroke-width="6.5"/><use href="#stuffy-carnival-hoops" fill="#FFCE2E"/><g clip-path="url(#stuffy-carnival-side)"><use href="#stuffy-carnival-drum" fill="#C5323B"/><use href="#stuffy-carnival-cord" stroke="#DAD7EC" stroke-width="6.5"/><use href="#stuffy-carnival-hoops" fill="#F0AE12"/></g></g><use href="#stuffy-carnival-hoops" stroke="#151714" stroke-width="6"/>
+<use href="#stuffy-carnival-drum" stroke="#151714" stroke-width="6.5"/><path d="M83 201A63 15 0 1 1 209 201A63 15 0 1 1 83 201Z" fill="#FFF6EC" stroke="#151714" stroke-width="6"/>
+<path d="M86 189L129 202" stroke="#151714" stroke-width="13"/><path d="M86 189L129 202" stroke="#FFDDA0" stroke-width="5"/><circle cx="129" cy="202" r="7" fill="#FFDDA0" stroke="#151714" stroke-width="5"/><path d="M206 186L164 201" stroke="#151714" stroke-width="13"/><path d="M206 186L164 201" stroke="#FFDDA0" stroke-width="5"/><circle cx="164" cy="201" r="7" fill="#FFDDA0" stroke="#151714" stroke-width="5"/>
+<g fill="#FF9CC2" stroke="#151714" stroke-width="6"><use href="#stuffy-carnival-paw" transform="translate(80 186) rotate(-16)"/><use href="#stuffy-carnival-paw" transform="translate(209 183) rotate(18)"/></g>
+<g id="stuffy-carnival-13-face">
 <path d="M93 124C96 111 110 109 115 121" stroke="#151714" stroke-width="7.5"/>
 <path d="M146 117C149 105 161 104 166 114" stroke="#151714" stroke-width="7"/>
-<path d="M119 131C127 135 140 135 148 129C147 141 140 148 132 148C125 148 120 141 119 131Z" fill="#7A1E3F"/>
-<path d="M124 143C128 139 137 139 143 141C140 146 136 148 132 148C128 148 126 146 124 143Z" fill="#FF6E9F"/>
-<path d="M119 131C127 135 140 135 148 129C147 141 140 148 132 148C125 148 120 141 119 131Z" stroke="#151714" stroke-width="5"/>
-<ellipse cx="94" cy="143" rx="11" ry="6.5" fill="#F0538C" opacity=".55" transform="rotate(-8 94 143)"/>
-<ellipse cx="171" cy="133" rx="8" ry="5.5" fill="#E04A85" opacity=".5" transform="rotate(-8 171 133)"/>
-<path d="M134 58C124 36 94 22 62 27C46 29 35 35 29 44C44 39 62 41 75 50C85 57 91 66 95 77Z" fill="#E5484D" stroke="#151714" stroke-width="5.5"/><path d="M72 34C82 31 94 32 104 36" stroke="#fff" stroke-width="4" opacity=".55"/><path d="M166 58C178 38 208 26 238 32C254 35 264 42 269 53C255 46 238 47 226 55C216 62 210 72 206 86Z" fill="#3FD13A" stroke="#151714" stroke-width="5.5"/><path d="M196 42C206 37 218 35 228 37" stroke="#fff" stroke-width="4" opacity=".55"/><path d="M116 64C118 36 134 16 150 12C166 16 182 38 184 66Z" fill="#B9A8FF" stroke="#151714" stroke-width="5.5"/><path d="M131 40C135 30 141 23 148 20" stroke="#fff" stroke-width="4" opacity=".9"/><circle cx="29" cy="46" r="7.5" fill="#FFCE2E" stroke="#151714" stroke-width="4"/><path d="M26 48h6" stroke="#151714" stroke-width="2.4"/><circle cx="269" cy="55" r="7.5" fill="#FFCE2E" stroke="#151714" stroke-width="4"/><path d="M266 57h6" stroke="#151714" stroke-width="2.4"/><circle cx="150" cy="11" r="7.5" fill="#FFCE2E" stroke="#151714" stroke-width="4"/><path d="M147 13h6" stroke="#151714" stroke-width="2.4"/><path d="M93.0 67.0L97.8 64.0L102.6 61.3L107.3 58.9L112.1 56.8L116.9 55.0L121.6 53.5L126.4 52.3L131.1 51.3L135.8 50.7L140.6 50.3L145.3 50.3L150.0 50.5L154.7 51.0L159.4 51.8L164.1 52.9L168.8 54.3L173.5 56.0L178.1 58.0L182.8 60.3L187.4 62.8L192.1 65.7L196.7 68.8L201.4 72.3L206.0 76.0A8 8 0 0 1 206.0 92.0L201.4 88.3L196.7 84.8L192.1 81.7L187.4 78.8L182.8 76.3L178.1 74.0L173.5 72.0L168.8 70.3L164.1 68.9L159.4 67.8L154.7 67.0L150.0 66.5L145.3 66.3L140.6 66.3L135.8 66.7L131.1 67.3L126.4 68.3L121.6 69.5L116.9 71.0L112.1 72.8L107.3 74.9L102.6 77.3L97.8 80.0L93.0 83.0A8 8 0 0 1 93.0 67.0 Z" fill="#FFCE2E" stroke="#151714" stroke-width="5.5"/><path d="M104.6 66.1l4.5 -4.5 4.5 4.5 -4.5 4.5z" fill="#E5484D"/><path d="M131.9 58.6l4.5 -4.5 4.5 4.5 -4.5 4.5z" fill="#E5484D"/><path d="M159.0 60.8l4.5 -4.5 4.5 4.5 -4.5 4.5z" fill="#E5484D"/><path d="M185.9 72.6l4.5 -4.5 4.5 4.5 -4.5 4.5z" fill="#E5484D"/>
+<path d="M119 131C127 135 140 135 148 129C146.1 151.7 121.5 155.9 119 131Z" fill="#7A1E3F"/>
+<path d="M124 143C128 139 137 139 143 141C138.5 148.5 129.6 151.4 124 143Z" fill="#FF6E9F"/>
+<path d="M119 131C127 135 140 135 148 129C146.1 151.7 121.5 155.9 119 131Z" stroke="#151714" stroke-width="5"/>
+<ellipse cx="94" cy="143" rx="11" ry="6.5" fill="#F573A3" transform="rotate(-8 94 143)"/>
+<ellipse cx="171" cy="133" rx="8" ry="5.5" fill="#F573A3" transform="rotate(-8 171 133)"/>
+</g>
+<use href="#stuffy-carnival-horn-left" fill="#C5323B"/>
+<g clip-path="url(#stuffy-carnival-horn-left-in)"><use href="#stuffy-carnival-horn-left" transform="translate(-8 -8)" fill="#E5484D"/></g>
+<use href="#stuffy-carnival-horn-left" stroke="#151714" stroke-width="6"/>
+<use href="#stuffy-carnival-horn-right" fill="#2E47B3"/>
+<g clip-path="url(#stuffy-carnival-horn-right-in)"><use href="#stuffy-carnival-horn-right" transform="translate(-8 -8)" fill="#3B5BDB"/></g>
+<use href="#stuffy-carnival-horn-right" stroke="#151714" stroke-width="6"/>
+<use href="#stuffy-carnival-horn" fill="#F0AE12"/>
+<g clip-path="url(#stuffy-carnival-horn-in)"><use href="#stuffy-carnival-horn" transform="translate(-11 -2)" fill="#FFCE2E"/></g>
+<use href="#stuffy-carnival-horn" stroke="#151714" stroke-width="6"/>
+<path d="M4.7 60A9.3 9.3 0 1 0 23.3 60A9.3 9.3 0 1 0 4.7 60ZM269.7 58A9.3 9.3 0 1 0 288.3 58A9.3 9.3 0 1 0 269.7 58ZM136.7 9.5A9.3 9.3 0 1 0 155.3 9.5A9.3 9.3 0 1 0 136.7 9.5Z" fill="#FFCE2E" stroke="#151714" stroke-width="6"/><path d="M10.5 62.5h7M275.5 60.5h7M142.5 12h7" stroke="#151714" stroke-width="3.5"/>
+<use href="#stuffy-carnival-rim" fill="#D3DDEF"/>
+<g clip-path="url(#stuffy-carnival-rim-in)"><use href="#stuffy-carnival-rim" transform="translate(-8 -5)" fill="#fff"/></g>
+<use href="#stuffy-carnival-rim" stroke="#151714" stroke-width="6"/>
 </svg>

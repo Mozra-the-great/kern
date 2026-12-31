@@ -379,9 +379,12 @@ const CASES: Record<string, Case> = {
 		// The art comes in through style:background-image (CSSOM) and <img>: both allowed, nothing inline.
 		await expect(s.locator('.k-season-decor[data-edge="top"]')).toHaveCSS('background-image', /url\(/);
 		await expect(s.locator('.k-season-decor.backdrop .layer').first()).toHaveCSS('background-image', /url\(/);
-		await expect
-			.poll(() => s.locator('img.accessory').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
-			.toBe(true);
+		// Stuffy in costume, the hat of the other mascot, the badge on the season button.
+		for (const picture of ['.k-mascot[data-outfit] img', 'img.accessory', 'img.season-icon']) {
+			await expect
+				.poll(() => s.locator(picture).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), { message: picture })
+				.toBe(true);
+		}
 		await s.getByRole('button', { name: 'Christmas' }).click();
 		await s.getByRole('switch', { name: 'Show decorations' }).click();
 		await expect(s.locator('.k-season-decor')).toHaveCount(0);

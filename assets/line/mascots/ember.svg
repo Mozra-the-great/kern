@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="468" height="319" viewBox="16 84 440 300" role="img" aria-label="Ember the fox"><g class="hl" fill="#fff" stroke="#fff" stroke-width="14.559999999999999" stroke-linecap="round" stroke-linejoin="round"><path d="M24 362H444" fill="none"></path><path d="M290 362C334 362 404 334 416 262C421 232 414 208 404 196C378 214 330 250 300 304Z"></path><path d="M45 318H101a5 5 0 0 1 5 5V357a5 5 0 0 1 -5 5H45a5 5 0 0 1 -5 -5V323a5 5 0 0 1 5 -5Z"></path><path d="M142 362v-7a15 15 0 0 1 30 0v7Z"></path><path d="M186 230L170 362H300C308 304 296 258 262 230Z"></path><path d="M214 154L238 100L245 156Z"></path><path d="M166 154L182 94L214 152Z"></path><path d="M72 210L150 150H232a22 22 0 0 1 22 22V238H150Q112 238 80 228a10 10 0 0 1 -8 -18Z"></path></g><g fill="#fff" stroke="#18181A" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 362H444" fill="none"></path><path d="M290 362C334 362 404 334 416 262C421 232 414 208 404 196C378 214 330 250 300 304Z" fill="#FF6B1A"></path><clipPath id="ember-t"><path d="M290 362C334 362 404 334 416 262C421 232 414 208 404 196C378 214 330 250 300 304Z"></path></clipPath><g clip-path="url(#ember-t)"><path d="M340 262L362 240L372 262L390 244L400 268L430 256V180H340Z"></path></g><path d="M290 362C334 362 404 334 416 262C421 232 414 208 404 196C378 214 330 250 300 304Z" fill="none"></path><path d="M45 318H101a5 5 0 0 1 5 5V357a5 5 0 0 1 -5 5H45a5 5 0 0 1 -5 -5V323a5 5 0 0 1 5 -5Z"></path><path d="M42 321L73 344L104 321" fill="none"></path><circle cx="73" cy="344" r="8" fill="#FF6B1A"></circle><path d="M142 362v-7a15 15 0 0 1 30 0v7Z"></path><path d="M186 230L170 362H300C308 304 296 258 262 230Z"></path><path d="M214 362V320" fill="none"></path><path d="M236 362V340a15 15 0 0 1 30 0V362" fill="none"></path><path d="M214 154L238 100L245 156Z"></path><path d="M227.9 122.7L238 100L240.9 123.5Z" fill="#18181A"></path><path d="M166 154L182 94L214 152Z"></path><path d="M175.3 119.2L182 94L195.4 118.4Z" fill="#18181A"></path><path d="M72 210L150 150H232a22 22 0 0 1 22 22V238H150Q112 238 80 228a10 10 0 0 1 -8 -18Z"></path><circle cx="77" cy="218" r="8" fill="#18181A" stroke="none"></circle><circle cx="184" cy="192" r="14"></circle><circle cx="180" cy="195" r="6.5" fill="#18181A" stroke="none"></circle><path d="M168 164H200" fill="none"></path><path d="M106 221Q132 228 152 211" fill="none"></path><circle cx="118" cy="208" r="3.6" fill="#18181A" stroke="none"></circle><circle cx="130" cy="200" r="3.6" fill="#18181A" stroke="none"></circle></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="443" height="261" viewBox="12 115 443 261" role="img" aria-label="Ember the fox">
+<g class="hl" fill="#fff" stroke="#fff" stroke-width="14.56" stroke-linecap="round" stroke-linejoin="round">
+<path d="M350.11 361.7A43 43 0 0 0 361.72 320.6A187.92 187.92 0 0 1 382 180A300 300 0 0 0 285 282M314.21 240.09L356.21 280.26" fill="none"/>
+<path d="M137 360V130L179 180H261L303 130V360M137 198A58 58 0 0 1 179 180M261 180A58 58 0 0 1 303 198" fill="none"/>
+<path d="M257.5 280H200.5Q185.5 280 182.5 265" fill="none"/>
+<path d="M173.5 360V326" fill="none"/>
+<path d="M266.5 360V326" fill="none"/>
+<path d="M27 362H441" fill="none"/>
+</g>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#FF6B1A" stroke="none" d="M351.75 360A43 43 0 0 0 361.72 320.6A187.92 187.92 0 0 1 356.21 280.26L314.21 240.09A300 300 0 0 0 285 282V360Z"/>
+<path fill="#fff" stroke="none" d="M356.21 280.26A187.92 187.92 0 0 1 382 180A300 300 0 0 0 314.21 240.09Z"/>
+<path fill="none" d="M350.11 361.7A43 43 0 0 0 361.72 320.6A187.92 187.92 0 0 1 382 180A300 300 0 0 0 285 282M314.21 240.09L356.21 280.26"/>
+<path fill="#fff" stroke="none" d="M137 360V130L179 180H261L303 130V360Z"/>
+<path fill="#FF6B1A" stroke="none" d="M179 180L137 130V198A58 58 0 0 1 179 180ZM261 180L303 130V198A58 58 0 0 0 261 180Z"/>
+<path fill="none" d="M137 360V130L179 180H261L303 130V360M137 198A58 58 0 0 1 179 180M261 180A58 58 0 0 1 303 198"/>
+<circle cx="178.5" cy="240" r="9" fill="#18181A" stroke="none"/>
+<circle cx="261.5" cy="240" r="9" fill="#18181A" stroke="none"/>
+<path fill="none" d="M257.5 280H200.5Q185.5 280 182.5 265"/>
+<path fill="none" d="M173.5 360V326"/>
+<path fill="none" d="M266.5 360V326"/>
+<path fill="none" d="M27 362H441"/>
+</g>
+</svg>

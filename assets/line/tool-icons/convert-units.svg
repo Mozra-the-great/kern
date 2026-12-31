@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Units">
+<rect class="tile" width="64" height="64" rx="17" fill="#FFB81C"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10.08 46.14A4 4 0 0 1 10.08 40.49L40.49 10.08A4 4 0 0 1 46.14 10.08L53.92 17.86A4 4 0 0 1 53.92 23.51L23.51 53.92A4 4 0 0 1 17.86 53.92Z"/><path fill="none" d="M13.79 37.83L17.5 41.55M19.8 31.82L25.99 38.01M25.81 25.81L29.53 29.53M31.82 19.8L38.01 25.99M37.83 13.79L41.55 17.5"/>
+</g>
+</svg>

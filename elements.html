@@ -327,6 +327,9 @@
 			// Season sets (#184): the art as bundled file URLs, so `base` is a function from the art path to its URL.
 			const seasonArt = import.meta.glob('./assets/code/*/*.svg', { eager: true, query: '?url', import: 'default' });
 			const artOf = (path) => seasonArt[`./assets/code/${path}.svg`];
+			// The badges of all four styles (#283): the season button shows the one of the active theme.
+			const seasonBadges = import.meta.glob('./assets/*/seasonal/badge-*.svg', { eager: true, query: '?url', import: 'default' });
+			const badgeOf = (path) => seasonBadges[`./assets/${path}.svg`];
 			const castFiles = { stuffy: 'axo', mochi: 'mascot-cat', hop: 'mascot-frog', bun: 'mascot-bunny', bloop: 'mascot-jelly', waddle: 'mascot-penguin', ember: 'mascot-fox', boo: 'mascot-ghost', cumulo: 'mascot-cloudy' };
 			for (const m of document.querySelectorAll('.season-cast')) m.src = artOf(`mascots/${castFiles[m.getAttribute('name')]}`);
 			const seasonSet = $('#season-set');
@@ -337,7 +340,7 @@
 			const seasonNames = () => window.kern.strings.get().themeToggle.seasons;
 			for (const set of window.kern.season.sets) seasonSet.add(new Option(seasonNames()[set], set));
 			const applySeason = () => {
-				const day = window.kern.season.set(seasonSet.value, { base: artOf, date: seasonDate.value, persist: 'kern-els-season' });
+				const day = window.kern.season.set(seasonSet.value, { base: artOf, badges: badgeOf, date: seasonDate.value, persist: 'kern-els-season' });
 				$('#season-active').textContent = `Aktiv: ${day ? seasonNames()[day.set] : 'nichts'}`;
 			};
 			seasonSet.addEventListener('change', applySeason);

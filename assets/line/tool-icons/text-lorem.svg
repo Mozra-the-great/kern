@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Lorem ipsum">
+<rect class="tile" width="64" height="64" rx="17" fill="#C9BFFF"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9.5 17.5A8 8 0 0 1 17.5 9.5L46.5 9.5A8 8 0 0 1 54.5 17.5L54.5 46.5A8 8 0 0 1 46.5 54.5L17.5 54.5A8 8 0 0 1 9.5 46.5Z"/>
+<path fill="#FFD43B" stroke="none" d="M14.2 16.6A3 3 0 0 1 17.2 13.6L32 13.6A3 3 0 0 1 35 16.6L35 34A3 3 0 0 1 32 37L17.2 37A3 3 0 0 1 14.2 34Z"/>
+<path fill="none" d="M18.5 17.4H26.5M22.5 17.4V33.2M18.5 33.2H30.7V28.2"/>
+<path fill="none" d="M40.6 20H49M40.6 30.7H49M15.7 41.5H49M15.7 47H35.2"/>
+</g>
+</svg>
