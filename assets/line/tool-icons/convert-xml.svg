@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="XML">
+<rect class="tile" width="64" height="64" rx="17" fill="#FFB81C"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8.5 24.5A8 8 0 0 1 16.5 16.5L47.5 16.5A8 8 0 0 1 55.5 24.5L55.5 39.5A8 8 0 0 1 47.5 47.5L16.5 47.5A8 8 0 0 1 8.5 39.5Z"/>
+<path fill="none" d="M22 25L15.5 32L22 39M42 25L48.5 32L42 39M35.2 21.5L28.8 42.5"/>
+</g>
+</svg>

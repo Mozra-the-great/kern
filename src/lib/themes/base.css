@@ -162,6 +162,14 @@
 	--k-stage-outline-w: 0px;
 	/* the room between the art (with its outline) and the edge of the stage */
 	--k-stage-pad: var(--k-space-3);
+
+	/* season button of ThemeToggle (#283): `display` of the badge of each style; a theme turns on its own and the others off,
+	 * a theme without badges of its own keeps Code's */
+	--k-season-badge-code: block;
+	--k-season-badge-pop: none;
+	--k-season-badge-line: none;
+	--k-season-badge-flower: none;
+	--k-season-badge-size: 24px;
 	/* hints under fields and in drop zones; long running copy; disabled items */
 	--k-fg-hint: var(--k-fg-muted);
 	--k-fg-soft: var(--k-fg);

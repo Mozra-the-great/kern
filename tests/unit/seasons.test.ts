@@ -3,11 +3,12 @@
  * with it, Advent, harvest festival), the priority between overlapping windows, time-zone safety, the
  * choices, and the art data against the shipped files.
  */
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { ART_STYLES } from '../../src/lib/components/art-styles.js';
 import { CODE_ART } from '../../src/lib/components/code-art.js';
-import { MASCOT_NAMES } from '../../src/lib/components/mascots.js';
+import { MASCOT_NAMES, MASCOT_SOURCES } from '../../src/lib/components/mascots.js';
 import { en } from '../../src/lib/components/strings.js';
 import { de } from '../../src/lib/components/strings-de.js';
 import { THEME_TEXT_SETS } from '../../src/lib/components/theme-texts.js';
@@ -24,12 +25,14 @@ import {
 	isCalendarDate,
 	isSeasonChoice,
 	isSeasonSet,
+	MASCOT_HEADS,
 	resolveSeason,
 	SEASON_ART,
 	SEASON_KINDS,
 	SEASON_PRIORITY,
 	SEASON_SETS,
 	seasonArtOf,
+	seasonBadgePath,
 	seasonFileStem,
 	seasonOn,
 	seasonSetsOn,
@@ -40,6 +43,7 @@ import {
 	type CalendarDate,
 	type SeasonSet
 } from '../../src/lib/components/seasons.js';
+import { pixelGrid, type PixelGrid } from '../tokens/art-edges.js';
 
 const d = (year: number, month: number, day: number): CalendarDate => ({ year, month, day });
 const iso = (c: CalendarDate): string =>
@@ -323,12 +327,14 @@ describe('choices', () => {
 describe('the art', () => {
 	const pieces = (set: SeasonSet) => {
 		const art = SEASON_ART[set];
-		return [art.icon, art.accessory.art, art.particles?.art, art.strip?.art, art.corner?.art].filter((p) => p !== undefined);
+		return [art.icon, art.outfit, art.accessory.art, art.particles?.art, art.strip?.art, art.corner?.art].filter((p) => p !== undefined);
 	};
 
-	it('names only shipped Code files, and every set has an accessory', () => {
+	it('names only shipped Code files, and every set has a badge, a costume and an accessory', () => {
 		for (const set of SEASON_SETS) {
 			for (const path of pieces(set)) expect(Object.hasOwn(CODE_ART, path), `${set}: ${path}`).toBe(true);
+			expect(SEASON_ART[set].icon).toBe(`seasonal/badge-${seasonFileStem(set)}`);
+			expect(SEASON_ART[set].outfit).toBe(`outfits/stuffy-${seasonFileStem(set)}`);
 			expect(SEASON_ART[set].accessory.art.startsWith('seasonal/deco-')).toBe(true);
 		}
 	});
@@ -341,40 +347,85 @@ describe('the art', () => {
 		}
 	});
 
+	it('leaves no gap at an edge: what hangs begins in the first row, what stands ends in the last', () => {
+		const painted = (path: string, row: 0 | -1): boolean =>
+			pixelGrid(readFileSync(join(assets, 'code', `${path}.svg`), 'utf8'))
+				.at(row)
+				?.some((fill) => fill !== null) ?? false;
+		for (const set of SEASON_SETS) {
+			const { strip, corner } = SEASON_ART[set];
+			if (strip) expect(painted(strip.art, strip.edge === 'top' ? 0 : -1), `${set}: ${strip.art}`).toBe(true);
+			if (corner?.hangs) expect(painted(corner.art, 0), `${set}: ${corner.art}`).toBe(true);
+		}
+	});
+
 	it('adds the wreath with the candles of the day in Advent', () => {
 		for (const candles of [1, 2, 3, 4]) {
 			const art = seasonArtOf({ set: 'advent', candles });
-			expect(art.icon).toBe(`seasonal/deco-advent-${String(candles)}`);
+			expect(art.icon).toBe(candles === 4 ? 'seasonal/badge-advent' : `seasonal/badge-advent-${String(candles)}`);
 			expect(art.corner?.art).toBe(`seasonal/deco-advent-${String(candles)}`);
 			expect(art.particles).toEqual(SEASON_ART.christmas.particles);
 		}
-		expect(seasonArtOf({ set: 'advent', candles: 0 }).icon).toBe('seasonal/deco-advent-1');
-		expect(seasonArtOf({ set: 'advent', candles: 9 }).icon).toBe('seasonal/deco-advent-4');
+		expect(seasonArtOf({ set: 'advent', candles: 0 }).icon).toBe('seasonal/badge-advent-1');
+		expect(seasonArtOf({ set: 'advent', candles: 9 }).icon).toBe('seasonal/badge-advent');
 		expect(seasonArtOf({ set: 'christmas', candles: 0 })).toBe(SEASON_ART.christmas);
 	});
 
-	it('places the accessory on every mascot inside its width, on the head', () => {
+	it('places the accessory on every mascot in whole pixels, inside its width', () => {
 		for (const mascot of MASCOT_NAMES) {
 			for (const set of SEASON_SETS) {
 				const box = accessoryBox(mascot, set);
+				const { cols, rows } = CODE_ART[box.art];
+				expect(box, `${mascot} ${set}`).toMatchObject({ art: SEASON_ART[set].accessory.art, width: cols, height: rows });
+				expect(Number.isInteger(box.x) && Number.isInteger(box.bottom), `${mascot} ${set}`).toBe(true);
 				expect(box.x, `${mascot} ${set}`).toBeGreaterThanOrEqual(0);
-				expect(box.width).toBeGreaterThan(0);
-				expect(box.bottom).toBeGreaterThan(0);
+				expect(box.x + box.width, `${mascot} ${set}`).toBeLessThanOrEqual(MASCOT_SOURCES[mascot].cols);
 			}
 		}
-		// Stuffy (16 x 11) wears the Santa hat (9 x 6) at full size, 8.6 art pixels up; Bun's ears get a small hat.
-		expect(accessoryBox('stuffy', 'christmas')).toEqual({ art: 'seasonal/deco-santa', x: 3.5, bottom: 8.6, width: 9, height: 6 });
-		const bun = accessoryBox('bun', 'christmas');
-		expect(bun.width).toBeCloseTo(9 * 0.45);
-		expect(bun.bottom).toBeCloseTo(12 - 2.6 - 6 * 0.45 * 0.15);
 	});
 
-	it('names the pop and line vector art of every set, and those files exist', () => {
+	it('puts the accessory on the head: it touches the figure, and rises above it', () => {
+		const pixels = (path: string): PixelGrid => pixelGrid(readFileSync(join(assets, 'code', `${path}.svg`), 'utf8'));
+		for (const mascot of MASCOT_NAMES) {
+			const figure = pixels(MASCOT_SOURCES[mascot].art);
+			for (const set of SEASON_SETS) {
+				const box = accessoryBox(mascot, set);
+				const piece = pixels(box.art);
+				/** The row of the figure in which the first row of the accessory lies; negative above the figure. */
+				const first = figure.length - box.bottom - box.height;
+				// Some pixel of the accessory lies on a pixel of the figure, or directly above one.
+				const worn = piece.some((line, row) =>
+					line.some((fill, col) => fill !== null && [0, 1].some((below) => (figure[first + row + below]?.[box.x + col] ?? null) !== null))
+				);
+				expect(worn, `${mascot} ${set}: floats above the head`).toBe(true);
+				expect(first, `${mascot} ${set}: hidden in the figure`).toBeLessThan(MASCOT_HEADS[mascot].top);
+			}
+		}
+	});
+
+	it('names the badge of a day in each style, and counts the Advent candles', () => {
+		expect(ART_STYLES).toEqual(['code', 'pop', 'line', 'flower']);
+		expect(seasonBadgePath({ set: 'easter', candles: 0 }, 'pop')).toBe('pop/seasonal/badge-easter');
+		expect(seasonBadgePath({ set: 'humanRightsDay', candles: 0 }, 'line')).toBe('line/seasonal/badge-human-rights-day');
+		const wreaths = [0, 1, 2, 3, 4, 9, Number.NaN].map((candles) => seasonBadgePath({ set: 'advent', candles }, 'flower'));
+		expect(wreaths).toEqual([
+			'flower/seasonal/badge-advent-1',
+			'flower/seasonal/badge-advent-1',
+			'flower/seasonal/badge-advent-2',
+			'flower/seasonal/badge-advent-3',
+			'flower/seasonal/badge-advent',
+			'flower/seasonal/badge-advent',
+			'flower/seasonal/badge-advent-1'
+		]);
+	});
+
+	it('names the vector art of every set, and those files exist', () => {
 		expect(seasonFileStem('humanRightsDay')).toBe('human-rights-day');
 		expect(seasonFileStem('stNicholas')).toBe('st-nicholas');
 		for (const set of SEASON_SETS) {
 			const files = seasonVectorArt(set);
-			for (const file of [files.popOutfit, files.lineOutfit, files.popBadge]) expect(existsSync(join(assets, file)), file).toBe(true);
+			expect(Object.keys(files)).toEqual(['popOutfit', 'lineOutfit', 'popBadge', 'lineBadge', 'flowerBadge']);
+			for (const file of Object.values<string>(files)) expect(existsSync(join(assets, file)), file).toBe(true);
 		}
 	});
 });

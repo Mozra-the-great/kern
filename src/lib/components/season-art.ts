@@ -1,11 +1,15 @@
 import { artUrl } from './mascots.js';
 import type { CodeArt } from './code-art.js';
-import type { SeasonArtSource } from './season-state.js';
+import type { SeasonArtSource, SeasonBadgeSource } from './season-state.js';
 
 /* URLs of the season art (#184). Separate from season-state.ts because `artUrl` brings the table of all Code art. */
 
-/** The URL of one piece of Code art from a `SeasonArtSource`, or `undefined` (no source, or the function has none). */
-export function seasonArtUrl(source: SeasonArtSource | undefined, path: CodeArt): string | undefined {
+/** What a source gives for `path`: a function is asked, a folder URL goes through `inFolder`. */
+function fromSource(
+	source: SeasonArtSource | SeasonBadgeSource | undefined,
+	path: string,
+	inFolder: (folder: string) => string
+): string | undefined {
 	if (source === undefined) return undefined;
 	if (typeof source === 'function') {
 		// A throwing source must never break the rendering that asks for the URL: that piece is left out.
@@ -17,7 +21,17 @@ export function seasonArtUrl(source: SeasonArtSource | undefined, path: CodeArt)
 		}
 		return typeof url === 'string' && url !== '' ? url : undefined;
 	}
-	return typeof source === 'string' && source !== '' ? artUrl(source, path) : undefined;
+	return typeof source === 'string' && source !== '' ? inFolder(source) : undefined;
+}
+
+/** The URL of one piece of Code art from a `SeasonArtSource`, or `undefined` (no source, or the function has none). */
+export function seasonArtUrl(source: SeasonArtSource | undefined, path: CodeArt): string | undefined {
+	return fromSource(source, path, (folder) => artUrl(folder, path));
+}
+
+/** The URL of a season badge (`seasonBadgePath`) from a `SeasonBadgeSource`, or `undefined` (no source, or the function has none). */
+export function seasonBadgeUrl(source: SeasonBadgeSource | undefined, path: string): string | undefined {
+	return fromSource(source, path, (folder) => `${folder.endsWith('/') ? folder : `${folder}/`}${path}.svg`);
 }
 
 /**

@@ -1,9 +1,9 @@
 # Drawing the small pictures
 
-For whoever draws the 78th picture, or the same 77 in a fifth style. The files, their names and what they are for are in
-[assets/README.md](../assets/README.md#pop); figures, outfits and plants have their own rules in [artwork.md](artwork.md).
+For whoever draws the 78th picture, or the same 77 in a fifth style. The files, their names and how an app finds them are in
+[assets/README.md](../assets/README.md#the-small-pictures); figures, outfits and plants have their own rules in [artwork.md](artwork.md).
 
-Since [#283](https://github.com/Mozra-the-great/kern/pull/283) there is one list of 77 subjects for all styles: 42 tools, nine areas, six marks and a
+Since [#283](https://github.com/Mozra-the-great/kern/pull/283) every style has the same 77 subjects: 42 tools, nine areas, six marks and a
 badge for each of the 17 seasons and special days, with three more wreaths for the Sundays of Advent. Each style draws its own idea of a
 subject. Nobody copied a picture from one style to the next, and a new one should not either.
 
@@ -61,13 +61,25 @@ Every style was tested this way, some pictures several times. Nobody has to find
 | a red bubble with an exclamation mark | an error message. A flag says "report" |
 | a head made of squares with a line around it | a disco ball on a stand |
 | an initial in a box, beside lines of text | a clock or a picture in a newspaper |
+| a red drop falling through an hourglass | blood. Sand is ochre and trickles |
+| two arrows chasing each other round a clock | converting times. "Again and again" is one arrow that comes back to where it began |
+| a flag alone | a goal, a bookmark. With a large exclamation mark on it: "report" |
+| the parts of a token divided by dashes | a voucher to tear off. The letters `J` `W` `T` say what it is |
+| a phone on a card, where a portrait would be | a business card |
+| `A7` alone | a size of paper, a motorway. `A7:` is the beginning of an address |
+| an `L` without serifs | an angle piece, a block of a game |
+| a slash over something thin | a needle. A gap of ground colour along the slash keeps the two apart |
+| people arm in arm on nothing | a public sign, a page about the community. They need ground, or hands that hold on to something |
+| an oak leaf whose bays are all alike | a cogwheel |
 
 And what people named at once, in whatever style: a padlock on a page, a page cut along a dashed line, crop marks around a photo, the three
 corners of a QR code, something burning, `1970` on a calendar sheet, the word `Lorem` above a few lines, three stars and a padlock.
 
 ## The subjects
 
-What each picture stands for. Which thing or sign says it is up to whoever draws it. The names are the ones of Pop.
+What each picture stands for. Which thing or sign says it is up to whoever draws it. The names are the ones of Pop, Line and Flower; Code
+calls the tools `tool-stickers/sticker-<name>` and the areas `marks/<area>` (`toolIconPath`, `areaIconPath` and `SEASON_ART` know the
+difference).
 
 | Tool | What it does |
 | --- | --- |
@@ -157,9 +169,12 @@ What each picture stands for. Which thing or sign says it is up to whoever draws
 
 ## The four styles
 
-How a picture is built: frame, line, colours, what the areas share, what was tried and thrown out. Line, Flower and Code follow.
+How a picture is built in each of them: frame, line, colours, what the areas share, what was tried and thrown out.
 
 - [Pop](small-pictures/pop.md)
+- [Line](small-pictures/line.md)
+- [Flower](small-pictures/flower.md)
+- [Code](small-pictures/code.md)
 
 In those pages `area-<name>` is the picture of an area, `mark-<name>` a mark (`mark-template` is `marks/tmpl`, `mark-letter` is
 `marks/mail`) and `badge-<name>` a badge.

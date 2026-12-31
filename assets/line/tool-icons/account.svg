@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Account"><rect width="64" height="64" rx="17" fill="#FF8DB5"></rect><g transform="translate(13.44 13.44) scale(1.547)" fill="none" stroke="#18181A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="10.500" width="15" height="10.500" rx="2.500" fill="#fff"></rect><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2.500"></path></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Account">
+<rect class="tile" width="64" height="64" rx="17" fill="#FF8DB5"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9.5 51A13.5 13.5 0 0 1 23 37.5H41A13.5 13.5 0 0 1 54.5 51A4.5 4.5 0 0 1 50 55.5H14A4.5 4.5 0 0 1 9.5 51Z"/>
+<circle cx="32" cy="20" r="11.6"/>
+</g>
+</svg>

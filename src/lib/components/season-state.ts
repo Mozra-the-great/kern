@@ -15,6 +15,13 @@ import type { SeasonChoice, SeasonDay } from './seasons.js';
  */
 export type SeasonArtSource = string | ((path: string) => string | undefined);
 
+/**
+ * Where the season badges of all four styles are served: the URL of the `assets/` folder (the one that holds `code/`,
+ * `pop/`, `line/` and `flower/`), or a function that returns the URL of one file from its path under `assets/` without
+ * `.svg` (`pop/seasonal/badge-easter`). `undefined` from the function leaves that style with the Code picture.
+ */
+export type SeasonBadgeSource = string | ((path: string) => string | undefined);
+
 /** The season state of the page. */
 export interface SeasonState {
 	/** The consumer's choice; `off` until `setSeason` is called. */
@@ -23,6 +30,8 @@ export interface SeasonState {
 	readonly day: SeasonDay | undefined;
 	/** Where the art is served, or `undefined`. */
 	readonly base: SeasonArtSource | undefined;
+	/** Where the badges of all four styles are served, or `undefined` (the season button then shows Code's in every theme). */
+	readonly badges: SeasonBadgeSource | undefined;
 	/** `false` when the visitor switched the decorations off. The theme button stays; the art goes. */
 	readonly decorations: boolean;
 	/** The `persist` key in use, or `undefined`. */
@@ -38,7 +47,7 @@ export interface SeasonStore {
 	subscribe(fn: () => void): () => void;
 }
 
-const OFF: SeasonState = { choice: 'off', day: undefined, base: undefined, decorations: true, persist: undefined };
+const OFF: SeasonState = { choice: 'off', day: undefined, base: undefined, badges: undefined, decorations: true, persist: undefined };
 
 /** A new, independent store (off), e.g. for tests. */
 export function createSeasonStore(): SeasonStore {
@@ -112,7 +121,7 @@ function writeStored(key: string, visible: boolean): void {
 
 /** Back to off (nothing shows); the visitor's switch is kept. */
 export function resetSeason(store: SeasonStore = sharedSeasonStore()): void {
-	store.update({ choice: 'off', day: undefined, base: undefined, persist: undefined });
+	store.update({ choice: 'off', day: undefined, base: undefined, badges: undefined, persist: undefined });
 }
 
 /** The season state of the page (not reactive; Svelte components read `season()` from season.svelte.ts). */
@@ -144,6 +153,7 @@ export function normaliseSeasonState(state: unknown): SeasonState {
 		choice: isSeasonChoice(s['choice']) ? s['choice'] : 'off',
 		day: day === undefined ? undefined : { set: day.set, candles },
 		base: artSource(s['base']),
+		badges: artSource(s['badges']),
 		decorations: s['decorations'] !== false,
 		persist: typeof persist === 'string' && persist !== '' ? persist : undefined
 	};

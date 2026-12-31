@@ -10,6 +10,7 @@ import {
 	normaliseSeasonState,
 	resetSeason,
 	seasonArtUrl,
+	seasonBadgeUrl,
 	setSeason,
 	setSeasonDecorations,
 	sharedSeasonStore
@@ -24,7 +25,27 @@ afterEach(() => {
 describe('setSeason', () => {
 	it('is off until called', () => {
 		const store = createSeasonStore();
-		expect(store.state).toEqual({ choice: 'off', day: undefined, base: undefined, decorations: true, persist: undefined });
+		expect(store.state).toEqual({
+			choice: 'off',
+			day: undefined,
+			base: undefined,
+			badges: undefined,
+			decorations: true,
+			persist: undefined
+		});
+	});
+
+	it('keeps where the badges of the styles are served until the next call or resetSeason', () => {
+		const store = createSeasonStore();
+		setSeason('easter', { base: '/assets/code', badges: '/assets' }, store);
+		expect(store.state).toMatchObject({ base: '/assets/code', badges: '/assets' });
+		setSeason('easter', { base: '/assets/code' }, store);
+		expect(store.state.badges).toBeUndefined();
+		const badges = (path: string): string => `/hashed/${path}`;
+		setSeason('easter', { badges }, store);
+		expect(store.state.badges).toBe(badges);
+		resetSeason(store);
+		expect(store.state.badges).toBeUndefined();
 	});
 
 	it('resolves auto by the given day and keeps a fixed set', () => {
@@ -208,6 +229,18 @@ describe('art URLs', () => {
 		expect(seasonArtUrl('', 'seasonal/deco-snow')).toBeUndefined();
 	});
 
+	it('finds a badge under the assets folder or asks the function', () => {
+		expect(seasonBadgeUrl('/assets', 'pop/seasonal/badge-easter')).toBe('/assets/pop/seasonal/badge-easter.svg');
+		expect(seasonBadgeUrl('/assets/', 'line/seasonal/badge-advent-1')).toBe('/assets/line/seasonal/badge-advent-1.svg');
+		expect(seasonBadgeUrl((path) => `/hashed/${path}.123.svg`, 'flower/seasonal/badge-pride')).toBe(
+			'/hashed/flower/seasonal/badge-pride.123.svg'
+		);
+		expect(seasonBadgeUrl(() => undefined, 'pop/seasonal/badge-easter')).toBeUndefined();
+		expect(seasonBadgeUrl(() => '', 'pop/seasonal/badge-easter')).toBeUndefined();
+		expect(seasonBadgeUrl(undefined, 'pop/seasonal/badge-easter')).toBeUndefined();
+		expect(seasonBadgeUrl('', 'pop/seasonal/badge-easter')).toBeUndefined();
+	});
+
 	it('quotes a URL for CSS so it can never end the value', () => {
 		expect(cssUrl('/a/b.svg')).toBe('url("/a/b.svg")');
 		expect(cssUrl('/a") ; background:red; ("')).toBe('url("/a\\22 ) ; background:red; (\\22 ")');
@@ -216,11 +249,12 @@ describe('art URLs', () => {
 });
 
 describe('hardening against untyped input and foreign stores', () => {
-	it('ignores a base that is neither a string nor a function', () => {
+	it('ignores a base or badges that are neither a string nor a function', () => {
 		const store = createSeasonStore();
-		for (const base of [42, {}, [], true, null]) {
-			setSeason('christmas', { base: base as never }, store);
-			expect(store.state.base, String(base)).toBeUndefined();
+		for (const source of [42, {}, [], true, null]) {
+			setSeason('christmas', { base: source as never, badges: source as never }, store);
+			expect(store.state.base, String(source)).toBeUndefined();
+			expect(store.state.badges, String(source)).toBeUndefined();
 		}
 		const fn = (path: string): string => `/x/${path}.svg`;
 		setSeason('christmas', { base: fn }, store);
@@ -256,9 +290,13 @@ describe('hardening against untyped input and foreign stores', () => {
 			choice: 'off',
 			day: undefined,
 			base: undefined,
+			badges: undefined,
 			decorations: true,
 			persist: undefined
 		});
+		// a state from an older copy of kern on the page has no `badges`
+		expect(normaliseSeasonState({ choice: 'auto', base: '/art' })).toMatchObject({ base: '/art', badges: undefined });
+		expect(normaliseSeasonState({ badges: '/assets' }).badges).toBe('/assets');
 		expect(normaliseSeasonState(null).choice).toBe('off');
 		const store = createSeasonStore();
 		store.update({ day: { set: '__proto__' as never, candles: 0 }, decorations: 'no' as never });

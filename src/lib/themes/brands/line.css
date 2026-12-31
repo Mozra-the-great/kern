@@ -84,6 +84,11 @@
 	--k-focus-w: 2.5px;
 	--k-focus-offset: 3px;
 	--k-dur: 150ms;
+	/* the season button shows this style's own badge (#283) */
+	--k-season-badge-code: none;
+	--k-season-badge-pop: none;
+	--k-season-badge-line: block;
+	--k-season-badge-flower: none;
 }
 /* the design's phone sizes: section title 26px, page headline 44px */
 @media (max-width: 760px) {

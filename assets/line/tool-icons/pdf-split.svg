@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Split a PDF">
+<rect class="tile" width="64" height="64" rx="17" fill="#F0C4A8"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M16.5 26.5V14A5.5 5.5 0 0 1 22 8.5H36.5L47.5 19.5V26.5ZM46.75 19.5H38A1.5 1.5 0 0 1 36.5 18V9.25"/>
+<path d="M16.5 37.5H47.5V50A5.5 5.5 0 0 1 42 55.5H22A5.5 5.5 0 0 1 16.5 50Z"/>
+<path fill="none" d="M9.5 32H15.5M22.5 32H28.5M35.5 32H41.5M48.5 32H54.5"/>
+</g>
+</svg>

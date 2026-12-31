@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Network"><rect width="64" height="64" rx="17" fill="#8ECFCB"></rect><g transform="translate(13.44 13.44) scale(1.547)" fill="none" stroke="#18181A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="#fff"></circle><path d="M3 12h18M12 3c3 3.200 3 14.800 0 18M12 3c-3 3.200-3 14.800 0 18"></path></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Network">
+<rect class="tile" width="64" height="64" rx="17" fill="#8ECFCB"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14.94 28.38A26 26 0 0 1 49.06 28.38A5 5 0 0 0 55.62 20.83A36 36 0 0 0 8.38 20.83A5 5 0 0 0 14.94 28.38Z"/>
+<path d="M25.11 40.08A10.5 10.5 0 0 1 38.89 40.08A5 5 0 0 0 45.45 32.53A20.5 20.5 0 0 0 18.55 32.53A5 5 0 0 0 25.11 40.08Z"/>
+<circle cx="32" cy="48" r="5"/>
+</g>
+</svg>

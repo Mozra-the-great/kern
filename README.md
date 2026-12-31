@@ -30,6 +30,7 @@ Keine Laufzeit-Abhängigkeiten außer Svelte selbst. Kein Tailwind.
   Test-App belegt
 - [Barrierefreiheit](docs/accessibility.md): Ziel WCAG 2.2 AA, Prüfungen, bekannte Grenzen
 - [Themes und Tokens](docs/themes.md), [Tests](docs/testing.md)
+- Zeichenregeln für neue Bilder: [Figuren, Kostüme und Pflanzen](docs/artwork.md), [Icons, Badges und Zeichen](docs/small-pictures.md)
 
 ## Themes
 
@@ -60,10 +61,10 @@ Schriften werden nicht mitgeliefert. Code braucht Inter, JetBrains Mono und
 Silkscreen, Flower braucht Figtree, Pop Figtree 400–900 und JetBrains Mono, Line Outfit 400–700, Inter und JetBrains Mono (siehe `index.html`).
 
 Zu jeder Marke gehören Grafiken unter `@mozra-the-great/kern/assets/<marke>/…`, siehe [`assets/README.md`](assets/README.md):
-Code Pixel-Art aus den stuffcloud-Moodboards (Logo, Maskottchen, Tool-Sticker, Zeichen, Saison-Deko, 115 Dateien),
-Pop Vektor-Maskottchen, Outfits, Accessoires, Tool-Icons und Saison-Abzeichen (88), Line Strich-Maskottchen,
-Outfits, Tool-Icons, Saison-Deko und Illustrationen (48), Flower Blüten, Blätter, Bäume, Pflanzen zu Festen und Jahreszeiten, Zierstücke für ganze
-Seiten und zwei Banner ohne Text (113). Die Komponenten
+Code Pixel-Art (Logo, Maskottchen, Stuffys Kostüme, Tool-Sticker, Zeichen, Abzeichen und Saison-Deko, 162 Dateien),
+Pop Vektor-Maskottchen, Outfits, Accessoires, Tool-Icons und Abzeichen (117), Line Strich-Maskottchen, Outfits, Tool-Icons,
+Abzeichen, Saison-Deko und Illustrationen (118), Flower Blüten, Blätter, Bäume, Pflanzen zu Festen und Jahreszeiten, Zierstücke
+für ganze Seiten, zwei Banner ohne Text, Tool-Icons und Abzeichen (190). Die Komponenten
 laden keine davon; du bindest sie per `<img alt="">` ein. Die Code-Pixel-Art zeigt auch `Mascot`
 (siehe [Mascot](#mascot-pixel-art)). Der Ordner der Pixel-Art heißt `assets/code/` (bis zur Umbenennung #85:
 `assets/stuffcloud/`); `@mozra-the-great/kern/assets/stuffcloud/…` löst bis 1.0 weiter auf dieselben Dateien auf
@@ -696,8 +697,8 @@ stuffclouds ADR 0008). `Mascot` (Custom Element `<k-mascot>`) zeigt **jede** mit
   `animated={false}` ebenso;
 - dekorativ (`alt=""`, `aria-hidden`), mit `label` ein benanntes Bild; kein Text, kein Canvas;
 - optional auf der Bühne: `stage` (Attribut `stage`) malt `--k-bg-stage` hinter die Figur, mit Luft rundum
-  (`--k-stage-pad`, oben zusätzlich die Wipp-Höhe), und zieht den Umriss des Themes um ihre Silhouette, ein
-  Saison-Accessoire eingeschlossen (siehe „Sticker“, Bühne).
+  (`--k-stage-pad`, oben zusätzlich die Wipp-Höhe), und zieht den Umriss des Themes um ihre Silhouette, Kostüm
+  oder Saison-Accessoire eingeschlossen (siehe „Sticker“, Bühne).
 
 **Regel: Maskottchen sprechen nie, und es gibt keinen Füllertext.** Keine Sprechblasen, keine Begrüßungen, kein
 Marketingtext neben der Figur: Seiten tragen Beschriftungen, Zustand und Daten. Eine Figur ist Beiwerk, nie der
@@ -753,8 +754,8 @@ Die letzte Spalte ist die Verwendung in stuffcloud (aus dessen Referenz), kein V
 und wippt, wann und wo eine Figur auftaucht, entscheidet die Seite. Aliase sind nur andere Schreibweisen
 (`<Mascot name="axo" />` zeichnet Stuffy); `data-mascot` und `MASCOT_NAMES` kennen nur den Hauptnamen,
 `MASCOT_ALIASES` listet die Aliase, `resolveMascotName(name)` löst Namen und Aliase auf (Pfade und
-Unbekanntes ergeben `undefined`). Die Kleider der Figuren je Saison (Hüte, Ohren) sind Saison-Art, keine Besetzung (siehe
-„Saison- und Sondertag-Sets“).
+Unbekanntes ergeben `undefined`). Die Kleider der Figuren je Saison (Stuffys Kostüme in `outfits/`, die Hüte der anderen) sind
+Saison-Art, keine Besetzung (siehe „Saison- und Sondertag-Sets“).
 
 Weitere Exporte: `MASCOT_NAMES`, `MASCOT_ALIASES`, `isMascotAlias`, `resolveMascotName`, `artPath`, `artUrl(base, name)`, `normaliseScale`, `integerScale`
 (größte ganze Skala für eine Zielbreite), `mascotSize`, `BOB_PERIOD_MS`, `BOB_OFFSET_PX`,
@@ -785,7 +786,7 @@ Die 42 Tool-Sticker aus `assets/code/tool-stickers/` zeichnet `Sticker` (Custom 
 den Dateinamen ohne `sticker-` und `.svg` (`qr`, `pdf-merge`, `json`). Es ist die schmale Schwester von `Mascot`: dieselbe
 Art, dieselbe URL-Regel, aber ein Sticker bewegt sich nie.
 
-- nur ganzzahlige Skalen: `scale` (Standard 4) und `compactScale` unter 760 px; Bruchteile werden abgeschnitten, alles
+- nur ganzzahlige Skalen: `scale` (Standard 3, also 48 px) und `compactScale` unter 760 px; Bruchteile werden abgeschnitten, alles
   unter 1 wird 1. `width`/`height` reservieren die Box (kein Layout-Shift), `image-rendering: pixelated`;
 - feste Farben: die Grafik bringt ihre eigenen mit und folgt keinem Theme, gezeichnet für eine dunkle Fläche;
 - dekorativ (`alt=""`, `aria-hidden`, nie fokussierbar), mit `label` ein benanntes Bild. `label` nur setzen, wenn der
@@ -836,6 +837,28 @@ stickersOfCategory('network'); // ['subnet', 'mac']
 Welche Sticker in welche Kategorie gehören, steht in `assets/README.md` („Tool stickers“), dort auch Lizenz und
 Namensnennung der Grafiken.
 
+## Tool-Icons in jedem Stil
+
+Zu jedem der 42 Tools gibt es ein Bild in allen vier Stilen: den Pixel-Sticker in Code und je ein Icon in Pop, Line und Flower. Dazu ein Bild
+für jeden Bereich (`TOOL_AREAS`: die acht Sticker-Kategorien und `account`) und sechs Zeichen in `<stil>/marks/` (`build`, `tmpl`, `dice`, `folder`,
+`mail`, `lock`). Nur die Dateinamen unterscheiden sich zwischen den Stilen; `toolIconPath` und `areaIconPath` kennen sie:
+
+```ts
+import { areaIconPath, toolIconPath } from '@mozra-the-great/kern';
+
+toolIconPath('img-crop', 'code'); // 'code/tool-stickers/sticker-img-crop'
+toolIconPath('img-crop', 'pop'); // 'pop/tool-icons/images-crop'
+toolIconPath('json', 'flower'); // 'flower/tool-icons/convert-json'
+areaIconPath('dev', 'line'); // 'line/tool-icons/dev', für 'code' ein Zeichen: 'code/marks/dev'
+```
+
+Der Pfad gilt unter `assets/`, ohne `.svg`. Den Code-Sticker zeichnet `Sticker` in ganzen Skalen; die anderen sind Vektorgrafiken für ein normales
+`<img alt="">` neben dem sichtbaren Namen des Tools, scharf in jeder Größe (gezeichnet für 24 px aufwärts):
+
+```svelte
+<img src={`/art/${toolIconPath('qr', stil)}.svg`} alt="" width="40" height="40" loading="lazy" />
+```
+
 ## Saison- und Sondertag-Sets (optional)
 
 17 Sets vom Winter bis Weihnachten bringen Deko aus der Code-Pixel-Art mit: ein paar Partikel, die langsam **hinter**
@@ -857,7 +880,7 @@ davon.
 <SeasonDecor />                     <!-- Partikel und Eck-Motiv, fest hinter dem Inhalt -->
 <header>… <ThemeToggle /></header>  <!-- Hell/Dunkel plus Saison-Knopf -->
 <SeasonDecor edge="top" />          <!-- Leiste unter dem Header (nur bei Sets, deren Leiste oben sitzt) -->
-<main>… <Mascot name="stuffy" base="/art/code" /></main>  <!-- trägt das Accessoire des Sets -->
+<main>… <Mascot name="stuffy" base="/art/code" /></main>  <!-- Stuffy im Kostüm des Sets -->
 <SeasonDecor edge="bottom" />       <!-- Leiste über dem Footer -->
 <footer>…</footer>
 ```
@@ -898,6 +921,30 @@ setSeason('auto', { base: (path) => art[`/node_modules/@mozra-the-great/kern/ass
 Liefert die Funktion für ein Teil `undefined`, fehlt nur dieses Teil. Ohne `base` zeigt der Theme-Button den Namen ohne
 Symbol, und Deko und Accessoires bleiben weg.
 
+**Das Abzeichen im eigenen Stil.** Jeder Stil hat für jedes Set ein Abzeichen, im Advent mit einer Kerze mehr je Sonntag. `badges`
+sagt, wo sie liegen: die URL des Ordners `assets/` (der mit `code/`, `pop/`, `line/` und `flower/`, nicht `assets/code/`) oder eine Funktion
+vom Pfad darunter (`pop/seasonal/badge-easter`) zur URL. Der Saison-Knopf zeigt dann das Abzeichen des aktiven Themes und wechselt mit ihm,
+ohne Skript und schon im Server-Render; geladen wird nur das sichtbare. Ohne `badges` zeigt er in jedem Theme das Pixel-Bild aus `base`, ebenso
+für einen Stil, zu dem die Funktion nichts liefert.
+
+```ts
+setSeason('auto', { base: '/art/code', badges: '/art' });
+```
+
+```ts
+const files = import.meta.glob<string>('/node_modules/@mozra-the-great/kern/assets/*/seasonal/*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+});
+const url = (path: string) => files[`/node_modules/@mozra-the-great/kern/assets/${path}.svg`];
+setSeason('auto', { base: (path) => url(`code/${path}`), badges: url });
+```
+
+Ein eigenes Theme zeigt das Pixel-Bild von Code. Soll es ein anderes zeigen, schaltet es die Tokens um (`display`-Werte):
+`--k-season-badge-code: none; --k-season-badge-pop: block;`. Die Größe steht in `--k-season-badge-size` (24 px, in Code 32 px);
+das Pixel-Bild von Code nimmt überall mindestens 32 px, damit jeder seiner 16 Bildpunkte ganze CSS-Pixel bekommt.
+
 **Die Sets und ihre Tage** (deutscher Kalender, wie in der Designreferenz; bewegliche Tage werden berechnet):
 
 | Set (`SeasonSet`) | Zeitraum | Deko |
@@ -935,10 +982,11 @@ ein Datum übersetzt, ein String `YYYY-MM-DD` gilt als dieses Datum (nie als UTC
 | `easterSunday(jahr)`, `carnival(jahr)`, `adventSunday(jahr, n)`, `adventCandles(tag)`, `harvestSunday(jahr)` | die beweglichen Tage |
 | `seasonWindows(jahr)`, `seasonSetsOn(tag)` | alle Zeiträume eines Jahres; alle Sets eines Tages nach Vorrang |
 | `calendarDate(date, timeZone?)`, `toCalendarDate(wert, timeZone?)` | Kalenderdatum aus `Date` oder `YYYY-MM-DD` |
-| `SEASON_ART`, `seasonArtOf(tag)`, `accessoryBox(maskottchen, set)` | die Code-Art jedes Sets, Kranz mit Kerzen im Advent, Sitz des Accessoires |
-| `seasonVectorArt(set)` | Pfade der Pop- und Line-Grafik des Sets (`pop/outfits/stuffy-<set>.svg`, `line/outfits/…`, `pop/seasonal/badge-<set>.svg`) |
+| `SEASON_ART`, `seasonArtOf(tag)`, `accessoryBox(maskottchen, set)` | die Code-Art jedes Sets (Abzeichen, Stuffys Kostüm, Hut, Deko), Kranz mit Kerzen im Advent, Sitz des Accessoires |
+| `seasonBadgePath(tag, stil)` | Pfad des Abzeichens eines Tages in einem Stil (`ART_STYLES`: `code`, `pop`, `line`, `flower`), im Advent nach Kerzen: `line/seasonal/badge-advent-2` |
+| `seasonVectorArt(set)` | Pfade der Vektorgrafik des Sets: Stuffys Outfits (`pop/outfits/stuffy-<set>.svg`, `line/outfits/…`) und die Abzeichen von Pop, Line und Flower (`pop/seasonal/badge-<set>.svg` …) |
 
-**Zustand der Seite.** `setSeason(wahl, { base, date, timeZone, persist })` gibt das aktive Set zurück und gilt für die
+**Zustand der Seite.** `setSeason(wahl, { base, badges, date, timeZone, persist })` gibt das aktive Set zurück und gilt für die
 ganze Seite, beide Builds eingeschlossen (`globalThis[Symbol.for('kern.season')]`, wie die Texte). `getSeason()` liest
 den Zustand, `season()` reaktiv in Svelte, `resetSeason()` schaltet ab. Der Tag wird beim Aufruf bestimmt; wer eine
 Seite über Mitternacht offen hält, ruft `setSeason` noch einmal auf. Im Server-Render gilt der Zustand für alle Anfragen:
@@ -964,16 +1012,20 @@ Saison-Knopf bleibt, damit man die Deko zurückholen kann. Mit `persist` wird de
   Element. **Größe:** `size="sm"` macht Schalter, Menü und Saison-Knopf so hoch wie ein `Button` mit `size="sm"`
   (`--k-control-h-sm`, nie unter `--k-tap-target`); Vorgabe `md`. Schalter und Saison-Knopf liegen in einer Gruppe (`div.k-theme-group`) mit Abstand
   (`gap`), ein Umbruch (Navbar mit `actionsInMenu` auf dem Handy) rückt den Knopf nicht mehr ein.
-- `Mascot` / `<k-mascot>`: Die neun Figuren tragen das Accessoire des aktiven Sets, auf dem Kopf und im Takt des Wippens.
-  Über dem Kopf wird der Platz für den Teil reserviert, der hinausragt, damit nichts darüber verdeckt wird.
-  `seasonal={false}` behält die schlichte Figur.
+- `Mascot` / `<k-mascot>`: Stuffy zeigt sein Kostüm des aktiven Sets (`outfits/stuffy-<set>`), ein eigenes Bild mit eigenem Raster:
+  Er steht darin mittig auf der Unterkante, das Bild ist je nach Kostüm bis zu 24 × 21 statt 18 × 12 Art-Pixel groß, und die Box wächst
+  mit. Plane den Platz ein oder nimm eine kleinere `scale`. Die anderen acht tragen das Accessoire des Sets auf dem Kopf, im Takt des
+  Wippens; über dem Kopf wird der Platz für den Teil reserviert, der hinausragt, damit nichts darüber verdeckt wird. Kennt eine
+  `base`-Funktion die Kostüme nicht (`undefined`), trägt auch Stuffy den Hut. `seasonal={false}` behält die schlichte Figur.
 
 **Barrierefreiheit.** Die Deko ist reine Dekoration: `aria-hidden`, nie fokussierbar, keine Klicks; unter
 `prefers-reduced-motion` steht alles still (auch das Wippen des Accessoires), unter `forced-colors` und im Druck
-verschwindet sie (die festen Farben würden dort nur stören, Bedeutung trägt sie keine). Der Saison-Knopf ist ein
-benannter Button (Name „{name} (Saison)“, sichtbar nur der Name des Sets) mit Fokusring. Die Grafik hat feste Farben und ist für die violette Bühne des
-Code-Themes gezeichnet; sie erscheint in jedem Theme gleich. Zum Einbau in eigene Seiten gibt es für Pop und Line Outfits und Plaketten
-(`seasonVectorArt`) und für Flower Pflanzen zu den Tagen (`assets/flower/seasonal/`), siehe `assets/README.md`.
+verschwindet sie (die festen Farben würden dort nur stören, Bedeutung trägt sie keine). Stuffys Kostüm ist das Bild der Figur selbst und
+bleibt, wie jede Art. Der Saison-Knopf ist ein
+benannter Button (Name „{name} (Saison)“, sichtbar nur der Name des Sets) mit Fokusring. Die Grafik der Deko hat feste Farben und ist für die
+violette Bühne des Code-Themes gezeichnet; sie erscheint in jedem Theme gleich, nur das Abzeichen im Saison-Knopf folgt mit `badges` dem Stil.
+Zum Einbau in eigene Seiten gibt es für Pop und Line Outfits, für Pop, Line und Flower Abzeichen (`seasonVectorArt`) und für Flower Pflanzen zu
+den Tagen (`assets/flower/seasonal/`), siehe `assets/README.md`.
 
 **Texte.** Die Namen der Sets (`strings().themeToggle.seasons`) und der Schalter (`decorationsLabel`) stehen im
 Textkatalog (`setStrings(de)`), die zwei Fakten je Set in den [Theme-Texten](#theme-texte) (`setThemeTexts(deThemeTexts)`).

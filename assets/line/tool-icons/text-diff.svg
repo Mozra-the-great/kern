@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Text diff">
+<rect class="tile" width="64" height="64" rx="17" fill="#C9BFFF"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#FFFFFF" stroke="none" d="M7.5 14A4.5 4.5 0 0 1 12 9.5L20 9.5L28.5 18L28.5 50A4.5 4.5 0 0 1 24 54.5L12 54.5A4.5 4.5 0 0 1 7.5 50ZM27.75 18L21.5 18A1.5 1.5 0 0 1 20 16.5L20 10.25M35.5 14A4.5 4.5 0 0 1 40 9.5L48 9.5L56.5 18L56.5 50A4.5 4.5 0 0 1 52 54.5L40 54.5A4.5 4.5 0 0 1 35.5 50ZM55.75 18L49.5 18A1.5 1.5 0 0 1 48 16.5L48 10.25"/>
+<path fill="#FFD43B" stroke="none" d="M7.5 29.7H28.5V42.3H7.5ZM35.5 29.7H56.5V42.3H35.5Z"/>
+<path fill="none" d="M7.5 14A4.5 4.5 0 0 1 12 9.5L20 9.5L28.5 18L28.5 50A4.5 4.5 0 0 1 24 54.5L12 54.5A4.5 4.5 0 0 1 7.5 50ZM27.75 18L21.5 18A1.5 1.5 0 0 1 20 16.5L20 10.25M35.5 14A4.5 4.5 0 0 1 40 9.5L48 9.5L56.5 18L56.5 50A4.5 4.5 0 0 1 52 54.5L40 54.5A4.5 4.5 0 0 1 35.5 50ZM55.75 18L49.5 18A1.5 1.5 0 0 1 48 16.5L48 10.25"/>
+<path fill="none" d="M12.7 25.3H23.3M12.7 36H23.3M12.7 46.7H23.3M40.7 25.3H51.3M40.7 36H44.7M40.7 46.7H51.3"/>
+</g>
+</svg>

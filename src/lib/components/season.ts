@@ -1,10 +1,17 @@
 import { seasonKit } from './season-kit.js';
 import { isSeasonChoice } from './season-sets.js';
-import { artSource, readStored, sharedSeasonStore, type SeasonArtSource, type SeasonStore } from './season-state.js';
+import {
+	artSource,
+	readStored,
+	sharedSeasonStore,
+	type SeasonArtSource,
+	type SeasonBadgeSource,
+	type SeasonStore
+} from './season-state.js';
 import { registerSeasonKit } from './season-kit-slot.svelte.js';
 import { resolveSeason, type CalendarDate, type SeasonChoice, type SeasonDay } from './seasons.js';
 
-export { cssUrl, seasonArtUrl } from './season-art.js';
+export { cssUrl, seasonArtUrl, seasonBadgeUrl } from './season-art.js';
 export {
 	createSeasonStore,
 	getSeason,
@@ -13,6 +20,7 @@ export {
 	setSeasonDecorations,
 	sharedSeasonStore,
 	type SeasonArtSource,
+	type SeasonBadgeSource,
 	type SeasonState,
 	type SeasonStore
 } from './season-state.js';
@@ -32,6 +40,11 @@ export {
 export interface SeasonOptions {
 	/** Where the art is served (`SeasonArtSource`); without it nothing is drawn (the theme button still shows). */
 	base?: SeasonArtSource | undefined;
+	/**
+	 * Where the badges of all four styles are served (`SeasonBadgeSource`: the `assets/` folder, not `assets/code/`). With it
+	 * the season button of `ThemeToggle` shows the badge of the active theme; without it Code's from `base` in every theme.
+	 */
+	badges?: SeasonBadgeSource | undefined;
 	/** The day to show (default: today). A `Date`, a `YYYY-MM-DD` string or a `CalendarDate`. */
 	date?: Date | string | CalendarDate | undefined;
 	/** IANA time zone in which "today" (or a `Date`) is read; default the device's zone. */
@@ -59,8 +72,9 @@ export function setSeason(
 	const persist = typeof opts.persist === 'string' && opts.persist !== '' ? opts.persist : undefined;
 	const stored = persist === undefined ? undefined : readStored(persist);
 	const base = artSource(opts.base);
+	const badges = artSource(opts.badges);
 	// Before the update: whoever renders because of it finds the kit.
 	registerSeasonKit(seasonKit);
-	store.update({ choice: valid, day, base, persist, decorations: stored ?? store.state.decorations });
+	store.update({ choice: valid, day, base, badges, persist, decorations: stored ?? store.state.decorations });
 	return day;
 }

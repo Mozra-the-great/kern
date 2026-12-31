@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Markdown">
+<rect class="tile" width="64" height="64" rx="17" fill="#6FC24A"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7.5 23.5A8 8 0 0 1 15.5 15.5L48.5 15.5A8 8 0 0 1 56.5 23.5L56.5 40.5A8 8 0 0 1 48.5 48.5L15.5 48.5A8 8 0 0 1 7.5 40.5Z"/>
+<path fill="none" d="M15.5 38.5V25.5L22.25 32L29 25.5V38.5M42.5 25V38.5M36.5 33L42.5 39L48.5 33"/>
+</g>
+</svg>

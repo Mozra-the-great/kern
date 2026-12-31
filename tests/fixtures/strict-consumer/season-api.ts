@@ -2,6 +2,8 @@
 import {
 	accessoryBox,
 	adventCandles,
+	ART_STYLES,
+	areaIconPath,
 	calendarDate,
 	carnival,
 	easterSunday,
@@ -15,24 +17,30 @@ import {
 	season,
 	seasonArtOf,
 	seasonArtUrl,
+	seasonBadgePath,
 	seasonOn,
 	seasonVectorArt,
 	seasonWindows,
 	setSeason,
 	setSeasonDecorations,
-	toCalendarDate
+	TOOL_AREAS,
+	toCalendarDate,
+	toolIconPath
 } from '@mozra-the-great/kern';
 import type {
 	AccessoryBox,
+	ArtStyle,
 	CalendarDate,
 	SeasonArt,
 	SeasonArtSource,
+	SeasonBadgeSource,
 	SeasonChoice,
 	SeasonDay,
 	SeasonOptions,
 	SeasonSet,
 	SeasonState,
-	SeasonWindow
+	SeasonWindow,
+	ToolArea
 } from '@mozra-the-great/kern';
 
 export const sets: readonly SeasonSet[] = SEASON_SETS;
@@ -47,6 +55,8 @@ export const day: SeasonDay | undefined = seasonOn('2026-12-24', undefined);
 export const art: SeasonArt = SEASON_ART.christmas;
 export const box: AccessoryBox = accessoryBox('stuffy', 'pride');
 export const vector: string = seasonVectorArt('newYear').popOutfit;
+export const badgePaths: readonly string[] = ART_STYLES.map((style: ArtStyle) => seasonBadgePath({ set: 'advent', candles: 2 }, style));
+export const icons: readonly string[] = [toolIconPath('qr', 'line'), ...TOOL_AREAS.map((area: ToolArea) => areaIconPath(area, 'flower'))];
 
 export function pick(value: string): SeasonDay | undefined {
 	const choice: SeasonChoice = isSeasonChoice(value) ? value : 'off';
@@ -55,11 +65,13 @@ export function pick(value: string): SeasonDay | undefined {
 
 const files: Record<string, string> = {};
 const source: SeasonArtSource = (path) => files[path];
-const options: SeasonOptions = { base: source, date: undefined, timeZone: undefined, persist: undefined };
+const badges: SeasonBadgeSource = (path) => files[path];
+const options: SeasonOptions = { base: source, badges, date: undefined, timeZone: undefined, persist: undefined };
 
 export function start(): SeasonDay | undefined {
 	const active = setSeason('auto', options);
-	setSeason('christmas', { base: '/assets/code' });
+	setSeason('christmas', { base: '/assets/code', badges: undefined });
+	setSeason('christmas', { base: '/assets/code', badges: '/assets' });
 	setSeasonDecorations(false);
 	const state: SeasonState = getSeason();
 	const icon: string | undefined = state.day === undefined ? undefined : seasonArtUrl(state.base, seasonArtOf(state.day).icon);

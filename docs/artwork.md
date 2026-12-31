@@ -1,17 +1,19 @@
-# Drawing Line, Flower and Pop artwork
+# Drawing kern's artwork
 
-For whoever draws the next figure, outfit or plant. Since [#283](https://github.com/Mozra-the-great/kern/pull/283) kern draws
-these parts of its artwork itself, at the owner's request:
+For whoever draws the next figure, outfit or plant. Since [#283](https://github.com/Mozra-the-great/kern/pull/283) kern draws nearly all
+of its artwork itself, at the owner's request:
 
 - **[Line](#line):** the nine figures in `assets/line/mascots/`, Stuffy's 17 outfits in `assets/line/outfits/` and the six scenes in
   `assets/line/illustrations/`,
 - **[Flower](#flower):** 66 files, listed [below](#the-motifs-and-where-they-do-not-work),
-- **[Pop](#pop):** the nine figures, the same as before but drawn with more care, Stuffy's 18 outfits and the five hats of the others.
+- **[Pop](#pop):** the nine figures, the same as before but drawn with more care, Stuffy's 18 outfits and the five hats of the others,
+- **[Code](#code):** the nine figures, drawn with more care too, and Stuffy's 17 outfits.
 
-Pop's 77 small pictures (tools, areas, marks, season badges) have a page of their own: [small-pictures.md](small-pictures.md).
+The 77 small pictures (tools, areas, marks, season badges) exist in all four styles and have a page of their own:
+[small-pictures.md](small-pictures.md).
 
 For these files the SVG in this repository is the source. What still comes from a design-system artifact is listed in
-[assets/README.md](../assets/README.md), and nothing is drawn without the owner asking for it. Everything but the figures of Pop
+[assets/README.md](../assets/README.md), and nothing is drawn without the owner asking for it. Everything but the figures of Pop and Code
 was drawn from written rules alone, without a look at the older drawings. These are the rules.
 
 **What counts, in this order:**
@@ -19,7 +21,7 @@ was drawn from written rules alone, without a look at the older drawings. These 
 1. You like it at once. Would somebody stop at this one and want to use it?
 2. It belongs to the set.
 3. It is simple: few, large, sure shapes. When in doubt, leave it out.
-4. You know at once what it is, small too (figures at 64 px, Flower at 56 px).
+4. You know at once what it is, small too (figures at 64 px, Flower at 56 px, Code at 3 px per art pixel).
 5. The file rules.
 
 Then ask of every piece: does it look strange to anybody? Draw several ideas before you choose, and judge a piece next to its
@@ -203,7 +205,8 @@ Three ways of cutting, one set. Give each plant the hand that suits it, and keep
 
 ### Colours and frames
 
-Only these values. The page is cream, `#F6F0E0`.
+Only these values. The page is cream, `#F6F0E0`. (A few small badges need a blue and an orange as well, for snow, the earth, Europe and the
+rainbow: [small-pictures/flower.md](small-pictures/flower.md).)
 
 | Family | Values, dark to light |
 | --- | --- |
@@ -439,3 +442,273 @@ frame.
 | Cumulo | 153, 62 | 0.86 | Waddle | 136, 54 | 0.88 |
 
 Bun has ears, so at Easter he wears the `headband` instead of the `bunny-ears`.
+
+## Code
+
+An 8-bit game icon, not an illustration: a few big blocks, one saturated flat colour with one light and one dark step, a small calm face.
+Thick, calm, symmetrical shapes. No thin stairs of single pixels, no stray pixels.
+
+`node scripts/pixel-art.mjs <file.svg>` turns a picture into rows of characters and back, so you draw in a text editor: one character is one
+art pixel. `tests/unit/pixel-art.test.ts` checks that every file goes there and back without a change.
+
+### One block: how a figure is built
+
+1. **Few pixels.** 10 to 14 columns and 10 to 13 rows, Stuffy 18 × 12. If a detail needs more, it does not belong here. The figure fills its
+   grid: no empty row or column at an edge, an even number of columns.
+2. **One mass**, seen straight from the front, without neck, arms or legs. Feet are what is left of the lowest row when you take out one to
+   three gaps. Domes have a crown 4 to 8 pixels narrower than the widest row, corners are stairs of one or two steps.
+3. **Symmetrical.** The head stands in the middle of the width, because hats are centred on it (`MASCOT_HEADS` in
+   `src/lib/components/seasons.ts` has the row where each head begins, and its middle). Only the gleam in the eyes breaks the symmetry. The
+   one exception is the cloud: a notch and a second, lower bump make him a cloud.
+4. **One mark per animal:** gills, ears, bumps with eyes, arms under a bell, wings and a beak, a hem in waves. It has to survive every
+   clean-up. If the black silhouette could be somebody else, it is too weak.
+5. **Face.** One module for all, ten columns by four rows. The eyes are 2 × 2 with one gleam at the upper left and begin three rows below
+   the crown, the cheeks are 2 × 1 and one pixel further out, mouth or nose are 2 × 1 between them:
+
+   ```
+   .gc....gc.      g gleam   c eye
+   .cc....cc.      b cheek   m mouth or nose
+   ..........
+   bb..mm..bb
+   ```
+
+6. **Light, two steps from the upper left.** The light step is the row of the crown except its right third, and the left step of the next
+   row (3 to 8 % of the pixels). The dark step is the two lowest rows, feet included (11 to 19 %), and follows the form: on the ghost it
+   runs along the waves of the hem. No outline, no gradient, no dithering, no shade down one side.
+7. **White is white.** The ghost is `#ffffff` and has no light step: beside a white bar every pale body looks grey. Only his hem has a
+   tone, a light and clear one.
+
+| | How | Examples |
+| --- | --- | --- |
+| Body | one clear colour | `#ffa6c4` `#3ddc84` `#6fd0ff` `#ff7a1a` `#46569f` |
+| Dark step | the same hue 8 to 17 points darker, or the next hue; two figures with the same body colour have different ones | `#ff7aa6` `#1fae63` `#48a6ef` `#4f8cff` |
+| Light step | the same hue, lighter | `#ffc9dc` `#b8f5d3` `#a6e6ff` |
+| Eyes | nearly black with a breath of the body colour | `#101012` `#1a0b14` `#2b1a14` |
+| Gleam | white; a middle tone of the eye on pale figures, where white would eat a corner out of it | `#7a5246` `#6a5574` `#5a5a78` |
+| Cheeks | the same for all, on Stuffy his dark step | `#ff9ec4` |
+
+Pale figures have no edge on the light ground `#fbfaf8`: eyes, cheeks, ears and the dark step carry them. The palest tones that still show
+there are `#f6eeff` (Bun) and `#ffeedc` (Mochi). A white patch must never touch the outline or a gap between the feet, it turns into a hole.
+**Look at it** at 9, 4 and 3 pixels per art pixel on violet, near-black and light.
+
+### Outfits: he wears it, holds it, or looks out of it
+
+`Mascot` swaps the plain figure for `outfits/stuffy-<set>.svg` while a set is on. Draw in a frame of 24 × 21 with Stuffy in the middle of the
+lower edge, then cut off the empty rows at the top and the same number of empty columns on both sides, so that he stays in the middle
+(`tests/unit/code-outfits.test.ts` checks it). Nothing of him is ever drawn again: his pixels are the ones of `mascots/axo.svg`, the outfit lies
+behind him or in front of him.
+
+**Where he is in the frame:** head in columns 6 to 17 from row 10 (counted from 0), upper gills in rows 9 to 11 (columns 4 to 6 and 17 to 19), eyes in
+rows 13 and 14, side gills beside them (columns 3 to 5 and 18 to 20), mouth in row 17, feet down to row 20. So a thing has rows 0 to 9 for itself, and
+whatever has to be read (stars, a sign, the stripes of a flag) belongs there.
+
+**One idea for a picture, never two.** Either one thing he wears, holds or carries, or something of the day he looks out of. In the row of the
+year not more than two of the first kind follow each other, then comes one of the second.
+
+- **He wears it.** A hat covers rows 9 to 11 (the knitted one 12), is 16 to 24 wide, so the upper gills vanish under it whole, and ends in a
+  straight edge across his forehead, best with one darker row. The crown stands in the middle.
+- **He carries it on his head.** The thing touches the head in row 10 and rests in the middle; globe and dove leave all gills free. Something wide
+  like the basket goes down to row 11 and covers the upper gills whole. Two pink pixels that look out below it are a mistake.
+- **He holds it.** A paw is 4 or 5 wide and 2 high, pink over rose, in rows 16 and 17, below the gills. It begins at his body and lies over the
+  pole. A pole is 2 wide, tan and brown, and stands on the ground in row 20. A cloth is fastened to its pole along the whole side.
+- **He looks out of it.** In this order: the back, the dark inside, he, the front. The front is in row 18 in the middle and climbs only beside his
+  face, so eyes, cheeks and mouth are free. Only the present goes up to row 16, because it lives on the peeping.
+- **What everybody knows keeps its proportions:** heart 10 × 9, globe 10 × 10, egg 18 × 21, dove 16 × 10 with its beak. If there is no room it gets
+  smaller, or another thing takes its place: a boot does not fit, so St Nicholas wears the mitre. Nothing gets flatter.
+- **Halves are mirrored,** and only what is not symmetrical in life breaks it: the leaf, the one pole, the hook of the witch's hat, the dove, the
+  light. Ribs and weave are 2 wide, laid so that one stripe lies on the two middle columns, otherwise the middle gets twice as wide.
+- **White has an edge of sky and a foot of azure** (dove, cloud) or of blue (letter). Ice and cream vanish on the light ground, so they stay
+  inside. The black of the German flag is `#33333b`, because `#101012` is the colour of the dark page, where the stripe would be a hole.
+
+| Outfit | He | What one sees |
+| --- | --- | --- |
+| `stuffy-new-year` | holds | a sparkler in each paw |
+| `stuffy-winter` | wears | the knitted bobble hat, far too big: ribs in blue and sky, turned-up edge and bobble in amber and orange. No red with white |
+| `stuffy-valentine` | looks out | an open letter. The heart is the seal on the tip of its flap |
+| `stuffy-carnival` | wears | the jester's cap: three horns in blue, red and green, a yellow bell on each |
+| `stuffy-womens-day` | holds | a violet banner with the white sign of Venus between two poles, a paw on each |
+| `stuffy-easter` | looks out | a green egg with white dots and a yellow wave, broken across the middle |
+| `stuffy-earth-day` | carries | the globe between his gills, the Americas on the left, Africa on the right |
+| `stuffy-europe-day` | holds | the flag with its twelve stars, the pole as high as the frame |
+| `stuffy-pride` | looks out | over a white cloud, the rainbow above him: red, orange, yellow, green, azure, violet, one pixel each |
+| `stuffy-autumn` | wears | the cup of an acorn, on its stalk an oak leaf |
+| `stuffy-unity-day` | stands in it | the Brandenburg Gate with the green quadriga. Black, red and gold hang under the beam, the passages below are open |
+| `stuffy-harvest` | carries | a full basket on his head: a pumpkin, an ear of wheat on each side |
+| `stuffy-halloween` | wears | the witch's hat, its tip bent over, an orange band with a buckle |
+| `stuffy-advent` | looks out | through the fir wreath on the door: four berries, a yellow star at the top. No candle to count, so it is right on every day of Advent |
+| `stuffy-st-nicholas` | wears | the mitre with the golden cross |
+| `stuffy-human-rights-day` | carries | the white dove, an olive twig in its beak |
+| `stuffy-christmas` | looks out | a red present with a green ribbon. He lifts the lid with his head |
+
+**For an 18th day** take the one thing that everybody names first and decide how he gets it: whatever its neighbours in the year are not. Scribble
+it in black and put it into the row. If it looks like another day, or like another thing, take the next idea. Then draw the left half and mirror it.
+
+**Tried and thrown out:** a clock as a house (a kennel with an eye), a clock with a thick ring and feet (kitchen scales), a heap of leaves (a fire;
+with round patches Easter eggs), a maple leaf as a hat (a headdress of feathers), an acorn cup with a small even checker (a straw hat), four ears of
+wheat behind a basket (candles), one thick ear without gaps (a corn cob), a boot around him (a slipper), a boot beside him with a tangerine on top (a
+second figure), an egg with two dots (a frog) or with a closed front (a balaclava), a violet as a hat (a mushroom), the sign of Venus 8 × 5 with a
+wide hole (a skull), the gate with the flag down to the ground (piano keys, a cage), the gate as a white frame (a goal), a calendar with doors
+(lockers), a bow whose loops grow upwards (a sprout), a doubled blue edge around the letter (a hood).
+
+### Decorations: what the page wears
+
+What the page wears on a special day: 52 pieces, `seasonal/deco-<name>.svg`. The same colours, steps and light as in the small pictures
+([small-pictures/code.md](small-pictures/code.md)). Always judge them on the page, never alone: the demo has all sets (dark and light, wide
+and on a phone, every hat on all nine heads). A piece is right when the day is clear within a second and the text in front of it is still
+the first thing one reads.
+
+Hat, edge, falling pieces and corner of a day share one thing: the leaf on the head is one of the leaves that fall, the violet on the head
+grows above the footer. What Stuffy has in his costume the others get with fewer parts: five ribs in the edge of the woolly hat instead of
+nine, the buckle of the witch's hat is only the yellow middle of the band.
+
+**Colours.** Those of the small pictures and one more: lilac `#cdb9f5`, which is the bunny's. It is the light edge of what is violet and may
+lie on the violet stage, where violet alone cannot be seen. `#33333b`, the black of the flag, is also the black of hair and of small eyes,
+because `#101012` is a hole on the dark page.
+
+#### On the head
+
+10 wide, 5 to 7 high, pixel on pixel with the head. `sink` in `src/lib/components/seasons.ts` says how many rows of the head a piece covers
+(`BAND`, `DOME`, `RESTING`, `NARROW`), a negative number lifts it.
+
+| What it does | All | Fox | Cloud | Frog | Bunny |
+| --- | --- | --- | --- | --- | --- |
+| goes around the head: band, brim, dome | 2 | 1 | 3 | -1 | 2, but 3 for `beanie`, `jester`, `eucrown`, `mitre`, `santa` |
+| lies on the head: `rainbow`, `leaf`, `apple`, `dove` | 1 | 1 | 2 | -1 | -3 |
+| `violet` | 1 | 1 | 2 | -1 | 2 |
+| stands on a narrow foot: `partyhat`, `sprout` | 1 | 1 | 1 | 1 | 1 |
+
+- Why 2: there lies the light of the head, and a band that leaves these rows free floats over a pale gap. The fox has one row of forehead,
+  the top of the cloud is narrow. The eyes of the frog sit in his two bumps: what is wide lies on the bumps, what is narrow stands between
+  them. The ears of the bunny look out beside a hat, and what only lies rests on their tips.
+- A hat ends below in one straight edge, 10 wide: a band of 2 rows, or a brim of 8 and 10 with the dark tone in the last row. What lies on
+  the head has a foot of 3 pixels or more.
+- Beside the ears it is best 8 wide. With 10 it covers half of the cat's ears; only the jester's cap and the dove do that.
+- White has an outline or ends of sky and a foot of ice, sky or azure. Ghost, cat and the light page are nearly white themselves.
+
+| Piece | What one sees |
+| --- | --- |
+| `beanie` | bobble 4 × 2 in amber on an orange foot, dome 6, 8, 8 in blue with sky ribs, edge 10 × 2 in ribs of amber and orange. No red with white |
+| `partyhat` | a cone, 6 wide at its foot, slanting stripes of 2 in hot pink and yellow, a sky pompom |
+| `heart` | a heart of 8 × 6 with one glint, its tip in a band of pink over rose |
+| `jester` | three horns in blue, red and green that stand apart, a yellow bell at the end of each, a thin orange band |
+| `violet` | the flower from the front, 8 wide, violet with tips of lilac, a yellow cross in the middle, one green leaf on the left |
+| `sprout` | a stem of 2 and two leaves in a V, mint on the left tip |
+| `bunnyears` | two ears 3 wide and 5 high, hot pink with pink inside, on a yellow and amber band |
+| `eucrown` | a star 8 wide, its two feet in a blue band, four small stars evenly in the last row |
+| `rainbow` | arcs in red, orange, yellow and green, azure and violet in the middle. A white cloud on a line of sky hides their ends |
+| `leaf` | a maple leaf, tilted, amber over orange with a red rib, the stalk down on the left |
+| `flagband` | black, red and gold, 1 row each, and a small flag stuck into the band |
+| `apple` | 8 wide with a stalk and a leaf, red, three white pixels of glint on the left, deep pink on the right |
+| `witch` | the tip bent over to the right, hot pink on the light side, deep pink on the dark one, an orange band with a yellow middle |
+| `mitre` | red, 2, 4, 6, 8 and 10 wide, a golden cross that ends above the golden band |
+| `dove` | it sits and looks to the left, white in an outline of sky, a beak of 1 pixel, from it an olive twig with three leaves hangs down |
+| `santa` | red, the tip falls to the right, the bobble hangs free. The brim is white over ice and ends in sky |
+| `flowers` | a large blossom in hot pink with a yellow heart, a small one on each side, a wreath in two greens |
+| `sunhat` | a crown woven of yellow and amber, a red ribbon, a brim of two rows |
+
+#### Along an edge
+
+9 high, five times its size.
+
+- As wide as there is something to show. What is even by its nature stays short (`waves` 28, `icicles`, `hearts`, `bunting`, `garland`,
+  `violets`, `grass` 48). A row of different things is long (`sparks` 72, `people` 88, the others 96) and has five to eight of them.
+- Uneven gaps: two things close together, then a wide gap. Equal gaps look like wallpaper. Only the people stand evenly, because they hold
+  hands.
+- What hangs grows out of a line or a cord that touches row 0. What stands shows its foot in row 8. A thing is whole: grass stands beside an
+  egg and never in front of its foot.
+- A thing is 5 to 14 wide and is told by its outline first. Its neighbour has another outline and another colour: pumpkin and corn cob,
+  cabbage and apple, pear and grapes.
+- Thin is allowed where the thing is thin: the tip of an icicle, a blade of grass (1 wide, 2 or 3 blades together, the middle one higher),
+  the ray of a firework.
+- `rainbowline` and `flagline` are 8 × 6, twice their size on the page: six rows of 1, three times 2 rows, and nothing else in them.
+
+| Piece | What one sees |
+| --- | --- |
+| `icicles` | a closed line of ice, seven icicles in five lengths: sky on the left, ice, blue on the right, the tip 1 wide. A glint of white in the two long ones |
+| `hearts` | a straight rose line, threads of 1 to 3 rows, four hearts: hot pink with a glint, a small red one, a large red one, a rose one |
+| `bunting` | a brown cord that sags by 2 rows, six pennants 7 wide: blue, amber, hot pink, sky, red, green |
+| `garland` | a fir garland of three rows in two waves, six lights with a white glint: red, yellow, blue, hot pink, amber, sky |
+| `sparks` | four fountains out of striped cones in gold, sky, pink and green, their jets in a V. A sparkler on its stick |
+| `violets` | a large one from the front, three small ones at three heights, broad leaves at the foot |
+| `grass` | a line of ground, on it a seedling, a bud and a sunflower between tufts of grass |
+| `eggs` | five eggs: hot pink with a yellow zigzag, blue with white dots, striped and leaning, green with a yellow wave, violet with lilac bands. A chick in its shell. Two rows of ground |
+| `leafpile` | a red maple leaf and a yellow one that leans on it, a toadstool and an acorn, a hedgehog with a leaf on its back, two leaves with crossed stalks, an oak leaf |
+| `harvest` | pumpkin and corn cob, a carrot, cabbage and apple, pear and grapes |
+| `pumpkins` | six characters: the wicked grin with two teeth, the small smile, the tongue, the surprised one, the sleeper, the tall one |
+| `boots` | five with heel and sole: candy cane and tangerine, a star, apple and fir, a present, a bear. Nuts and a tangerine beside them |
+| `people` | eight, 11 wide each, everybody with other hair, skin and clothes. Sleeves of 2 rows, below them hands of 2 pixels that meet in row 6, across the seam too |
+| `flowerrow` | tulip, hyacinth, daisy, a bee, daffodil, cornflower, rose |
+| `waves` | a large and a small wave curl over to the right: sky outside, ice inside, azure body, a line of blue at the ground |
+
+#### Falling
+
+80 × 80, five and six times its size at 70 %, two layers.
+
+- Five to seven pieces, 3 to 9 big, the big ones far from each other. Check it at 1500 × 800 with both layers.
+- The outer tone shows on near-black and on light at 70 %: sky, violet, red, hot pink, amber. White and ice only inside, white in one pixel.
+  A white heart is a hole on light.
+- Seen from the front or tilted, never upside down. The bats fly down to the right.
+- `petals` and `bubbles` are 32 × 32 with three pieces on a slanting lattice: each one about 10 pixels further right and further down than
+  the one before, so that no two share a row.
+
+| Piece | What one sees |
+| --- | --- |
+| `snow` | a flake of 9, two of 7, two of 5, a small ball. The body in ice, outside sky, which holds the shape on light |
+| `confetti` | five scraps, bent or slanting, four of them in two steps, and two twisted streamers of 9 × 7 in sky and in amber |
+| `heartdrift` | hearts 9, 7 and 5 wide in hot pink, red and rose. Only the large one has a glint |
+| `leaves` | maple, oak and beech in amber, red, orange, tan and yellow, each with its brown stalk |
+| `bats` | five in violet with yellow eyes, 9 and 7 wide: wings up, wings down, one tilted |
+| `petals` | a small blossom with a yellow cross and two petals, pink over rose |
+| `bubbles` | 7, 5 and 4 wide: a rim of sky and azure, a glint of white on the upper left, a gleam of pink on the lower right |
+
+#### In a corner
+
+Up to 17 × 13, six times its size (`fireworks` seven, `euflag` five). One thing, at most with a small one beside it.
+
+- What hangs has its thread from row 0, 1 wide, in the middle. The spider is 15 × 24: it hangs from the top of the window, 14 rows are only
+  thread.
+- The four wreaths leave rows 0 to 3 empty. There hang the lights of the garland, and the flames begin just below the longest one. If the
+  header of a page is higher, the corner moves down with it.
+
+| Piece | What one sees |
+| --- | --- |
+| `fireworks` | a large burst from white over yellow and amber to hot pink, a small one in green beside it, eight thin arms each |
+| `venus` | the sign of Venus in rose over hot pink, a violet at its foot |
+| `earth` | 13 × 13, the Americas on the left, Africa and Europe on the right, the shade in blue on the lower right |
+| `euflag` | 16 × 13, the pole tan and brown, twelve stars of 1 pixel in a ring, the middle of the cloth hangs 1 row lower |
+| `spider` | hangs on its thread, four legs on each side, large eyes, a grin |
+| `advent-1` to `advent-4` | red candles in the fir, short, tall, tall, short. The flame of 3 × 3 stands free above its wick. They burn from the left, and only the flames differ |
+| `sun` | a round disc with sunglasses and a smile, four thin rays and four square ones in turn |
+
+#### A new day
+
+Begin with the hat, because it decides whether somebody smiles. Put it on all nine heads with 1, 2 and 3 rows of sink, and drop the idea if
+one has to explain it. Then the edge, then what falls, the corner last. In the end look at the whole day and ask which piece is the weakest:
+that one is drawn again.
+
+#### Tried and thrown out
+
+- **On the head:** a bobble with a narrow top (a knob on a cone) or on a narrow foot (a cork), a dome with the light ribs outside (the cap
+  of a bottle), a hole in the tip of the witch's hat (an eye), white ears (gone on light and on the ghost), brown ears (a donkey), one bent
+  ear (a blot), a green band (melts into the frog), a party hat 8 wide (covers the frog's eyes), a heart that balances on its tip, hearts on
+  springs (tulips), a jester's cap in one block (a heap) or with a narrow middle horn (a candle), a violet as a dome (a mushroom) or with
+  gaps between its petals (a bat), a seedling in soil (a flower pot) or with round leaves (clover), a star of four rows (it squats), many
+  small stars (noise), six arcs (no room), a maple leaf with its stalk on top (a pumpkin), a flag band alone (a stripe), with a bow (cat
+  ears) or with two tails (prongs), an apple 10 wide (a tomato), grapes on their tip (they do not stand), a mitre split at the top (horns),
+  a dove without a twig or with a beak of 2 (a rubber duck), with a straight twig (a comb), a dashed brim (teeth), dark red in the fold of a
+  red hat (a hole), a yellow bar in a blossom (a mouth), a pointed straw hat (a sombrero) or one with fringe (a skirt).
+- **Along an edge:** icicles with wide tips (slime), an egg with its foot in the grass (a beehive, a gumdrop), a band at the widest place of
+  an egg (an acorn), an orange egg with yellow stripes (a beehive), a red one with white dots (a ladybird), a thin zigzag on a pale one
+  (sunglasses), a wide beak (a duckling), a mouth down to the last row of the pumpkin (a bite out of its outline), a pumpkin that winks (a
+  muddle), hearts on a sagging string (they lose their tops), a sparkler alone (a dandelion), a striped rocket (an ice lolly), one thick jet
+  (a potted tree), jets to the sides (a goblet), blades of grass everywhere (noise), a chequered dandelion (a corn cob), leaves that lie
+  flat (bread), boots without a heel (stairs), a gingerbread man (a person), arms of single pixels (loose dots), a bare wire for the lights
+  (thin), a poppy from the side (a toadstool), hanging bells (a lamp), lines of swell (roof tiles).
+- **Falling:** a bat whose ears are as high as its wing tips (a crown), flakes with white tips or a white heart (a ring of dots, the page
+  seems to load), a cross of 3 × 3 (a plus sign), a dot of 2 × 2 (dirt), round confetti (beans), an upright streamer (the letter S), hearts
+  5 × 4 (birds), an oak leaf that lies (a biscuit), a petal with a notch (a heart) or without a tip (a pill), a plain ring (the letter O),
+  two pieces in one row of a small tile (a line across the page).
+- **In a corner:** a spider with three legs on each side (an insect) or with fangs (an owl), fireworks with thick arms (a flower), with
+  squares in a ring (tiles) or in sky (a snowflake), the globe between leaves (a cabbage), a flag without a pole (a button), a narrow sun (a
+  lemon), a wreath with bristles on its lower edge (feet), with a near-black wick (gone on the dark page), one that fills all 13 rows (its
+  flames burn in the lights of the garland).

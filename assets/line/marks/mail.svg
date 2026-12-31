@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Mail">
+<rect class="tile" width="64" height="64" rx="17" fill="#7C5CFF"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7.5 20.5A7 7 0 0 1 14.5 13.5L49.5 13.5A7 7 0 0 1 56.5 20.5L56.5 43.5A7 7 0 0 1 49.5 50.5L14.5 50.5A7 7 0 0 1 7.5 43.5ZM53.87 16.04L32 34.5L10.13 16.04"/>
+</g>
+</svg>

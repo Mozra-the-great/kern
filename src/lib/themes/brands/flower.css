@@ -34,6 +34,11 @@
 	--k-label-transform: none;
 	--k-label-tracking: 0;
 	--k-dur: 180ms;
+	/* the season button shows this style's own badge (#283) */
+	--k-season-badge-code: none;
+	--k-season-badge-pop: none;
+	--k-season-badge-line: none;
+	--k-season-badge-flower: block;
 }
 [data-theme='flower'],
 [data-theme='flower-creme'] {

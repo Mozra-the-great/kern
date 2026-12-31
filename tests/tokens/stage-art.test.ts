@@ -52,14 +52,17 @@ const withoutStage = variants.filter((v) => !setsOwnValue(STAGE, v));
 const BELOW_3_ON_VIOLET: readonly string[] = [
 	'mascots/axo',
 	'mascots/mascot-bunny',
+	'mascots/mascot-cat',
 	'mascots/mascot-cloudy',
 	'mascots/mascot-fox',
 	'mascots/mascot-frog',
+	'mascots/mascot-ghost',
 	'mascots/mascot-jelly',
 	'mascots/mascot-penguin',
 	'tool-stickers/sticker-base64',
 	'tool-stickers/sticker-burn',
 	'tool-stickers/sticker-colour',
+	'tool-stickers/sticker-cron',
 	'tool-stickers/sticker-diff',
 	'tool-stickers/sticker-download',
 	'tool-stickers/sticker-expiry',
@@ -72,6 +75,7 @@ const BELOW_3_ON_VIOLET: readonly string[] = [
 	'tool-stickers/sticker-img-resize',
 	'tool-stickers/sticker-json',
 	'tool-stickers/sticker-jwt',
+	'tool-stickers/sticker-lorem',
 	'tool-stickers/sticker-mac',
 	'tool-stickers/sticker-markdown',
 	'tool-stickers/sticker-password',
@@ -88,9 +92,13 @@ const BELOW_3_ON_VIOLET: readonly string[] = [
 	'tool-stickers/sticker-site',
 	'tool-stickers/sticker-sql',
 	'tool-stickers/sticker-subnet',
+	'tool-stickers/sticker-textops',
+	'tool-stickers/sticker-timestamp',
 	'tool-stickers/sticker-trash',
 	'tool-stickers/sticker-units',
 	'tool-stickers/sticker-url',
+	'tool-stickers/sticker-useragent',
+	'tool-stickers/sticker-uuid',
 	'tool-stickers/sticker-xml',
 	'tool-stickers/sticker-yaml'
 ];
@@ -208,9 +216,10 @@ describe('art readability on the stage (WCAG 1.4.11, 3:1)', () => {
 	});
 
 	it('measures a silhouette from the file, not from a table', () => {
-		// axo.svg: a pink body (#ffa6c4) with red tufts (#ff4f8b) on the outside, dark eyes and mouth inside
+		// axo.svg: a pink body and red tufts on the outside, dark eyes with a white light and the mouth inside
 		const edge = pixelSilhouette(readFileSync(resolve(assets, 'code/mascots/axo.svg'), 'utf8'));
-		expect([...edge.keys()].sort()).toEqual(['#ff4f8b', '#ffa6c4']);
+		expect([...edge.keys()]).toEqual(expect.arrayContaining(['#ff4f8b', '#ffa6c4']));
+		for (const inside of ['#1a0b14', '#ffffff']) expect(edge.has(inside), inside).toBe(false);
 	});
 
 	describe.each(withStage.filter((v) => brandOf(v) === 'code'))('Code art on data-theme="%s"', (theme) => {

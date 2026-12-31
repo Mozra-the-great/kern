@@ -105,10 +105,13 @@
 	} from '@mozra-the-great/kern';
 	import type { Command, DataColumn, MenuEntry, TreeNode } from '@mozra-the-great/kern';
 	import axolotl from '@mozra-the-great/kern/assets/code/mascots/axo.svg?url';
+	import cat from '@mozra-the-great/kern/assets/code/mascots/mascot-cat.svg?url';
 	import qrSticker from '@mozra-the-great/kern/assets/code/tool-stickers/sticker-qr.svg?url';
 	import snow from '@mozra-the-great/kern/assets/code/seasonal/deco-snow.svg?url';
 	import garland from '@mozra-the-great/kern/assets/code/seasonal/deco-garland.svg?url';
 	import santa from '@mozra-the-great/kern/assets/code/seasonal/deco-santa.svg?url';
+	import christmasBadge from '@mozra-the-great/kern/assets/code/seasonal/badge-christmas.svg?url';
+	import christmasStuffy from '@mozra-the-great/kern/assets/code/outfits/stuffy-christmas.svg?url';
 	import { THEME_KEY } from '../../../csp/policy.mjs';
 
 	interface Person extends Record<string, unknown> {
@@ -122,7 +125,13 @@
 	}
 
 	// The Christmas set's art as bundled file URLs (#184): the function form of the season art source.
-	const seasonArt: Record<string, string> = { 'seasonal/deco-snow': snow, 'seasonal/deco-garland': garland, 'seasonal/deco-santa': santa };
+	const seasonArt: Record<string, string> = {
+		'seasonal/deco-snow': snow,
+		'seasonal/deco-garland': garland,
+		'seasonal/deco-santa': santa,
+		'seasonal/badge-christmas': christmasBadge,
+		'outfits/stuffy-christmas': christmasStuffy
+	};
 
 	let modalOpen = $state(false);
 	let drawerOpen = $state(false);
@@ -413,6 +422,7 @@
 		<div class="season-box"><SeasonDecor contained /></div>
 		<SeasonDecor edge="top" />
 		<Mascot name="stuffy" src={axolotl} scale={4} />
+		<Mascot name="mochi" src={cat} scale={4} />
 		<ThemeToggle target={null} />
 	</section>
 	<section data-csp-case="Sticker"><Sticker name="qr" src={qrSticker} scale={4} label="QR code" stage /></section>

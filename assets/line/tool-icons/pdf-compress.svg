@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Compress a PDF">
+<rect class="tile" width="64" height="64" rx="17" fill="#F0C4A8"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M16.5 15A5.5 5.5 0 0 1 22 9.5H36.5L47.5 20.5V21.5A4 4 0 0 1 45.59 24.91A10.66 10.66 0 0 0 45.59 43.09A4 4 0 0 1 47.5 46.5V49A5.5 5.5 0 0 1 42 54.5H22A5.5 5.5 0 0 1 16.5 49V46.5A4 4 0 0 1 18.41 43.09A10.66 10.66 0 0 0 18.41 24.91A4 4 0 0 1 16.5 21.5ZM46.75 20.5L38 20.5A1.5 1.5 0 0 1 36.5 19L36.5 10.25"/>
+<path fill="none" d="M7.5 34L18 34M13.5 38.5L18 34L13.5 29.5"/>
+<path fill="none" d="M56.5 34L46 34M50.5 29.5L46 34L50.5 38.5"/>
+</g>
+</svg>

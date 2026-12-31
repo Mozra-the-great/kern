@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Pixelate an image">
+<rect class="tile" width="64" height="64" rx="17" fill="#8EE3FF"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#FFFFFF" stroke="none" d="M9.5 15.5A6 6 0 0 1 15.5 9.5L48.5 9.5A6 6 0 0 1 54.5 15.5L54.5 48.5A6 6 0 0 1 48.5 54.5L15.5 54.5A6 6 0 0 1 9.5 48.5Z"/>
+<path fill="#B4B4BC" stroke="none" d="M25 21.5H39V28.5H25ZM18 28.5H25V35.5H18ZM39 28.5H46V35.5H39ZM25 35.5H39V42.5H25ZM24.5 22H25.5V28H24.5ZM25.5 28H31.5V29H25.5ZM25.5 21H31.5V22H25.5ZM38.5 22H39.5V28H38.5ZM32.5 28H38.5V29H32.5ZM32.5 21H38.5V22H32.5ZM24.5 29H25.5V35H24.5ZM18.5 28H24.5V29H18.5ZM38.5 29H39.5V35H38.5ZM39.5 28H45.5V29H39.5ZM25.5 35H31.5V36H25.5ZM32.5 35H38.5V36H32.5Z"/>
+<path fill="#E4E4E8" stroke="none" d="M25 28.5H32V35.5H25ZM31.5 29H32.5V35H31.5Z"/>
+<path fill="#18181A" stroke="none" d="M25 14.5H39V21.5H25ZM18 21.5H25V28.5H18ZM39 21.5H46V28.5H39ZM32 28.5H39V35.5H32Z"/>
+<path fill="none" d="M16.5 53.75V52.5A9 9 0 0 1 25.5 43.5H38.5A9 9 0 0 1 47.5 52.5V53.75"/>
+<path fill="none" d="M9.5 15.5A6 6 0 0 1 15.5 9.5L48.5 9.5A6 6 0 0 1 54.5 15.5L54.5 48.5A6 6 0 0 1 48.5 54.5L15.5 54.5A6 6 0 0 1 9.5 48.5Z"/>
+</g>
+</svg>

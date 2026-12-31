@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="JSON">
+<rect class="tile" width="64" height="64" rx="17" fill="#FFB81C"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8.5 21.5A9 9 0 0 1 17.5 12.5L46.5 12.5A9 9 0 0 1 55.5 21.5L55.5 42.5A9 9 0 0 1 46.5 51.5L17.5 51.5A9 9 0 0 1 8.5 42.5Z"/>
+<path fill="none" d="M27.9 19.5A5.4 5.4 0 0 0 22.5 24.9V27.4A4.6 4.6 0 0 1 17.9 32A4.6 4.6 0 0 1 22.5 36.6V39.1A5.4 5.4 0 0 0 27.9 44.5"/>
+<path fill="none" d="M36.1 19.5A5.4 5.4 0 0 1 41.5 24.9V27.4A4.6 4.6 0 0 0 46.1 32A4.6 4.6 0 0 0 41.5 36.6V39.1A5.4 5.4 0 0 1 36.1 44.5"/>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Remove the background">
+<rect class="tile" width="64" height="64" rx="17" fill="#8EE3FF"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#FFFFFF" stroke="none" d="M10.5 16.5A6 6 0 0 1 16.5 10.5L47.5 10.5A6 6 0 0 1 53.5 16.5L53.5 47.5A6 6 0 0 1 47.5 53.5L16.5 53.5A6 6 0 0 1 10.5 47.5Z"/>
+<path fill="#B4B4BC" stroke="none" d="M19.1 10.5h8.6v8.6h-8.6ZM36.3 10.5h8.6v8.6h-8.6ZM10.5 19.1h8.6v8.6h-8.6ZM44.9 19.1h8.6v8.6h-8.6ZM19.1 27.7h8.6v8.6h-8.6ZM36.3 27.7h8.6v8.6h-8.6ZM10.5 36.3h8.6v8.6h-8.6ZM44.9 36.3h8.6v8.6h-8.6ZM19.1 44.9h8.6v8.6h-8.6ZM36.3 44.9h8.6v8.6h-8.6Z"/>
+<path fill="#FFFFFF" stroke="none" d="M20 52.75V47A12 12 0 0 1 44 47V52.75"/>
+<path fill="#FFFFFF" stroke="none" d="M24.5 27.5A7.5 7.5 0 1 1 39.5 27.5A7.5 7.5 0 1 1 24.5 27.5Z"/>
+<path fill="none" d="M20 52.75V47A12 12 0 0 1 44 47V52.75M24.5 27.5A7.5 7.5 0 1 1 39.5 27.5A7.5 7.5 0 1 1 24.5 27.5Z"/>
+<path fill="none" d="M10.5 16.5A6 6 0 0 1 16.5 10.5L47.5 10.5A6 6 0 0 1 53.5 16.5L53.5 47.5A6 6 0 0 1 47.5 53.5L16.5 53.5A6 6 0 0 1 10.5 47.5Z"/>
+</g>
+</svg>

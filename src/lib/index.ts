@@ -257,6 +257,10 @@ export {
 	stickerUrl
 } from './components/stickers.js';
 export type { StickerCategory, StickerName } from './components/stickers.js';
+export { ART_STYLES } from './components/art-styles.js';
+export type { ArtStyle } from './components/art-styles.js';
+export { TOOL_AREAS, toolIconPath, areaIconPath } from './components/tool-icons.js';
+export type { ToolArea } from './components/tool-icons.js';
 export { default as SeasonDecor } from './components/SeasonDecor.svelte';
 export {
 	SEASON_SETS,
@@ -284,7 +288,8 @@ export {
 	seasonArtOf,
 	accessoryBox,
 	seasonFileStem,
-	seasonVectorArt
+	seasonVectorArt,
+	seasonBadgePath
 } from './components/seasons.js';
 export type {
 	AccessoryBox,
@@ -298,6 +303,7 @@ export type {
 	SeasonParticles,
 	SeasonSet,
 	SeasonStrip,
+	SeasonVectorArt,
 	SeasonWindow
 } from './components/seasons.js';
 export {
@@ -309,5 +315,5 @@ export {
 	createSeasonStore,
 	sharedSeasonStore
 } from './components/season.js';
-export type { SeasonArtSource, SeasonOptions, SeasonState, SeasonStore } from './components/season.js';
+export type { SeasonArtSource, SeasonBadgeSource, SeasonOptions, SeasonState, SeasonStore } from './components/season.js';
 export { season } from './components/season.svelte.js';

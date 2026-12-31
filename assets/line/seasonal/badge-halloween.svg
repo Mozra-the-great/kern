@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Halloween">
+<g class="hl" fill="#fff" stroke="#fff" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M27.9 15L28.4 9.19A1.5 1.5 0 0 1 29.68 7.83L35.07 7.07A1.5 1.5 0 0 1 36.77 8.73L36.5 11L35.3 15Z"/>
+<path d="M8.5 26.5A13 13 0 0 1 21.5 13.5L42.5 13.5A13 13 0 0 1 55.5 26.5L55.5 42.5A13 13 0 0 1 42.5 55.5L21.5 55.5A13 13 0 0 1 8.5 42.5Z"/>
+</g>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#6FC24A" d="M27.9 15L28.4 9.19A1.5 1.5 0 0 1 29.68 7.83L35.07 7.07A1.5 1.5 0 0 1 36.77 8.73L36.5 11L35.3 15Z"/>
+<path fill="#FF6B1A" d="M8.5 26.5A13 13 0 0 1 21.5 13.5L42.5 13.5A13 13 0 0 1 55.5 26.5L55.5 42.5A13 13 0 0 1 42.5 55.5L21.5 55.5A13 13 0 0 1 8.5 42.5Z"/>
+<path fill="#18181A" stroke="none" d="M18.2 33A1 1 0 0 1 17.33 31.51L20.63 25.57A1 1 0 0 1 22.37 25.57L25.67 31.51A1 1 0 0 1 24.8 33Z"/>
+<path fill="#18181A" stroke="none" d="M39.2 33A1 1 0 0 1 38.33 31.51L41.63 25.57A1 1 0 0 1 43.37 25.57L46.67 31.51A1 1 0 0 1 45.8 33Z"/>
+<path fill="#18181A" stroke="none" d="M16.5 39.5A1 1 0 0 1 17.5 38.5L29.25 38.5L29.25 41.4A0.8 0.8 0 0 0 30.05 42.2L33.95 42.2A0.8 0.8 0 0 0 34.75 41.4L34.75 38.5L46.5 38.5A1 1 0 0 1 47.5 39.5L47.5 41.5A6 6 0 0 1 41.5 47.5L22.5 47.5A6 6 0 0 1 16.5 41.5Z"/>
+</g>
+</svg>

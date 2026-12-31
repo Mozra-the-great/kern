@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Download">
+<rect class="tile" width="64" height="64" rx="17" fill="#D5E3EA"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8.5 37A2.5 2.5 0 0 1 11 34.5L13.5 34.5A2.5 2.5 0 0 1 16 37L16 46A3 3 0 0 0 19 49L45 49A3 3 0 0 0 48 46L48 37A2.5 2.5 0 0 1 50.5 34.5L53 34.5A2.5 2.5 0 0 1 55.5 37L55.5 50.5A6 6 0 0 1 49.5 56.5L14.5 56.5A6 6 0 0 1 8.5 50.5Z"/>
+<path d="M27.75 9.5A2 2 0 0 1 29.75 7.5L34.25 7.5A2 2 0 0 1 36.25 9.5L36.25 25.5L41.5 25.5A2 2 0 0 1 42.98 28.84L33.48 39.36A2 2 0 0 1 30.52 39.36L21.02 28.84A2 2 0 0 1 22.5 25.5L27.75 25.5Z"/>
+</g>
+</svg>

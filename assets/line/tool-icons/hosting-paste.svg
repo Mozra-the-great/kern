@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Paste">
+<rect class="tile" width="64" height="64" rx="17" fill="#D5E3EA"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6.5 14.5A7 7 0 0 1 13.5 7.5L34.5 7.5A7 7 0 0 1 41.5 14.5L41.5 26.5A7 7 0 0 1 34.5 33.5L13.5 33.5A7 7 0 0 1 6.5 26.5Z"/>
+<path fill="none" d="M14 16.5H34M14 24.5H25"/>
+<path fill-rule="evenodd" d="M36.26 30.32L40.93 25.66A9.2 9.2 0 0 1 53.94 38.67L49.28 43.34A9.2 9.2 0 0 1 36.26 30.32ZM39.8 33.86L44.47 29.19A4.2 4.2 0 0 1 50.41 35.13L45.74 39.8A4.2 4.2 0 0 1 39.8 33.86Z"/>
+<path fill-rule="evenodd" d="M25.66 40.93L30.32 36.26A9.2 9.2 0 0 1 43.34 49.28L38.67 53.94A9.2 9.2 0 0 1 25.66 40.93ZM29.19 44.47L33.86 39.8A4.2 4.2 0 0 1 39.8 45.74L35.13 50.41A4.2 4.2 0 0 1 29.19 44.47Z"/>
+<path fill="#FFFFFF" stroke="none" d="M36.26 43.34A9.2 9.2 0 0 0 49.28 43.34L50.37 42.24L46.84 38.7L45.74 39.8A4.2 4.2 0 0 1 39.8 39.8Z"/>
+<path fill="none" d="M36.26 43.34A9.2 9.2 0 0 0 49.28 43.34L50.37 42.24M39.8 39.8A4.2 4.2 0 0 0 45.74 39.8L46.84 38.7"/>
+</g>
+</svg>

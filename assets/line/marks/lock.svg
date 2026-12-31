@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Lock">
+<rect class="tile" width="64" height="64" rx="17" fill="#7C5CFF"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M19.5 29V22A12.5 12.5 0 0 1 44.5 22V29H38V22A6 6 0 0 0 26 22V29Z"/>
+<path d="M12.5 35.5A7 7 0 0 1 19.5 28.5L44.5 28.5A7 7 0 0 1 51.5 35.5L51.5 47.5A7 7 0 0 1 44.5 54.5L19.5 54.5A7 7 0 0 1 12.5 47.5Z"/>
+<circle cx="32" cy="38.7" r="3.2" fill="#18181A" stroke="none"/>
+<path fill="none" d="M32 39.5V45.5"/>
+</g>
+</svg>

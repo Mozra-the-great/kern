@@ -51,10 +51,10 @@ describe('Sticker on the server', () => {
 		expect(one(html(Sticker, { name: 'qr', base: `${BASE}/` }), 'img').attrs['src']).toBe(`${BASE}/tool-stickers/sticker-qr.svg`);
 	});
 
-	it('cuts a fractional scale to whole pixels and defaults to 4', () => {
+	it('cuts a fractional scale to whole pixels and defaults to 3', () => {
 		const { cols } = stickerGrid('qr');
 		expect(one(html(Sticker, { name: 'qr', base: BASE, scale: 5.9 }), 'img').attrs['width']).toBe(String(cols * 5));
-		expect(one(html(Sticker, { name: 'qr', base: BASE }), 'img').attrs['width']).toBe(String(cols * 4));
+		expect(one(html(Sticker, { name: 'qr', base: BASE }), 'img').attrs['width']).toBe(String(cols * 3));
 		expect(one(html(Sticker, { name: 'qr', base: BASE, scale: Number.NaN }), 'img').attrs['width']).toBe(String(cols));
 	});
 

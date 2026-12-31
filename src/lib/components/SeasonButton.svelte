@@ -1,10 +1,11 @@
 <script lang="ts">
 	import Popover from './Popover.svelte';
+	import { ART_STYLES, type ArtStyle } from './art-styles.js';
 	import { fill } from './data-utils.js';
-	import { seasonArtUrl } from './season-art.js';
+	import { seasonArtUrl, seasonBadgeUrl } from './season-art.js';
 	import { setSeasonDecorations } from './season-state.js';
 	import { season } from './season.svelte.js';
-	import { seasonArtOf, type SeasonDay } from './seasons.js';
+	import { seasonArtOf, seasonBadgePath, type SeasonDay } from './seasons.js';
 	import type { KernStrings } from './strings.js';
 	import Switch from './Switch.svelte';
 	import { fillThemeText } from './theme-texts.js';
@@ -38,7 +39,28 @@
 		const { first, second } = themeTexts()[day.set];
 		return [first, fillThemeText(second, { lit: day.candles, total: 4 })];
 	});
-	const icon = $derived(seasonArtUrl(page.base, seasonArtOf(day).icon));
+
+	interface Icon {
+		/** The style the picture belongs to; `any` is Code's picture for every theme (no `badges` source). */
+		readonly style: ArtStyle | 'any';
+		readonly src: string;
+		/** Code's pixel art, its own or standing in for a style without a picture: 16 art pixels need whole CSS pixels each. */
+		readonly pixel: boolean;
+	}
+	/*
+	 * With a `badges` source there is one picture per style, and the theme shows its own through `--k-season-badge-<style>`: right on
+	 * the server, in a nested theme and in a shadow root, without a script that has to know the theme. Lazy, so the hidden ones are
+	 * never loaded. A style the source does not have falls back to Code's picture.
+	 */
+	const icons = $derived.by((): readonly Icon[] => {
+		const code = seasonArtUrl(page.base, seasonArtOf(day).icon);
+		const styles = page.badges === undefined ? (['any'] as const) : ART_STYLES;
+		return styles.flatMap((style) => {
+			const own = style === 'any' ? undefined : seasonBadgeUrl(page.badges, seasonBadgePath(day, style));
+			const src = own ?? code;
+			return src === undefined ? [] : [{ style, src, pixel: own === undefined || style === 'code' }];
+		});
+	});
 
 	function showDecorations(visible: boolean): void {
 		setSeasonDecorations(visible);
@@ -53,9 +75,17 @@
 	triggerVariant="secondary"
 >
 	{#snippet trigger()}
-		{#if icon !== undefined}<img class="season-icon" src={icon} alt="" width="24" height="24" draggable="false" />{/if}<span
-			class="season-name"
-		>
+		{#each icons as { style, src, pixel } (style)}<img
+				class="season-icon"
+				data-style={style}
+				data-pixel={pixel ? '' : undefined}
+				loading={style === 'any' ? undefined : 'lazy'}
+				{src}
+				alt=""
+				width={pixel ? 32 : 24}
+				height={pixel ? 32 : 24}
+				draggable="false"
+			/>{/each}<span class="season-name">
 			{name}
 		</span>
 	{/snippet}
@@ -69,7 +99,7 @@
 </Popover>
 
 <style>
-	/* The season button (#184): the set's pixel icon and name; the card holds the facts and the switch. */
+	/* The season button (#184): the set's badge and name; the card holds the facts and the switch. */
 	/* inline-flex, not Popover's inline-block: the wrapper then is exactly as high as the trigger, whatever the font's line box. */
 	:global(div.k-popover.k-theme-season) {
 		display: inline-flex;
@@ -88,10 +118,32 @@
 	}
 	.season-icon {
 		flex: none;
-		width: 24px;
-		height: 24px;
+		width: var(--k-season-badge-size);
+		height: var(--k-season-badge-size);
 		object-fit: contain;
+	}
+	/*
+	 * 16 art pixels: two whole CSS pixels each, in every theme that shows Code's picture. It stands on the button's block padding, so the
+	 * small button keeps its height where that is 34 px (Flower with a mouse).
+	 */
+	.season-icon[data-pixel] {
+		width: max(32px, var(--k-season-badge-size));
+		height: max(32px, var(--k-season-badge-size));
+		margin-block: calc(-1 * var(--k-space-1));
 		image-rendering: pixelated;
+	}
+	/* One of the four shows: the tokens hold a `display` value, a theme turns on its own. */
+	.season-icon[data-style='code'] {
+		display: var(--k-season-badge-code);
+	}
+	.season-icon[data-style='pop'] {
+		display: var(--k-season-badge-pop);
+	}
+	.season-icon[data-style='line'] {
+		display: var(--k-season-badge-line);
+	}
+	.season-icon[data-style='flower'] {
+		display: var(--k-season-badge-flower);
 	}
 	.season-name {
 		overflow-wrap: anywhere;

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="SQL">
+<rect class="tile" width="64" height="64" rx="17" fill="#6FC24A"/>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10.5 15V49.5A21.5 6 0 0 0 53.5 49.5V15A21.5 6 0 0 0 10.5 15Z"/><path fill="none" d="M11.25 16.57A21.5 6 0 0 0 52.75 16.57"/>
+<path fill="none" d="M23.4 33A3.5 3.5 0 0 0 19.9 29.5H19.9A3.5 3.5 0 0 0 19.9 36.5H19.9A3.5 3.5 0 0 1 19.9 43.5H19.9A3.5 3.5 0 0 1 16.4 40M28.2 33.3A3.8 3.8 0 0 1 35.8 33.3V39.2A3.8 3.8 0 0 1 28.2 39.2ZM32.91 40L36.8 44.2M41.8 29.5V43.5H47.4"/>
+</g>
+</svg>

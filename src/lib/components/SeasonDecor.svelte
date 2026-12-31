@@ -27,6 +27,8 @@
 	const particles = $derived(backdrop ? piece(look?.particles) : undefined);
 	const corner = $derived(backdrop ? piece(look?.corner) : undefined);
 	const strip = $derived(look?.strip !== undefined && look.strip.edge === edge ? piece(look.strip) : undefined);
+	/** Room for the set's strip under the header, with a gap: a corner piece starts below it (the wreath of Advent below the garland). */
+	const under = $derived(look?.strip?.edge === 'top' ? CODE_ART[look.strip.art].rows * look.strip.scale + 16 : 0);
 
 	function piece<T extends { readonly art: CodeArt }>(value: T | undefined): (T & { readonly url: string }) | undefined {
 		if (value === undefined) return undefined;
@@ -55,6 +57,8 @@
 			<img
 				class="corner"
 				data-side={corner.side}
+				data-hangs={corner.hangs === true ? '' : undefined}
+				style:--under={under === 0 ? undefined : `${String(under)}px`}
 				src={corner.url}
 				alt=""
 				width={CODE_ART[corner.art].cols * corner.scale}
@@ -129,17 +133,20 @@
 
 	.corner {
 		position: absolute;
-		top: 80px;
+		top: calc(80px + var(--under, 0px));
 		inset-inline-end: var(--k-space-6);
 		display: block;
 		image-rendering: pixelated;
 	}
 	.corner[data-side='start'] {
-		top: 64px;
-		inset-inline: var(--k-space-7) auto;
+		inset-inline: var(--k-space-6) auto;
 	}
 	.contained .corner {
-		top: var(--k-space-4);
+		top: max(var(--k-space-4), var(--under, 0px));
+	}
+	/* On a thread: from the upper edge, behind the header if there is one. */
+	.corner[data-hangs] {
+		top: 0;
 	}
 
 	/* The strip is in the flow: it takes its own height and never covers what is above or below it. */

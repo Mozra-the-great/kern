@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Nicholas Day">
+<g class="hl" fill="#fff" stroke="#fff" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21.5 32V15.5A3.5 3.5 0 0 0 14.5 15.5V16.8A2.9 2.9 0 0 1 8.7 16.8V15.5A9.3 9.3 0 0 1 27.3 15.5V32Z"/>
+<circle cx="35.5" cy="20.5" r="7.5"/>
+<path d="M36.6 12.3A8 8 0 0 1 46 7A8 8 0 0 1 36.6 12.3Z"/>
+<path d="M13.5 33.5H39.5V38.5A7 7 0 0 0 44.4 45.2L51.6 47.5A7 7 0 0 1 56.5 54.2V58.5H32.5V55H23.5V58.5H13.5Z" fill="none"/>
+<path d="M9.5 31A3.5 3.5 0 0 1 13 27.5L40 27.5A3.5 3.5 0 0 1 43.5 31L43.5 33A3.5 3.5 0 0 1 40 36.5L13 36.5A3.5 3.5 0 0 1 9.5 33Z"/>
+</g>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#FFCE00" d="M21.5 32V15.5A3.5 3.5 0 0 0 14.5 15.5V16.8A2.9 2.9 0 0 1 8.7 16.8V15.5A9.3 9.3 0 0 1 27.3 15.5V32Z"/>
+<circle cx="35.5" cy="20.5" r="7.5" fill="#FF8A1F"/>
+<path fill="#4CAF50" d="M36.6 12.3A8 8 0 0 1 46 7A8 8 0 0 1 36.6 12.3Z"/>
+<path fill="#E5484D" stroke="none" d="M13.5 33.5H39.5V38.5A7 7 0 0 0 44.4 45.2L51.6 47.5A7 7 0 0 1 56.5 52.5V54H13.5Z"/>
+<path fill="#18181A" stroke="none" d="M13.5 53H56.5V58.5H32.5V55H23.5V58.5H13.5Z"/>
+<path fill="none" d="M13.5 33.5H39.5V38.5A7 7 0 0 0 44.4 45.2L51.6 47.5A7 7 0 0 1 56.5 54.2V58.5H32.5V55H23.5V58.5H13.5Z"/>
+<path fill="#FFB81C" d="M9.5 31A3.5 3.5 0 0 1 13 27.5L40 27.5A3.5 3.5 0 0 1 43.5 31L43.5 33A3.5 3.5 0 0 1 40 36.5L13 36.5A3.5 3.5 0 0 1 9.5 33Z"/>
+</g>
+</svg>

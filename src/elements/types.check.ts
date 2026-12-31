@@ -112,6 +112,7 @@ export type Checks = [
 	Assert<Same<E.CalendarDate, S.CalendarDate>>,
 	Assert<Same<E.SeasonDay, S.SeasonDay>>,
 	Assert<Same<E.SeasonArtSource, SS.SeasonArtSource>>,
+	Assert<Same<E.SeasonBadgeSource, SS.SeasonBadgeSource>>,
 	Assert<Same<E.SeasonOptions, SS.SeasonOptions>>,
 	Assert<Same<E.SeasonState, SS.SeasonState>>,
 	Assert<Same<E.ThemeTexts, TT.ThemeTexts>>,

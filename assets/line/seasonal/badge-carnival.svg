@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Carnival">
+<g class="hl" fill="#fff" stroke="#fff" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28.7 31A18 18 0 0 1 14 8A18 18 0 0 1 28.7 31Z"/>
+<path d="M50 8A18 18 0 0 1 35.3 31A18 18 0 0 1 50 8Z"/>
+<path d="M32 29A15.5 15.5 0 0 1 32 6.2A15.5 15.5 0 0 1 32 29Z"/>
+<path d="M7.5 32.5A8 8 0 0 1 15.5 25H24.4A13.4 13.4 0 0 1 32 27.4A13.4 13.4 0 0 1 39.6 25H48.5A8 8 0 0 1 56.5 32.5A20 20 0 0 1 38.4 54.5A9 9 0 0 1 32 50.2A9 9 0 0 1 25.6 54.5A20 20 0 0 1 7.5 32.5Z"/>
+</g>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#E5484D" d="M28.7 31A18 18 0 0 1 14 8A18 18 0 0 1 28.7 31Z"/>
+<path fill="#3B82F6" d="M50 8A18 18 0 0 1 35.3 31A18 18 0 0 1 50 8Z"/>
+<path fill="#FFD43B" d="M32 29A15.5 15.5 0 0 1 32 6.2A15.5 15.5 0 0 1 32 29Z"/>
+<path fill="#8B5CF6" d="M7.5 32.5A8 8 0 0 1 15.5 25H24.4A13.4 13.4 0 0 1 32 27.4A13.4 13.4 0 0 1 39.6 25H48.5A8 8 0 0 1 56.5 32.5A20 20 0 0 1 38.4 54.5A9 9 0 0 1 32 50.2A9 9 0 0 1 25.6 54.5A20 20 0 0 1 7.5 32.5Z"/>
+<path d="M14.2 37A8 8 0 0 1 27.4 39.2A8 8 0 0 1 14.2 37Z"/>
+<path d="M36.6 39.2A8 8 0 0 1 49.8 37A8 8 0 0 1 36.6 39.2Z"/>
+</g>
+</svg>

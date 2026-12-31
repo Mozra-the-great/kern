@@ -24,22 +24,22 @@
 		{
 			id: 'code',
 			title: 'Code',
-			text: 'Pixel-Art aus den Stuffcloud-Moodboards. Immer in ganzzahligen Vielfachen zeigen, dann bleiben die Pixel scharf.'
+			text: 'Pixel-Art: Maskottchen, Stuffys Kostüme, Tool-Sticker, Zeichen, Abzeichen und Saison-Deko. Immer in ganzzahligen Vielfachen zeigen, dann bleiben die Pixel scharf.'
 		},
 		{
 			id: 'pop',
 			title: 'Pop',
-			text: 'Vektor-Maskottchen, Outfits, Accessoires und Tool-Icons aus dem Pop-Designsystem, dazu Saison-Abzeichen aus dem Moodboard. Feste Farben, auch im Dunkelmodus.'
+			text: 'Vektor-Maskottchen, Stuffys Outfits, Accessoires, Tool-Icons, Zeichen und Saison-Abzeichen. Feste Farben, auch im Dunkelmodus.'
 		},
 		{
 			id: 'line',
 			title: 'Line',
-			text: 'Strichzeichnungen aus dem Line-Designsystem und vom Line-Canvas. Die Figuren haben einen weißen Rand, damit sie auch auf dunklem Grund lesbar bleiben.'
+			text: 'Strichzeichnungen: Figuren, Outfits, Szenen, Tool-Kacheln, Zeichen und Saison-Abzeichen. Figuren und Abzeichen haben einen weißen Rand, damit sie auch auf dunklem Grund lesbar bleiben.'
 		},
 		{
 			id: 'flower',
 			title: 'Flower',
-			text: 'Botanische Motive aus den Flower-Designs: Blüten, Blätter und Bäume in festen Farben, gemacht für einen cremefarbenen Grund. Dazu das Flower-Banner als Bild ohne Text: Pflanzen von allen Rändern, die Mitte bleibt frei. Es bringt seinen cremefarbenen Grund selbst mit.'
+			text: 'Botanische Motive in festen Farben: Blüten, Blätter, Bäume, Ornamente und Pflanzen für jede Saison, dazu Tool-Icons, Zeichen und Abzeichen in derselben Handschrift, alles für einen cremefarbenen Grund. Die beiden Banner sind Bilder ohne Text mit freier Mitte und bringen ihren Grund selbst mit.'
 		}
 	];
 
@@ -56,6 +56,7 @@
 		blossoms: 'Blüten',
 		leaves: 'Blätter und Zweige',
 		trees: 'Bäume und Büsche',
+		ornaments: 'Ornamente',
 		banners: 'Banner'
 	};
 
@@ -99,7 +100,7 @@
 				<div class="group">
 					<h4>{g.label} <span class="count">· {g.items.length}</span></h4>
 					<ul class="grid" class:wide={g.wide !== undefined}>
-						{#each g.items as a (a.url)}
+						{#each g.items as a (a.name)}
 							<li>
 								<span class="tile" class:dark={darkTwin(a)}>
 									<img src={a.url} alt="" width={g.wide?.width} height={g.wide?.height} loading="lazy" decoding="async" />

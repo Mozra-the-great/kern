@@ -7948,7 +7948,7 @@
 								"text": "string | undefined"
 							},
 							"attribute": "seasonal",
-							"description": "seasonal=\"false\" keeps the plain art; otherwise one of the nine mascots wears the accessory of the active season set (window.kern.season.set)."
+							"description": "seasonal=\"false\" keeps the plain art; otherwise the nine mascots dress for the active season set (window.kern.season.set): Stuffy shows his costume, the others wear its accessory."
 						},
 						{
 							"kind": "field",
@@ -7958,7 +7958,7 @@
 							},
 							"default": "false",
 							"attribute": "stage",
-							"description": "The art stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette, the season accessory included."
+							"description": "The art stands on the stage: --k-bg-stage behind it and the theme's outline (--k-stage-outline, --k-stage-outline-w; Code: 2px white) around its silhouette, costume or season accessory included."
 						}
 					],
 					"attributes": [
@@ -13935,7 +13935,7 @@
 								"text": "number | undefined"
 							},
 							"attribute": "scale",
-							"description": "Whole CSS pixels per art pixel (default 4)."
+							"description": "Whole CSS pixels per art pixel (default 3: 48 px)."
 						},
 						{
 							"kind": "field",

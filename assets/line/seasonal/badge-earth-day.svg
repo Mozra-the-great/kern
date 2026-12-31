@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="Earth Day">
+<g class="hl" fill="#fff" stroke="#fff" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M32 12.5A11 11 0 0 1 45.5 4.5A11 11 0 0 1 32 12.5Z"/>
+<path d="M18.5 4.5A11 11 0 0 1 32 12.5A11 11 0 0 1 18.5 4.5Z"/>
+<circle cx="32" cy="38" r="20.5" fill="none"/>
+</g>
+<g class="ink" fill="#fff" stroke="#18181A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="none" d="M32 18V9.5"/>
+<path fill="#4CAF50" d="M32 12.5A11 11 0 0 1 45.5 4.5A11 11 0 0 1 32 12.5Z"/>
+<path fill="#4CAF50" d="M18.5 4.5A11 11 0 0 1 32 12.5A11 11 0 0 1 18.5 4.5Z"/>
+<circle cx="32" cy="38" r="20.5" fill="#8EE3FF"/>
+<path fill="#4CAF50" stroke="none" d="M14.17 32.07A2 2 0 0 1 14.5 29.81L20.07 23.84A3 3 0 0 1 21.67 22.95L28.09 21.66A2 2 0 0 1 30.45 23.98L30.07 26.05A2 2 0 0 1 29.43 27.18L25.76 30.45A2 2 0 0 0 25.17 31.37L24.19 34.64A2 2 0 0 0 24.88 36.79L28.41 39.54L31.08 41.62A3 3 0 0 1 31.93 45.32L29.96 49.25A2 2 0 0 0 29.94 49.3L28.68 52.02A2 2 0 0 1 25.05 52.03L23.41 48.51A2 2 0 0 1 23.24 47.97L22.38 42.35A2 2 0 0 0 21.67 41.1L16.96 37.25A2 2 0 0 1 16.43 36.59ZM37.73 32.26A3 3 0 0 1 40.11 29.94L44.48 29.13A3 3 0 0 1 47.46 30.32L51.95 36.52A2 2 0 0 1 51.64 39.2L49.4 41.16A2 2 0 0 0 48.77 42.21L47.38 48.11A2.5 2.5 0 0 1 44.63 50.02L44.32 49.98A2 2 0 0 1 42.58 48.23L41.84 41.97A2 2 0 0 0 41 40.56L37.97 38.44A2.5 2.5 0 0 1 36.96 35.87Z"/>
+<circle fill="none" cx="32" cy="38" r="20.5"/>
+</g>
+</svg>
