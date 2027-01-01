@@ -274,7 +274,9 @@ export function iconParts(svg, style) {
 			const width = Number(a['stroke-width'] ?? 1) * scale;
 			if (!(width > 0)) throw new Error(`<${tag}> stroke-width="${a['stroke-width']}" is no width`);
 			const [cap, corner] = [a['stroke-linecap'] ?? 'butt', a['stroke-linejoin'] ?? 'miter'];
-			if (cap !== ends.cap || corner !== ends.join)
+			// A ring has neither ends nor corners, so it need not say how they look.
+			const ring = tag === 'circle' || tag === 'ellipse';
+			if (!ring && (cap !== ends.cap || corner !== ends.join))
 				throw new Error(`<${tag}> ends ${cap} and joins ${corner}; the lines of ${style} end ${ends.cap} and join ${ends.join}`);
 			const key = short(width);
 			const line = lines.get(key);

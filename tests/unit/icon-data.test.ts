@@ -63,6 +63,12 @@ describe('shapes as path data', () => {
 		expect(shape(`<path ${FILL} fill-rule="evenodd" d="M4 4h9v9h-9zM6 6h2v2h-2z"/>`, 'flower')).toEqual([['M4 4h9v9h-9zM6 6h2v2h-2z', 0]]);
 	});
 
+	it('does not ask a ring how it ends and joins, because it does neither', () => {
+		const ring = 'fill="none" stroke="currentColor" stroke-width="3" cx="12" cy="12"';
+		expect(shape(`<circle ${ring} r="6"/>`)).toEqual([['M6 12a6 6 0 1 0 12 0a6 6 0 1 0-12 0z', 3]]);
+		expect(shape(`<ellipse ${ring} rx="6" ry="4"/>`)).toEqual([['M6 12a6 4 0 1 0 12 0a6 4 0 1 0-12 0z', 3]]);
+	});
+
 	it('takes the paint of the root where a shape has none of its own', () => {
 		expect(parts(svg('<path d="M4 4h4"/>', 24, ` ${ROUND}`), 'pop')).toEqual([['M4 4h4', 2]]);
 	});
