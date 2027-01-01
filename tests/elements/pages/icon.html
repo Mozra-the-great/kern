@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="line">
+	<head>
+		<meta charset="utf-8" />
+		<title>kern elements: signs</title>
+		<link rel="stylesheet" href="/dist/themes/index.css" />
+		<script>
+			window.errors = [];
+			window.addEventListener('error', (e) => window.errors.push(String(e.message)));
+			window.addEventListener('unhandledrejection', (e) => window.errors.push(String(e.reason)));
+			window.warnings = [];
+			console.warn = (...a) => window.warnings.push(a.join(' '));
+		</script>
+	</head>
+	<body>
+		<p>
+			<k-icon id="bell" name="bell"></k-icon>
+			<k-icon id="again" name="bell" size="lg" label="Notifications"></k-icon>
+			<k-icon id="close" name="close" size="32"></k-icon>
+			<k-icon id="none" name="unicorn"></k-icon>
+			<span dir="rtl"><k-icon id="back" name="arrow-left"></k-icon></span>
+			<span data-theme="flower"><k-icon id="nested" name="bell"></k-icon></span>
+		</p>
+	</body>
+</html>

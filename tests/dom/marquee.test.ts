@@ -13,6 +13,7 @@ import Marquee from '../../src/lib/components/Marquee.svelte';
 import { setMedia } from './env.js';
 import { flush, textSnippet } from './helpers.js';
 import { reactive } from './reactive.svelte.js';
+import { signIn } from './icons.js';
 
 let content = { width: 100, height: 40 };
 let room = { width: 350, height: 100 };
@@ -179,7 +180,7 @@ describe('Marquee', () => {
 		await user.click(screen.getByRole('button', { name: 'Stop' }));
 		expect(props.paused).toBe(true);
 		expect(root().classList.contains('paused')).toBe(true);
-		expect(document.querySelector('.pause path')?.getAttribute('d')).toBe('M5 3l8 5-8 5z');
+		expect(signIn(document.querySelector('.pause'))).toBe('iconPlay');
 		await user.click(screen.getByRole('button', { name: 'Go' }));
 		expect(props.paused).toBe(false);
 		props.paused = true;

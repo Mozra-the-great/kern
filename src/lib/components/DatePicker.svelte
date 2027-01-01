@@ -4,6 +4,10 @@
 	import Field from './Field.svelte';
 	import { anchorTo, activeElementOf, eventWithin } from './anchor.js';
 	import { leftField, typedText, type TextProblem } from './typed-text.svelte.js';
+	import { iconCalendar } from '../icons/signs/calendar.js';
+	import { iconChevronLeft } from '../icons/signs/chevron-left.js';
+	import { iconChevronRight } from '../icons/signs/chevron-right.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		label?: string | undefined;
@@ -491,9 +495,7 @@
 				{disabled}
 				onclick={() => (expanded ? closeCalendar(true) : openCalendar())}
 			>
-				<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-					<rect x="3" y="4.5" width="14" height="12.5" rx="1.5" /><path d="M3 8.5h14M7 2.5v4M13 2.5v4" />
-				</svg>
+				<Icon icon={iconCalendar} />
 			</button>
 			{#if name}<input bind:this={hidden} type="hidden" {name} {disabled} value={value ?? ''} />{/if}
 		</div>
@@ -517,7 +519,7 @@
 						disabled={!canPrev}
 						onclick={() => showMonth(-1)}
 					>
-						<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+						<Icon icon={iconChevronLeft} size="sm" />
 					</button>
 					<h2 id="{uid}-month" aria-live="polite">{monthFmt.format(utc(viewYear, viewMonth, 1))}</h2>
 					<button
@@ -528,7 +530,7 @@
 						disabled={!canNext}
 						onclick={() => showMonth(1)}
 					>
-						<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+						<Icon icon={iconChevronRight} size="sm" />
 					</button>
 				</div>
 				<table role="grid" aria-labelledby="{uid}-month" bind:this={grid}>
@@ -650,14 +652,6 @@
 	button:disabled {
 		opacity: 0.4;
 		cursor: not-allowed;
-	}
-	.cal svg {
-		width: 20px;
-		height: 20px;
-	}
-	.nav svg {
-		width: 16px;
-		height: 16px;
 	}
 	.dialog {
 		position: fixed;

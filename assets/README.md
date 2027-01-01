@@ -21,7 +21,7 @@ Rules for every brand:
 - **Never in the way.** Art sits beside or behind content: it never covers text or controls, never
   takes focus, is never the only carrier of a state and stands still under `prefers-reduced-motion`.
 - **Fixed colours.** No file follows the theme: none uses `currentColor`, a CSS variable or a
-  `<style>` element. Each brand's art is drawn for a ground (named below); dark twins exist where the
+  `<style>` element. The one exception are the signs in `icons/` (see ["The signs"](#the-signs)). Each brand's art is drawn for a ground (named below); dark twins exist where the
   source has them. Do not recolour, crop or mirror the art, except the few pieces made for it (`flower/ornaments/`).
 - **Safe files.** Only SVG, each with `xmlns` and `viewBox`, without scripts, event handlers,
   `<foreignObject>`, `<image>`, external `href`/`url()` or `data:` URIs (`npm run assets:check`).
@@ -54,6 +54,13 @@ art a light outline, as the design reference does (a 2px white outline; white is
 edit ([docs/artwork.md](../docs/artwork.md)). The art began as a copy of stuffcloud's `docs/design/prototypes` (a frozen reference since
 #181; stickers: #182, Stuffy and the easter-egg cast: #183, season sets: #184) and was drawn anew for kern in #283, the cast refined and the
 rest from scratch, so it no longer matches that folder.
+
+### The signs
+
+Every style has the folder `icons/` with the same 116 signs in one colour for buttons, menus and fields (#288): `home`, `search`, `trash`, `bell`
+and so on. [docs/icons.md](../docs/icons.md) says what each one is for. They are drawn in `currentColor`, so they take the colour of the text
+beside them where they stand in the page; through an `<img>` they would be black. Show them with `Icon` or `<k-icon>` (README, "Zeichen: Icon"),
+which has all four styles in it and lets the theme choose. The files are the source of the modules in `src/lib/icons/signs`.
 
 ### Tool stickers
 

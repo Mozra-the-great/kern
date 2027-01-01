@@ -140,7 +140,7 @@ describe('Rating readonly', () => {
 		const img = screen.getByRole('img', { name: 'Score: 3.5 of 5 stars' });
 		expect(img.getAttribute('aria-describedby')).toBe(screen.getByText('Average').id);
 		expect(screen.queryByRole('radio')).toBeNull();
-		const fills = [...container.querySelectorAll<SVGElement>('svg.full')].map((s) => s.style.clipPath);
+		const fills = [...container.querySelectorAll<HTMLElement>('.full')].map((s) => s.style.clipPath);
 		expect(fills).toHaveLength(4);
 		expect(fills[0]).toMatch(/^inset\(0(px)? 0% 0(px)? 0(px)?\)$/);
 		expect(fills[3]).toMatch(/^inset\(0(px)? 54(\.\d+)?% 0(px)? 0(px)?\)$/);

@@ -243,6 +243,10 @@ export {
 } from './components/mascots.js';
 export type { CodeArt, MascotAlias, MascotName, MascotRole, MascotSource, PixelGrid, StuffcloudArt } from './components/mascots.js';
 /* eslint-enable @typescript-eslint/no-deprecated */
+export { default as Icon } from './components/Icon.svelte';
+// The signs themselves: `import { iconSearch } from '@mozra-the-great/kern/icons'` (src/lib/icons/index.ts).
+export type { IconArt, IconPart } from './icons/types.js';
+export type { IconGroup, IconName } from './icons/names.js';
 export { default as Sticker } from './components/Sticker.svelte';
 export {
 	STICKER_NAMES,

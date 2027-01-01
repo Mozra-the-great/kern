@@ -39,6 +39,11 @@
 	--k-season-badge-pop: none;
 	--k-season-badge-line: none;
 	--k-season-badge-flower: block;
+	/* and so do all signs in one colour (#288) */
+	--k-icon-code: none;
+	--k-icon-pop: none;
+	--k-icon-line: none;
+	--k-icon-flower: inline;
 }
 [data-theme='flower'],
 [data-theme='flower-creme'] {

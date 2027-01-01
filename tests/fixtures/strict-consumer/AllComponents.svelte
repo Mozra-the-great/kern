@@ -34,6 +34,7 @@
 		Heatmap,
 		Highlight,
 		HistoryBar,
+		Icon,
 		IconButton,
 		Input,
 		Kbd,
@@ -86,6 +87,8 @@
 		Typewriter,
 		createToastQueue
 	} from '@mozra-the-great/kern';
+	import { iconSearch } from '@mozra-the-great/kern/icons';
+	import { iconBell } from '@mozra-the-great/kern/icons/bell';
 	import type {
 		AccordionEntry,
 		BreadcrumbItem,
@@ -250,6 +253,9 @@
 <Heatmap data={heat} label="Activity" start={maybeString} end={maybeString} weekStart={maybeNumber} />
 <Highlight inView={maybeBoolean} delay={maybeNumber}>Highlight</Highlight>
 <HistoryBar items={history} label="Uptime" statusLabels={{ ok: maybeString, down: 'Down' }} />
+<Icon icon={iconSearch} size={undefined} label={maybeString} mirror={maybeBoolean} class={maybeString} />
+<Icon icon={iconBell} size={maybeNumber} />
+<Icon icon={{ line: [['M4 12h16', 2]], pop: undefined }} size="xs" />
 <IconButton label="Close" variant={undefined} size={undefined}>x</IconButton>
 <Input bind:value={text} label={maybeString} hint={maybeString} error={maybeString} announce={maybeBoolean} />
 <Input bind:value={nullableNum} type="number" label="Number" />

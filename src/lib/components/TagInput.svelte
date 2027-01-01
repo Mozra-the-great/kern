@@ -3,6 +3,8 @@
 	import { tick } from 'svelte';
 	import Field from './Field.svelte';
 	import { anchorTo } from './anchor.js';
+	import { iconClose } from '../icons/signs/close.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		label?: string | undefined;
@@ -359,7 +361,7 @@
 								onclick={() => removeAt(i)}
 								onkeydown={(e) => onTagKey(e, i)}
 							>
-								<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" /></svg>
+								<Icon icon={iconClose} size="xs" />
 							</button>
 						</li>
 					{/each}
@@ -507,10 +509,6 @@
 	}
 	.x:disabled {
 		cursor: not-allowed;
-	}
-	.x svg {
-		width: 12px;
-		height: 12px;
 	}
 	input {
 		flex: 1 1 8rem;

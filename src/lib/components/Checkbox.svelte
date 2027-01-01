@@ -1,6 +1,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLInputAttributes } from 'svelte/elements';
+	import { iconCheck } from '../icons/signs/check.js';
+	import { iconMinus } from '../icons/signs/minus.js';
+	import Icon from './Icon.svelte';
 
 	interface Props extends Omit<HTMLInputAttributes, 'type'> {
 		checked?: boolean | undefined;
@@ -25,14 +28,7 @@
 			aria-describedby={hint ? `${boxId}-hint` : undefined}
 			{...rest}
 		/>
-		<svg viewBox="0 0 16 16" aria-hidden="true">
-			{#if indeterminate}<path d="M4 8h8" stroke="currentColor" stroke-width="2.2" />{:else}<path
-					d="M3.5 8.5l3 3 6-7"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2.2"
-				/>{/if}
-		</svg>
+		<Icon icon={indeterminate ? iconMinus : iconCheck} size="sm" />
 	</span>
 	<span class="text">
 		<label for={boxId}>
@@ -97,18 +93,16 @@
 		opacity: var(--k-check-disabled-opacity);
 		cursor: not-allowed;
 	}
-	svg {
+	.box > :global(svg) {
 		display: var(--k-check-tick);
 		grid-area: 1 / 1;
-		width: 16px;
-		height: 16px;
 		place-self: center;
 		color: var(--k-check-mark);
 		opacity: 0;
 		pointer-events: none;
 	}
-	input:checked + svg,
-	input:indeterminate + svg {
+	.box > input:checked + :global(svg),
+	.box > input:indeterminate + :global(svg) {
 		opacity: 1;
 	}
 	.text {
@@ -141,7 +135,7 @@
 			appearance: none;
 		}
 		/* The mark is an SVG: it would keep its authored colour (dark on a dark canvas) and vanish. */
-		svg {
+		.box > :global(svg) {
 			display: block;
 			color: CanvasText;
 		}
@@ -152,7 +146,7 @@
 		input:disabled {
 			border-color: GrayText;
 		}
-		input:disabled + svg {
+		.box > input:disabled + :global(svg) {
 			color: GrayText;
 		}
 	}

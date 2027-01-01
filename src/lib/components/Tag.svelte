@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { strings } from './strings.svelte.js';
 	import type { Snippet } from 'svelte';
+	import { iconClose } from '../icons/signs/close.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		/** When set, shows a remove button that calls it. */
@@ -19,7 +21,7 @@
 	<span class="txt">{@render children?.()}</span>
 	{#if onremove}
 		<button type="button" class="x" aria-label={removeLabel} onclick={onremove}>
-			<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" /></svg>
+			<Icon icon={iconClose} size="xs" />
 		</button>
 	{/if}
 </span>
@@ -71,10 +73,6 @@
 	.x:focus-visible {
 		outline: var(--k-focus-w) solid var(--k-focus);
 		outline-offset: 0;
-	}
-	.x svg {
-		width: 12px;
-		height: 12px;
 	}
 	@media (forced-colors: active) {
 		.selected {

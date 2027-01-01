@@ -283,7 +283,6 @@ describe('component tokens (#38) leave the other themes as they were', () => {
 		'--k-close-border-w': '0px',
 		'--k-modal-close-icon': '16px',
 		'--k-toast-close-icon': '14px',
-		'--k-close-stroke': '2',
 		'--k-progress-track': '--k-bg-sunken',
 		'--k-progress-track-border-w': '--k-border-w',
 		'--k-toaster-width': '400px',

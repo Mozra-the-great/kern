@@ -4,6 +4,9 @@
 
 <script lang="ts">
 	import { strings } from './strings.svelte.js';
+	import { iconChevronLeft } from '../icons/signs/chevron-left.js';
+	import { iconChevronRight } from '../icons/signs/chevron-right.js';
+	import Icon from './Icon.svelte';
 	interface Props {
 		/** Current page, 1-based. */
 		page?: number | undefined;
@@ -70,7 +73,7 @@
 	<ul>
 		<li class="edge">
 			<button type="button" class="btn step" aria-disabled={current <= 1} onclick={() => go(current - 1)}>
-				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+				<Icon icon={iconChevronLeft} size="xs" />
 				<span>{prevLabel}</span>
 			</button>
 		</li>
@@ -98,7 +101,7 @@
 		<li class="edge">
 			<button type="button" class="btn step" aria-disabled={current >= total} onclick={() => go(current + 1)}>
 				<span>{nextLabel}</span>
-				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+				<Icon icon={iconChevronRight} size="xs" />
 			</button>
 		</li>
 	</ul>
@@ -146,11 +149,6 @@
 			background-color var(--k-dur) var(--k-ease),
 			color var(--k-dur) var(--k-ease),
 			border-color var(--k-dur) var(--k-ease);
-	}
-	.btn svg {
-		flex: none;
-		width: 14px;
-		height: 14px;
 	}
 	.btn:hover:not([aria-disabled='true']) {
 		background: var(--k-bg-sunken);

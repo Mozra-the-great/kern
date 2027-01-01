@@ -284,7 +284,6 @@
 					"note": "the app's cross spans 12px with a 2px stroke: kern's half-box cross at 24px, stroke 4/3 of the 16-unit grid"
 				},
 				"--k-toast-close-icon": { "value": "24px", "from": "app:ui/Dialog.svelte#<path d=\"M1 1l12 12M13 1L1 13\" />" },
-				"--k-close-stroke": { "value": "1.333", "from": "app:ui/Dialog.svelte#<path d=\"M1 1l12 12M13 1L1 13\" />" },
 				"--k-progress-track": { "value": "var(--k-line)", "from": "design:stuff.css|.bar{background}", "design": "var(--line)" },
 				"--k-progress-track-border-w": { "value": "0px", "from": "design:stuff.css|.bar{border}", "design": null },
 				"--k-toaster-width": {
@@ -385,6 +384,26 @@
 					"value": "32px",
 					"from": "kern:#283",
 					"note": "the pixel badges are 16 art pixels wide: two whole CSS pixels each, sharp"
+				},
+				"--k-icon-code": {
+					"value": "inline",
+					"from": "kern:#288",
+					"note": "signs in one colour show this style's drawing"
+				},
+				"--k-icon-pop": {
+					"value": "none",
+					"from": "kern:#288",
+					"note": "the sign of another style"
+				},
+				"--k-icon-line": {
+					"value": "none",
+					"from": "kern:#288",
+					"note": "the sign of another style"
+				},
+				"--k-icon-flower": {
+					"value": "none",
+					"from": "kern:#288",
+					"note": "the sign of another style"
 				}
 			}
 		},

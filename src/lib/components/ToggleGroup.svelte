@@ -19,6 +19,8 @@
 	import Label from './Label.svelte';
 	import { fill, joinIds, uniqueOptions } from './data-utils.js';
 	import { flushNow, typedTextHost, watchForm, type FormPart } from './typed-text.svelte.js';
+	import { iconCheck } from '../icons/signs/check.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		/** Name of the group; omit only when the context names it (then pass `ariaLabel`). */
@@ -287,7 +289,7 @@
 						onchangecapture={(e) => report(e.currentTarget)}
 					/>
 					<span class="box" aria-hidden="true">
-						<svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" /></svg>
+						<Icon icon={iconCheck} size="xs" />
 					</span>
 					{#if icon}
 						<span class="icon" aria-hidden="true">{@render icon(o, on)}</span>
@@ -382,12 +384,10 @@
 		border-color: var(--k-accent-mark);
 		background: var(--k-accent-mark);
 	}
-	.box svg {
-		width: 14px;
-		height: 14px;
+	.box > :global(svg) {
 		visibility: hidden;
 	}
-	.on .box svg {
+	.on .box > :global(svg) {
 		visibility: visible;
 	}
 	.icon {

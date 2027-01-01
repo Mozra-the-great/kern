@@ -11,6 +11,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import Table, { type Column } from '../../src/lib/components/Table.svelte';
 import { de } from '../../src/lib/components/strings-de.js';
 import { resetStrings, setStrings } from '../../src/lib/components/strings.js';
+import { signIn } from './icons.js';
 import { triggerResize } from './env.js';
 import { flush, mapSnippet, scrollBox } from './helpers.js';
 
@@ -96,13 +97,12 @@ describe('Table', () => {
 		expect(sizeHeader.getAttribute('aria-sort')).toBe('ascending');
 		expect(nameHeader.getAttribute('aria-sort')).toBe('none');
 		expect(column(1)).toEqual(['5', '12', '30']);
-		expect(sizeButton.querySelector('svg')?.classList.contains('active')).toBe(true);
-		expect(sizeButton.querySelector('svg')?.classList.contains('desc')).toBe(false);
+		expect(signIn(sizeButton.querySelector('.dir.active:not(.desc)'))).toBe('iconChevronUp');
 
 		await user.click(sizeButton);
 		expect(sizeHeader.getAttribute('aria-sort')).toBe('descending');
 		expect(column(1)).toEqual(['30', '12', '5']);
-		expect(sizeButton.querySelector('svg')?.classList.contains('desc')).toBe(true);
+		expect(sizeButton.querySelector('.dir.active.desc')).not.toBeNull();
 
 		await user.click(sizeButton);
 		expect(sizeHeader.getAttribute('aria-sort')).toBe('ascending');

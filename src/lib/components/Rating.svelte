@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { strings } from './strings.svelte.js';
 	import Field from './Field.svelte';
+	import Icon from './Icon.svelte';
 	import Label from './Label.svelte';
+	import { iconStar } from '../icons/signs/star.js';
+	import { iconStarFilled } from '../icons/signs/star-filled.js';
 
 	interface Props {
 		/** Name of the group. */
@@ -74,7 +77,6 @@
 	function fillOf(i: number, v: number): number {
 		return Math.max(0, Math.min(1, v - (i - 1)));
 	}
-	const STAR = 'M12 2.6l2.83 6.07 6.65.8-4.9 4.56 1.27 6.58L12 17.3l-5.85 3.31 1.27-6.58-4.9-4.56 6.65-.8z';
 </script>
 
 <Field {hint} {error} {announce} class={cls}>
@@ -90,9 +92,9 @@
 				{#each { length: count } as _, k (k)}
 					{@const f = fillOf(k + 1, current)}
 					<span class="star" aria-hidden="true">
-						<svg viewBox="0 0 24 24"><path d={STAR} class="outline" /></svg>
+						<span class="empty"><Icon icon={iconStar} size="lg" /></span>
 						{#if f > 0}
-							<svg viewBox="0 0 24 24" class="full" style:clip-path="inset(0 {100 - f * 100}% 0 0)"><path d={STAR} /></svg>
+							<span class="full" style:clip-path="inset(0 {100 - f * 100}% 0 0)"><Icon icon={iconStarFilled} size="lg" /></span>
 						{/if}
 					</span>
 				{/each}
@@ -119,7 +121,8 @@
 					>
 						<input type="radio" name={groupName} value={n} checked={n === current} {disabled} {required} onchange={() => pick(n)} />
 						<span class="sr">{text(n)}</span>
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg>
+						<span class="empty"><Icon icon={iconStar} size="lg" /></span>
+						<span class="full"><Icon icon={iconStarFilled} size="lg" /></span>
 					</label>
 				{/each}
 			</div>
@@ -146,27 +149,32 @@
 		color: var(--k-accent-text);
 		cursor: pointer;
 	}
-	.star svg {
+	.k-rating:not(.readonly) .star {
+		--k-icon-lg: var(--k-rating-star);
+	}
+	/* An outlined and a filled star in the same place. The hidden one would lie over the radio button (`opacity` lifts it), so neither
+	   takes the pointer. */
+	.empty,
+	.full {
 		grid-area: 1 / 1;
-		width: 28px;
-		height: 28px;
-		overflow: visible;
-	}
-	.star path {
-		fill: transparent;
-		stroke: var(--k-border);
-		stroke-width: 1.6;
-		stroke-linejoin: round;
+		display: flex;
+		pointer-events: none;
 		transition:
-			fill var(--k-dur) var(--k-ease),
-			stroke var(--k-dur) var(--k-ease);
+			color var(--k-dur) var(--k-ease),
+			opacity var(--k-dur) var(--k-ease);
 	}
-	.star.on path {
-		fill: currentColor;
-		stroke: currentColor;
+	.empty {
+		color: var(--k-border);
 	}
-	.k-rating:not(.readonly):not(.disabled) .star:hover:not(.on) path {
-		stroke: var(--k-fg);
+	.star:not(.on) .full,
+	.star.on .empty {
+		opacity: 0;
+	}
+	.readonly .star .full {
+		opacity: 1;
+	}
+	.k-rating:not(.readonly):not(.disabled) .star:hover:not(.on) .empty {
+		color: var(--k-fg);
 	}
 	.star input {
 		position: absolute;
@@ -185,21 +193,13 @@
 		cursor: not-allowed;
 		opacity: 0.5;
 	}
-	[aria-invalid='true'] .star:not(.on) path {
-		stroke: var(--k-danger);
+	[aria-invalid='true'] .empty {
+		color: var(--k-danger);
 	}
 	.readonly .star {
 		width: 28px;
 		height: 28px;
 		cursor: default;
-	}
-	.readonly .star svg {
-		width: 24px;
-		height: 24px;
-	}
-	.readonly .full path {
-		fill: currentColor;
-		stroke: currentColor;
 	}
 	.sr {
 		position: absolute;
@@ -213,28 +213,21 @@
 		border: 0;
 	}
 	@media (forced-colors: active) {
-		.star {
+		.star,
+		.empty {
 			color: CanvasText;
-		}
-		.star path {
-			stroke: CanvasText;
-		}
-		.star.on path,
-		.readonly .full path {
-			fill: CanvasText;
 		}
 		.disabled .star {
 			opacity: 1;
+		}
+		.disabled .star,
+		.disabled .empty {
 			color: GrayText;
 		}
-		.disabled .star path {
-			stroke: GrayText;
-		}
-		.disabled .star.on path {
-			fill: GrayText;
-		}
-		[aria-invalid='true'] .star:not(.on) path {
-			stroke-dasharray: 3 2;
+		/* without the red, the empty stars of a rating that is missing get an edge */
+		[aria-invalid='true'] .star:not(.on) {
+			outline: 1px dashed CanvasText;
+			outline-offset: -3px;
 		}
 	}
 </style>

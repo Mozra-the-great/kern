@@ -24,6 +24,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `Icon`, `<k-icon>` and `@mozra-the-great/kern/icons` (#288): 116 signs in one colour for buttons, menus and fields (a house, a magnifying
+  glass, a bin, a bell …), each drawn in all four styles. The theme shows its own drawing by CSS alone, in the colour of the text around it,
+  right on the server and in a part of the page with another theme. In Svelte you import the signs you use (`iconSearch` from `kern/icons` or
+  `kern/icons/search`), so no other lands in the bundle; `<k-icon name="search">` loads each one from `dist-elements/chunks/` when it first
+  shows. `size` is `xs`, `sm`, `md`, `lg` or a number, `label` only where no text stands beside it, and signs that point somewhere are mirrored
+  where text runs from right to left. `ICON_NAMES`, `ICON_GROUPS`, `ICON_LOADERS` and `isIconName` are for a name that is known at run time only;
+  types `IconName`, `IconGroup`, `IconArt`, `IconPart`. [docs/icons.md](docs/icons.md) says what each sign is for.
+- Theme tokens for the signs (#288): `--k-icon-code`, `-pop`, `-line`, `-flower` (`display`, one of them is on; a theme of your own shows Line's until
+  it sets them), `--k-icon-xs`, `-sm`, `-md`, `-lg` (sizes) and `--k-rating-star` (the stars somebody picks).
+- `assets/<style>/icons/` (#288): the same signs as SVG files in `currentColor`.
 - 40 Flower motifs (#283): 13 blossoms (wild rose, hibiscus, garden rose, magnolia, cherry, camellia, chestnut, hydrangea, lily of the
   valley, cosmos, knapweed, iris, bleeding heart), 13 leaves, twigs and grasses, eight trees (cherry in bloom, Japanese maple, weeping
   willow, birch, lemon tree, linden, oak, stone pine), the banner `banners/garden-bed.svg` and, new, `flower/ornaments/` with pieces for whole
@@ -56,6 +66,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   each style draws them.
 
 ### Changed
+- **BREAKING:** the signs in kern's own components (close, angles, ticks, search, calendar, arrows, sun and moon, the stars of `Rating` …) are those
+  of `Icon` (#288), so each theme shows its own; before, every theme had the same thin outlines. Nothing to change in the markup of an
+  app. Check style rules and tests that reach into a component: there is an `<svg class="k-icon">` with the drawings of four styles now,
+  one of them visible, and the size comes from `--k-icon-*`. Screenshots change in every theme.
+- **BREAKING:** the token `--k-close-stroke` is gone (#288), the cross is a sign like the others. The size of the cross in `Modal` and `Toaster` is
+  still `--k-modal-close-icon` and `--k-toast-close-icon`.
 - **BREAKING:** the 42 tool stickers of Code are 16 × 16 art pixels each (#283; before 7 to 12 wide and 4 to 12 high, each with a size of its own).
   The default `scale` of `Sticker` and `<k-sticker>` is 3 instead of 4, so a sticker is 48 px, about as large as before; with a `scale` of your own
   it grows, take one step less. `stickerGrid(name)` still gives the size.

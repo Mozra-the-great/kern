@@ -4,6 +4,9 @@
 	import Field from './Field.svelte';
 	import { numberText } from './number-text.js';
 	import { typedText, type TextProblem } from './typed-text.svelte.js';
+	import { iconMinus } from '../icons/signs/minus.js';
+	import { iconPlus } from '../icons/signs/plus.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		label?: string | undefined;
@@ -398,7 +401,7 @@
 				onmousedown={(e) => e.preventDefault()}
 				onclick={() => stepBy(-1)}
 			>
-				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" /></svg>
+				<Icon icon={iconMinus} size="sm" />
 			</button>
 			<input
 				bind:this={input}
@@ -433,7 +436,7 @@
 				onmousedown={(e) => e.preventDefault()}
 				onclick={() => stepBy(1)}
 			>
-				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="2" /></svg>
+				<Icon icon={iconPlus} size="sm" />
 			</button>
 			{#if name}<input bind:this={hidden} type="hidden" {name} {disabled} value={current ?? ''} />{/if}
 		</div>
@@ -511,10 +514,6 @@
 		color: var(--k-fg-muted);
 		opacity: 0.5;
 		cursor: not-allowed;
-	}
-	.step svg {
-		width: 16px;
-		height: 16px;
 	}
 	@media (forced-colors: active) {
 		.k-number:focus-within {

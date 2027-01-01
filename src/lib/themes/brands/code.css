@@ -149,7 +149,6 @@
 	/* the app's cross spans 12px with a 2px stroke: kern's half-box cross at 24px, stroke 4/3 of the 16-unit grid */
 	--k-modal-close-icon: 24px;
 	--k-toast-close-icon: 24px;
-	--k-close-stroke: 1.333;
 	--k-progress-track: var(--k-line);
 	--k-progress-track-border-w: 0px;
 	/* 420px of toasts plus the 16px offset on both sides */
@@ -192,6 +191,14 @@
 	--k-season-badge-flower: none;
 	/* the pixel badges are 16 art pixels wide: two whole CSS pixels each, sharp */
 	--k-season-badge-size: 32px;
+	/* signs in one colour show this style's drawing */
+	--k-icon-code: inline;
+	/* the sign of another style */
+	--k-icon-pop: none;
+	/* the sign of another style */
+	--k-icon-line: none;
+	/* the sign of another style */
+	--k-icon-flower: none;
 }
 @media (max-width: 760px) {
 	[data-theme^='code'],

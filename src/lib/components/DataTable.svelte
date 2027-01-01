@@ -38,6 +38,11 @@
 	import Skeleton from './Skeleton.svelte';
 	import { fill, rowCells } from './data-utils.js';
 	import { hasFocus, watchScrollRegion } from './scroll-region.js';
+	import { iconCheck } from '../icons/signs/check.js';
+	import { iconChevronUp } from '../icons/signs/chevron-up.js';
+	import { iconMinus } from '../icons/signs/minus.js';
+	import { iconSearch } from '../icons/signs/search.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		columns: readonly DataColumn<Row>[];
@@ -287,9 +292,7 @@
 					bind:value={query}
 					oninput={() => (page = 1)}
 				>
-					{#snippet leading()}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-							<circle cx="9" cy="9" r="6" /><path d="M14 14l4 4" />
-						</svg>{/snippet}
+					{#snippet leading()}<Icon icon={iconSearch} />{/snippet}
 				</Input>
 			</div>
 		{/if}
@@ -323,9 +326,7 @@
 									disabled={pageKeys.length === 0}
 									onchange={(e) => toggleAll(e.currentTarget.checked)}
 								/>
-								<svg viewBox="0 0 16 16" aria-hidden="true">
-									{#if someOnPage}<path d="M4 8h8" />{:else}<path d="M3.5 8.5l3 3 6-7" />{/if}
-								</svg>
+								<Icon icon={someOnPage ? iconMinus : iconCheck} size="sm" />
 								<span class="selall-text">{selectAllLabel}</span>
 							</label>
 						</th>
@@ -340,14 +341,9 @@
 							{#if c.sortable}
 								<button type="button" onclick={() => sortBy(c.key)}>
 									{c.label}
-									<svg
-										viewBox="0 0 16 16"
-										aria-hidden="true"
-										class:active={sortKey === c.key}
-										class:desc={sortKey === c.key && sortOrder === 'desc'}
-									>
-										<path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" />
-									</svg>
+									<span class="dir" class:active={sortKey === c.key} class:desc={sortKey === c.key && sortOrder === 'desc'}>
+										<Icon icon={iconChevronUp} size="xs" />
+									</span>
 								</button>
 							{:else if c.labelHidden}<span class="sr">{c.label}</span>{:else}{c.label}{/if}
 						</th>
@@ -379,7 +375,7 @@
 											checked={sel.has(k)}
 											onchange={(e) => toggleRow(k, e.currentTarget.checked)}
 										/>
-										<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
+										<Icon icon={iconCheck} size="sm" />
 									</label>
 								</td>
 							{/if}
@@ -522,16 +518,15 @@
 		outline: var(--k-focus-w) solid var(--k-focus);
 		outline-offset: 2px;
 	}
-	th svg {
-		width: 12px;
-		height: 12px;
+	.dir {
+		display: flex;
 		opacity: 0.45;
 		transition: transform var(--k-dur) var(--k-ease);
 	}
-	th svg.active {
+	.dir.active {
 		opacity: 1;
 	}
-	th svg.desc {
+	.dir.desc {
 		transform: rotate(180deg);
 	}
 	td,
@@ -627,18 +622,14 @@
 		opacity: 0.5;
 		cursor: not-allowed;
 	}
-	.chk svg {
+	.chk > :global(svg) {
 		grid-area: 1 / 1;
-		width: 16px;
-		height: 16px;
-		fill: none;
-		stroke: var(--k-on-primary);
-		stroke-width: 2.2;
+		color: var(--k-on-primary);
 		opacity: 0;
 		pointer-events: none;
 	}
-	.chk input:checked + svg,
-	.chk input:indeterminate + svg {
+	.chk > input:checked + :global(svg),
+	.chk > input:indeterminate + :global(svg) {
 		opacity: 1;
 	}
 	.selall-text {
@@ -715,7 +706,7 @@
 		.stack th.sel .chk input {
 			flex: none;
 		}
-		.stack th.sel .chk svg {
+		.stack th.sel .chk > :global(svg) {
 			position: absolute;
 			left: 3px;
 			top: 50%;
@@ -797,10 +788,10 @@
 			text-decoration: underline;
 			text-underline-offset: 3px;
 		}
-		th svg {
+		.dir {
 			opacity: 1;
 		}
-		th svg:not(.active) {
+		.dir:not(.active) {
 			opacity: 0.5;
 		}
 		/* Selected row: inverted instead of a tint and an inset bar (both dropped). */
@@ -834,8 +825,8 @@
 		.chk {
 			forced-color-adjust: auto;
 		}
-		.chk svg {
-			stroke: CanvasText;
+		.chk > :global(svg) {
+			color: CanvasText;
 		}
 		.chk input:disabled {
 			opacity: 1;

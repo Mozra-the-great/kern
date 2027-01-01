@@ -2,6 +2,9 @@
 	import { strings } from './strings.svelte.js';
 	import Field from './Field.svelte';
 	import { anchorTo } from './anchor.js';
+	import { iconCheck } from '../icons/signs/check.js';
+	import { iconChevronDown } from '../icons/signs/chevron-down.js';
+	import Icon from './Icon.svelte';
 
 	export interface ComboboxOption {
 		value: string;
@@ -297,7 +300,7 @@
 				onmousedown={(e) => e.preventDefault()}
 				onclick={toggle}
 			>
-				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+				<Icon icon={iconChevronDown} size="sm" />
 			</button>
 			{#if name}<input type="hidden" {name} {disabled} value={currentValue} />{/if}
 		</div>
@@ -315,9 +318,7 @@
 						>
 							<span>{o.label}</span>
 							{#if o.value === currentValue}
-								<svg class="check" viewBox="0 0 16 16" aria-hidden="true">
-									<path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" />
-								</svg>
+								<span class="check"><Icon icon={iconCheck} size="sm" /></span>
 							{/if}
 						</li>
 					{/each}
@@ -403,12 +404,10 @@
 	.toggle:disabled {
 		cursor: not-allowed;
 	}
-	.toggle svg {
-		width: 16px;
-		height: 16px;
+	.toggle > :global(svg) {
 		transition: transform var(--k-dur) var(--k-ease);
 	}
-	.toggle[aria-expanded='true'] svg {
+	.toggle[aria-expanded='true'] > :global(svg) {
 		transform: rotate(180deg);
 	}
 	.popup {
@@ -462,8 +461,7 @@
 	}
 	.check {
 		flex: none;
-		width: 16px;
-		height: 16px;
+		display: flex;
 		color: var(--k-accent-text);
 	}
 	.empty {

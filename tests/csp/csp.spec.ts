@@ -228,6 +228,23 @@ const CASES: Record<string, Case> = {
 		await expect(s.locator('.tip')).toBeVisible();
 		await page.mouse.move(0, 0);
 	},
+	Icon: async (_page, s) => {
+		// One of the four drawings shows, the theme decides which; the sizes are attributes and style rules, never a `style` attribute.
+		const shown = (i: number) =>
+			s
+				.locator('svg')
+				.nth(i)
+				.locator('path')
+				.evaluateAll(
+					(all) => new Set(all.filter((p) => getComputedStyle(p).display !== 'none').map((p) => p.getAttribute('data-style'))).size
+				);
+		await expect(s.getByRole('img', { name: 'Search' })).toBeVisible();
+		expect(await shown(0)).toBe(1);
+		expect(await shown(1)).toBe(1);
+		await expect(s.locator('svg').nth(1)).toHaveCSS('width', '32px');
+		// The build turns `:dir(rtl)` into a list of languages for older browsers, so the section has `lang` too.
+		await expect(s.locator('svg').nth(1)).toHaveCSS('scale', '-1 1');
+	},
 	IconButton: 'static',
 	Input: async (_page, s) => {
 		await s.getByRole('textbox').fill('ada@example.org');

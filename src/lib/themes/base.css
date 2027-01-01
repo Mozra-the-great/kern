@@ -170,6 +170,20 @@
 	--k-season-badge-line: none;
 	--k-season-badge-flower: none;
 	--k-season-badge-size: 24px;
+
+	/* signs in one colour (Icon, #288): `display` of the drawing of each style; a theme turns on its own and the others off, a theme
+	 * without signs of its own gets Line's, the plainest. Sizes: tags and table heads, fields, buttons and menus, standing alone */
+	--k-icon-code: none;
+	--k-icon-pop: none;
+	--k-icon-line: inline;
+	--k-icon-flower: none;
+	--k-icon-xs: 14px;
+	--k-icon-sm: 16px;
+	--k-icon-md: 20px;
+	--k-icon-lg: 24px;
+	/* the stars of Rating where somebody picks one */
+	--k-rating-star: 28px;
+
 	/* hints under fields and in drop zones; long running copy; disabled items */
 	--k-fg-hint: var(--k-fg-muted);
 	--k-fg-soft: var(--k-fg);
@@ -284,7 +298,6 @@
 	/* the cross: icon box of each close button and its stroke (in the 16-unit icon grid, the cross spans half the box) */
 	--k-modal-close-icon: 16px;
 	--k-toast-close-icon: 14px;
-	--k-close-stroke: 2;
 	/* Progress */
 	--k-progress-track: var(--k-bg-sunken);
 	--k-progress-track-border-w: var(--k-border-w);

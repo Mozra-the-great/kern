@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { iconChevronDown } from '../icons/signs/chevron-down.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		title: string;
@@ -15,7 +17,7 @@
 <details class="k-accordion-item {cls}" {name} bind:open={() => open ?? false, (v: boolean) => (open = v)}>
 	<summary>
 		<span>{title}</span>
-		<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+		<Icon icon={iconChevronDown} size="sm" />
 	</summary>
 	<div class="content">{@render children?.()}</div>
 </details>
@@ -45,14 +47,11 @@
 		outline: var(--k-focus-w) solid var(--k-focus);
 		outline-offset: calc(var(--k-focus-w) * -1);
 	}
-	svg {
-		flex: none;
-		width: 16px;
-		height: 16px;
+	summary > :global(svg) {
 		color: var(--k-fg-muted);
 		transition: transform var(--k-dur) var(--k-ease);
 	}
-	details[open] svg {
+	details[open] > summary > :global(svg) {
 		transform: rotate(180deg);
 	}
 	.content {
@@ -65,7 +64,7 @@
 		margin-bottom: 0;
 	}
 	@media (forced-colors: active) {
-		summary > svg {
+		summary > :global(svg) {
 			color: ButtonText;
 		}
 		summary:hover {

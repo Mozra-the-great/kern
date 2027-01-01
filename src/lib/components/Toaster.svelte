@@ -2,6 +2,8 @@
 	import { strings } from './strings.svelte.js';
 	import { tick } from 'svelte';
 	import { sharedToastQueue, type ToastItem, type ToastQueue } from './toast-queue.js';
+	import { iconClose } from '../icons/signs/close.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		/** Corner or edge of the viewport. Default `bottom-right`. */
@@ -182,7 +184,7 @@
 					ondismiss?.(t);
 				})}
 		>
-			<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" /></svg>
+			<Icon icon={iconClose} />
 		</button>
 	</div>
 {/snippet}
@@ -336,6 +338,7 @@
 		background: transparent;
 		color: var(--k-close-fg);
 		cursor: pointer;
+		--k-icon-md: var(--k-toast-close-icon);
 	}
 	.x:hover {
 		color: var(--k-fg);
@@ -347,13 +350,6 @@
 		content: '';
 		position: absolute;
 		inset: min(0px, calc((100% - var(--k-tap-target)) / 2));
-	}
-	.x svg {
-		width: var(--k-toast-close-icon);
-		height: var(--k-toast-close-icon);
-	}
-	.x path {
-		stroke-width: var(--k-close-stroke);
 	}
 	button:focus-visible {
 		outline: var(--k-focus-w) solid var(--k-focus);

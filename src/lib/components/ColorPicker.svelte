@@ -5,6 +5,8 @@
 	import { anchorTo, composedContains, eventWithin } from './anchor.js';
 	import { leftField, typedText, type TextProblem } from './typed-text.svelte.js';
 	import { describeColor, hsvToRgb, normalizeHex, parseHex, prefersDarkInk, rgbToHsv, toHex, type Hsv } from './color.js';
+	import { iconCheck } from '../icons/signs/check.js';
+	import Icon from './Icon.svelte';
 
 	export interface ColorSwatch {
 		/** Any accepted hex form. */
@@ -474,9 +476,7 @@
 							style:--ink={ink(s.hex)}
 							onclick={() => pickSwatch(s.hex)}
 						>
-							{#if s.hex === current}<svg viewBox="0 0 16 16" aria-hidden="true">
-									<path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" />
-								</svg>{/if}
+							{#if s.hex === current}<Icon icon={iconCheck} />{/if}
 						</button>
 					{/each}
 				</div>
@@ -789,10 +789,6 @@
 		outline: var(--k-focus-w) solid var(--k-focus);
 		outline-offset: var(--k-focus-offset);
 	}
-	.swatch svg {
-		width: 18px;
-		height: 18px;
-	}
 	@keyframes k-drop {
 		from {
 			opacity: 0;
@@ -812,8 +808,7 @@
 		.swatch {
 			border-color: ButtonText;
 		}
-		.chip svg,
-		.swatch svg {
+		.chip svg {
 			color: inherit;
 		}
 		.swatch[aria-pressed='true'] {

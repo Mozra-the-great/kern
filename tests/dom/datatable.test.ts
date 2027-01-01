@@ -12,6 +12,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import DataTable, { type DataColumn, type DataRowKey, type DataSortDir } from '../../src/lib/components/DataTable.svelte';
 import { de } from '../../src/lib/components/strings-de.js';
 import { resetStrings, setStrings } from '../../src/lib/components/strings.js';
+import { signIn } from './icons.js';
 import { triggerResize } from './env.js';
 import { flush, mapSnippet, scrollBox } from './helpers.js';
 import { reactive } from './reactive.svelte.js';
@@ -167,7 +168,7 @@ describe('DataTable', () => {
 		expect(sizeHeader.getAttribute('aria-sort')).toBe('ascending');
 		expect(nameHeader.getAttribute('aria-sort')).toBe('none');
 		expect(column(1)).toEqual(['5 KB', '12 KB']);
-		expect(sizeButton.querySelector('svg')?.classList.contains('active')).toBe(true);
+		expect(signIn(sizeButton.querySelector('.dir.active:not(.desc)'))).toBe('iconChevronUp');
 		expect(document.querySelector('.status .sr')?.textContent).toBe('. Sorted by Size, ascending');
 
 		await user.click(screen.getByRole('button', { name: 'Page 2' }));
@@ -177,7 +178,7 @@ describe('DataTable', () => {
 		expect(props.page).toBe(1);
 		expect(onsort).toHaveBeenLastCalledWith({ key: 'size', dir: 'desc' });
 		expect(sizeHeader.getAttribute('aria-sort')).toBe('descending');
-		expect(sizeButton.querySelector('svg')?.classList.contains('desc')).toBe(true);
+		expect(sizeButton.querySelector('.dir.active.desc')).not.toBeNull();
 		expect(column(1)).toEqual(['30 KB', '12 KB']);
 		expect(document.querySelector('.status .sr')?.textContent).toBe('. Sorted by Size, descending');
 
@@ -274,7 +275,7 @@ describe('DataTable', () => {
 		expect(onselect).toHaveBeenLastCalledWith(['r1']);
 		expect(alpha.closest('tr')?.classList.contains('selected')).toBe(true);
 		expect(all.indeterminate).toBe(true);
-		expect(all.parentElement?.querySelector('svg path')?.getAttribute('d')).toBe('M4 8h8');
+		expect(signIn(all.parentElement)).toBe('iconMinus');
 		expect(status()).toBe('3 entries · 1 selected');
 
 		await user.click(all);

@@ -21,6 +21,9 @@
 	import { strings } from './strings.svelte.js';
 	import { composedContains, deepActiveElement, focusFirstIn } from './anchor.js';
 	import { tick, type Snippet } from 'svelte';
+	import { iconClose } from '../icons/signs/close.js';
+	import { iconMenu } from '../icons/signs/menu.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		/** Links of the bar. Without any (omitted or empty) the bar shows only `brand` and `actions`: no menu button, no `<nav>` (unless `actionsInMenu` puts the actions in the menu). */
@@ -140,15 +143,7 @@
 				aria-controls="{uid}-panel"
 				onclick={onToggle}
 			>
-				{#if open}
-					<svg viewBox="0 0 20 20" aria-hidden="true">
-						<path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="2" />
-					</svg>
-				{:else}
-					<svg viewBox="0 0 20 20" aria-hidden="true">
-						<path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" />
-					</svg>
-				{/if}
+				<Icon icon={open ? iconClose : iconMenu} />
 			</button>
 		{/if}
 	</div>
@@ -208,10 +203,6 @@
 	.toggle:hover,
 	.toggle[aria-expanded='true'] {
 		background: var(--k-bg-sunken);
-	}
-	.toggle svg {
-		width: 20px;
-		height: 20px;
 	}
 	.toggle:focus-visible,
 	a:focus-visible {

@@ -17,6 +17,24 @@ export const LINE_ENDS = {
 	flower: { cap: 'round', join: 'round' }
 };
 
+/** Signs that point along the reading direction: where text runs from right to left, they are mirrored (Icon.svelte). */
+export const MIRRORED = new Set([
+	'arrow-left',
+	'arrow-right',
+	'chevron-left',
+	'chevron-right',
+	'external',
+	'list',
+	'log-in',
+	'log-out',
+	'redo',
+	'send',
+	'sort',
+	'trend-down',
+	'trend-up',
+	'undo'
+]);
+
 const SHAPES = new Set(['path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon']);
 const PAINT = new Set(['fill', 'fill-rule', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'shape-rendering']);
 const GEOMETRY = new Set(['d', 'points', 'x', 'y', 'width', 'height', 'rx', 'ry', 'cx', 'cy', 'r', 'x1', 'y1', 'x2', 'y2']);

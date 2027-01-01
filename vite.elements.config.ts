@@ -1,5 +1,5 @@
 /// <reference types="node" />
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
@@ -11,7 +11,8 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 // Entry points (#33), one ES build with shared chunks:
 // - kern-elements.js          all tags (src/elements/index.ts)
 // - elements/<name>.js        one tag each, e.g. elements/date-picker.js → <k-date-picker>
-// - chunks/*.js               the Svelte runtime and components, shared by all entries
+// - chunks/*.js               the Svelte runtime and components, shared by all entries, and one file per sign of <k-icon>,
+//                             loaded when a page shows it
 // Per-element entries are virtual modules generated from the wrapper file names
 // (KDatePicker.svelte → date-picker → k-date-picker).
 
@@ -80,15 +81,50 @@ function entries(): Plugin {
 	};
 }
 
+/**
+ * The signs in the all-in-one file (#288). `<k-icon>` loads a sign by its name from a file of its own, so the file does not grow by all of
+ * them. The ones kern's own components draw are in it anyway: here they come from there, without a request, and without this step the bundler
+ * would move them into a chunk the file could not run without.
+ */
+function builtInSigns(): Plugin {
+	const components = fileURLToPath(new URL('./src/lib/components/', import.meta.url));
+	const used = new Set<string>();
+	for (const file of readdirSync(components))
+		for (const [, name] of readFileSync(components + file, 'utf8').matchAll(/from '\.\.\/icons\/signs\/([a-z-]+)\.js'/g))
+			used.add(name ?? '');
+	return {
+		name: 'kern-built-in-signs',
+		enforce: 'pre',
+		transform(code, id) {
+			if (!id.replaceAll('\\', '/').endsWith('/src/lib/icons/signs/load.ts')) return null;
+			const imports: string[] = [];
+			const loaders = code.replace(/\(await import\('\.\/([a-z-]+)\.js'\)\)\.(\w+)/g, (lazy: string, name: string, constant: string) => {
+				if (!used.has(name)) return lazy;
+				imports.push(`import { ${constant} } from './${name}.js';\n`);
+				return constant;
+			});
+			if (imports.length !== used.size)
+				throw new Error('kern-built-in-signs: src/lib/icons/signs/load.ts does not have every sign the components use.');
+			return { code: imports.join('') + loaders, map: null };
+		},
+		generateBundle(_options, bundle) {
+			for (const file of Object.values(bundle))
+				if (file.type === 'chunk' && file.isEntry && file.imports.length > 0)
+					throw new Error(`${file.fileName} must run on its own, but it imports ${file.imports.join(', ')}.`);
+		}
+	};
+}
+
 // Two passes (package.json "build:elements"): `--mode bundle` writes the all-in-one file as one
 // self-contained module (one request, compresses as a whole; ~35 % smaller gzip than the same
 // code spread over shared chunks), `--mode entries` adds the per-element entries and their
-// shared chunks next to it.
+// shared chunks next to it. Both write the files of the signs, which are the same (same name, same content).
 export default defineConfig(({ mode }) => {
 	const bundle = mode === 'bundle';
 	return {
 		plugins: [
 			entries(),
+			...(bundle ? [builtInSigns()] : []),
 			svelte({
 				compilerOptions: { customElement: true, css: 'injected' },
 				onwarn(w, handler) {

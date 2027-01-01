@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { tick, type Snippet } from 'svelte';
+	import { iconChevronRight } from '../icons/signs/chevron-right.js';
+	import Icon from './Icon.svelte';
 
 	export interface TreeNode {
 		id: string;
@@ -204,7 +206,7 @@
 		>
 			<div class="row" class:selected={isSelected}>
 				<span class="twisty" aria-hidden="true">
-					{#if kids}<svg viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" /></svg>{/if}
+					{#if kids}<Icon icon={iconChevronRight} size="xs" />{/if}
 				</span>
 				<span class="text">
 					{#if item}{@render item(node, { level, expanded: isOpen, selected: isSelected, hasChildren: kids })}{:else}{node.label}{/if}
@@ -272,12 +274,10 @@
 		height: max(40px, var(--k-tap-target));
 		color: var(--k-fg-muted);
 	}
-	.twisty svg {
-		width: 14px;
-		height: 14px;
+	.twisty > :global(svg) {
 		transition: transform var(--k-dur) var(--k-ease);
 	}
-	li[aria-expanded='true'] > .row .twisty svg {
+	li[aria-expanded='true'] > .row .twisty > :global(svg) {
 		transform: rotate(90deg);
 	}
 	.text {

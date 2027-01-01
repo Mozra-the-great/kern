@@ -12,6 +12,7 @@ import DownloadButton from '../../src/lib/components/DownloadButton.svelte';
 import type { DownloadContent } from '../../src/lib/components/DownloadButton.svelte';
 import type { DownloadError, DownloadOk } from '../../src/lib/components/download.js';
 import { flush } from './helpers.js';
+import { signIn } from './icons.js';
 
 let created: Blob[];
 let downloads: string[];
@@ -84,9 +85,9 @@ describe('DownloadButton', () => {
 		await user.click(screen.getByRole('button'));
 		expect(downloads).toEqual(['report.csv']);
 		expect(created[0]?.type).toBe('text/csv;charset=utf-8');
-		expect(document.querySelector('svg path')?.getAttribute('d')).toBe('M4 10.5l4 4 8-9');
+		expect(signIn(document)).toBe('iconCheck');
 		await vi.waitFor(() => expect(root().dataset.status).toBe('idle'));
-		expect(document.querySelector('svg path')?.getAttribute('d')).toBe('M10 3v10M5.5 8.5L10 13l4.5-4.5M3 17h14');
+		expect(signIn(document)).toBe('iconDownload');
 		expect(statusText()).toBe('Download started');
 	});
 
@@ -171,7 +172,7 @@ describe('DownloadButton', () => {
 		await user.click(screen.getByRole('button'));
 		expect(onerror).toHaveBeenLastCalledWith({ code: 'content', message: 'broken', cause: boom });
 		expect(root().dataset.status).toBe('error');
-		expect(document.querySelector('svg path')?.getAttribute('d')).toBe('M5 5l10 10M15 5L5 15');
+		expect(signIn(document)).toBe('iconClose');
 		await vi.waitFor(() => expect(alertText()).toBe('Could not export'));
 		expect(document.querySelectorAll('.line')[1]?.classList.contains('has')).toBe(true);
 		fail = () => Promise.reject(new Error('later'));

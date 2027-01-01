@@ -2,6 +2,8 @@
 	import type { Snippet } from 'svelte';
 	import { anchorTo, composedContains, eventWithin, focusFirstIn, type Placement } from './anchor.js';
 	import { watchScrollRegion } from './scroll-region.js';
+	import { iconChevronDown } from '../icons/signs/chevron-down.js';
+	import Icon from './Icon.svelte';
 
 	export type PopoverPlacement = Placement;
 
@@ -106,9 +108,7 @@
 		onclick={() => (open ? close(true) : show())}
 		onkeydown={onTriggerKey}
 	>
-		{#if trigger}{@render trigger()}{:else}{label}<svg viewBox="0 0 16 16" aria-hidden="true">
-				<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" />
-			</svg>{/if}
+		{#if trigger}{@render trigger()}{:else}{label}<Icon class="chevron" icon={iconChevronDown} size="xs" />{/if}
 	</button>
 	{#if open}
 		<div
@@ -161,12 +161,10 @@
 		outline: var(--k-focus-w) solid var(--k-focus);
 		outline-offset: var(--k-focus-offset);
 	}
-	.trigger svg {
-		width: 14px;
-		height: 14px;
+	.trigger > :global(.chevron) {
 		transition: transform var(--k-dur) var(--k-ease);
 	}
-	.trigger[aria-expanded='true'] svg {
+	.trigger[aria-expanded='true'] > :global(.chevron) {
 		transform: rotate(180deg);
 	}
 	.panel {
@@ -216,9 +214,6 @@
 		.trigger[aria-expanded='true'] {
 			border-color: Highlight;
 			border-width: 3px;
-		}
-		.trigger svg {
-			color: ButtonText;
 		}
 	}
 </style>

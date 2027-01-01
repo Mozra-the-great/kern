@@ -22,6 +22,9 @@ src/lib/components/   Svelte components (one file each) + anchor.ts, toast.svelt
                       folder-files.ts (files of dropped folders with their paths, for FileDrop, #273),
                       accent.ts + accent-themes.ts (accent API; ACCENT_GROUNDS mirrors the theme surfaces,
                       tests/tokens/accent-themes.test.ts fails when a theme changes and the table does not)
+src/lib/icons/        the one-colour signs (#288): names.ts (names in groups), types.ts (IconArt), index.ts (`kern/icons`);
+                      signs/ is generated from assets/<style>/icons by `npm run assets:manifest` (scripts/icon-data.mjs),
+                      one module per sign and load.ts (ICON_LOADERS, for `<k-icon>`); never edit it by hand
 src/lib/themes/       base.css (all --k-* tokens), brands/<brand>.css (theme rules),
                       <brand>.css (self-contained entry: base + one brand), index.css (all),
                       accent.css (opt-in CSS-only accent fill, not in index.css)
@@ -134,6 +137,13 @@ both succeeded (keep the job id `build`, it is the required check; a new job goe
   the white rim, checked by `tests/unit/line-art.test.ts`), edit a Code picture as text with `node scripts/pixel-art.mjs` (round trip checked
   by `tests/unit/pixel-art.test.ts`), then `npm run assets:manifest`. The 77 small pictures (tools, areas, marks, season badges) exist in
   all four styles (`tests/unit/tool-icons.test.ts`): a new subject needs all four.
+- Signs in components (#288): never an inline `<svg>` with a path of its own where `docs/icons.md` has a sign for it, but
+  `<Icon icon={iconX} size="sm" />` with `import { iconX } from '../icons/signs/x.js'` (the one module, not `icons/index.js`, so a
+  per-element entry carries no sign it does not draw). `Icon` holds the drawings of all four styles and the theme shows its own
+  (`--k-icon-<style>`, a `display` value), so a component must not read a path or count the `<path>`s; tests ask for a sign by
+  its constant (`signIn()` in tests/dom/icons.ts). Glyphs whose shape carries a state (StatusDot) stay drawn in the component.
+  The all-in-one bundle has the signs the components import inside and stays one file (`builtInSigns` in
+  vite.elements.config.ts); `<k-icon>` loads every other one from dist-elements/chunks/.
 - Input-only list props and the array fields of exported item types are `readonly X[]` (like SortableList/SelectGrid),
   so a consumer's `readonly` or `as const` data is accepted (#142); copy before `sort`/`splice`/`reverse`. Only bindable
   outputs (`FileDrop.files`, `TagInput.value`, `ToggleGroup.value`, `DataTable.selected`, `TreeView.expanded`, `Resizable.sizes`) and callback

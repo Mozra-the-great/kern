@@ -1,6 +1,9 @@
 <script lang="ts" generics="T">
 	import { strings } from './strings.svelte.js';
 	import { untrack, type Snippet } from 'svelte';
+	import { iconChevronLeft } from '../icons/signs/chevron-left.js';
+	import { iconChevronRight } from '../icons/signs/chevron-right.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		/** Data of the slides; each one is rendered with the `slide` snippet. */
@@ -255,9 +258,7 @@
 				aria-disabled={current <= 0}
 				onclick={() => current > 0 && goTo(current - 1)}
 			>
-				<svg class="chev" viewBox="0 0 16 16" aria-hidden="true">
-					<path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" />
-				</svg>
+				<Icon icon={iconChevronLeft} size="sm" />
 			</button>
 			<div class="dots" role="tablist" aria-label={dotsLabel} tabindex="-1" bind:this={tablist} onkeydown={onTabKey}>
 				{#each dots as i (i)}
@@ -282,9 +283,7 @@
 				aria-disabled={current >= total - 1}
 				onclick={() => current < total - 1 && goTo(current + 1)}
 			>
-				<svg class="chev" viewBox="0 0 16 16" aria-hidden="true">
-					<path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" />
-				</svg>
+				<Icon icon={iconChevronRight} size="sm" />
 			</button>
 		</div>
 	{/if}
@@ -364,13 +363,6 @@
 	.nav[aria-disabled='true'] {
 		opacity: 0.5;
 		cursor: not-allowed;
-	}
-	.chev {
-		width: 16px;
-		height: 16px;
-	}
-	.k-carousel:dir(rtl) .chev {
-		transform: scaleX(-1);
 	}
 	.dots {
 		display: flex;

@@ -2,6 +2,8 @@
 	import type { Snippet } from 'svelte';
 	import type { ClassValue } from 'svelte/elements';
 	import { joinIds } from './data-utils.js';
+	import { iconError } from '../icons/signs/error.js';
+	import Icon from './Icon.svelte';
 
 	/** What a Field hands to its control. */
 	export interface FieldControlProps {
@@ -65,13 +67,7 @@
 	{@render children({ describedby, invalid: hasError, required: !!required })}
 	{#if hasError}
 		<p class="desc error" id={errorId} role={announce ? 'alert' : undefined}>
-			<svg viewBox="0 0 16 16" aria-hidden="true">
-				<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6" /><path
-					d="M8 4.5v4.2M8 10.8v.7"
-					stroke="currentColor"
-					stroke-width="1.8"
-				/>
-			</svg>
+			<Icon icon={iconError} size="sm" />
 			{error}
 		</p>
 	{/if}
@@ -115,11 +111,8 @@
 		align-items: flex-start;
 		color: var(--k-danger);
 	}
-	.error svg {
+	.error > :global(svg) {
 		display: var(--k-field-error-icon);
-		flex: none;
-		width: 16px;
-		height: 16px;
 		margin-top: 1px;
 	}
 	@media (forced-colors: active) {
@@ -128,7 +121,7 @@
 			color: CanvasText;
 		}
 		/* shown even where the theme hides it: the error and the hint have the same colour here */
-		.error svg {
+		.error > :global(svg) {
 			display: block;
 			color: CanvasText;
 		}

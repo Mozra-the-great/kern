@@ -32,6 +32,14 @@
 		"./themes/pop.css": "./dist/themes/pop.css",
 		"./themes/line.css": "./dist/themes/line.css",
 		"./themes/*": "./dist/themes/*",
+		"./icons": {
+			"types": "./dist/icons/index.d.ts",
+			"default": "./dist/icons/index.js"
+		},
+		"./icons/*": {
+			"types": "./dist/icons/signs/*.d.ts",
+			"default": "./dist/icons/signs/*.js"
+		},
 		"./elements": {
 			"types": "./dist-elements/kern-elements.d.ts",
 			"default": "./dist-elements/kern-elements.js"

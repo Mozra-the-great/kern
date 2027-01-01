@@ -452,6 +452,7 @@ const CASES: Record<string, Case> = {
 			{ name: 'none vs ok', a: '#history .bar[data-status=none] .fill', b: '#history .bar[data-status=ok] .fill' }
 		]
 	},
+	'k-icon': { exempt: 'a sign in the colour of the text around it', uses: [['#icon svg', 'fill', 'CanvasText']] },
 	'k-icon-button': {
 		edge: ['#ib button'],
 		focus: ['#ib button'],
