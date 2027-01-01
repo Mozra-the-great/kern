@@ -128,6 +128,14 @@ describe('pixels as outlines', () => {
 	});
 });
 
+describe('comments', () => {
+	it('are left out, before and inside the drawing', () => {
+		const path = `<path ${FILL} d="M4 4h4v4z"/>`;
+		const file = `<!-- a sign --><svg viewBox="0 0 24 24"><!-- <path d="M0 0"/> -->${path}<!-- two\nlines -->\n</svg>\n<!-- the end -->`;
+		expect(parts(file, 'line')).toEqual(shape(path));
+	});
+});
+
 describe('what is refused', () => {
 	it.each([
 		['another colour', `<path fill="#ff0000" d="M4 4h4v4z"/>`, 'fill="#ff0000": only currentColor or none'],
@@ -149,7 +157,9 @@ describe('what is refused', () => {
 		['one point', `<polyline ${ROUND} points="4 4"/>`, 'without at least two points'],
 		['a circle without a size', `<circle ${FILL} cx="4" cy="4"/>`, 'without a radius'],
 		['a number that is none', `<rect ${FILL} x="a" y="0" width="4" height="4"/>`, 'x="a" is no number'],
-		['an empty picture', '', 'draws nothing']
+		['an empty picture', '', 'draws nothing'],
+		['a comment that is not closed', `<path ${FILL} d="M4 4h4v4z"/><!-- here`, 'a comment that is not closed'],
+		['a comment put together from two', `<!<!-- -->-- <path ${FILL} d="M4 4h4v4z"/> -->`, '<! outside of a comment']
 	])('%s', (_what, inside, message) => {
 		expect(() => shape(inside)).toThrow(message);
 	});

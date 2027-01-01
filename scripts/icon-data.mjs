@@ -221,13 +221,26 @@ function trace(d) {
 
 // ── a sign ───────────────────────────────────────────────────────────────────
 
+/** The file without its comments. Throws when one is not closed, and when something that begins like a comment is left. */
+function withoutComments(svg) {
+	const [before, ...rest] = svg.split('<!--');
+	const behind = rest.map((part) => {
+		const end = part.indexOf('-->');
+		if (end < 0) throw new Error('a comment that is not closed');
+		return part.slice(end + '-->'.length);
+	});
+	const text = before + behind.join('');
+	if (text.includes('<!')) throw new Error('<! outside of a comment');
+	return text;
+}
+
 /**
  * The parts of one sign: `[d]` a filled area, `[d, 0]` a filled area with holes by the even-odd rule, `[d, width]` a line. Lines of the
  * same width are one part. Throws on everything a sign must not have: another colour, a group, an effect, a line that ends or joins
  * otherwise than the lines of its style.
  */
 export function iconParts(svg, style) {
-	const text = svg.replace(/<!--[\s\S]*?-->/g, '').trim();
+	const text = withoutComments(svg).trim();
 	const root = /^<svg\b([^>]*)>([\s\S]*)<\/svg>$/.exec(text);
 	if (!root) throw new Error('not one <svg> element');
 	const top = attributes(root[1]);
