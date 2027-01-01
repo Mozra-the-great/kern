@@ -1525,7 +1525,7 @@ Svelte: `import { EmptyState } from '@mozra-the-great/kern'` · Element: `<k-emp
 
 Quelle: [`EmptyState.svelte`](../../src/lib/components/EmptyState.svelte), [`KEmptyState.svelte`](../../src/elements/KEmptyState.svelte)
 
-Slots: icon, actions.
+Slots: icon, picture, actions.
 
 ### Svelte: Props
 
@@ -1540,7 +1540,8 @@ Slots: icon, actions.
 
 | Snippet | Typ | Beschreibung |
 | --- | --- | --- |
-| `icon` | `Snippet` | Decorative illustration or icon above the title (hidden from assistive technology). |
+| `icon` | `Snippet` | Decorative sign above the title, in a small framed box (hidden from assistive technology). |
+| `picture` | `Snippet` | Decorative illustration above the title, in its own size and without a frame; wins over `icon` (hidden from assistive technology). |
 | `actions` | `Snippet` | Call to action below the text, e.g. one or two buttons. |
 
 ### Element: Attribute und Properties
@@ -1561,6 +1562,7 @@ Keine eigenen Ereignisse.
 | --- | --- |
 | `actions` |  |
 | `icon` |  |
+| `picture` |  |
 
 ## Field
 

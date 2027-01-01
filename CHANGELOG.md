@@ -34,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Theme tokens for the signs (#288): `--k-icon-code`, `-pop`, `-line`, `-flower` (`display`, one of them is on; a theme of your own shows Line's until
   it sets them), `--k-icon-xs`, `-sm`, `-md`, `-lg` (sizes) and `--k-rating-star` (the stars somebody picks).
 - `assets/<style>/icons/` (#288): the same signs as SVG files in `currentColor`.
+- `EmptyState` takes a large picture (#288): the snippet `picture`, in `<k-empty-state>` the slot `picture`, shows an illustration in its own size and
+  without the small frame of `icon`. It is decoration, hidden from assistive technology like the icon.
 - 40 Flower motifs (#283): 13 blossoms (wild rose, hibiscus, garden rose, magnolia, cherry, camellia, chestnut, hydrangea, lily of the
   valley, cosmos, knapweed, iris, bleeding heart), 13 leaves, twigs and grasses, eight trees (cherry in bloom, Japanese maple, weeping
   willow, birch, lemon tree, linden, oak, stone pine), the banner `banners/garden-bed.svg` and, new, `flower/ornaments/` with pieces for whole

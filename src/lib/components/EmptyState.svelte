@@ -6,17 +6,23 @@
 		description?: string | undefined;
 		/** Heading level of the title. */
 		level?: 2 | 3 | 4 | undefined;
-		/** Decorative illustration or icon above the title (hidden from assistive technology). */
+		/** Decorative sign above the title, in a small framed box (hidden from assistive technology). */
 		icon?: Snippet | undefined;
+		/** Decorative illustration above the title, in its own size and without a frame; wins over `icon` (hidden from assistive technology). */
+		picture?: Snippet | undefined;
 		/** Call to action below the text, e.g. one or two buttons. */
 		actions?: Snippet | undefined;
 		class?: string | undefined;
 	}
-	let { title, description, level = 3, icon, actions, class: cls = '' }: Props = $props();
+	let { title, description, level = 3, icon, picture, actions, class: cls = '' }: Props = $props();
 </script>
 
 <div class="k-empty {cls}">
-	{#if icon}<div class="icon" aria-hidden="true">{@render icon()}</div>{/if}
+	{#if picture}
+		<div class="picture" aria-hidden="true">{@render picture()}</div>
+	{:else if icon}
+		<div class="icon" aria-hidden="true">{@render icon()}</div>
+	{/if}
 	<svelte:element this={`h${level}`} class="title">{title}</svelte:element>
 	{#if description}<p class="desc">{description}</p>{/if}
 	{#if actions}<div class="actions">{@render actions()}</div>{/if}
@@ -47,6 +53,19 @@
 	.icon :global(svg) {
 		width: 28px;
 		height: 28px;
+	}
+	.picture {
+		display: grid;
+		place-items: center;
+		max-width: 100%;
+		margin-bottom: var(--k-space-2);
+	}
+	/* `::slotted` for `<k-empty-state>`, where the picture stays outside the shadow root. */
+	.picture > :global(:is(img, svg)),
+	.picture :global(::slotted(:is(img, svg))) {
+		display: block;
+		max-width: 100%;
+		height: auto;
 	}
 	.title {
 		margin: 0;

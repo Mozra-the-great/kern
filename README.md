@@ -377,8 +377,8 @@ Fokus auf dem ersten Link, ohne Links auf der ersten Aktion.
 
 Slots: Tab-Inhalte sind Kinder mit `data-tab="<id>"` (ohne Kinder ist `<k-tabs>` nur die Tab-Leiste), Folien von `<k-carousel>` sind seine
 Kinder. Benannte Slots: `footer` (Modal, Drawer, Card), `media` und `badges` (Card), `actions` (Alert,
-EmptyState, Navbar), `icon` (EmptyState), `brand` (Navbar), `trigger` (Popover, nur Inhalt
-des Buttons). Bei `<k-context-menu>` ist der Standard-Slot die Zielfläche.
+EmptyState, Navbar), `icon` (EmptyState, ein Zeichen im kleinen Rahmen), `picture` (EmptyState, ein großes Bild in seiner
+eigenen Größe, statt `icon`), `brand` (Navbar), `trigger` (Popover, nur Inhalt des Buttons). Bei `<k-context-menu>` ist der Standard-Slot die Zielfläche.
 
 Combobox, DatePicker (sendet ISO `yyyy-mm-dd`), Slider, FileDrop, NumberInput, PinInput, CodeField, Rating,
 SegmentedControl und ColorPicker nehmen wie Input über `name` am Formular teil, TagInput mit einem

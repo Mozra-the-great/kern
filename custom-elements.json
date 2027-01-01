@@ -5533,7 +5533,7 @@
 					"customElement": true,
 					"tagName": "k-empty-state",
 					"name": "KEmptyStateElement",
-					"description": "Slots: icon, actions.",
+					"description": "Slots: icon, picture, actions.",
 					"superclass": {
 						"name": "HTMLElement"
 					},
@@ -5595,6 +5595,9 @@
 						},
 						{
 							"name": "icon"
+						},
+						{
+							"name": "picture"
 						}
 					]
 				}

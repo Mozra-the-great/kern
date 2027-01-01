@@ -244,7 +244,7 @@
 <Divider label={maybeString} vertical={maybeBoolean} />
 <Drawer bind:open title="Drawer" side={undefined} closeLabel={maybeString}>Drawer</Drawer>
 <DropdownMenu label="Menu" items={menu} align={undefined} triggerVariant={undefined} />
-<EmptyState title="Empty" description={maybeString} level={undefined} />
+<EmptyState title="Empty" description={maybeString} level={undefined} picture={undefined} />
 <Field label={maybeString} hint={maybeString} error={maybeString} for={maybeString}>
 	{#snippet children({ describedby, invalid })}<input aria-describedby={describedby} aria-invalid={invalid} />{/snippet}
 </Field>
