@@ -279,11 +279,19 @@
 				},
 				"--k-close-border-w": { "value": "1px", "from": "app:ui/button.css|.sc-btn--ghost{border}", "design": "1px solid var(--line2)" },
 				"--k-modal-close-icon": {
-					"value": "24px",
+					"value": "20px",
 					"from": "app:ui/Dialog.svelte#<path d=\"M1 1l12 12M13 1L1 13\" />",
-					"note": "the app's cross spans 12px with a 2px stroke: kern's half-box cross at 24px, stroke 4/3 of the 16-unit grid"
+					"design": "24px",
+					"diverges": "kern:#288",
+					"note": "the cross is the sign `close`, drawn in pixels on a grid of 20: one CSS pixel each, sharp"
 				},
-				"--k-toast-close-icon": { "value": "24px", "from": "app:ui/Dialog.svelte#<path d=\"M1 1l12 12M13 1L1 13\" />" },
+				"--k-toast-close-icon": {
+					"value": "20px",
+					"from": "app:ui/Dialog.svelte#<path d=\"M1 1l12 12M13 1L1 13\" />",
+					"design": "24px",
+					"diverges": "kern:#288",
+					"note": "see --k-modal-close-icon"
+				},
 				"--k-progress-track": { "value": "var(--k-line)", "from": "design:stuff.css|.bar{background}", "design": "var(--line)" },
 				"--k-progress-track-border-w": { "value": "0px", "from": "design:stuff.css|.bar{border}", "design": null },
 				"--k-toaster-width": {
@@ -404,7 +412,17 @@
 					"value": "none",
 					"from": "kern:#288",
 					"note": "the sign of another style"
-				}
+				},
+				"--k-icon-xs": {
+					"value": "20px",
+					"from": "kern:#288",
+					"note": "the signs are pixels on a grid of 20: one CSS pixel each is the smallest size that is sharp"
+				},
+				"--k-icon-sm": { "value": "20px", "from": "kern:#288", "note": "see --k-icon-xs" },
+				"--k-icon-md": { "value": "20px", "from": "kern:#288", "note": "see --k-icon-xs" },
+				"--k-icon-lg": { "value": "40px", "from": "kern:#288", "note": "two CSS pixels for each pixel of a sign" },
+				"--k-rating-star": { "value": "40px", "from": "kern:#288", "note": "the sign `star`, see --k-icon-lg" },
+				"--k-rating-star-readonly": { "value": "20px", "from": "kern:#288", "note": "the sign `star`, see --k-icon-xs" }
 			}
 		},
 		{

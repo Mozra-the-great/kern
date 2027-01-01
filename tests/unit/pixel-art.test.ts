@@ -30,6 +30,12 @@ describe('pixel art as text', () => {
 		expect(textOf(svgOf(HEART))).toBe(`${HEART.replace('  the heart', '')}\n`);
 	});
 
+	it('keeps the one colour of a sign, which is the colour of the text around it', () => {
+		const sign = ['a currentColor', '', 'aa.', '..a', ''].join('\n');
+		expect(svgOf(sign)).toContain('<path fill="currentColor" d="M0 0h2v1h-2zM2 1h1v1h-1z"/>');
+		expect(textOf(svgOf(sign))).toBe(sign);
+	});
+
 	it('refuses rows of different length, a character without a colour, a text without rows and a file without a grid', () => {
 		expect(() => svgOf('a #000000\n\naa\na')).toThrow('row 2 has 1 characters, the first has 2');
 		expect(() => svgOf('a #000000\n\nab')).toThrow('row 1: "b" has no colour');

@@ -181,8 +181,9 @@
 	--k-icon-sm: 16px;
 	--k-icon-md: 20px;
 	--k-icon-lg: 24px;
-	/* the stars of Rating where somebody picks one */
+	/* the stars of Rating: where somebody picks one, and where they only show a rating */
 	--k-rating-star: 28px;
+	--k-rating-star-readonly: 24px;
 
 	/* hints under fields and in drop zones; long running copy; disabled items */
 	--k-fg-hint: var(--k-fg-muted);

@@ -242,8 +242,8 @@ Flower, Pop and Line.
 | Modal, Toaster close | `--k-close-fg`, `--k-close-hover-bg`, `--k-close-border-w` | the app's ghost icon button: `line2` edge (`--k-fg` on hover), ink cross (the sign `close`, `--k-modal-close-icon`, `--k-toast-close-icon`) |
 | Progress | `--k-progress-track`, `--k-progress-track-border-w` | `line` track without an edge |
 | Toaster | `--k-toaster-width` (includes the offset on both sides), `--k-toast-pad`, `--k-toast-msg-size`, `--k-toast-ok-border`, `--k-toast-warn-border`, `--k-toast-dot` (`display`), `--k-toast-align`, `--k-toast-text-offset`, `--k-toast-close-size`, `--k-toast-close-icon`, `--k-toast-enter-dur` | 420 px of toasts, 8/8/8/16 px, 15 px, green and amber edges, no tone dot, text centred, 48 px dismiss, no entrance animation |
-| Icon (#288) | `--k-icon-code`, `-pop`, `-line`, `-flower` (`display`: the drawing of each style, one is on), `--k-icon-xs`, `-sm`, `-md`, `-lg` | the pixel signs, in whole multiples of their grid |
-| Rating | `--k-rating-star` (the stars somebody picks; a rating that is only shown uses `--k-icon-lg`) | the pixel star |
+| Icon (#288) | `--k-icon-code`, `-pop`, `-line`, `-flower` (`display`: the drawing of each style, one is on), `--k-icon-xs`, `-sm`, `-md`, `-lg` | the pixel signs on their grid of 20: 20 px for `xs` to `md`, 40 px for `lg` |
+| Rating | `--k-rating-star` (the stars somebody picks), `--k-rating-star-readonly` (a rating that is only shown) | the pixel star: 40 px, 20 px |
 | Season button of ThemeToggle (#283) | `--k-season-badge-code`, `-pop`, `-line`, `-flower` (`display`: the badge of each style, one is on), `--k-season-badge-size` | the pixel badge, 32 px (16 art pixels, two CSS pixels each) |
 | FileDrop | `--k-filedrop-bg`, `--k-filedrop-pad`, `--k-filedrop-prompt-font`, `-size`, `-weight`, `-transform`, `-tracking`, `--k-filedrop-icon` (`display`), `--k-filedrop-drag-ring`, `--k-filedrop-split-gap`, `--k-filedrop-prompt-basis` | transparent, 24/28 px, mono 14 px sentence case, no icon, no inset ring while dragging, 16 px gap, the button wraps as soon as prompt and button do not fit side by side |
 

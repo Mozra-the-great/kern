@@ -371,6 +371,8 @@
 	.box {
 		flex: none;
 		display: grid;
+		/* one cell as large as the box: a sign that is larger (Code) then stands in its middle as well */
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 		place-items: center;
 		box-sizing: border-box;
 		width: 18px;

@@ -32,7 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   where text runs from right to left. `ICON_NAMES`, `ICON_GROUPS`, `ICON_LOADERS` and `isIconName` are for a name that is known at run time only;
   types `IconName`, `IconGroup`, `IconArt`, `IconPart`. [docs/icons.md](docs/icons.md) says what each sign is for.
 - Theme tokens for the signs (#288): `--k-icon-code`, `-pop`, `-line`, `-flower` (`display`, one of them is on; a theme of your own shows Line's until
-  it sets them), `--k-icon-xs`, `-sm`, `-md`, `-lg` (sizes) and `--k-rating-star` (the stars somebody picks).
+  it sets them), `--k-icon-xs`, `-sm`, `-md`, `-lg` (sizes; in Code 20 px and, for `lg`, 40 px, because its signs are
+  pixels on a grid of 20), `--k-rating-star` (the stars somebody picks) and `--k-rating-star-readonly` (a rating that is only shown).
 - `assets/<style>/icons/` (#288): the same signs as SVG files in `currentColor`.
 - `EmptyState` takes a large picture (#288): the snippet `picture`, in `<k-empty-state>` the slot `picture`, shows an illustration in its own size and
   without the small frame of `icon`. It is decoration, hidden from assistive technology like the icon.

@@ -708,7 +708,8 @@
 		}
 		.stack th.sel .chk > :global(svg) {
 			position: absolute;
-			left: 3px;
+			/* in the middle of the box, which is 22px wide */
+			left: calc((22px - var(--k-icon-sm)) / 2);
 			top: 50%;
 			translate: 0 -50%;
 		}

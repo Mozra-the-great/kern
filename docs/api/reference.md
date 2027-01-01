@@ -2998,7 +2998,7 @@ Keine Slots.
 
 ### Eigene CSS-Variablen
 
-`--k-rating-star`
+`--k-rating-star`, `--k-rating-star-readonly`
 
 ## RelativeTime
 

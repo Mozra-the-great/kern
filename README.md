@@ -709,7 +709,8 @@ Was es gibt und was jedes bedeutet, steht in [docs/icons.md](docs/icons.md), in 
   `kern/icons/arrow-left`). Kommt der Name erst zur Laufzeit, etwa aus einem CMS: `isIconName(name)` prüft ihn, `ICON_LOADERS[name]()` lädt
   das Zeichen nach. `ICON_NAMES` und `ICON_GROUPS` nennen alle, zum Beispiel für eine Auswahl.
 - **Größe:** `xs` neben Kleingedrucktem, `sm` in Feldern, `md` (Standard) in Knöpfen und Menüs, `lg` allein; die Maße gehören dem Theme
-  (`--k-icon-xs` bis `--k-icon-lg`). Eine Zahl sind CSS-Pixel. Code ist Pixel-Art: Dort bleiben nur ganze Vielfache scharf.
+  (`--k-icon-xs` bis `--k-icon-lg`). Eine Zahl sind CSS-Pixel. Code ist Pixel-Art auf einem Raster von 20: Dort sind
+  nur 20 und 40 Pixel scharf, und genau diese Maße nimmt das Theme.
 - **`label` nur, wenn kein Text daneben steht.** Sonst ist das Zeichen Dekoration und für Screenreader nicht da. Im `IconButton` trägt der Knopf
   den Namen.
 - **Rechts nach links:** Zeichen, die in Leserichtung zeigen (Pfeil zurück, Anmelden, Senden), spiegeln sich dort von selbst; `mirror`

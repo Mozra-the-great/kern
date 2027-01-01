@@ -132,12 +132,16 @@
 
 <style>
 	.k-rating {
+		--k-icon-lg: var(--k-rating-star);
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0;
 		width: fit-content;
 		max-width: 100%;
+	}
+	.k-rating.readonly {
+		--k-icon-lg: var(--k-rating-star-readonly);
 	}
 	.star {
 		position: relative;
@@ -148,9 +152,6 @@
 		border-radius: var(--k-radius-control);
 		color: var(--k-accent-text);
 		cursor: pointer;
-	}
-	.k-rating:not(.readonly) .star {
-		--k-icon-lg: var(--k-rating-star);
 	}
 	/* An outlined and a filled star in the same place. The hidden one would lie over the radio button (`opacity` lifts it), so neither
 	   takes the pointer. */
