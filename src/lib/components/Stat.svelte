@@ -2,6 +2,10 @@
 	import { formatLocale, strings } from './strings.svelte.js';
 	import type { Snippet } from 'svelte';
 	import { fill, numberFormat } from './data-utils.js';
+	import { iconArrowDown } from '../icons/signs/arrow-down.js';
+	import { iconArrowUp } from '../icons/signs/arrow-up.js';
+	import { iconMinus } from '../icons/signs/minus.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		label: string;
@@ -75,11 +79,7 @@
 	{#if hasDelta}
 		<p class="change">
 			<span class="delta" data-dir={dir} data-tone={tone}>
-				<svg viewBox="0 0 16 16" aria-hidden="true">
-					{#if dir === 'up'}<path d="M8 13V3.5M3.5 7.5L8 3l4.5 4.5" />{:else if dir === 'down'}<path
-							d="M8 3v9.5M3.5 8.5L8 13l4.5-4.5"
-						/>{:else}<path d="M3 8h10" />{/if}
-				</svg>
+				<Icon icon={dir === 'up' ? iconArrowUp : dir === 'down' ? iconArrowDown : iconMinus} size="xs" />
 				<span aria-hidden="true">{visibleDelta}</span>
 				<span class="sr">{spokenDelta}</span>
 			</span>
@@ -165,16 +165,6 @@
 	}
 	.delta[data-tone='bad'] {
 		color: var(--k-danger);
-	}
-	.delta svg {
-		flex: none;
-		width: 14px;
-		height: 14px;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 2;
-		stroke-linecap: square;
-		stroke-linejoin: miter;
 	}
 	.ctx {
 		color: var(--k-fg-muted);

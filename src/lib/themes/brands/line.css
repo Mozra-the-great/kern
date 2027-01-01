@@ -89,6 +89,13 @@
 	--k-season-badge-pop: none;
 	--k-season-badge-line: block;
 	--k-season-badge-flower: none;
+	/* and so do all signs in one colour (#288) */
+	--k-icon-code: none;
+	--k-icon-pop: none;
+	--k-icon-line: inline;
+	--k-icon-flower: none;
+	/* the sign in the design's search field */
+	--k-icon-lg: 26px;
 }
 /* the design's phone sizes: section title 26px, page headline 44px */
 @media (max-width: 760px) {

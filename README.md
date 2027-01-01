@@ -377,8 +377,8 @@ Fokus auf dem ersten Link, ohne Links auf der ersten Aktion.
 
 Slots: Tab-Inhalte sind Kinder mit `data-tab="<id>"` (ohne Kinder ist `<k-tabs>` nur die Tab-Leiste), Folien von `<k-carousel>` sind seine
 Kinder. Benannte Slots: `footer` (Modal, Drawer, Card), `media` und `badges` (Card), `actions` (Alert,
-EmptyState, Navbar), `icon` (EmptyState), `brand` (Navbar), `trigger` (Popover, nur Inhalt
-des Buttons). Bei `<k-context-menu>` ist der Standard-Slot die Zielfläche.
+EmptyState, Navbar), `icon` (EmptyState, ein Zeichen im kleinen Rahmen), `picture` (EmptyState, ein großes Bild in seiner
+eigenen Größe, statt `icon`), `brand` (Navbar), `trigger` (Popover, nur Inhalt des Buttons). Bei `<k-context-menu>` ist der Standard-Slot die Zielfläche.
 
 Combobox, DatePicker (sendet ISO `yyyy-mm-dd`), Slider, FileDrop, NumberInput, PinInput, CodeField, Rating,
 SegmentedControl und ColorPicker nehmen wie Input über `name` am Formular teil, TagInput mit einem
@@ -423,7 +423,7 @@ idempotent), dann lädt die Seite aber zwei Kopien der Laufzeit; besser einen We
 | 1 Element (button) | 85 kB | 26 kB |
 
 CI misst die Größen (`npm run size`) und schlägt fehl, wenn eine um mehr als 10 % über
-`scripts/ci/size-baseline.json` wächst. Dazu gehören ein gebündelter `Sticker` allein (Vite, aus `dist/`, minifiziert: 16,0 kB gzip mit Svelte 5.59.2, 12,2 kB mit 5.58) und eine lazy geladene Seite mit `Sticker` in einer App, deren Shell schon `Mascot` und `CODE_ART` hat (1,2 kB gzip, #208); beide dürfen weder Kategorie-Tabellen noch eine eigene Kopie der Raster oder Namen enthalten. Außerdem `ThemeToggle` ohne und mit `setSeason` und `Mascot` (#257, nur was die Seite sofort lädt): ohne `setSeason` darf kein Saison-Code dabei sein, mit `setSeason` darf der Saison-Knopf keinen weiteren Request brauchen.
+`scripts/ci/size-baseline.json` wächst. Dazu gehören ein gebündelter `Sticker` allein (Vite, aus `dist/`, minifiziert: 16,0 kB gzip mit Svelte 5.59.2, 12,2 kB mit 5.58) und eine lazy geladene Seite mit `Sticker` in einer App, deren Shell schon `Mascot` und `CODE_ART` hat (1,2 kB gzip, #208); beide dürfen weder Kategorie-Tabellen noch eine eigene Kopie der Raster oder Namen enthalten. Außerdem `ThemeToggle` ohne und mit `setSeason` und `Mascot` (#257, nur was die Seite sofort lädt): ohne `setSeason` darf kein Saison-Code dabei sein, mit `setSeason` darf der Saison-Knopf keinen weiteren Request brauchen. Und `Icon` mit einem Zeichen (#288): genau dieses und kein zweites.
 
 **Tag-Präfix und Kollisionen:** Das Präfix `k-` ist für kern reserviert und fest (Svelte kompiliert
 jede Element-Klasse einmal, und eine Klasse lässt sich nur unter einem Namen registrieren). Die
@@ -679,6 +679,49 @@ Typen, Ereignissen samt `detail`-Typ und Slots, z. B. für Editor-Unterstützung
 `scripts/elements-manifest.mjs` erzeugt es und die Typen aus den Wrappern in `src/elements/`;
 CI prüft, dass die eingecheckte Datei aktuell ist. Aus dem Manifest und den Svelte-Typen entsteht die
 [API-Referenz](docs/api/reference.md) (`npm run docs:api`, in CI `npm run docs:check`).
+
+## Zeichen: Icon
+
+Für Knöpfe, Menüs und Felder bringt kern 116 Zeichen in einer Farbe mit: Haus, Lupe, Zahnrad, Stift, Papierkorb, Glocke und so weiter. Jedes
+ist in allen vier Stilen gezeichnet. `Icon` (Custom Element `<k-icon>`) zeigt eines in der Farbe des Textes daneben, und welche der vier
+Zeichnungen man sieht, entscheidet das Theme, per CSS und ohne Skript: auch auf dem Server und in einem Teil der Seite mit eigenem Theme.
+
+```svelte
+<script>
+  import { Button, Icon, IconButton } from '@mozra-the-great/kern';
+  import { iconBell, iconSearch } from '@mozra-the-great/kern/icons';
+</script>
+
+<Button><Icon icon={iconSearch} />Suchen</Button>
+<IconButton label="Mitteilungen"><Icon icon={iconBell} /></IconButton>
+<Icon icon={iconBell} size="lg" label="Neue Mitteilungen" />
+```
+
+```html
+<k-button><k-icon name="search"></k-icon>Suchen</k-button>
+<k-icon-button label="Mitteilungen"><k-icon name="bell"></k-icon></k-icon-button>
+<k-icon name="bell" size="lg" label="Neue Mitteilungen"></k-icon>
+```
+
+Was es gibt und was jedes bedeutet, steht in [docs/icons.md](docs/icons.md), in der Demo lässt es sich durchsuchen.
+
+- **Nur was du importierst, landet im Bundle.** Jedes Zeichen ist ein eigenes Modul (`iconArrowLeft` aus `kern/icons` oder
+  `kern/icons/arrow-left`). Kommt der Name erst zur Laufzeit, etwa aus einem CMS: `isIconName(name)` prüft ihn, `ICON_LOADERS[name]()` lädt
+  das Zeichen nach. `ICON_NAMES` und `ICON_GROUPS` nennen alle, zum Beispiel für eine Auswahl.
+- **Größe:** `xs` neben Kleingedrucktem, `sm` in Feldern, `md` (Standard) in Knöpfen und Menüs, `lg` allein; die Maße gehören dem Theme
+  (`--k-icon-xs` bis `--k-icon-lg`). Eine Zahl sind CSS-Pixel. Code ist Pixel-Art auf einem Raster von 20: Dort sind
+  nur 20 und 40 Pixel scharf, und genau diese Maße nimmt das Theme.
+- **`label` nur, wenn kein Text daneben steht.** Sonst ist das Zeichen Dekoration und für Screenreader nicht da. Im `IconButton` trägt der Knopf
+  den Namen.
+- **Rechts nach links:** Zeichen, die in Leserichtung zeigen (Pfeil zurück, Anmelden, Senden), spiegeln sich dort von selbst; `mirror`
+  überstimmt das. Gib der Seite neben `dir="rtl"` auch ihr `lang`: Vite macht aus `:dir(rtl)` für ältere Browser eine Liste von Sprachen.
+- **Eigene Zeichen** haben dieselbe Form, auf einem Raster von 24: `{ line: [['M4 12h16', 2]] }` ist eine Linie mit Strichstärke 2, ohne Zahl eine
+  Fläche, mit `0` eine Fläche mit Löchern. Eine Zeichnung genügt, sie gilt dann in jedem Theme.
+- **Eigenes Theme:** `--k-icon-code`, `-pop`, `-line` und `-flower` sind `display`-Werte; genau einer ist an (`inline`), ohne Angabe Line.
+
+`<k-icon>` lädt jedes Zeichen beim ersten Zeigen aus einer eigenen kleinen Datei in `dist-elements/chunks/`. Wer `kern-elements.js` einzeln
+ausliefert, legt diesen Ordner daneben; die Zeichen, die kerns Komponenten selbst brauchen, stecken schon darin. Fehlt eine Datei, bleibt das
+Feld leer und die Konsole sagt es.
 
 ## Mascot (Pixel-Art)
 
@@ -1910,7 +1953,7 @@ Daten: DataTable (Filter, Sortierung, Seiten, Zeilenauswahl), Stat, Sparkline, H
 Overlays: Modal, Drawer, Tooltip, Popover ·
 Navigation: Navbar, Breadcrumb, Pagination, Stepper, Tabs, TabLinks, Accordion/AccordionItem, TreeView ·
 Effekte: Typewriter, Caret, Scramble, CountUp, Odometer, Marquee, Reveal, Highlight, GridBackground, Terminal ·
-Pixel-Art: Mascot, Sticker, SeasonDecor (Saison- und Sondertag-Sets, optional) ·
+Zeichen und Pixel-Art: Icon, Mascot, Sticker, SeasonDecor (Saison- und Sondertag-Sets, optional) ·
 Text und Barrierefreiheit: Prose, SkipLink, LiveAnnouncer, OnlineStatus
 
 Ziel ist ein Umfang wie [cock](https://github.com/JoshiCodes/cock) oder größer.

@@ -6,6 +6,7 @@
 import { render } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
 import Stat from '../../src/lib/components/Stat.svelte';
+import { signIn } from './icons.js';
 import { textSnippet } from './helpers.js';
 
 function part(selector: string): string | undefined {
@@ -53,7 +54,7 @@ describe('Stat', () => {
 		expect(delta?.querySelector('span[aria-hidden="true"]')?.textContent).toBe('+4.3 %');
 		expect(part('.delta .sr')).toBe('up 4.3 %');
 		expect(part('.ctx')).toBe('vs. last week');
-		expect(delta?.querySelector('path')?.getAttribute('d')).toBe('M8 13V3.5M3.5 7.5L8 3l4.5 4.5');
+		expect(signIn(delta)).toBe('iconArrowUp');
 	});
 
 	it('a fall is bad by default, with a minus sign', () => {
@@ -64,7 +65,7 @@ describe('Stat', () => {
 		expect(delta?.querySelector('span[aria-hidden="true"]')?.textContent).toBe('−2 pts');
 		expect(part('.delta .sr')).toBe('down 2 pts');
 		expect(document.querySelector('.ctx')).toBeNull();
-		expect(delta?.querySelector('path')?.getAttribute('d')).toBe('M8 3v9.5M3.5 8.5L8 13l4.5-4.5');
+		expect(signIn(delta)).toBe('iconArrowDown');
 	});
 
 	it('positiveIsGood=false swaps the tones', () => {
@@ -82,7 +83,7 @@ describe('Stat', () => {
 		expect(delta?.dataset['tone']).toBe('neutral');
 		expect(delta?.querySelector('span[aria-hidden="true"]')?.textContent).toBe('0');
 		expect(part('.delta .sr')).toBe('unchanged');
-		expect(delta?.querySelector('path')?.getAttribute('d')).toBe('M3 8h10');
+		expect(signIn(delta)).toBe('iconMinus');
 	});
 
 	it('uses its own spoken labels', () => {

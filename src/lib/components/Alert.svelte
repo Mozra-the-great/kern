@@ -1,6 +1,13 @@
 <script lang="ts">
 	import { strings } from './strings.svelte.js';
 	import type { Snippet } from 'svelte';
+	import type { IconArt } from '../icons/types.js';
+	import { iconClose } from '../icons/signs/close.js';
+	import { iconError } from '../icons/signs/error.js';
+	import { iconInfo } from '../icons/signs/info.js';
+	import { iconSuccess } from '../icons/signs/success.js';
+	import { iconWarning } from '../icons/signs/warning.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		tone?: 'info' | 'ok' | 'warn' | 'danger' | undefined;
@@ -15,19 +22,11 @@
 	}
 	let { tone = 'info', title, ondismiss, dismissLabel: dismissLabelProp, actions, class: cls = '', children }: Props = $props();
 	const dismissLabel = $derived(dismissLabelProp ?? strings().alert.dismissLabel);
-	const icons: Record<string, string> = {
-		info: 'M8 7v4.5M8 4.6v.8',
-		ok: 'M4.5 8.2l2.3 2.3 4.7-5',
-		warn: 'M8 4.5v4M8 10.8v.8',
-		danger: 'M5.5 5.5l5 5M10.5 5.5l-5 5'
-	};
+	const signs: Record<string, IconArt> = { info: iconInfo, ok: iconSuccess, warn: iconWarning, danger: iconError };
 </script>
 
 <div class="k-alert {cls}" data-tone={tone} role={tone === 'danger' || tone === 'warn' ? 'alert' : 'status'}>
-	<svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
-		<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6" />
-		<path d={icons[tone]} fill="none" stroke="currentColor" stroke-width="1.8" />
-	</svg>
+	<span class="icon"><Icon icon={signs[tone] ?? iconInfo} /></span>
 	<div class="content">
 		{#if title}<p class="title">{title}</p>{/if}
 		{#if children}<div class="text">{@render children()}</div>{/if}
@@ -35,7 +34,7 @@
 	</div>
 	{#if ondismiss}
 		<button type="button" class="x" aria-label={dismissLabel} onclick={ondismiss}>
-			<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" /></svg>
+			<Icon icon={iconClose} size="xs" />
 		</button>
 	{/if}
 </div>
@@ -69,8 +68,7 @@
 	}
 	.icon {
 		flex: none;
-		width: 20px;
-		height: 20px;
+		display: flex;
 		color: var(--c);
 		margin-top: 1px;
 	}
@@ -124,10 +122,6 @@
 	.x:focus-visible {
 		outline: var(--k-focus-w) solid var(--k-focus);
 		outline-offset: 0;
-	}
-	.x svg {
-		width: 14px;
-		height: 14px;
 	}
 	@media (forced-colors: active) {
 		/* The tone colour is dropped: the icon shape and the title carry the meaning, danger gets a heavy edge. */

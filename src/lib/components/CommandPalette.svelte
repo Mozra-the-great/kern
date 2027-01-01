@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { strings } from './strings.svelte.js';
+	import { iconClose } from '../icons/signs/close.js';
+	import { iconSearch } from '../icons/signs/search.js';
+	import Icon from './Icon.svelte';
 	export interface Command {
 		id: string;
 		label: string;
@@ -215,9 +218,7 @@
 	onclick={onDialogClick}
 >
 	<div class="search">
-		<svg class="glass" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-			<circle cx="9" cy="9" r="6" /><path d="M14 14l4 4" />
-		</svg>
+		<span class="glass"><Icon icon={iconSearch} /></span>
 		<input
 			bind:this={input}
 			bind:value={query}
@@ -236,7 +237,7 @@
 			{onkeydown}
 		/>
 		<button type="button" class="x" aria-label={closeLabel} onclick={() => dialog?.close()}>
-			<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" /></svg>
+			<Icon icon={iconClose} size="sm" />
 		</button>
 	</div>
 	<div class="list" class:none={flat.length === 0} role="listbox" id="{uid}-list" aria-label={label} bind:this={list}>
@@ -296,8 +297,7 @@
 	}
 	.glass {
 		flex: none;
-		width: 18px;
-		height: 18px;
+		display: flex;
 		color: var(--k-fg-muted);
 	}
 	input {
@@ -339,10 +339,6 @@
 	.x:focus-visible {
 		outline: var(--k-focus-w) solid var(--k-focus);
 		outline-offset: 0;
-	}
-	.x svg {
-		width: 16px;
-		height: 16px;
 	}
 	.list {
 		flex: 1 1 auto;

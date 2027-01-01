@@ -7,10 +7,10 @@ Elements, erzeugt aus den Quellen. Wie man die Tabellen liest (Attribut oder Pro
 bei Nutzereingaben, Katalogtexte), steht in [`docs/api/README.md`](README.md). Die Beschreibungen stammen aus den
 Quelltext-Kommentaren und sind deshalb englisch.
 
-94 Komponenten, 93 Custom Elements, 44 Datentypen der Svelte-Komponenten und 37 der
+95 Komponenten, 94 Custom Elements, 44 Datentypen der Svelte-Komponenten und 38 der
 Elemente.
 
-[Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [CodeField](#codefield) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SeasonDecor](#seasondecor) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [SelectionFrame](#selectionframe) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [ToggleGroup](#togglegroup) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
+[Accordion](#accordion) · [AccordionItem](#accordionitem) · [Alert](#alert) · [Avatar](#avatar) · [Badge](#badge) · [Breadcrumb](#breadcrumb) · [Button](#button) · [Card](#card) · [Caret](#caret) · [Carousel](#carousel) · [Checkbox](#checkbox) · [Code](#code) · [CodeBlock](#codeblock) · [CodeField](#codefield) · [Collapsible](#collapsible) · [ColorPicker](#colorpicker) · [Combobox](#combobox) · [CommandPalette](#commandpalette) · [ContextMenu](#contextmenu) · [CopyButton](#copybutton) · [CountUp](#countup) · [DataTable](#datatable) · [DatePicker](#datepicker) · [Divider](#divider) · [DownloadButton](#downloadbutton) · [Drawer](#drawer) · [DropdownMenu](#dropdownmenu) · [EmptyState](#emptystate) · [Field](#field) · [FileDrop](#filedrop) · [GridBackground](#gridbackground) · [Heatmap](#heatmap) · [Highlight](#highlight) · [HistoryBar](#historybar) · [Icon](#icon) · [IconButton](#iconbutton) · [Input](#input) · [Kbd](#kbd) · [Label](#label) · [Link](#link) · [LiveAnnouncer](#liveannouncer) · [Marquee](#marquee) · [Mascot](#mascot) · [Modal](#modal) · [Navbar](#navbar) · [NumberInput](#numberinput) · [Odometer](#odometer) · [OnlineStatus](#onlinestatus) · [Pagination](#pagination) · [PinInput](#pininput) · [Popover](#popover) · [Progress](#progress) · [ProgressRing](#progressring) · [Prose](#prose) · [RadioGroup](#radiogroup) · [Rating](#rating) · [RelativeTime](#relativetime) · [Resizable](#resizable) · [Reveal](#reveal) · [Scramble](#scramble) · [ScrollArea](#scrollarea) · [SeasonDecor](#seasondecor) · [SegmentedControl](#segmentedcontrol) · [Select](#select) · [SelectGrid](#selectgrid) · [SelectionFrame](#selectionframe) · [Skeleton](#skeleton) · [SkipLink](#skiplink) · [Slider](#slider) · [SortableList](#sortablelist) · [Sparkline](#sparkline) · [Spinner](#spinner) · [Stat](#stat) · [StatusDot](#statusdot) · [StatusMessage](#statusmessage) · [Stepper](#stepper) · [Sticker](#sticker) · [Switch](#switch) · [Table](#table) · [TabLinks](#tablinks) · [Tabs](#tabs) · [Tag](#tag) · [TagInput](#taginput) · [Terminal](#terminal) · [Textarea](#textarea) · [ThemeToggle](#themetoggle) · [Tile](#tile) · [TileGrid](#tilegrid) · [Timeline](#timeline) · [Toaster](#toaster) · [ToggleGroup](#togglegroup) · [Tooltip](#tooltip) · [TreeView](#treeview) · [Typewriter](#typewriter) · [VisuallyHidden](#visuallyhidden) · [Datentypen (Svelte)](#datentypen-svelte) · [Datentypen (Elemente)](#datentypen-elemente)
 
 ## Accordion
 
@@ -1525,7 +1525,7 @@ Svelte: `import { EmptyState } from '@mozra-the-great/kern'` · Element: `<k-emp
 
 Quelle: [`EmptyState.svelte`](../../src/lib/components/EmptyState.svelte), [`KEmptyState.svelte`](../../src/elements/KEmptyState.svelte)
 
-Slots: icon, actions.
+Slots: icon, picture, actions.
 
 ### Svelte: Props
 
@@ -1540,7 +1540,8 @@ Slots: icon, actions.
 
 | Snippet | Typ | Beschreibung |
 | --- | --- | --- |
-| `icon` | `Snippet` | Decorative illustration or icon above the title (hidden from assistive technology). |
+| `icon` | `Snippet` | Decorative sign above the title, in a small framed box (hidden from assistive technology). |
+| `picture` | `Snippet` | Decorative illustration above the title, in its own size and without a frame; wins over `icon` (hidden from assistive technology). |
 | `actions` | `Snippet` | Call to action below the text, e.g. one or two buttons. |
 
 ### Element: Attribute und Properties
@@ -1561,6 +1562,7 @@ Keine eigenen Ereignisse.
 | --- | --- |
 | `actions` |  |
 | `icon` |  |
+| `picture` |  |
 
 ## Field
 
@@ -1883,6 +1885,44 @@ Keine eigenen Ereignisse.
 ### Element: Slots
 
 Keine Slots.
+
+## Icon
+
+Svelte: `import { Icon } from '@mozra-the-great/kern'` · Element: `<k-icon>` aus `@mozra-the-great/kern/elements/icon`
+
+Quelle: [`Icon.svelte`](../../src/lib/components/Icon.svelte), [`KIcon.svelte`](../../src/elements/KIcon.svelte)
+
+One of kern's signs (a house, a bell, a bin) in the colour of the text around it, drawn in the style of the theme. Each sign is a small file of its own (folder chunks/), loaded when the page shows it for the first time.
+
+### Svelte: Props
+
+| Prop | Typ | Vorgabe | Beschreibung |
+| --- | --- | --- | --- |
+| `icon` (Pflicht) | `IconArt` |  | The sign: a constant of `@mozra-the-great/kern/icons` (`iconSearch`), or one of your own in the same form. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| number` | `'md'` | A size of the theme: `xs` beside small print, `sm` in fields, `md` (default) in buttons and menus, `lg` alone (`--k-icon-xs` … `--k-icon-lg`). A number is CSS pixels, the same in every theme. |
+| `label` | `string` |  | What the sign says. Only where no text beside it does: without a label the sign is decoration and assistive technology skips it. |
+| `mirror` | `boolean` |  | Mirror the sign where text runs from right to left. Default: whatever the sign asks for (an arrow back does). |
+| `class` | `string` | `''` |  |
+
+### Element: Attribute und Properties
+
+| Attribut | Property | Typ | Vorgabe | Beschreibung |
+| --- | --- | --- | --- | --- |
+| `name` | `name` | `IconName` |  | The sign, e.g. search, settings or bell; an unknown name leaves the box empty. |
+| `size` | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| number` | `'md'` (wie Icon) | A size of the theme (default md: in buttons and menus), or a number of CSS pixels. |
+| `label` | `label` | `string` |  | What the sign says, where no text beside it does; without it the sign is decoration (aria-hidden). |
+
+### Element: Ereignisse
+
+Keine eigenen Ereignisse.
+
+### Element: Slots
+
+Keine Slots.
+
+### Eigene CSS-Variablen
+
+`--k-icon-code`, `--k-icon-flower`, `--k-icon-lg`, `--k-icon-line`, `--k-icon-md`, `--k-icon-pop`, `--k-icon-sm`, `--k-icon-xs`
 
 ## IconButton
 
@@ -2955,6 +2995,10 @@ Formular-assoziiert (`ElementInternals`), wie ein natives Feld: `form`, `validit
 ### Element: Slots
 
 Keine Slots.
+
+### Eigene CSS-Variablen
+
+`--k-rating-star`, `--k-rating-star-readonly`
 
 ## RelativeTime
 
@@ -5477,6 +5521,130 @@ Aus [`types.ts`](../../src/elements/types.ts).
 
 ```ts
 type HistoryStatus = 'ok' | 'warn' | 'down' | 'none';
+```
+
+### IconName (Element)
+
+Aus [`types.ts`](../../src/elements/types.ts): Sign of &lt;k-icon>, the names of `ICON_NAMES`.
+
+```ts
+type IconName =
+	| 'home'
+	| 'search'
+	| 'menu'
+	| 'more'
+	| 'close'
+	| 'arrow-left'
+	| 'arrow-right'
+	| 'arrow-up'
+	| 'arrow-down'
+	| 'chevron-left'
+	| 'chevron-right'
+	| 'chevron-up'
+	| 'chevron-down'
+	| 'settings'
+	| 'sliders'
+	| 'filter'
+	| 'sort'
+	| 'grid'
+	| 'list'
+	| 'fullscreen'
+	| 'external'
+	| 'globe'
+	| 'plus'
+	| 'minus'
+	| 'check'
+	| 'edit'
+	| 'trash'
+	| 'copy'
+	| 'share'
+	| 'send'
+	| 'download'
+	| 'upload'
+	| 'refresh'
+	| 'undo'
+	| 'redo'
+	| 'save'
+	| 'print'
+	| 'attach'
+	| 'link'
+	| 'pin'
+	| 'bookmark'
+	| 'bookmark-filled'
+	| 'archive'
+	| 'eye'
+	| 'eye-off'
+	| 'log-in'
+	| 'log-out'
+	| 'drag'
+	| 'magic'
+	| 'info'
+	| 'help'
+	| 'warning'
+	| 'error'
+	| 'success'
+	| 'wifi'
+	| 'wifi-off'
+	| 'lock'
+	| 'unlock'
+	| 'shield'
+	| 'user'
+	| 'users'
+	| 'user-plus'
+	| 'bell'
+	| 'bell-off'
+	| 'message'
+	| 'messages'
+	| 'mail'
+	| 'inbox'
+	| 'phone'
+	| 'at'
+	| 'thumbs-up'
+	| 'thumbs-down'
+	| 'heart'
+	| 'heart-filled'
+	| 'star'
+	| 'star-filled'
+	| 'flag'
+	| 'calendar'
+	| 'clock'
+	| 'alarm'
+	| 'stopwatch'
+	| 'history'
+	| 'repeat'
+	| 'play'
+	| 'pause'
+	| 'stop'
+	| 'next'
+	| 'previous'
+	| 'volume'
+	| 'mute'
+	| 'mic'
+	| 'mic-off'
+	| 'camera'
+	| 'video'
+	| 'image'
+	| 'music'
+	| 'headphones'
+	| 'smartphone'
+	| 'computer'
+	| 'chart'
+	| 'trend-up'
+	| 'trend-down'
+	| 'map-pin'
+	| 'tag'
+	| 'cart'
+	| 'palette'
+	| 'sun'
+	| 'moon'
+	| 'wheelchair'
+	| 'hearing'
+	| 'vision'
+	| 'sign-language'
+	| 'easy-language'
+	| 'captions'
+	| 'contrast'
+	| 'text-size';
 ```
 
 ### MenuEntry (Element)

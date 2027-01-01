@@ -5,7 +5,8 @@
 //   node scripts/pixel-art.mjs assets/code/marks/lock.svg > lock.txt      the text of a picture
 //   node scripts/pixel-art.mjs lock.txt assets/code/marks/lock.svg        the picture of a text
 //
-// The text has one line per colour ("a #ffa6c4", a note may follow), an empty line, then the rows from top to bottom:
+// The text has one line per colour ("a #ffa6c4", a note may follow), an empty line, then the rows from top to bottom. A sign of
+// docs/icons.md has the one colour "a currentColor". In the rows,
 // one character is one pixel, "." is empty, every row is equally long. The SVG draws each run of equal pixels in a row
 // as one square of a path, one path per colour, in the order in which the colours first appear.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -13,7 +14,10 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const NAMES = 'abcdefghijklmnopqrstuvwxyz';
-const COLOUR = /^(\S) (#[0-9a-fA-F]{6})(?:\s.*)?$/;
+const COLOUR = /^(\S) (#[0-9a-fA-F]{6}|currentColor)(?:\s.*)?$/;
+
+/** Hex colours in small letters; `currentColor` is a word with a capital. */
+const written = (colour) => (colour.startsWith('#') ? colour.toLowerCase() : colour);
 
 /** The SVG of a text. Throws on rows of different length and on a character without a colour. */
 export function toSvg(text) {
@@ -21,7 +25,7 @@ export function toSvg(text) {
 	const rows = [];
 	for (const line of text.split('\n').map((l) => l.trimEnd())) {
 		const colour = rows.length === 0 ? COLOUR.exec(line) : null;
-		if (colour) colours.set(colour[1], colour[2].toLowerCase());
+		if (colour) colours.set(colour[1], written(colour[2]));
 		else if (line !== '') rows.push(line);
 	}
 	if (rows.length === 0) throw new Error('no rows');
@@ -55,10 +59,10 @@ export function toText(svg) {
 	const [cols, height] = [Number(box[1]), Number(box[2])];
 	const rows = Array.from({ length: height }, () => Array(cols).fill('.'));
 	const colours = new Map();
-	const rest = svg.replace(/<path fill="(#[0-9a-fA-F]{6})" d="([^"]+)"\/>/g, (_path, fill, d) => {
+	const rest = svg.replace(/<path fill="(#[0-9a-fA-F]{6}|currentColor)" d="([^"]+)"\/>/g, (_path, fill, d) => {
 		const name = NAMES[colours.size];
 		if (name === undefined) throw new Error(`more than ${String(NAMES.length)} colours`);
-		colours.set(name, fill.toLowerCase());
+		colours.set(name, written(fill));
 		const left = d.replace(/M(\d+) (\d+)h(\d+)v(\d+)h-\3z/g, (square, ...numbers) => {
 			const [x, y, w, h] = numbers.slice(0, 4).map(Number);
 			if (x + w > cols || y + h > height) throw new Error(`"${square}" reaches out of the grid of ${String(cols)} x ${String(height)}`);

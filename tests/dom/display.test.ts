@@ -185,6 +185,13 @@ describe('EmptyState', () => {
 		expect(container.querySelector('.desc')?.textContent).toBe('Upload one');
 		expect(container.querySelector('.actions')?.textContent).toBe('Upload');
 	});
+
+	it('shows a picture hidden and without the box of the icon, also when both are given', () => {
+		const { container } = render(EmptyState, { title: 'No files', picture: textSnippet('P'), icon: textSnippet('*') });
+		expect(container.querySelector('.picture')?.textContent).toBe('P');
+		expect(container.querySelector('.picture')?.getAttribute('aria-hidden')).toBe('true');
+		expect(container.querySelector('.icon')).toBeNull();
+	});
 });
 
 describe('GridBackground', () => {

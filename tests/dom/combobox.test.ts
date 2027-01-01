@@ -10,6 +10,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import Combobox, { type ComboboxOption } from '../../src/lib/components/Combobox.svelte';
 import { strings } from '../../src/lib/components/strings.svelte.js';
 import { reactive } from './reactive.svelte.js';
+import { signIn } from './icons.js';
 
 const OPTIONS: ComboboxOption[] = [
 	{ value: 'apple', label: 'Apple' },
@@ -113,7 +114,7 @@ describe('Combobox', () => {
 		expect(input.getAttribute('aria-expanded')).toBe('true');
 		expect(active()).toBe('Apple');
 		expect(options()[0].getAttribute('aria-selected')).toBe('true');
-		expect(options()[0].querySelector('svg.check')).not.toBeNull();
+		expect(signIn(options()[0])).toBe('iconCheck');
 		expect(options()[1].getAttribute('aria-disabled')).toBe('true');
 		await user.keyboard('{ArrowDown}');
 		expect(active()).toBe('Café');

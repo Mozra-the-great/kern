@@ -2,6 +2,9 @@
 	import { strings } from './strings.svelte.js';
 	import type { Snippet } from 'svelte';
 	import { useReducedMotion } from './motion.svelte.js';
+	import { iconPause } from '../icons/signs/pause.js';
+	import { iconPlay } from '../icons/signs/play.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		/** The content that loops. It is shown once to assistive technology; the repeats are hidden from it. */
@@ -146,11 +149,7 @@
 	</div>
 	{#if pausable && running}
 		<button type="button" class="pause" aria-label={paused ? playLabel : pauseLabel} onclick={() => (paused = !paused)}>
-			{#if paused}
-				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z" fill="currentColor" /></svg>
-			{:else}
-				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor" /></svg>
-			{/if}
+			<Icon icon={paused ? iconPlay : iconPause} size="xs" />
 		</button>
 	{/if}
 </div>
@@ -296,9 +295,5 @@
 	.pause:focus-visible {
 		outline: var(--k-focus-w) solid var(--k-focus);
 		outline-offset: var(--k-focus-offset);
-	}
-	.pause svg {
-		width: 14px;
-		height: 14px;
 	}
 </style>

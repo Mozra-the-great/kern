@@ -42,6 +42,10 @@
 <script lang="ts">
 	import { strings } from './strings.svelte.js';
 	import { tick } from 'svelte';
+	import { iconCheck } from '../icons/signs/check.js';
+	import { iconClose } from '../icons/signs/close.js';
+	import { iconCopy } from '../icons/signs/copy.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		/** Text to copy. Same as `value`; wins when both are set. */
@@ -175,15 +179,7 @@
 		{disabled}
 		onclick={copy}
 	>
-		<svg viewBox="0 0 20 20" aria-hidden="true">
-			{#if status === 'copied'}
-				<path d="M4 10.5l4 4 8-9" />
-			{:else if status === 'error'}
-				<path d="M5 5l10 10M15 5L5 15" />
-			{:else}
-				<path d="M7 7h10v10H7zM13 7V3H3v10h4" />
-			{/if}
-		</svg>
+		<Icon icon={status === 'copied' ? iconCheck : status === 'error' ? iconClose : iconCopy} />
 		{#if showLabel}<span class="text">{label}</span>{/if}
 	</button>
 	<span class="sr" role="status" aria-live="polite" aria-atomic="true">{message}</span>
@@ -250,21 +246,11 @@
 		cursor: not-allowed;
 	}
 	/* Only the icon changes colour; a visible label keeps the text colour. */
-	.btn[data-status='copied'] svg {
+	.btn[data-status='copied'] > :global(svg) {
 		color: var(--k-ok);
 	}
-	.btn[data-status='error'] svg {
+	.btn[data-status='error'] > :global(svg) {
 		color: var(--k-danger);
-	}
-	svg {
-		flex: none;
-		width: 20px;
-		height: 20px;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 2;
-		stroke-linecap: square;
-		stroke-linejoin: miter;
 	}
 	.sr {
 		position: absolute;

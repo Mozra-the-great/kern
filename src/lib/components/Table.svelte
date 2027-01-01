@@ -30,6 +30,8 @@
 	import type { Snippet } from 'svelte';
 	import { hasFocus, watchScrollRegion } from './scroll-region.js';
 	import { rowCells } from './data-utils.js';
+	import { iconChevronUp } from '../icons/signs/chevron-up.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		columns: readonly Column<Row>[];
@@ -114,14 +116,9 @@
 						{#if c.sortable}
 							<button type="button" onclick={() => sortBy(c.key)}>
 								{c.label}
-								<svg
-									viewBox="0 0 16 16"
-									aria-hidden="true"
-									class:active={sortKey === c.key}
-									class:desc={sortKey === c.key && sortDir === -1}
-								>
-									<path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" />
-								</svg>
+								<span class="dir" class:active={sortKey === c.key} class:desc={sortKey === c.key && sortDir === -1}>
+									<Icon icon={iconChevronUp} size="xs" />
+								</span>
 							</button>
 						{:else if c.labelHidden}<span class="sr">{c.label}</span>{:else}{c.label}{/if}
 					</th>
@@ -229,16 +226,15 @@
 		outline: var(--k-focus-w) solid var(--k-focus);
 		outline-offset: 2px;
 	}
-	th svg {
-		width: 12px;
-		height: 12px;
+	.dir {
+		display: flex;
 		opacity: 0.35;
 		transition: transform var(--k-dur) var(--k-ease);
 	}
-	th svg.active {
+	.dir.active {
 		opacity: 1;
 	}
-	th svg.desc {
+	.dir.desc {
 		transform: rotate(180deg);
 	}
 	td,
@@ -403,10 +399,10 @@
 			text-decoration: underline;
 			text-underline-offset: 3px;
 		}
-		th svg {
+		.dir {
 			opacity: 1;
 		}
-		th svg:not(.active) {
+		.dir:not(.active) {
 			opacity: 0.5;
 		}
 		tbody tr:hover :is(td, th) {

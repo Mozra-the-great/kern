@@ -528,6 +528,7 @@ export const KEYBOARD: Record<string, 'keys' | 'overlays' | { static: string }> 
 	'k-heatmap': 'keys',
 	'k-highlight': { static: 'a marker behind text' },
 	'k-history-bar': 'keys',
+	'k-icon': { static: 'an image' },
 	'k-icon-button': 'keys',
 	'k-input': 'keys',
 	'k-kbd': { static: 'text' },

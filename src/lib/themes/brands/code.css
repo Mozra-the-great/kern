@@ -146,10 +146,10 @@
 	--k-close-fg: var(--k-fg);
 	--k-close-hover-bg: transparent;
 	--k-close-border-w: 1px;
-	/* the app's cross spans 12px with a 2px stroke: kern's half-box cross at 24px, stroke 4/3 of the 16-unit grid */
-	--k-modal-close-icon: 24px;
-	--k-toast-close-icon: 24px;
-	--k-close-stroke: 1.333;
+	/* the cross is the sign `close`, drawn in pixels on a grid of 20: one CSS pixel each, sharp */
+	--k-modal-close-icon: 20px;
+	/* see --k-modal-close-icon */
+	--k-toast-close-icon: 20px;
 	--k-progress-track: var(--k-line);
 	--k-progress-track-border-w: 0px;
 	/* 420px of toasts plus the 16px offset on both sides */
@@ -192,6 +192,26 @@
 	--k-season-badge-flower: none;
 	/* the pixel badges are 16 art pixels wide: two whole CSS pixels each, sharp */
 	--k-season-badge-size: 32px;
+	/* signs in one colour show this style's drawing */
+	--k-icon-code: inline;
+	/* the sign of another style */
+	--k-icon-pop: none;
+	/* the sign of another style */
+	--k-icon-line: none;
+	/* the sign of another style */
+	--k-icon-flower: none;
+	/* the signs are pixels on a grid of 20: one CSS pixel each is the smallest size that is sharp */
+	--k-icon-xs: 20px;
+	/* see --k-icon-xs */
+	--k-icon-sm: 20px;
+	/* see --k-icon-xs */
+	--k-icon-md: 20px;
+	/* two CSS pixels for each pixel of a sign */
+	--k-icon-lg: 40px;
+	/* the sign `star`, see --k-icon-lg */
+	--k-rating-star: 40px;
+	/* the sign `star`, see --k-icon-xs */
+	--k-rating-star-readonly: 20px;
 }
 @media (max-width: 760px) {
 	[data-theme^='code'],

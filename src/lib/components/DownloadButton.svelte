@@ -10,6 +10,10 @@
 	import { isBlob, saveBlob, saveText, type DownloadError, type DownloadOk, type DownloadResult } from './download.js';
 	import { strings } from './strings.svelte.js';
 	import { tick } from 'svelte';
+	import { iconCheck } from '../icons/signs/check.js';
+	import { iconClose } from '../icons/signs/close.js';
+	import { iconDownload } from '../icons/signs/download.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		/** Text to save (UTF-8). Used when neither `getContent` nor `blob` is set. */
@@ -209,15 +213,7 @@
 		onclick={download}
 	>
 		{#if status !== 'busy'}
-			<svg viewBox="0 0 20 20" aria-hidden="true">
-				{#if status === 'started'}
-					<path d="M4 10.5l4 4 8-9" />
-				{:else if status === 'error'}
-					<path d="M5 5l10 10M15 5L5 15" />
-				{:else}
-					<path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M3 17h14" />
-				{/if}
-			</svg>
+			<Icon icon={status === 'started' ? iconCheck : status === 'error' ? iconClose : iconDownload} />
 		{/if}
 		{#if showLabel}<span class="text">{label}</span>{/if}
 	</Button>
@@ -238,23 +234,13 @@
 		flex: none;
 		max-width: 100%;
 	}
-	svg {
-		flex: none;
-		width: 20px;
-		height: 20px;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 2;
-		stroke-linecap: square;
-		stroke-linejoin: miter;
-	}
 	/* The result colours the icon only where the button has no filled background that would hide it. */
-	[data-variant='ghost'][data-status='started'] svg,
-	[data-variant='secondary'][data-status='started'] svg {
+	[data-variant='ghost'][data-status='started'] :global(svg),
+	[data-variant='secondary'][data-status='started'] :global(svg) {
 		color: var(--k-ok);
 	}
-	[data-variant='ghost'][data-status='error'] svg,
-	[data-variant='secondary'][data-status='error'] svg {
+	[data-variant='ghost'][data-status='error'] :global(svg),
+	[data-variant='secondary'][data-status='error'] :global(svg) {
 		color: var(--k-danger);
 	}
 	.line {
@@ -277,11 +263,10 @@
 	}
 	@media (forced-colors: active) {
 		/* The icon is an SVG: the result colours (ok, danger) would stay as authored; the label text carries the result. */
-		svg,
-		[data-variant='ghost'][data-status='started'] svg,
-		[data-variant='secondary'][data-status='started'] svg,
-		[data-variant='ghost'][data-status='error'] svg,
-		[data-variant='secondary'][data-status='error'] svg {
+		[data-variant='ghost'][data-status='started'] :global(svg),
+		[data-variant='secondary'][data-status='started'] :global(svg),
+		[data-variant='ghost'][data-status='error'] :global(svg),
+		[data-variant='secondary'][data-status='error'] :global(svg) {
 			color: ButtonText;
 		}
 	}

@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { activeElementOf, eventWithin } from './anchor.js';
+	import { iconChevronDown } from '../icons/signs/chevron-down.js';
+	import Icon from './Icon.svelte';
 
 	export type MenuEntry =
 		| {
@@ -129,9 +131,7 @@
 		onclick={() => (open ? close() : openMenu())}
 		onkeydown={onTriggerKey}
 	>
-		{#if trigger}{@render trigger()}{:else}{label}<svg viewBox="0 0 16 16" aria-hidden="true">
-				<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" />
-			</svg>{/if}
+		{#if trigger}{@render trigger()}{:else}{label}<Icon icon={iconChevronDown} size="xs" />{/if}
 	</button>
 	{#if open}
 		<div
@@ -210,10 +210,6 @@
 	.trigger:focus-visible {
 		outline: var(--k-focus-w) solid var(--k-focus);
 		outline-offset: var(--k-focus-offset);
-	}
-	.trigger svg {
-		width: 14px;
-		height: 14px;
 	}
 	.menu {
 		position: absolute;
@@ -317,9 +313,6 @@
 		.trigger[aria-expanded='true'] {
 			border-color: Highlight;
 			border-width: 3px;
-		}
-		.trigger svg {
-			color: ButtonText;
 		}
 	}
 </style>

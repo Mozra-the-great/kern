@@ -10,6 +10,7 @@
 //   imports `Sticker`. They must hold the component and none of the art tables the shell already carries,
 // - `ThemeToggle` without and with `setSeason`, and `Mascot` (#257): what the page loads up front. Without `setSeason`
 //   there must be no season code in it, with `setSeason` the season button must be there without another request,
+// - `Icon` with one sign from `@mozra-the-great/kern/icons` (#288): that sign and no other, neither drawings nor names,
 // and fails when one of them grows more than 10 % over scripts/ci/size-baseline.json.
 // A size is the sum of the files a browser loads for that import, chunks shared once.
 // Usage: node scripts/ci/size-budget.mjs [--update [name ...]]
@@ -229,6 +230,17 @@ withoutSeason(
 	mascot,
 	SEASON_MODULES.filter((m) => !['seasons.js', 'season-art.js', 'mascots.js', 'code-art.js'].includes(m))
 );
+
+// One sign out of the whole set (#288): the bundle has its drawing and no other, and neither the names nor the loaders.
+const icons = pathToFileURL(join(pkgDist, 'icons/index.js')).href;
+const signs = readdirSync(join(pkgDist, 'icons/signs')).filter((f) => f.endsWith('.js'));
+const icon = await bundled(
+	(pkg) =>
+		`import { Icon } from ${JSON.stringify(pkg)};\nimport { iconSearch } from ${JSON.stringify(icons)};\nconsole.log(Icon, iconSearch);\n`
+);
+result['Icon with one sign'] = icon;
+const drawn = [...signs, 'names.js'].filter((m) => icon.modules.has(m));
+if (drawn.join() !== 'search.js') fail(`An app that draws the sign search has: ${drawn.join(', ') || 'none'}.`);
 
 const kb = (n) => `${(n / 1024).toFixed(1)} kB`;
 let baseline = (() => {

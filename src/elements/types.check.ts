@@ -34,6 +34,7 @@ import type * as A from '../lib/components/accent.js';
 import type * as S from '../lib/components/seasons.js';
 import type * as SS from '../lib/components/season.js';
 import type * as TT from '../lib/components/theme-texts.js';
+import type { IconName } from '../lib/icons/names.js';
 
 type Mutual<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 /** Mutually assignable and the same keys (catches a missing or extra optional field). */
@@ -41,6 +42,7 @@ type Same<A, B> = Mutual<A, B> extends true ? Mutual<keyof A, keyof B> : false;
 type Assert<T extends true> = T;
 
 export type Checks = [
+	Assert<Same<E.IconName, IconName>>,
 	Assert<Same<E.SelectOption, SelectOption>>,
 	Assert<Same<E.ComboboxOption, ComboboxOption>>,
 	Assert<Same<E.RadioOption, RadioOption>>,

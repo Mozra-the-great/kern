@@ -17,6 +17,9 @@
 		type FileDropReadError
 	} from './folder-files.js';
 	import { flushNow, typedTextHost, watchForm, type FormPart } from './typed-text.svelte.js';
+	import { iconClose } from '../icons/signs/close.js';
+	import { iconUpload } from '../icons/signs/upload.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		label?: string | undefined;
@@ -577,9 +580,7 @@
 					ondragleave={dragleave}
 					ondrop={drop}
 				>
-					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-						<path d="M12 16V4M7 9l5-5 5 5M4 15v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" />
-					</svg>
+					<span class="icon"><Icon icon={iconUpload} size="lg" /></span>
 					<span class="prompt" id={promptId}>{reading ? readingLabel : prompt}</span>
 					{#if folders}
 						<div class="actions">
@@ -607,9 +608,7 @@
 						aria-describedby={joinIds(label ? promptId : undefined, describedby)}
 						onclick={() => pick(input)}
 					>
-						<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-							<path d="M12 16V4M7 9l5-5 5 5M4 15v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" />
-						</svg>
+						<span class="icon"><Icon icon={iconUpload} size="lg" /></span>
 						<span class="prompt" id={promptId}>{reading ? readingLabel : prompt}</span>
 					</button>
 					{@render native()}
@@ -626,7 +625,7 @@
 							<span class="fname">{shown}</span>
 							<span class="fsize">{formatSize(f.size)}</span>
 							<button type="button" class="rm" {disabled} aria-label="{removeLabel} {shown}" onclick={() => remove(i)}>
-								<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" /></svg>
+								<Icon icon={iconClose} size="sm" />
 							</button>
 						</li>
 					{/each}
@@ -790,8 +789,7 @@
 	}
 	.icon {
 		display: var(--k-filedrop-icon);
-		width: 28px;
-		height: 28px;
+		line-height: 0;
 		color: var(--k-fg-hint);
 		transition: transform var(--k-dur) var(--k-ease);
 	}
@@ -858,10 +856,6 @@
 		background: transparent;
 		color: var(--k-fg);
 		cursor: pointer;
-	}
-	.rm svg {
-		width: 16px;
-		height: 16px;
 	}
 	.rm:hover:not(:disabled) {
 		background: var(--k-bg-sunken);

@@ -38,6 +38,7 @@
 		Heatmap,
 		Highlight,
 		HistoryBar,
+		Icon,
 		IconButton,
 		Input,
 		Kbd,
@@ -104,6 +105,7 @@
 		toast
 	} from '@mozra-the-great/kern';
 	import type { Command, DataColumn, MenuEntry, TreeNode } from '@mozra-the-great/kern';
+	import { iconArrowLeft, iconSearch } from '@mozra-the-great/kern/icons';
 	import axolotl from '@mozra-the-great/kern/assets/code/mascots/axo.svg?url';
 	import cat from '@mozra-the-great/kern/assets/code/mascots/mascot-cat.svg?url';
 	import qrSticker from '@mozra-the-great/kern/assets/code/tool-stickers/sticker-qr.svg?url';
@@ -301,6 +303,9 @@
 				{ label: 'Wed', status: 'ok' }
 			]}
 		/>
+	</section>
+	<section data-csp-case="Icon" dir="rtl" lang="ar">
+		<Icon icon={iconSearch} label="Search" /><Icon icon={iconArrowLeft} size={32} />
 	</section>
 	<section data-csp-case="IconButton"><IconButton label="Close">x</IconButton></section>
 	<section data-csp-case="Input"><Input label="Email" bind:value={text} error="Invalid" /></section>

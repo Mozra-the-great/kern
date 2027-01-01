@@ -4,6 +4,11 @@
 	import { season } from './season.svelte.js';
 	import { strings } from './strings.svelte.js';
 	import { pickBySystem, readStoredTheme, themePair, toggleRoles, writeStoredTheme, isDarkTheme, type ThemeOption } from './theme.js';
+	import { iconChevronDown } from '../icons/signs/chevron-down.js';
+	import { iconMoon } from '../icons/signs/moon.js';
+	import { iconPalette } from '../icons/signs/palette.js';
+	import { iconSun } from '../icons/signs/sun.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		/**
@@ -160,24 +165,11 @@
 {#snippet themeControlView()}
 	{#if list.length > 2}
 		<div class="k-theme-toggle menu {cls}" data-size={compact ? 'sm' : 'md'}>
-			<svg class="lead" viewBox="0 0 20 20" aria-hidden="true">
-				<path
-					d="M10 2.5a7.5 7.5 0 1 0 0 15c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.1-1.5-1.1-2.6 0-.9.7-1.5 1.6-1.5h1.8a3.4 3.4 0 0 0 3.4-3.4C17.5 5.5 14.1 2.5 10 2.5Z"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.6"
-					stroke-linejoin="round"
-				/>
-				<circle cx="6.3" cy="9.2" r="1" fill="currentColor" />
-				<circle cx="8.6" cy="5.9" r="1" fill="currentColor" />
-				<circle cx="12.4" cy="5.9" r="1" fill="currentColor" />
-			</svg>
+			<span class="lead"><Icon icon={iconPalette} /></span>
 			<select aria-label={label ?? strings().themeToggle.menuLabel} value={value ?? ''} onchange={(e) => choose(e.currentTarget.value)}>
 				{#each list as t (t.id)}<option value={t.id}>{t.label}</option>{/each}
 			</select>
-			<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true">
-				<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" />
-			</svg>
+			<span class="chevron"><Icon icon={iconChevronDown} size="sm" /></span>
 		</div>
 	{:else if roles}
 		<button
@@ -188,28 +180,8 @@
 			aria-label={label ?? strings().themeToggle.toggleLabel}
 			onclick={() => choose(pressed ? roles.off.id : roles.on.id)}
 		>
-			<span class="seg" class:on={!pressed}>
-				<svg viewBox="0 0 20 20" aria-hidden="true">
-					<circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8" />
-					<path
-						d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M4.5 15.5l1.4-1.4M14.1 5.9l1.4-1.4"
-						stroke="currentColor"
-						stroke-width="1.8"
-						stroke-linecap="round"
-					/>
-				</svg>
-			</span>
-			<span class="seg" class:on={pressed}>
-				<svg viewBox="0 0 20 20" aria-hidden="true">
-					<path
-						d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1Z"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.8"
-						stroke-linejoin="round"
-					/>
-				</svg>
-			</span>
+			<span class="seg" class:on={!pressed}><Icon icon={iconSun} /></span>
+			<span class="seg" class:on={pressed}><Icon icon={iconMoon} /></span>
 		</button>
 	{/if}
 {/snippet}
@@ -275,10 +247,6 @@
 		color: var(--k-on-primary);
 		box-shadow: var(--k-shadow-raised);
 	}
-	.seg svg {
-		width: 20px;
-		height: 20px;
-	}
 
 	/* Menu: a native select, so the list works with every input method. */
 	.menu {
@@ -311,11 +279,11 @@
 		outline: var(--k-focus-w) solid var(--k-focus);
 		outline-offset: var(--k-focus-offset);
 	}
-	.menu svg {
+	.lead,
+	.chevron {
 		position: absolute;
 		top: 50%;
-		width: 18px;
-		height: 18px;
+		display: flex;
 		transform: translateY(-50%);
 		pointer-events: none;
 		color: var(--k-fg-muted);
@@ -323,10 +291,8 @@
 	.lead {
 		inset-inline-start: var(--k-space-4);
 	}
-	.menu .chevron {
+	.chevron {
 		inset-inline-end: var(--k-space-4);
-		width: 16px;
-		height: 16px;
 	}
 
 	/* Control and season button: the gap is between them (no margin), and a row that wraps starts the button at the edge. */
@@ -364,10 +330,8 @@
 			color: HighlightText;
 			box-shadow: none;
 		}
-		.seg svg {
-			color: inherit;
-		}
-		.menu svg {
+		.lead,
+		.chevron {
 			color: CanvasText;
 		}
 		select:focus-visible {

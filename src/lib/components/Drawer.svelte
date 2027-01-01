@@ -3,6 +3,8 @@
 	import type { Snippet } from 'svelte';
 	import { ModalDialog } from './modal-dialog.js';
 	import { hasFocus, watchScrollRegion } from './scroll-region.js';
+	import { iconClose } from '../icons/signs/close.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		open?: boolean | undefined;
@@ -101,7 +103,7 @@
 			<h2 id="{uid}-t">{title}</h2>
 			{#if dismissible}
 				<button type="button" class="x" aria-label={closeLabel} onclick={() => control.requestClose()}>
-					<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" /></svg>
+					<Icon icon={iconClose} size="sm" />
 				</button>
 			{/if}
 		</header>
@@ -223,10 +225,6 @@
 	.x:focus-visible {
 		outline: var(--k-focus-w) solid var(--k-focus);
 		outline-offset: 0;
-	}
-	.x svg {
-		width: 16px;
-		height: 16px;
 	}
 	@keyframes k-from-right {
 		from {

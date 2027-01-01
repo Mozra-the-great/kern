@@ -10,6 +10,7 @@
 import { render, screen } from '@testing-library/svelte';
 import type { Component } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi, type MockInstance } from 'vitest';
+import { iconSearch } from '../../src/lib/icons/index.js';
 import * as kern from '../../src/lib/index.js';
 import { mapSnippet, mapSnippet2, textSnippet } from './helpers.js';
 
@@ -96,6 +97,7 @@ const SMOKE: Record<string, Smoke> = {
 	},
 	Highlight: { ...ok, root: '.k-highlight' },
 	HistoryBar: { props: { label: 'Uptime', items: [{ label: 'Mon', status: 'ok' }] }, root: '.k-history' },
+	Icon: { props: { icon: iconSearch, label: 'Search' }, root: 'svg.k-icon', role: { role: 'img', name: 'Search' } },
 	IconButton: { props: { label: 'Close' }, root: '.k-icon-button', role: { role: 'button', name: 'Close' } },
 	Input: { props: { label: 'Email' }, root: '.k-input', role: { role: 'textbox', name: 'Email' } },
 	Kbd: { ...ok, root: '.k-kbd' },

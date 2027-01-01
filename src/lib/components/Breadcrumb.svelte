@@ -9,6 +9,9 @@
 <script lang="ts">
 	import { strings } from './strings.svelte.js';
 	import { tick } from 'svelte';
+	import { iconChevronRight } from '../icons/signs/chevron-right.js';
+	import { iconMore } from '../icons/signs/more.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		items: readonly BreadcrumbItem[];
@@ -51,18 +54,9 @@
 			{#if collapsed && i === 1}
 				<li class="gap" class:narrow={!byMax}>
 					<button type="button" class="more" aria-label={expandLabel} onclick={expand}>
-						<svg viewBox="0 0 16 16" aria-hidden="true">
-							<circle cx="3" cy="8" r="1.4" fill="currentColor" /><circle cx="8" cy="8" r="1.4" fill="currentColor" /><circle
-								cx="13"
-								cy="8"
-								r="1.4"
-								fill="currentColor"
-							/>
-						</svg>
+						<Icon icon={iconMore} size="sm" />
 					</button>
-					<svg class="sep" viewBox="0 0 16 16" aria-hidden="true">
-						<path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" />
-					</svg>
+					<span class="sep"><Icon icon={iconChevronRight} size="xs" /></span>
 				</li>
 			{/if}
 			{#if !(collapsed && byMax && inMiddle(i))}
@@ -73,9 +67,7 @@
 						<span class="text" data-text tabindex="-1" aria-current={i === n - 1 ? 'page' : undefined}>{item.label}</span>
 					{/if}
 					{#if i < n - 1}
-						<svg class="sep" viewBox="0 0 16 16" aria-hidden="true">
-							<path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" />
-						</svg>
+						<span class="sep"><Icon icon={iconChevronRight} size="xs" /></span>
 					{/if}
 				</li>
 			{/if}
@@ -151,10 +143,6 @@
 		color: var(--k-fg);
 		border-color: var(--k-border);
 	}
-	.more svg {
-		width: 16px;
-		height: 16px;
-	}
 	a:focus-visible,
 	.text:focus-visible,
 	.more:focus-visible {
@@ -163,8 +151,7 @@
 	}
 	.sep {
 		flex: none;
-		width: 14px;
-		height: 14px;
+		display: flex;
 		color: var(--k-fg-muted);
 	}
 	.narrow {

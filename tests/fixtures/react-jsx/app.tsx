@@ -124,6 +124,8 @@ export function App() {
 			<k-button type="submit" onclick={() => dismissToast(toast('Saved'))}>
 				Save
 			</k-button>
+			<k-icon name="bell" size="sm" label="Notifications" />
+			<k-icon name="arrow-right" size={32} />
 			{/* @ts-expect-error tabs must be TabItem[] (or a JSON string) */}
 			<k-tabs tabs={[{ nope: 1 }]} />
 			{/* @ts-expect-error the change detail of <k-input> is a string */}
@@ -136,6 +138,8 @@ export function App() {
 			<k-tabs tabs={[{ id: 'a', label: 'A', badgeTone: 'loud' }]} />
 			{/* @ts-expect-error tone is 'default' | 'warn' */}
 			<k-progress label="x" tone="loud" />
+			{/* @ts-expect-error not one of the signs */}
+			<k-icon name="unicorn" />
 			{/* @ts-expect-error unknown prop */}
 			<k-button nope="1" />
 		</form>

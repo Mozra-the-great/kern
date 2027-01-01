@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { strings } from './strings.svelte.js';
+	import { iconCheck } from '../icons/signs/check.js';
+	import { iconChevronLeft } from '../icons/signs/chevron-left.js';
+	import Icon from './Icon.svelte';
 	export interface StepItem {
 		id: string;
 		label: string;
@@ -67,7 +70,7 @@
 				{#snippet body()}
 					<span class="marker" aria-hidden="true">
 						{#if st === 'complete'}
-							<svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" /></svg>
+							<Icon icon={iconCheck} size="sm" />
 						{:else}
 							{i + 1}
 						{/if}
@@ -95,7 +98,7 @@
 		{#if onstep && at > 0 && steps[at - 1]}
 			{@const prev = steps[at - 1]}
 			<button type="button" class="body link back" onclick={() => onstep(at - 1, prev)}>
-				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+				<Icon icon={iconChevronLeft} size="sm" />
 				<span class="name">{backLabel.replaceAll('{label}', prev.label)}</span>
 			</button>
 		{/if}
@@ -165,10 +168,6 @@
 		font-variant-numeric: tabular-nums;
 		position: relative;
 		z-index: 1;
-	}
-	.marker svg {
-		width: 16px;
-		height: 16px;
 	}
 	[data-state='complete'] .marker {
 		border-color: var(--k-primary);
@@ -303,11 +302,6 @@
 		align-items: center;
 		gap: var(--k-space-2);
 		padding: 0 var(--k-space-3) 0 var(--k-space-2);
-	}
-	.back svg {
-		width: 16px;
-		height: 16px;
-		flex: none;
 	}
 	.back .name {
 		color: var(--k-fg);

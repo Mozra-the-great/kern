@@ -21,6 +21,7 @@ const EXEMPT: Record<string, string> = {
 	Divider: 'a rule drawn with borders (kept)',
 	EmptyState: 'text, a bordered icon box and slotted actions',
 	GridBackground: 'a decorative pattern behind content',
+	Icon: 'a sign in the colour of the text around it, which the system sets',
 	Kbd: 'bordered keys',
 	Label: 'text',
 	Link: 'a link: LinkText with an underline and an outline ring, from the user agent palette',

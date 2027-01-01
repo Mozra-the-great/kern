@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { iconChevronDown } from '../icons/signs/chevron-down.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		open?: boolean | undefined;
@@ -37,7 +39,7 @@
 		<span class="text">
 			{#if trigger}{@render trigger()}{:else}{label}{/if}
 		</span>
-		<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+		<Icon icon={iconChevronDown} size="sm" />
 	</button>
 	<!-- Height animates through the grid row (0fr to 1fr); `inert` keeps closed content out of the tab order. -->
 	<div class="panel" id="{uid}-content" role="group" aria-labelledby="{uid}-trigger">
@@ -101,14 +103,11 @@
 		min-width: 0;
 		overflow-wrap: anywhere;
 	}
-	.trigger > svg {
-		flex: none;
-		width: 16px;
-		height: 16px;
+	.trigger > :global(svg) {
 		color: var(--k-fg-muted);
 		transition: transform var(--k-dur) var(--k-ease);
 	}
-	.open > .trigger > svg {
+	.open > .trigger > :global(svg) {
 		transform: rotate(180deg);
 	}
 
@@ -145,20 +144,20 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.trigger > svg,
+		.trigger > :global(svg),
 		.panel {
 			transition: none;
 		}
 	}
 	@media (forced-colors: active) {
-		.trigger > svg {
+		.trigger > :global(svg) {
 			color: ButtonText;
 		}
 		.trigger:disabled {
 			opacity: 1;
 			color: GrayText;
 		}
-		.trigger:disabled > svg {
+		.trigger:disabled > :global(svg) {
 			color: GrayText;
 		}
 	}

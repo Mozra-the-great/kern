@@ -2,6 +2,8 @@
 	import type { HTMLSelectAttributes } from 'svelte/elements';
 	import Field from './Field.svelte';
 	import { joinIds } from './data-utils.js';
+	import { iconChevronDown } from '../icons/signs/chevron-down.js';
+	import Icon from './Icon.svelte';
 
 	export interface SelectOption {
 		value: string;
@@ -56,7 +58,7 @@
 					<option value={o.value} disabled={o.disabled}>{o.label}</option>
 				{/each}
 			</select>
-			<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+			<Icon icon={iconChevronDown} size="sm" />
 		</div>
 	{/snippet}
 </Field>
@@ -96,13 +98,11 @@
 	.invalid select {
 		border-color: var(--k-danger);
 	}
-	svg {
+	.k-select > :global(svg) {
 		display: var(--k-select-chevron);
 		position: absolute;
 		right: var(--k-field-pad-x);
 		top: 50%;
-		width: 16px;
-		height: 16px;
 		transform: translateY(-50%);
 		pointer-events: none;
 		color: var(--k-fg-muted);
@@ -120,10 +120,10 @@
 			color: GrayText;
 		}
 		/* The chevron is an SVG with its own authored colour. */
-		svg {
+		.k-select > :global(svg) {
 			color: ButtonText;
 		}
-		select:disabled + svg {
+		.k-select > select:disabled + :global(svg) {
 			color: GrayText;
 		}
 	}

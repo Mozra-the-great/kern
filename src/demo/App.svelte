@@ -45,6 +45,7 @@
 	import Accent from './sections/Accent.svelte';
 	import Assets from './sections/Assets.svelte';
 	import Mascots from './sections/Mascots.svelte';
+	import Icons from './sections/Icons.svelte';
 	import Stickers from './sections/Stickers.svelte';
 	import Seasons from './sections/Seasons.svelte';
 	import Data from './sections/Data.svelte';
@@ -321,6 +322,7 @@
 	<Layout />
 	<Selection />
 	<Effects />
+	<Icons />
 	<Mascots />
 	<Stickers />
 	<Seasons />

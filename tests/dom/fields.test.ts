@@ -16,6 +16,7 @@ import Select, { type SelectOption } from '../../src/lib/components/Select.svelt
 import Switch from '../../src/lib/components/Switch.svelte';
 import Textarea from '../../src/lib/components/Textarea.svelte';
 import FieldHarness from '../components/FieldHarness.svelte';
+import { signIn } from './icons.js';
 import { textSnippet } from './helpers.js';
 import { reactive } from './reactive.svelte.js';
 
@@ -299,7 +300,7 @@ describe('Checkbox', () => {
 		render(Checkbox, { props });
 		const box = screen.getByRole<HTMLInputElement>('checkbox');
 		expect(box.indeterminate).toBe(true);
-		expect(document.querySelector('.box path')?.getAttribute('d')).toBe('M4 8h8');
+		expect(signIn(document.querySelector('.box'))).toBe('iconMinus');
 		await user.click(box);
 		expect(box.indeterminate).toBe(false);
 		expect(props.indeterminate).toBe(false);

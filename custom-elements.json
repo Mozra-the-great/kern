@@ -5533,7 +5533,7 @@
 					"customElement": true,
 					"tagName": "k-empty-state",
 					"name": "KEmptyStateElement",
-					"description": "Slots: icon, actions.",
+					"description": "Slots: icon, picture, actions.",
 					"superclass": {
 						"name": "HTMLElement"
 					},
@@ -5595,6 +5595,9 @@
 						},
 						{
 							"name": "icon"
+						},
+						{
+							"name": "picture"
 						}
 					]
 				}
@@ -6795,6 +6798,86 @@
 					"declaration": {
 						"name": "KHistoryBarElement",
 						"module": "dist-elements/elements/history-bar.js"
+					}
+				}
+			]
+		},
+		{
+			"kind": "javascript-module",
+			"path": "dist-elements/elements/icon.js",
+			"declarations": [
+				{
+					"kind": "class",
+					"customElement": true,
+					"tagName": "k-icon",
+					"name": "KIconElement",
+					"description": "One of kern's signs (a house, a bell, a bin) in the colour of the text around it, drawn in the style of the theme. Each sign is a small file of its own (folder chunks/), loaded when the page shows it for the first time.",
+					"superclass": {
+						"name": "HTMLElement"
+					},
+					"members": [
+						{
+							"kind": "field",
+							"name": "name",
+							"type": {
+								"text": "IconName | undefined"
+							},
+							"attribute": "name",
+							"description": "The sign, e.g. search, settings or bell; an unknown name leaves the box empty."
+						},
+						{
+							"kind": "field",
+							"name": "size",
+							"type": {
+								"text": "'xs' | 'sm' | 'md' | 'lg' | number | undefined"
+							},
+							"attribute": "size",
+							"description": "A size of the theme (default md: in buttons and menus), or a number of CSS pixels."
+						},
+						{
+							"kind": "field",
+							"name": "label",
+							"type": {
+								"text": "string | undefined"
+							},
+							"attribute": "label",
+							"description": "What the sign says, where no text beside it does; without it the sign is decoration (aria-hidden)."
+						}
+					],
+					"attributes": [
+						{
+							"name": "name",
+							"type": {
+								"text": "IconName"
+							},
+							"fieldName": "name"
+						},
+						{
+							"name": "size",
+							"type": {
+								"text": "'xs' | 'sm' | 'md' | 'lg' | number"
+							},
+							"fieldName": "size"
+						},
+						{
+							"name": "label",
+							"type": {
+								"text": "string"
+							},
+							"fieldName": "label"
+						}
+					],
+					"events": [],
+					"slots": []
+				}
+			],
+			"exports": [
+				{
+					"kind": "custom-element-definition",
+					"name": "k-icon",
+					"declaration": {
+						"name": "KIconElement",
+						"module": "dist-elements/elements/icon.js"
 					}
 				}
 			]
@@ -17502,6 +17585,14 @@
 					"declaration": {
 						"name": "KHistoryBarElement",
 						"module": "dist-elements/elements/history-bar.js"
+					}
+				},
+				{
+					"kind": "custom-element-definition",
+					"name": "k-icon",
+					"declaration": {
+						"name": "KIconElement",
+						"module": "dist-elements/elements/icon.js"
 					}
 				},
 				{

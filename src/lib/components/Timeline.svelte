@@ -16,6 +16,9 @@
 	import type { Snippet } from 'svelte';
 	import { dateFormat, withDefaults } from './data-utils.js';
 	import { formatLocale, strings } from './strings.svelte.js';
+	import { iconCheck } from '../icons/signs/check.js';
+	import { iconClose } from '../icons/signs/close.js';
+	import Icon from './Icon.svelte';
 
 	interface Props {
 		items: readonly TimelineItem[];
@@ -58,12 +61,10 @@
 		{@const when = stamp(it.time)}
 		<li data-status={status} aria-current={status === 'current' ? 'step' : undefined}>
 			<span class="marker" aria-hidden="true">
-				<svg viewBox="0 0 16 16">
-					{#if status === 'done'}<path d="M3.5 8.5l3 3 6-7" />
-					{:else if status === 'error'}<path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
-					{:else if status === 'current'}<circle cx="8" cy="8" r="3" class="fill" />
-					{/if}
-				</svg>
+				{#if status === 'done'}<Icon icon={iconCheck} size="sm" />
+				{:else if status === 'error'}<Icon icon={iconClose} size="sm" />
+				{:else if status === 'current'}<span class="dot"></span>
+				{/if}
 			</span>
 			<div class="body">
 				<span class="sr">{names[status]}: </span>
@@ -131,17 +132,11 @@
 		background: var(--k-bg-raised);
 		color: var(--c, var(--k-border));
 	}
-	.marker svg {
-		width: 16px;
-		height: 16px;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 2;
-		stroke-linecap: square;
-	}
-	.marker .fill {
-		fill: currentColor;
-		stroke: none;
+	.dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: currentColor;
 	}
 	[data-status='done'] {
 		--c: var(--k-ok);

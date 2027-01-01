@@ -90,6 +90,7 @@ import KSelectGrid from './KSelectGrid.svelte';
 import KSelectionFrame from './KSelectionFrame.svelte';
 import KMascot from './KMascot.svelte';
 import KSticker from './KSticker.svelte';
+import KIcon from './KIcon.svelte';
 import KSeasonDecor from './KSeasonDecor.svelte';
 import KProse from './KProse.svelte';
 import KSkipLink from './KSkipLink.svelte';
@@ -226,6 +227,7 @@ export const elements = {
 	KSelectionFrame,
 	KMascot,
 	KSticker,
+	KIcon,
 	KSeasonDecor,
 	KProse,
 	KSkipLink,

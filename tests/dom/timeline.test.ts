@@ -8,6 +8,7 @@ import { render, screen, within } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
 import Timeline, { type TimelineItem } from '../../src/lib/components/Timeline.svelte';
 import { mapSnippet } from './helpers.js';
+import { signIn } from './icons.js';
 
 const items: TimelineItem[] = [
 	{ id: 'a', title: 'Ordered', time: '2024-03-05', description: 'Payment received' },
@@ -39,10 +40,8 @@ describe('Timeline', () => {
 		expect(d.querySelector('span.time')?.textContent).toBe('2024-13-45');
 		expect(e.querySelector('.time')).toBeNull();
 		// One marker per status: check, cross, dot, nothing for upcoming.
-		expect(a.querySelector('svg path')).not.toBeNull();
-		expect(b.querySelector('svg circle')).not.toBeNull();
-		expect(c.querySelector('svg')?.children.length).toBe(0);
-		expect(d.querySelector('svg path')?.getAttribute('d')).toBe('M4.5 4.5l7 7M11.5 4.5l-7 7');
+		expect([a, b, c, d].map(signIn)).toEqual(['iconCheck', null, null, 'iconClose']);
+		expect([a, b, c, d].map((li) => li.querySelector('.dot') !== null)).toEqual([false, true, false, false]);
 	});
 
 	it('uses own status labels and keeps the defaults for the others', () => {
